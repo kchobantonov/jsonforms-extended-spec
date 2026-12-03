@@ -82,7 +82,7 @@
             },
             "conditionalFields": {
               "type": "boolean",
-              "description": "Opt in to conditional object presentation on an object Control or object-context layout entry. Local false overrides config. The entry owns descendant layouts and Categories; nested object/item boundaries are independent. Explicit layouts filter inactive branch-only bindings and update required markers without adding controls or deleting data."
+              "description": "Opt in to conditional object presentation on an object Control or owning VerticalLayout, HorizontalLayout, Group or Categorization entry. Entry-local false overrides config. Descendant layout and Category options are ignored in both directions; this option is also ignored on other element kinds. Nested object/item and independent host form boundaries resolve independently. Filter inactive branch-only field bindings in bodies and Group regions without adding controls, pruning empty containers or deleting data. Whole-value editors retain the authored schema."
             }
           }
         },
@@ -1013,7 +1013,7 @@
         },
         "conditionalFields": {
           "type": "boolean",
-          "description": "Opt in to conditional object presentation on an object Control or object-context layout entry. Local false overrides config. The entry owns descendant layouts and Categories; nested object/item boundaries are independent. Explicit layouts filter inactive branch-only bindings and update required markers without adding controls or deleting data."
+          "description": "Opt in to conditional object presentation on an object Control or owning VerticalLayout, HorizontalLayout, Group or Categorization entry. Entry-local false overrides config. Descendant layout and Category options are ignored in both directions; this option is also ignored on other element kinds. Nested object/item and independent host form boundaries resolve independently. Filter inactive branch-only field bindings in bodies and Group regions without adding controls, pruning empty containers or deleting data. Whole-value editors retain the authored schema."
         },
         "pagination": {
           "$ref": "#/$defs/pagination"
@@ -1146,7 +1146,7 @@
             },
             "textParamSpans": {
               "type": "boolean",
-              "description": "Overrides jsonformsExtended.markup.textParamSpans for this Label, including explicit false. Omit to inherit; otherwise defaults to false. Optional HTML styling markers; documented native or canvas no-op is permitted."
+              "description": "Overrides jsonformsExtended.markup.textParamSpans for this Label, including explicit false. Omit to inherit; otherwise defaults to false. Unchecked non-boolean local values are ignored as omitted. Optional HTML styling markers for declared parameters only; documented native or canvas no-op is permitted."
             }
           }
         }

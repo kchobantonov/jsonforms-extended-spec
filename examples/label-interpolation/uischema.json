@@ -149,6 +149,28 @@
       "elements": [
         {
           "type": "Label",
+          "i18n": "hostLocale",
+          "text": "Current language: {language}.",
+          "options": {
+            "interpolate": true,
+            "textParams": {
+              "language": "{locale}"
+            }
+          }
+        },
+        {
+          "type": "Label",
+          "i18n": "namedLocale",
+          "text": "Explicit parameter named locale: {locale}.",
+          "options": {
+            "interpolate": true,
+            "textParams": {
+              "locale": "{locale}"
+            }
+          }
+        },
+        {
+          "type": "Label",
           "i18n": "planName",
           "text": "Your plan is {plan}.",
           "options": {
@@ -357,13 +379,10 @@
         },
         {
           "type": "Label",
-          "i18n": "reserved",
-          "text": "A parameter named after a reserved name: \"{locale}\".",
+          "i18n": "undeclaredLocale",
+          "text": "Locale without a declared parameter: \"{locale}\".",
           "options": {
-            "interpolate": true,
-            "textParams": {
-              "locale": "{data.plan}"
-            }
+            "interpolate": true
           }
         },
         {

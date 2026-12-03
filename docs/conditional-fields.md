@@ -13,15 +13,27 @@ not the document root when rendering a nested object or an array item.
 
 The first layout at an object boundary owns the option for its layout subtree.
 Resolve its local boolean before the global default; a local false disables that
-projection even when nested layouts omit the option. Descendant layouts inherit
-this decision and cannot reverse a projection already applied at that boundary.
-Category is normally structural content of a Categorization and inherits its
-owner's setting. Configure the Categorization, not an individual Category.
+projection. Only the owning layout entry's option is read for that layout
+subtree: descendant layouts inherit the decision and MUST ignore their own
+options.conditionalFields, whether true or false. This applies both to enabling
+and disabling projection. Category is structural content of a Categorization
+and inherits its owner's setting; its own option is ignored. Configure the
+Categorization, not an individual Category. The option is also ignored on
+any element that is neither an object Control nor a supported layout entry.
 Object Controls continue to own their own projection and detail layouts.
 A same-object Control can reuse the inherited projection and reserved inactive
 property names; an explicit local false restores its original object schema for
 its own detail. Layout filtering must not enter that Control's options.detail.
-New nested object and array-item boundaries resolve their options independently.
+A whole-value editor bound to the current object (for example, a code editor
+at scope "#" or a custom whole-object editor) MUST receive the original authored
+object schema and reference context, including conditions and inactive property
+constraints. It is not an individual field to omit through layout filtering.
+Projection is for object field presentation, not a replacement schema for every
+Control dispatched beneath a layout. A same-object Control presenting object
+fields may reuse the inherited projection as described above; its local false
+still restores the original schema. Scope alone does not distinguish a
+whole-value editor from an object field editor. New nested object and array-item
+boundaries resolve their options independently.
 Ownership is also local to the host form instance. An embedded independent form
 must not inherit another form's projection or disabled state merely because
 both use the root data path.
@@ -49,8 +61,13 @@ Retained inactive properties are reserved from the additional-property editor.
 
 Moving controls among groups, columns and categories must not change conditional
 semantics or introduce frames. Preserve layout options, regions, rules, order and
-empty authored containers. Apply ordinary UI rules after determining active
-conditional bindings. Project once per owning object boundary, rather than
+empty authored containers. A Group's header, footer and cover belong to the same
+object boundary as its body: field bindings use the projection and inactive
+branch-only bindings are omitted, including a directly bound cover Control.
+Layouts inside regions inherit the owner's decision; filtering still stops at
+Control detail boundaries. Preserve unbound region content and apply the normal
+Group presentation rules when a region becomes empty. Apply ordinary UI rules
+after determining active conditional bindings. Project once per owning object boundary, rather than
 reevaluating the same conditions for every nested layout. Never traverse a child
 Control's options.detail as if it belonged to the parent object.
 
@@ -67,7 +84,14 @@ Generated object details include active properties. Explicit detail layouts and
 registered layouts keep their authored order and containers; ordinary Control
 scopes bind against the active object schema. Inactive branch-only bindings are
 omitted. Group fields wherever desired, including tabs and columns. No special
-additional-properties collection is required. Empty authored containers are kept.
+additional-properties collection is required. Empty authored containers are kept:
+conditional filtering MUST NOT prune a Group, Category, Categorization or plain
+layout merely because its children were filtered out. An empty HorizontalLayout
+or VerticalLayout may have no visible interior, but retains its existing parent
+layout slot and applicable options, including a slot's styling marker (§5.7 of
+the specification). This does not require an extra wrapper, minimum size, fixed
+gap or identical pixels across platforms. Ordinary UI rules may still hide a
+container; styling markers MUST NOT give hidden elements layout space.
 Standard detail GENERATE/REGISTERED/inline semantics remain in effect.
 
 The implemented first slice discovers properties, required names, if/then/else,
@@ -108,7 +132,10 @@ The conditional-fields example demonstrates both object-Control and direct-layou
 entry points. The conditional-layout behavior vectors are portable acceptance
 inputs, not executed renderer tests. Direct-layout support is being implemented
 for React only; other renderer platforms are unverified for this extension.
-Record real registry test results in each renderer repository.
+Record real registry test results in each renderer repository. The explicit
+nested-option conflicts, Group region filtering, whole-value schema preservation
+and empty-slot cases added in this clarification remain unverified until adapters
+execute them; the contract alone does not establish support.
 
 ## Follow-up priorities
 

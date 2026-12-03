@@ -920,6 +920,8 @@ cannot affect delimiters. Compare only plain text, losing a changed emphasis
 node or link target. Require HTML spans from a canvas renderer, or derive
 styling names from translated strings or data paths. Treat the host's false
 as a permission gate, or use boolean OR merging and lose a Label's explicit false.
+Treat any bare identifier as a declared parameter, or retain an implicit text
+`locale` variable from an earlier contract.
 
 **Behavior:** Treat parts and named substitution hooks as optional platform
 integrations. On HTML, normalize authored part tokens onto existing layout
@@ -929,7 +931,11 @@ policy. Internal boundary markers must never leak, corrupt user characters,
 or reach URL validation. Fall back to unmarked Label output when equivalence
 cannot be guaranteed. Resolve the Label's own boolean before the host default,
 then false. Omission inherits; local false disables a host true and local true
-overrides a host false. Disabled hooks skip tracking and extra parsing. Native
+overrides a host false. Ignore a non-boolean local value as omitted. Only declared
+parameter keys are eligible for markers. Text cannot read host locale implicitly:
+pass it through a parameter expression. A declared parameter named `locale` is
+valid and eligible; undeclared `{locale}` reports an unknown variable and gets
+no span. Disabled hooks skip tracking and extra parsing. Native
 callbacks and annotated ranges are optional; a documented no-op preserves the
 form's meaning and is not evidence of marker support.
 
@@ -938,7 +944,10 @@ real adapter. Compare on/off output after removing only generated spans, with
 punctuation near emphasis, adjacent/repeated values, code, line breaks, literal
 private-use characters, safe and refused URLs, and translated parameter order.
 Check all local/host true, false and omitted combinations, then change the
-host default and remove a local override while mounted. Check nested slots,
+host default and remove a local override while mounted. Check non-boolean local
+input against host true and false. With the data-access gate closed, change the
+host locale: explicit `language` and `locale` parameters update and can be marked;
+undeclared `{locale}` is diagnosed with hooks both enabled and disabled. Check nested slots,
 root and region dispatch, invalid tokens, and unchanged accessibility and interaction. Exercise a documented canvas no-op separately.
 These are acceptance inputs; this repository does not execute renderer tests.
 
@@ -956,13 +965,23 @@ base fields stay visible while their conditional required indicators change.
 Entry-local false overrides the global default for that layout subtree. Nested
 object Controls and array items have independent boundaries. Host form instances
 also remain independent even when their data paths are identical; an isolated
-editor must not inherit the enclosing form's disabled projection. Preserve authored
-placement, UI rules, regions and inactive data; validate the original document.
-Do not cross Control detail boundaries while filtering a parent layout.
+editor must not inherit the enclosing form's disabled projection. Data path alone
+does not identify an object boundary: reset inherited state wherever an independent
+host form begins. Ignore descendant layout/Category options in both directions.
+Filter Group header, footer and cover field bindings using the same decision as
+the body, without entering Control details. Preserve authored placement, UI rules,
+unbound region content, empty containers, existing layout slots and inactive data;
+validate the original document. Whole-value code/custom editors receive the
+original schema, while object field editors may reuse the projection. Do not
+infer the editor's role solely from scope "#".
 
 **Check:** Run the conditional-layout vectors through each actual renderer
 registry, across vertical/horizontal/group and categorization variants. Toggle
 the discriminator by editing and external data replacement, with validation on
 and off. Check base-required fields, branch-only fields, retained values, local
-opt-out, nested objects and distinct array items. Keep authoring validation tests
+opt-out with an explicitly enabled nested layout, and the reverse conflict.
+Exercise Group regions, an emptied plain layout with a part marker, a same-object
+code editor beside projected fields, nested objects and distinct array items.
+Mount an independent form inside an opted-out outer form at the same root path
+and verify that the inner form can enable projection. Keep authoring validation tests
 and proposed behavior vectors separate from executed renderer certification.

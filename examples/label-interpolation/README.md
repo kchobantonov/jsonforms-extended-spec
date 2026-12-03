@@ -113,6 +113,15 @@ The Bulgarian renewal string is phrased with a colon and no trailing period,
 because a Bulgarian medium date already ends in `г.`. Punctuation belongs to
 the catalog entry.
 
+The text has no implicit locale variable. The locale tab declares
+`"textParams": { "language": "{locale}" }` and uses `{language}` in the message.
+A second Label declares `"locale": "{locale}"`: the name is allowed, and the
+parameter reads the host locale without referring to itself. Both declarations
+work with the data-access gate closed and update when the host locale changes.
+The incorrect-usage tab demonstrates that undeclared `{locale}` is reported.
+Adapters implementing the older implicit-locale contract need to migrate to
+these explicit parameters; support for this revision is unverified here.
+
 ## `translate()` turns a value into a word
 
 `data.plan` is `"Team"` in every language — a key, not a word. The parameter
@@ -181,7 +190,7 @@ What stays an error is anything wrong *however* the form is filled in, and the
 | a parameter never declared | `Unknown variable: customer` |
 | a function that does not exist | `no matching overload for 'shout'` |
 | a namespace that does not exist | `Unknown variable: nowhere` |
-| a parameter named `locale` | `textParams.locale is a reserved name` |
+| undeclared `{locale}` in text | `Unknown variable: locale` |
 
 Each keeps the rest of its sentence — a label is content, and content is worth
 showing even when part of it is missing.
@@ -239,3 +248,10 @@ Proposed adapter acceptance cases (not executed renderer tests in this package):
 - Run `styling-*` behavior vectors for parsing boundaries, URL security,
   normalization and the documented native no-op. Record actual results per
   renderer family; schema validation does not establish support.
+
+- With the data-access gate closed, switch the host locale and verify that
+  `language` and the declared `locale` parameter update, with eligible styling
+  spans. Undeclared `{locale}` reports an unknown variable and receives no span.
+- Supply a non-boolean local `textParamSpans` through unchecked input: it inherits
+  the host default rather than becoming truthy or forcing false. Authoring
+  validation must still reject it.
