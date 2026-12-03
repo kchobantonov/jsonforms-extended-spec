@@ -1,14 +1,22 @@
 # Conditional object fields
 
-Config opts in; local options.conditionalFields:false overrides it. Both tabs
+Config opts in; local options.conditionalFields:false overrides it. All tabs
 edit the same data. Switch customerType to personal: nickname replaces VAT, and
 Name remains visible but is no longer required. Switch back: VAT is preserved.
 Remove purchaseOrder in the Data editor to deactivate its schema dependency;
 an empty string still counts as present. Billing address is retained in data.
 The second tab demonstrates freely placed branch-only fields in ordinary groups.
 
-Use an object Control (scope # at the document root) to resolve the active fields.
-A manually authored root layout by itself does not install the object projection.
+The third tab uses ordinary VerticalLayout, HorizontalLayout and Group elements
+without an object Control. The root Categorization enables conditional projection
+for its layout subtree. Name stays visible and its required star follows the
+business condition, while inactive branch-only controls disappear. All tabs edit
+the same data. Object Controls remain available for generated/registered details.
+
+Enable options.conditionalFields on the first layout at the current object
+boundary, or use the global config default. Descendant layout settings do not
+reverse that owner's projection. A local false on the entry overrides global true.
+Nested objects and array items use their own schema/data context.
 Validation always uses the original schema. Hiding a field does not erase it or
 relax additionalProperties. In Draft-07, additionalProperties:false in the base
 schema does not recognize properties declared only in then/else: declare allowed

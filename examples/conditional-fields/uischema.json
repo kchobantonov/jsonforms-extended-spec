@@ -34,12 +34,17 @@
                   "label": "Identity",
                   "elements": [
                     {
-                      "type": "Control",
-                      "scope": "#/properties/name"
-                    },
-                    {
-                      "type": "Control",
-                      "scope": "#/properties/nickname"
+                      "type": "HorizontalLayout",
+                      "elements": [
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/name"
+                        },
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/nickname"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -66,6 +71,61 @@
           }
         }
       ]
+    },
+    {
+      "type": "Category",
+      "label": "Direct layout",
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/customerType"
+            },
+            {
+              "type": "Group",
+              "label": "Identity",
+              "elements": [
+                {
+                  "type": "HorizontalLayout",
+                  "elements": [
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/name"
+                    },
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/nickname"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Group",
+              "label": "Billing",
+              "elements": [
+                {
+                  "type": "Control",
+                  "scope": "#/properties/vatNumber"
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/purchaseOrder"
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/billingAddress"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "options": {
+    "conditionalFields": true
+  }
 }

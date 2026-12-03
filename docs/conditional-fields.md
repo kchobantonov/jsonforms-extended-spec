@@ -3,8 +3,29 @@
 ## Runtime contract
 
 Conditional presentation is opt-in: options.conditionalFields on an object
-Control overrides config.jsonformsExtended.conditionalFields, default false.
-Use an object Control at scope # to opt a whole root object into discovery.
+Control or an object-context layout entry overrides
+config.jsonformsExtended.conditionalFields, default false. A root VerticalLayout,
+HorizontalLayout, Group or Categorization can therefore activate presentation
+without a wrapping Control. Categories and all nested layout variants participate
+in that presentation, including tabs, steppers and accordions. A layout does not
+create a data binding: evaluate against the current object schema and data path,
+not the document root when rendering a nested object or an array item.
+
+The first layout at an object boundary owns the option for its layout subtree.
+Resolve its local boolean before the global default; a local false disables that
+projection even when nested layouts omit the option. Descendant layouts inherit
+this decision and cannot reverse a projection already applied at that boundary.
+Category is normally structural content of a Categorization and inherits its
+owner's setting. Configure the Categorization, not an individual Category.
+Object Controls continue to own their own projection and detail layouts.
+A same-object Control can reuse the inherited projection and reserved inactive
+property names; an explicit local false restores its original object schema for
+its own detail. Layout filtering must not enter that Control's options.detail.
+New nested object and array-item boundaries resolve their options independently.
+Ownership is also local to the host form instance. An embedded independent form
+must not inherit another form's projection or disabled state merely because
+both use the root data path.
+
 Existing UI rules and validator behavior are unchanged when omitted.
 
 Evaluate if against the current object using the host validator and original
@@ -17,8 +38,21 @@ Schema-valued Draft-07 dependencies activate on property presence, including
 false, null and empty strings. Array-valued dependencies contribute required
 markers, not new fields. Active allOf branches contribute conjunctively.
 Base fields remain visible; active branches may change their required markers.
+For a base field, the required asterisk appears exactly when the base schema or
+an active branch requires it; it disappears when no active constraint requires
+it, subject to the existing hideRequiredAsterisk presentation option. Visibility
+and requiredness are independent. Explicit layouts never acquire extra controls
+from discovery: only authored bindings participate. Generated object details
+continue to discover active fields.
 Inactive branch-only fields disappear without data deletion or default insertion.
 Retained inactive properties are reserved from the additional-property editor.
+
+Moving controls among groups, columns and categories must not change conditional
+semantics or introduce frames. Preserve layout options, regions, rules, order and
+empty authored containers. Apply ordinary UI rules after determining active
+conditional bindings. Project once per owning object boundary, rather than
+reevaluating the same conditions for every nested layout. Never traverse a child
+Control's options.detail as if it belonged to the parent object.
 
 Only the presentation schema is projected. Original document validation remains
 authoritative, including additionalProperties and branch constraints. Projection
@@ -67,6 +101,14 @@ by this feature. Keep JSON Schema validation and UI-schema placement separate.
 - Expose container capabilities for drop validation: layouts accept elements,
   categories belong to categorizations, detail layouts use the edited value's
   scope, and a Slot fallback uses one layout to hold multiple controls.
+
+## Acceptance and implementation status
+
+The conditional-fields example demonstrates both object-Control and direct-layout
+entry points. The conditional-layout behavior vectors are portable acceptance
+inputs, not executed renderer tests. Direct-layout support is being implemented
+for React only; other renderer platforms are unverified for this extension.
+Record real registry test results in each renderer repository.
 
 ## Follow-up priorities
 

@@ -11,7 +11,8 @@
     "Generated fields.label": "Generated fields",
     "Authored placement.label": "Authored placement",
     "Identity.label": "Identity",
-    "Billing.label": "Billing"
+    "Billing.label": "Billing",
+    "Direct layout.label": "Direct layout"
   },
   "bg": {
     "customerType.label": "Вид клиент",
@@ -25,6 +26,7 @@
     "Generated fields.label": "Генерирани полета",
     "Authored placement.label": "Зададено разположение",
     "Identity.label": "Самоличност",
-    "Billing.label": "Фактуриране"
+    "Billing.label": "Фактуриране",
+    "Direct layout.label": "Директно оформление"
   }
 }

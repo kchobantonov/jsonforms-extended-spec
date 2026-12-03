@@ -941,3 +941,28 @@ Check all local/host true, false and omitted combinations, then change the
 host default and remove a local override while mounted. Check nested slots,
 root and region dispatch, invalid tokens, and unchanged accessibility and interaction. Exercise a documented canvas no-op separately.
 These are acceptance inputs; this repository does not execute renderer tests.
+
+
+## Conditional requiredness belongs to the object, not the layout widget
+
+**Trap:** Update required indicators only for generated object Controls, or
+re-evaluate against document-root data when a layout is reused inside an object
+or array item. Treating requiredness as visibility hides base fields. Flattening
+all conditions into the validation schema changes document validity.
+
+**Behavior:** Project the current object's presentation once at its owning
+Control or layout entry. All descendant layout containers use that projection;
+base fields stay visible while their conditional required indicators change.
+Entry-local false overrides the global default for that layout subtree. Nested
+object Controls and array items have independent boundaries. Host form instances
+also remain independent even when their data paths are identical; an isolated
+editor must not inherit the enclosing form's disabled projection. Preserve authored
+placement, UI rules, regions and inactive data; validate the original document.
+Do not cross Control detail boundaries while filtering a parent layout.
+
+**Check:** Run the conditional-layout vectors through each actual renderer
+registry, across vertical/horizontal/group and categorization variants. Toggle
+the discriminator by editing and external data replacement, with validation on
+and off. Check base-required fields, branch-only fields, retained values, local
+opt-out, nested objects and distinct array items. Keep authoring validation tests
+and proposed behavior vectors separate from executed renderer certification.

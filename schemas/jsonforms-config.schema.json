@@ -354,7 +354,7 @@
         "conditionalFields": {
           "type": "boolean",
           "default": false,
-          "description": "Default opt-in for conditional field presentation in object controls. Local options.conditionalFields overrides."
+          "description": "Default opt-in for conditional object presentation on object Controls and object-context layout entries. Entry-local options.conditionalFields overrides; descendant layouts inherit the entry decision."
         }
       }
     },

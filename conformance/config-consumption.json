@@ -1325,9 +1325,9 @@
       "path": "config.jsonformsExtended.conditionalFields",
       "status": "consumed",
       "evidence": [
-        "packages/jsonforms-react-renderer-common/src/conditionalFields.ts"
+        "packages/jsonforms-react-renderer-common/src/objects/conditionalFields.ts"
       ],
-      "finding": "Object controls in React Antd and shadcn resolve local conditionalFields before the namespaced default. Defaults off.",
+      "finding": "Object controls and object-context layout entries in React Antd and shadcn resolve local conditionalFields before the namespaced default. Layout descendants inherit their entry decision. Defaults off; other renderer platforms are unverified for direct layout entries.",
       "declaredBefore": false,
       "declaredAfter": true
     },

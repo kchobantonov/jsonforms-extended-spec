@@ -536,5 +536,11 @@ validate authored models against the extended UI-schema JSON Schema. See the
 ## Conditional fields
 
 See [conditional field presentation and graphical authoring](../docs/conditional-fields.md).
-Use `options.conditionalFields: true` on an object Control or the default
-`config.jsonformsExtended.conditionalFields`. Local false opts out.
+Use `options.conditionalFields: true` on an object Control or an object-context
+layout entry (VerticalLayout, HorizontalLayout, Group or Categorization), or use
+`config.jsonformsExtended.conditionalFields` as the default. Local false opts out.
+The entry owns the projection for descendant layouts and Categories at that
+object boundary. Nested object and array-item boundaries resolve independently.
+Explicit layouts preserve placement and update conditional required indicators
+without generating extra controls. See the conditional-fields contract for
+ownership, validation, examples and platform support limits.

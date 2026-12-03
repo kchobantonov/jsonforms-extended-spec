@@ -624,3 +624,15 @@ it.each([true, false, undefined])('accepts Button fullWidth %s', (fullWidth) => 
 it.each(['true', 1, null])('rejects nonboolean Button fullWidth %s', (fullWidth) => {
   expect(compile(EXTENDED_UISCHEMA)({ type: 'Button', options: { fullWidth } })).toBe(false);
 });
+
+
+it.each([BASE_UISCHEMA, EXTENDED_UISCHEMA])('validates conditional layout entry options in %s', name => {
+ const validate = compile(name);
+ for (const type of ['VerticalLayout', 'HorizontalLayout', 'Group', 'Categorization']) {
+  const elements = type === 'Categorization' ? [{type:'Category',label:'Fields',elements:[]}] : [];
+  for (const conditionalFields of [true, false]) {
+   expect(validate({type, elements, options:{conditionalFields}})).toBe(true);
+  }
+  expect(validate({type, elements, options:{conditionalFields:'auto'}})).toBe(false);
+ }
+});
