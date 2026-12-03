@@ -668,11 +668,23 @@
     "input": {
       "groupLabel": "Contact",
       "header": [
-        { "type": "Button", "label": "Help" },
-        { "type": "Label", "text": "Verified", "i18n": "contact.heading" },
-        { "type": "Label", "text": "Supporting text" }
+        {
+          "type": "Button",
+          "label": "Help"
+        },
+        {
+          "type": "Label",
+          "text": "Verified",
+          "i18n": "contact.heading"
+        },
+        {
+          "type": "Label",
+          "text": "Supporting text"
+        }
       ],
-      "catalog": { "contact.heading.text": "Потвърдено" },
+      "catalog": {
+        "contact.heading.text": "Потвърдено"
+      },
       "locale": "bg"
     },
     "expected": {
@@ -1299,6 +1311,292 @@
       "parentLayoutOptionCascades": false,
       "unchangedTextFormattingUrlPolicyAccessibilityAndData": true,
       "spanRemovalDoesNotRemoveSubstitutionText": true
+    }
+  },
+  {
+    "id": "conditional-layout-business",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "customerType": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "business"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "purchaseOrder": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "customerType": {
+              "const": "business"
+            }
+          },
+          "required": [
+            "customerType"
+          ]
+        },
+        "then": {
+          "properties": {
+            "vatNumber": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "required": [
+            "vatNumber",
+            "name"
+          ]
+        },
+        "else": {
+          "properties": {
+            "nickname": {
+              "type": "string"
+            }
+          }
+        },
+        "dependencies": {
+          "purchaseOrder": {
+            "properties": {
+              "billingAddress": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "billingAddress"
+            ]
+          }
+        }
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "options": {
+          "conditionalFields": true
+        },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/customerType"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/name"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/purchaseOrder"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vatNumber"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/nickname"
+          }
+        ]
+      },
+      "data": {
+        "customerType": "business",
+        "name": "Ada",
+        "vatNumber": "VAT123",
+        "nickname": "A"
+      }
+    },
+    "expected": {
+      "visibleProperties": [
+        "customerType",
+        "name",
+        "purchaseOrder",
+        "vatNumber"
+      ],
+      "requiredProperties": [
+        "vatNumber",
+        "name"
+      ],
+      "dataUnchanged": true,
+      "originalSchemaValidation": true
+    }
+  },
+  {
+    "id": "conditional-layout-personal",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "customerType": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "business"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "purchaseOrder": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "customerType": {
+              "const": "business"
+            }
+          },
+          "required": [
+            "customerType"
+          ]
+        },
+        "then": {
+          "properties": {
+            "vatNumber": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "required": [
+            "vatNumber",
+            "name"
+          ]
+        },
+        "else": {
+          "properties": {
+            "nickname": {
+              "type": "string"
+            }
+          }
+        },
+        "dependencies": {
+          "purchaseOrder": {
+            "properties": {
+              "billingAddress": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "billingAddress"
+            ]
+          }
+        }
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "options": {
+          "conditionalFields": true
+        },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/customerType"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/name"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/purchaseOrder"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vatNumber"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/nickname"
+          }
+        ]
+      },
+      "data": {
+        "customerType": "personal",
+        "name": "Ada",
+        "vatNumber": "VAT123",
+        "nickname": "A"
+      }
+    },
+    "expected": {
+      "visibleProperties": [
+        "customerType",
+        "name",
+        "purchaseOrder",
+        "nickname"
+      ],
+      "requiredProperties": [],
+      "dataUnchanged": true,
+      "originalSchemaValidation": true
+    }
+  },
+  {
+    "id": "conditional-layout-local-opt-out",
+    "section": "Conditional fields",
+    "input": {
+      "entryType": "Group",
+      "local": false,
+      "global": true,
+      "nestedLayouts": [
+        "VerticalLayout",
+        "HorizontalLayout"
+      ]
+    },
+    "expected": {
+      "projectionEnabled": false,
+      "nestedLayoutsCannotReactivate": true
+    }
+  },
+  {
+    "id": "conditional-layout-object-boundaries",
+    "section": "Conditional fields",
+    "input": {
+      "rootKind": "personal",
+      "nestedKind": "business",
+      "arrayItemKinds": [
+        "business",
+        "personal"
+      ],
+      "validationMode": "NoValidation"
+    },
+    "expected": {
+      "evaluateEachObjectIndependently": true,
+      "requiredMarkersFollowEachObject": true,
+      "noDataMutation": true,
+      "independentHostFormsAtSameRootPath": true
+    }
+  },
+  {
+    "id": "conditional-layout-placement",
+    "section": "Conditional fields",
+    "input": {
+      "layouts": [
+        "VerticalLayout",
+        "HorizontalLayout",
+        "Group",
+        "Categorization"
+      ],
+      "categoryVariants": [
+        "tabs",
+        "stepper",
+        "accordion"
+      ],
+      "baseFieldRequiredInThen": true,
+      "retainedInactiveValues": true
+    },
+    "expected": {
+      "preserveAuthoredOrderAndContainers": true,
+      "baseFieldAlwaysVisible": true,
+      "asteriskFollowsActiveRequiredUnion": true,
+      "insertUnplacedBranchFields": false,
+      "uiRulesStillApply": true,
+      "preserveEmptyContainers": true
     }
   }
 ]

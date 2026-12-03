@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createAjv } from '@jsonforms/core';
-import { forSchema } from '../src/authoring/forSchema';
+import { forSchema, type TypedLayout } from '../src/authoring/forSchema';
 import type { DataOf } from '../src/authoring/schemaTypes';
 
 /*
@@ -137,4 +137,15 @@ it('authors conditional fields with an explicit opt-out', () => {
   expect(f.control('address', {options: {conditionalFields: false}}).options?.conditionalFields).toBe(false);
   // @ts-expect-error The opt-in is a boolean, not a presentation mode.
   f.control('address', {options: {conditionalFields: 'auto'}});
+});
+
+
+it('types conditional object presentation on layout entries', () => {
+ const layout: TypedLayout<typeof schema> = {type:'VerticalLayout',elements:[],options:{conditionalFields:true}};
+ expect(layout.options?.conditionalFields).toBe(true);
+ const invalid: TypedLayout<typeof schema> = {type:'Group',elements:[],options:{
+  // @ts-expect-error Layout conditionalFields must be a boolean.
+  conditionalFields:'auto'
+ }};
+ expect(invalid.type).toBe('Group');
 });

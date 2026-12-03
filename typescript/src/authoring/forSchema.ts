@@ -242,6 +242,8 @@ export interface TypedLayout<S> {
   footer?: TypedElement<S>[];
   elements: (TypedElement<S> | TypedCategory<S>)[];
   options?: {
+    /** Own conditional object presentation for this layout subtree. */
+    conditionalFields?: boolean;
     /** Host styling names on this element's slot in its parent layout. */
     part?: string;
     gap?: CssLength;

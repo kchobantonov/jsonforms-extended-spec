@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import Ajv from 'ajv';
+const read = async path => JSON.parse(await readFile(new URL('../' + path, import.meta.url), 'utf8'));
+
+test('conditional example includes generated, explicit object and direct layout placement', async () => {
+ const ui = await read('examples/conditional-fields/uischema.json');
+ assert.equal(ui.type, 'Categorization');
+ assert.equal(ui.options.conditionalFields, true);
+ assert.equal(ui.elements[0].elements[0].type, 'Control');
+ assert.equal(ui.elements[1].elements[0].type, 'Control');
+ const direct = ui.elements[2].elements[0];
+ assert.equal(direct.type, 'VerticalLayout');
+ assert.equal(direct.elements[1].type, 'Group');
+ assert.equal(direct.elements[1].elements[0].type, 'HorizontalLayout');
+});
+
+test('layout vectors retain original conditional validation semantics', async () => {
+ const vectors = (await read('conformance/behavior.json')).filter(v => ['conditional-layout-business','conditional-layout-personal'].includes(v.id));
+ assert.equal(vectors.length, 2);
+ for (const vector of vectors) {
+  const validate = new Ajv({strict:false}).compile(vector.input.schema);
+  const data = structuredClone(vector.input.data);
+  if (data.customerType === 'personal') delete data.nickname;
+  else delete data.vatNumber;
+  assert.equal(validate(data), data.customerType === 'personal');
+  assert.deepEqual(vector.input.data, (await read('conformance/behavior.json')).find(v => v.id === vector.id).input.data);
+ }
+ // These are schema/fixture checks, not executed renderer acceptance tests.
+});

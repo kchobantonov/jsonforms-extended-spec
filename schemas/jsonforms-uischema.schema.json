@@ -79,6 +79,10 @@
               "type": "string",
               "pattern": "^\\s*([A-Za-z][A-Za-z0-9_-]*(\\s+|$))*$",
               "description": "Optional host styling names separated by whitespace. HTML implementations expose normalized names as data-part on the layout slot; non-HTML renderers may use a documented no-op. No built-in styling or behavior."
+            },
+            "conditionalFields": {
+              "type": "boolean",
+              "description": "Opt in to conditional object presentation on an object Control or object-context layout entry. Local false overrides config. The entry owns descendant layouts and Categories; nested object/item boundaries are independent. Explicit layouts filter inactive branch-only bindings and update required markers without adding controls or deleting data."
             }
           }
         },
@@ -1009,7 +1013,7 @@
         },
         "conditionalFields": {
           "type": "boolean",
-          "description": "Opt in to active conditional object field discovery (if/then/else and Draft-07 dependencies). Local false overrides config. Explicit detail layouts retain placement; inactive branch-only controls are omitted without deleting data."
+          "description": "Opt in to conditional object presentation on an object Control or object-context layout entry. Local false overrides config. The entry owns descendant layouts and Categories; nested object/item boundaries are independent. Explicit layouts filter inactive branch-only bindings and update required markers without adding controls or deleting data."
         },
         "pagination": {
           "$ref": "#/$defs/pagination"
