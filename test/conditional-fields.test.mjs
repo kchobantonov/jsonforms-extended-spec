@@ -29,3 +29,19 @@ test('layout vectors retain original conditional validation semantics', async ()
  }
  // These are schema/fixture checks, not executed renderer acceptance tests.
 });
+
+
+test('discovery parity fixtures preserve field constraints and nullable data semantics', async () => {
+ const vectors=(await read('conformance/behavior.json')).filter(v=>v.id.startsWith('conditional-layout-discovery-'));
+ assert.equal(vectors.length,3);
+ for(const vector of vectors) {
+  const validate=new Ajv({strict:false}).compile(vector.input.schema);
+  const data=structuredClone(vector.input.data);
+  assert.equal(validate(data),true,vector.id);
+  delete data.name;
+  assert.equal(validate(data),false,vector.id);
+  if(vector.id.endsWith('nullable')) assert.equal(validate(null),true);
+  assert.deepEqual(vector.expected.businessRequiredFields,['name','vat']);
+ }
+ // This executes JSON Schema semantics, not a renderer's discovery or UI behavior.
+});

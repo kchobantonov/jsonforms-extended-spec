@@ -1264,7 +1264,22 @@ or silently enable overlay expressions through the interpolation gate.
 | | may reference |
 | --- | --- |
 | a `textParams` **value** | `data`, `item`, `config`, `context`, subject to the interpolation gate; `locale` |
-| the **text** | the declared `textParams`, and `locale` |
+| the **text** | only the declared `textParams` |
+
+The text scope MUST NOT inject `locale` or any other ambient variable. To
+show the host locale, declare it explicitly, for example
+`"textParams": { "language": "{locale}" }`, then use `{language}` in the text.
+`locale` remains available to parameter expressions even when the interpolation
+data-access gate is closed; this does not enable data namespaces. A parameter
+may itself be named `locale`: `"textParams": { "locale": "{locale}" }` reads
+the host locale on the right and exposes a declared parameter on the left.
+Parameter evaluation does not read the text scope, so there is no self-reference.
+Undeclared `{locale}` in text follows the unknown-variable diagnostic rule (§9.5).
+Locale-aware formatting functions still use the active host locale (§9.3).
+
+This replaces the earlier implicit text variable. Migrate existing messages by
+adding an explicit parameter; renderers MUST NOT retain an undeclared-locale
+exception in the canonical text scope.
 
 A translated string MUST NOT be able to name a data path. `{data.customerName}`
 written in the text resolves to nothing and is reported, however open the gate
@@ -1389,7 +1404,9 @@ value from the Label's own option, then
 when the host default is absent or `false`. The host setting is a default,
 not a permission gate. Omit the local option to inherit that default; a schema
 validator MUST NOT insert a local `false` for an omitted option. This option
-does not cascade from a parent layout to its descendants.
+does not cascade from a parent layout to its descendants. As defensive handling
+of unchecked input, a renderer MUST ignore a non-boolean local
+`options.textParamSpans` and resolve the effective value as if it were omitted.
 
 When the effective value is true, an HTML renderer implementing the capability
 wraps each nonempty substitution of a bare declared parameter name in a
@@ -1422,9 +1439,12 @@ The attribute uses the declared parameter name, never its expression, data
 path or resolved value. Set attributes through a safe attribute API or escape
 them correctly when serializing HTML. Repeated occurrences receive the same
 name; translated messages may reorder them without changing their names.
-Expressions such as `{seats + 1}`, reserved variables such as `{locale}`, and
-escaped literal braces receive no marker. Missing or empty substitutions
-produce no span; rendered `0` and `false` are nonempty values. Existing failure
+Expressions such as `{seats + 1}`, undeclared identifiers and escaped literal
+braces receive no marker. Eligibility is determined from declared `textParams`
+keys, not from whether an expression is a bare identifier. A declared parameter
+named `locale` is eligible just like any other parameter; an undeclared
+`{locale}` is an authoring error (§9.1), not an implicit substitution. Missing
+or empty substitutions produce no span; rendered `0` and `false` are nonempty values. Existing failure
 handling and diagnostics (§9.5) remain unchanged.
 
 Markers MUST preserve text content, accessible reading order, link targets,
@@ -8464,7 +8484,10 @@ Use `options.conditionalFields: true` on an object Control or an object-context
 layout entry (VerticalLayout, HorizontalLayout, Group or Categorization), or use
 `config.jsonformsExtended.conditionalFields` as the default. Local false opts out.
 The entry owns the projection for descendant layouts and Categories at that
-object boundary. Nested object and array-item boundaries resolve independently.
+object boundary; their local options are ignored in both directions. Group
+regions participate in the same filtering. Whole-value editors retain the
+original schema. Nested object, array-item and independent host form boundaries
+resolve independently.
 Explicit layouts preserve placement and update conditional required indicators
 without generating extra controls. See the conditional-fields contract for
 ownership, validation, examples and platform support limits.

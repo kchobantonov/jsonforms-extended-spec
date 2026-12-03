@@ -920,6 +920,8 @@ cannot affect delimiters. Compare only plain text, losing a changed emphasis
 node or link target. Require HTML spans from a canvas renderer, or derive
 styling names from translated strings or data paths. Treat the host's false
 as a permission gate, or use boolean OR merging and lose a Label's explicit false.
+Treat any bare identifier as a declared parameter, or retain an implicit text
+`locale` variable from an earlier contract.
 
 **Behavior:** Treat parts and named substitution hooks as optional platform
 integrations. On HTML, normalize authored part tokens onto existing layout
@@ -929,7 +931,11 @@ policy. Internal boundary markers must never leak, corrupt user characters,
 or reach URL validation. Fall back to unmarked Label output when equivalence
 cannot be guaranteed. Resolve the Label's own boolean before the host default,
 then false. Omission inherits; local false disables a host true and local true
-overrides a host false. Disabled hooks skip tracking and extra parsing. Native
+overrides a host false. Ignore a non-boolean local value as omitted. Only declared
+parameter keys are eligible for markers. Text cannot read host locale implicitly:
+pass it through a parameter expression. A declared parameter named `locale` is
+valid and eligible; undeclared `{locale}` reports an unknown variable and gets
+no span. Disabled hooks skip tracking and extra parsing. Native
 callbacks and annotated ranges are optional; a documented no-op preserves the
 form's meaning and is not evidence of marker support.
 
@@ -938,7 +944,10 @@ real adapter. Compare on/off output after removing only generated spans, with
 punctuation near emphasis, adjacent/repeated values, code, line breaks, literal
 private-use characters, safe and refused URLs, and translated parameter order.
 Check all local/host true, false and omitted combinations, then change the
-host default and remove a local override while mounted. Check nested slots,
+host default and remove a local override while mounted. Check non-boolean local
+input against host true and false. With the data-access gate closed, change the
+host locale: explicit `language` and `locale` parameters update and can be marked;
+undeclared `{locale}` is diagnosed with hooks both enabled and disabled. Check nested slots,
 root and region dispatch, invalid tokens, and unchanged accessibility and interaction. Exercise a documented canvas no-op separately.
 These are acceptance inputs; this repository does not execute renderer tests.
 
@@ -956,13 +965,108 @@ base fields stay visible while their conditional required indicators change.
 Entry-local false overrides the global default for that layout subtree. Nested
 object Controls and array items have independent boundaries. Host form instances
 also remain independent even when their data paths are identical; an isolated
-editor must not inherit the enclosing form's disabled projection. Preserve authored
-placement, UI rules, regions and inactive data; validate the original document.
-Do not cross Control detail boundaries while filtering a parent layout.
+editor must not inherit the enclosing form's disabled projection. Data path alone
+does not identify an object boundary: reset inherited state wherever an independent
+host form begins. Ignore descendant layout/Category options in both directions.
+Filter Group header, footer and cover field bindings using the same decision as
+the body, without entering Control details. Preserve authored placement, UI rules,
+unbound region content, empty containers, existing layout slots and inactive data;
+validate the original document. Whole-value code/custom editors receive the
+original schema, while object field editors may reuse the projection. Do not
+infer the editor's role solely from scope "#".
 
 **Check:** Run the conditional-layout vectors through each actual renderer
 registry, across vertical/horizontal/group and categorization variants. Toggle
 the discriminator by editing and external data replacement, with validation on
 and off. Check base-required fields, branch-only fields, retained values, local
-opt-out, nested objects and distinct array items. Keep authoring validation tests
+opt-out with an explicitly enabled nested layout, and the reverse conflict.
+Exercise Group regions, an emptied plain layout with a part marker, a same-object
+code editor beside projected fields, nested objects and distinct array items.
+Mount an independent form inside an opted-out outer form at the same root path
+and verify that the inner form can enable projection. Keep authoring validation tests
 and proposed behavior vectors separate from executed renderer certification.
+
+
+## Conditional filtering must preserve retained editing sessions
+
+**Trap:** Key children by their index after filtering, or by scope alone. A
+branch-only field disappearing before a surviving editor changes the first key;
+two authored occurrences of the same binding collide under the second. Resetting
+an entire splitter to recompute sizes also resets every editor in it. Testing
+focus only on the discriminator before the removed field misses this problem.
+Stable supplied keys are insufficient if a native container replaces them with
+indices internally, or moves retained content between separate title/detail
+slots as earlier content disappears.
+
+**Behavior:** Preserve the identity of each retained authored occurrence across
+conditional and ordinary-rule filtering, including Group regions and splitter
+panes. Internal keys or occurrence metadata are implementation details, not new
+portable UI-schema properties. Keep a surviving editor's focus, draft and pending
+write. Recompute pane sizes without replacing unrelated editors. A field's own
+binding or renderer change is a separate replacement case. Maintain whole-value
+editors' original schemas before renderer selection; object field editors may
+reuse inherited projections.
+
+**Check:** Put a conditional field before a retained text editor. Start an edit,
+then switch the branch before its write commits. The retained editor stays focused
+and its edit commits to the same field. Repeat in a Group header/footer and a
+splitter whose pane count changes. Include duplicate occurrences of one binding,
+local opt-out and live global toggles. Run conditional projection together with
+dynamic scope/type resolution through the real renderer registry. An unchanged
+Control's DOM identity is useful React evidence, but functional preservation is
+the portable assertion.
+
+## Conditional presentation needs a bounded static path
+
+**Trap:** Scan the same immutable schema on every keystroke, clone the entire UI
+tree whenever any data changes, or cache projection using only visible property
+names. Conversely, caching the projection without checking current conditions
+leaves required indicators and overlapping constraints stale. Reusing a
+cycle-truncated search result for a different root can hide reachable conditions.
+
+**Behavior:** Cache completed discovery against immutable schema identity (and
+reference root where relevant), with cycle-safe traversal. Reuse unaffected
+nodes and bounded per-boundary presentation results while active contributions
+are unchanged. New schema/UI identities invalidate these caches. Conditions,
+requiredness and dependency presence still use current object data. Keep caches
+isolated where data and form context affect the result; do not accumulate an
+unbounded history of user values. A disabled boundary may retain lightweight
+ownership handling without evaluating predicates or rebuilding presentation.
+Never sacrifice validator mutation isolation to remove a data copy.
+
+**Check:** Use operation counters to verify that repeated detection of an unchanged
+nonconditional schema avoids another traversal. Repeated ordinary edits with the
+same branch decisions reuse the presentation; switching between branches that
+have the same field names but different requiredness or constraints updates it.
+Exercise cyclic schemas, immutable schema replacement, separate forms and repeated
+array items. Measure large forms separately: reduced work counts are not a latency
+benchmark or a certification of all renderer platforms.
+
+The `conditional-layout-editor-continuity` and `conditional-layout-static-work`
+behavior vectors describe these acceptance inputs. Renderer projects record their
+executed evidence separately.
+
+
+## Conditional discovery must use the same schema context as projection
+
+**Trap:** Follow references while projecting fields but overlook them when deciding
+whether projection should run. Cache discovery by the referenced schema alone,
+although the same fragment can resolve differently in another document. Reject
+object-containing type arrays because they are not the literal string "object".
+
+**Behavior:** Discover supported referenced conditions and field-bearing allOf
+branches in the original document context. Cache completed searches by immutable
+schema and resolution root; cycle-truncated child searches are not complete results.
+An opted-in allOf can contribute properties or required names without an if.
+Constraint-only branches do not by themselves introduce field presentation.
+Accept type arrays containing object at an object-context layout entry. This does
+not select a union editor or authorize converting null into an object. Preserve
+local opt-out, original validation and unresolved-reference diagnostics.
+
+**Check:** Execute conditional-layout-discovery-reference,
+conditional-layout-discovery-allOf, conditional-layout-discovery-nullable and
+conditional-discovery-reference-context from conformance/behavior.json in each
+adapter. Check stars after object data changes, root-context replacement, cyclic
+and missing references, and null/object transitions without data initialization.
+These vectors are proposed renderer acceptance cases; fixture validation alone
+is not executed renderer certification.

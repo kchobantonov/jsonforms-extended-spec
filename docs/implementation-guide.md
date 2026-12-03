@@ -165,11 +165,23 @@ Use `options.conditionalFields: true` on an object Control or an object-context
 layout entry (VerticalLayout, HorizontalLayout, Group or Categorization), or use
 `config.jsonformsExtended.conditionalFields` as the default. Local false opts out.
 The entry owns the projection for descendant layouts and Categories at that
-object boundary. Nested object and array-item boundaries resolve independently.
+object boundary; their local options are ignored in either direction. Filter
+Group regions as well as bodies, and retain empty authored containers and
+existing layout slots. Whole-value editors retain the original schema; object
+field editors may reuse the projection. Nested object and array-item boundaries
+resolve independently. Reset inherited state at every independent host form,
+even when its data path matches the enclosing form.
 Explicit layouts preserve placement and update conditional required indicators
 without generating extra controls. See the conditional-fields contract for
 ownership, validation, examples and platform support limits.
 
+
+Preserve retained editors' focus, drafts and pending writes when an earlier
+conditional binding disappears, including Group regions and splitter panes. Keep
+occurrence identity separate from filtered indices and data-binding scope. Cache
+immutable discovery and reuse unchanged projections without caching away current
+condition evaluation. See [editor continuity](implementation-pitfalls.md#conditional-filtering-must-preserve-retained-editing-sessions)
+and [bounded static work](implementation-pitfalls.md#conditional-presentation-needs-a-bounded-static-path).
 
 ## Choice-card branch details
 
@@ -227,7 +239,20 @@ Compare marker-enabled and marker-disabled Markdown output after unwrapping
 only generated spans. Preserve parsing and URL decisions, and use unmarked
 output if equivalence is uncertain. Resolve the Label's own `options.textParamSpans`
 before the host default and then false; explicit false must survive option
-merging. The host default is not a permission gate, and layout options do not
+merging. Ignore unchecked non-boolean local values as omitted. Derive marker
+eligibility only from declared parameter keys. Text has no implicit locale:
+expose it through a parameter such as `"language": "{locale}"`; a parameter
+named `locale` is also valid. The host default is not a permission gate, and layout options do not
 cascade. Skip tracking and additional parsing when the effective value is false. See the [pitfall](implementation-pitfalls.md#host-styling-markers-must-not-change-content)
 and the acceptance cases in the [Label example](../examples/label-interpolation/README.md).
 Renderer support remains unverified until an adapter executes the cases.
+
+
+### Conditional discovery and object eligibility
+
+Use the original reference root during both conditional discovery and projection.
+Include supported referenced branches and ordinary allOf field contributions;
+cache only completed searches by schema and reference-root identity. Object-context
+layout eligibility includes type arrays containing object. Preserve null values
+and original document validation. See the conditional discovery pitfall and the
+conditional-layout-discovery-* behavior vectors for adapter acceptance cases.

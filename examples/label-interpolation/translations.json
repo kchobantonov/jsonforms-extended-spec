@@ -20,7 +20,6 @@
     "undeclared.text": "A parameter that was never declared: \"{customer}\".",
     "unknownFn.text": "A function that does not exist: \"{shout(account)}\".",
     "badNamespace.text": "A namespace that does not exist: \"{who}\".",
-    "reserved.text": "A parameter named after a reserved name: \"{locale}\".",
     "plan.Starter": "Starter",
     "plan.Team": "Team",
     "plan.Enterprise": "Enterprise",
@@ -43,7 +42,10 @@
     "Locale and translation": "Locale and translation",
     "Interpolation off": "Interpolation off",
     "JavaScript names": "JavaScript names",
-    "Incorrect usage": "Incorrect usage"
+    "Incorrect usage": "Incorrect usage",
+    "hostLocale.text": "Current language: {language}.",
+    "namedLocale.text": "Explicit parameter named locale: {locale}.",
+    "undeclaredLocale.text": "Locale without a declared parameter: \"{locale}\"."
   },
   "bg": {
     "product.text": "Абонирани сте за {product}.",
@@ -66,7 +68,6 @@
     "undeclared.text": "Недеклариран параметър: „{customer}“.",
     "unknownFn.text": "Несъществуваща функция: „{shout(account)}“.",
     "badNamespace.text": "Несъществуващо пространство от имена: „{who}“.",
-    "reserved.text": "Параметър със запазено име: „{locale}“.",
     "plan.Starter": "Начален",
     "plan.Team": "Екип",
     "plan.Enterprise": "Корпоративен",
@@ -89,6 +90,9 @@
     "Locale and translation": "Език и превод",
     "Interpolation off": "Без заместване",
     "JavaScript names": "JavaScript имена",
-    "Incorrect usage": "Неправилна употреба"
+    "Incorrect usage": "Неправилна употреба",
+    "hostLocale.text": "Текущ език: {language}.",
+    "namedLocale.text": "Изрично зададен параметър с име locale: {locale}.",
+    "undeclaredLocale.text": "Език без деклариран параметър: „{locale}“."
   }
 }

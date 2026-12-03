@@ -921,7 +921,10 @@
         "false"
       ],
       "absentDataDiagnostic": false,
-      "sameOutputAfterUnwrappingAsDisabled": true
+      "sameOutputAfterUnwrappingAsDisabled": true,
+      "unknownVariableDiagnostics": [
+        "locale"
+      ]
     }
   },
   {
@@ -1546,7 +1549,30 @@
       "nestedLayouts": [
         "VerticalLayout",
         "HorizontalLayout"
-      ]
+      ],
+      "uischema": {
+        "type": "Group",
+        "options": {
+          "conditionalFields": false
+        },
+        "elements": [
+          {
+            "type": "VerticalLayout",
+            "options": {
+              "conditionalFields": true
+            },
+            "elements": [
+              {
+                "type": "HorizontalLayout",
+                "options": {
+                  "conditionalFields": true
+                },
+                "elements": []
+              }
+            ]
+          }
+        ]
+      }
     },
     "expected": {
       "projectionEnabled": false,
@@ -1563,13 +1589,28 @@
         "business",
         "personal"
       ],
-      "validationMode": "NoValidation"
+      "validationMode": "NoValidation",
+      "independentForms": {
+        "outer": {
+          "dataPath": "",
+          "local": false,
+          "global": true
+        },
+        "embeddedInner": {
+          "dataPath": "",
+          "local": true,
+          "global": false
+        }
+      }
     },
     "expected": {
       "evaluateEachObjectIndependently": true,
       "requiredMarkersFollowEachObject": true,
       "noDataMutation": true,
-      "independentHostFormsAtSameRootPath": true
+      "independentHostFormsAtSameRootPath": true,
+      "outerProjectionEnabled": false,
+      "embeddedInnerProjectionEnabled": true,
+      "resetInheritanceAtHostFormBoundary": true
     }
   },
   {
@@ -1596,7 +1637,881 @@
       "asteriskFollowsActiveRequiredUnion": true,
       "insertUnplacedBranchFields": false,
       "uiRulesStillApply": true,
-      "preserveEmptyContainers": true
+      "preserveEmptyContainers": true,
+      "preserveExistingSlotsForEmptiedPlainLayouts": true
+    }
+  },
+  {
+    "id": "interpolation-explicit-locale",
+    "section": "9.1, 9.4a",
+    "input": {
+      "uischema": {
+        "type": "Label",
+        "text": "{language} / {locale}",
+        "options": {
+          "interpolate": true,
+          "textParamSpans": true,
+          "textParams": {
+            "language": "{locale}",
+            "locale": "{locale}"
+          }
+        }
+      },
+      "config": {
+        "jsonformsExtended": {
+          "dynamicValues": {
+            "enabled": false
+          }
+        }
+      },
+      "hostLocaleSequence": [
+        "en",
+        "bg"
+      ],
+      "platform": "HTML"
+    },
+    "expected": {
+      "textSequence": [
+        "en / en",
+        "bg / bg"
+      ],
+      "parameterSpans": [
+        "language",
+        "locale"
+      ],
+      "unknownVariableDiagnostics": [],
+      "parameterSelfReference": false,
+      "dataNamespacesEnabled": false
+    }
+  },
+  {
+    "id": "interpolation-undeclared-locale",
+    "section": "9.1, 9.5",
+    "input": {
+      "uischema": {
+        "type": "Label",
+        "text": "Language: {locale}",
+        "options": {
+          "interpolate": true
+        }
+      },
+      "hostLocale": "en",
+      "textParamSpans": [
+        false,
+        true
+      ]
+    },
+    "expected": {
+      "text": "Language: ",
+      "unknownVariableDiagnostics": [
+        "locale"
+      ],
+      "parameterSpans": [],
+      "sameDiagnosticsWithMarkersOnAndOff": true
+    }
+  },
+  {
+    "id": "styling-invalid-local-default",
+    "section": "9.4a",
+    "input": {
+      "uncheckedLocalValues": [
+        "yes",
+        0,
+        null,
+        {},
+        []
+      ],
+      "hostDefaults": [
+        true,
+        false
+      ],
+      "uischema": {
+        "type": "Label",
+        "text": "{member}",
+        "options": {
+          "interpolate": true,
+          "textParams": {
+            "member": "Morgan"
+          }
+        }
+      },
+      "platform": "HTML"
+    },
+    "expected": {
+      "authoringValid": false,
+      "effectiveValueForEachInvalidLocal": "host default",
+      "parameterSpansWhenHostTrue": [
+        "member"
+      ],
+      "parameterSpansWhenHostFalse": [],
+      "truthinessCoercion": false
+    }
+  },
+  {
+    "id": "conditional-layout-nested-opt-out-ignored",
+    "section": "Conditional fields",
+    "input": {
+      "global": false,
+      "uischema": {
+        "type": "Group",
+        "options": {
+          "conditionalFields": true
+        },
+        "elements": [
+          {
+            "type": "VerticalLayout",
+            "options": {
+              "conditionalFields": false
+            },
+            "elements": []
+          }
+        ]
+      }
+    },
+    "expected": {
+      "projectionEnabled": true,
+      "descendantOptionIgnored": true,
+      "projectOnceAtOwner": true
+    }
+  },
+  {
+    "id": "conditional-layout-whole-value-editor",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "business"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "then": {
+          "properties": {
+            "vat": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "vat"
+          ]
+        },
+        "else": {
+          "properties": {
+            "nickname": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "data": {
+        "kind": "personal",
+        "nickname": "M",
+        "vat": "retained"
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "options": {
+          "conditionalFields": true
+        },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/nickname"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vat"
+          },
+          {
+            "type": "Control",
+            "scope": "#",
+            "options": {
+              "format": "code"
+            }
+          }
+        ]
+      },
+      "additionalEditorRoles": [
+        "custom whole-value editor",
+        "same-object field editor",
+        "same-object field editor with local false"
+      ]
+    },
+    "expected": {
+      "visibleFieldScopes": [
+        "#/properties/nickname"
+      ],
+      "wholeValueControlRetained": true,
+      "wholeValueEditorSchema": "original authored schema with if/then/else and original reference context",
+      "customWholeValueEditorSchema": "original authored schema",
+      "sameObjectFieldEditorMayReuseProjection": true,
+      "sameObjectFieldEditorLocalFalseSchema": "original authored schema",
+      "originalSchemaValidation": true,
+      "dataUnchanged": true
+    }
+  },
+  {
+    "id": "conditional-layout-regions",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "business"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "then": {
+          "properties": {
+            "vat": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "vat"
+          ]
+        },
+        "else": {
+          "properties": {
+            "nickname": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "data": {
+        "kind": "personal",
+        "nickname": "M",
+        "vat": "retained"
+      },
+      "uischema": {
+        "type": "Group",
+        "options": {
+          "conditionalFields": true
+        },
+        "header": [
+          {
+            "type": "Label",
+            "text": "Customer"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vat"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/nickname"
+          }
+        ],
+        "footer": [
+          {
+            "type": "VerticalLayout",
+            "options": {
+              "conditionalFields": false
+            },
+            "elements": [
+              {
+                "type": "Control",
+                "scope": "#/properties/vat"
+              },
+              {
+                "type": "Control",
+                "scope": "#/properties/nickname"
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "type": "Control",
+          "scope": "#/properties/vat"
+        },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/nickname"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "headerElements": [
+        {
+          "type": "Label",
+          "text": "Customer"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/nickname"
+        }
+      ],
+      "footerFieldScopes": [
+        "#/properties/nickname"
+      ],
+      "coverOmitted": true,
+      "regionLayoutLocalFalseIgnored": true,
+      "groupRetained": true,
+      "originalSchemaValidation": true,
+      "dataUnchanged": true
+    }
+  },
+  {
+    "id": "conditional-layout-ignored-options",
+    "section": "Conditional fields",
+    "input": {
+      "global": false,
+      "uischema": {
+        "type": "Categorization",
+        "options": {
+          "conditionalFields": false
+        },
+        "elements": [
+          {
+            "type": "Category",
+            "label": "Customer",
+            "options": {
+              "conditionalFields": true
+            },
+            "elements": [
+              {
+                "type": "Label",
+                "text": "Customer",
+                "options": {
+                  "conditionalFields": true
+                }
+              },
+              {
+                "type": "Button",
+                "label": "Continue",
+                "options": {
+                  "conditionalFields": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "projectionEnabled": false,
+      "categoryOptionIgnored": true,
+      "labelOptionIgnored": true,
+      "buttonOptionIgnored": true,
+      "noNewProjectionOwner": true
+    }
+  },
+  {
+    "id": "conditional-layout-empty-container-slot",
+    "section": "Conditional fields, 5.7",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "business"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "then": {
+          "properties": {
+            "vat": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "vat"
+          ]
+        },
+        "else": {
+          "properties": {
+            "nickname": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "data": {
+        "kind": "personal"
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "options": {
+          "conditionalFields": true
+        },
+        "elements": [
+          {
+            "type": "HorizontalLayout",
+            "options": {
+              "part": "branch-area"
+            },
+            "elements": [
+              {
+                "type": "Control",
+                "scope": "#/properties/vat"
+              }
+            ]
+          }
+        ]
+      },
+      "platform": "HTML with styling hooks"
+    },
+    "expected": {
+      "nestedLayoutRetained": true,
+      "nestedLayoutChildCount": 0,
+      "existingParentSlotRetained": true,
+      "slotDataPart": "branch-area",
+      "extraWrapperRequired": false,
+      "minimumSizeRequired": false,
+      "fixedGapRequired": false,
+      "ordinaryHideRuleCanStillHideContainer": true
+    }
+  },
+  {
+    "id": "conditional-layout-editor-continuity",
+    "section": "Conditional fields",
+    "input": {
+      "placements": [
+        "VerticalLayout",
+        "HorizontalLayout",
+        "Group header",
+        "Group footer",
+        "splitter panes"
+      ],
+      "authoredBindings": [
+        "branch-only field",
+        "retained field",
+        "second occurrence of retained field"
+      ],
+      "operations": [
+        "focus retained field",
+        "start an uncommitted edit",
+        "deactivate earlier branch-only field",
+        "wait for normal commit",
+        "reactivate earlier field"
+      ],
+      "sameFormInstance": true
+    },
+    "expected": {
+      "retainedFocusPreserved": true,
+      "retainedDraftPreserved": true,
+      "pendingWriteCommittedToOriginalField": true,
+      "duplicateOccurrencesRemainIndependent": true,
+      "splitterSizingDoesNotResetRetainedEditors": true,
+      "inactiveDataRetained": true
+    }
+  },
+  {
+    "id": "conditional-layout-static-work",
+    "section": "Conditional fields",
+    "input": {
+      "schemaLifecycle": "immutable identity until replacement",
+      "operations": [
+        "repeat nonconditional discovery",
+        "edit ordinary value without changing active branches",
+        "switch branches with identical property names but different constraints and requiredness",
+        "disable projection",
+        "replace schema identity"
+      ],
+      "additionalCases": [
+        "cyclic allOf discovery",
+        "independent forms",
+        "different array items",
+        "dynamic scope resolution before filtering"
+      ]
+    },
+    "expected": {
+      "repeatDiscoveryAvoidsAnotherImmutableTraversal": true,
+      "unchangedPresentationAvoidsFullRebuild": true,
+      "currentBranchRequirednessAndConstraintsApplied": true,
+      "disabledPredicateEvaluations": 0,
+      "disabledContentFiltering": false,
+      "ownershipBookkeepingPermitted": true,
+      "schemaReplacementInvalidatesDiscovery": true,
+      "validatorMutationIsolationPreserved": true,
+      "noLatencyBenchmarkClaim": true
+    }
+  },
+  {
+    "id": "conditional-layout-discovery-reference",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "definitions": {
+          "Branch": {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "business"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "properties": {
+                "vat": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "vat"
+              ]
+            },
+            "else": {
+              "properties": {
+                "nickname": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/definitions/Branch"
+          }
+        ]
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "options": {
+          "conditionalFields": true
+        },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/name"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vat"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/nickname"
+          }
+        ]
+      },
+      "data": {
+        "kind": "business",
+        "name": "Ada",
+        "vat": "BG1",
+        "nickname": "kept"
+      },
+      "operations": [
+        "replace kind with personal",
+        "opt out locally while kind is business"
+      ]
+    },
+    "expected": {
+      "businessVisibleFields": [
+        "name",
+        "vat"
+      ],
+      "businessRequiredFields": [
+        "name",
+        "vat"
+      ],
+      "personalVisibleFields": [
+        "name",
+        "nickname"
+      ],
+      "personalRequiredFields": [],
+      "originalSchemaValidationPreserved": true,
+      "inactiveDataRetained": true
+    }
+  },
+  {
+    "id": "conditional-layout-discovery-allOf",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "properties": {
+              "vat": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "vat"
+            ]
+          }
+        ]
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "options": {
+          "conditionalFields": true
+        },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/name"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vat"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/nickname"
+          }
+        ]
+      },
+      "data": {
+        "kind": "business",
+        "name": "Ada",
+        "vat": "BG1",
+        "nickname": "kept"
+      },
+      "operations": [
+        "replace kind with personal",
+        "opt out locally while kind is business"
+      ]
+    },
+    "expected": {
+      "businessVisibleFields": [
+        "name",
+        "vat"
+      ],
+      "businessRequiredFields": [
+        "name",
+        "vat"
+      ],
+      "personalVisibleFields": [
+        "name",
+        "vat"
+      ],
+      "personalRequiredFields": [
+        "name",
+        "vat"
+      ],
+      "originalSchemaValidationPreserved": true,
+      "inactiveDataRetained": true
+    }
+  },
+  {
+    "id": "conditional-layout-discovery-nullable",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "business"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "then": {
+          "properties": {
+            "vat": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "vat"
+          ]
+        },
+        "else": {
+          "properties": {
+            "nickname": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "options": {
+          "conditionalFields": true
+        },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/name"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vat"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/nickname"
+          }
+        ]
+      },
+      "data": {
+        "kind": "business",
+        "name": "Ada",
+        "vat": "BG1",
+        "nickname": "kept"
+      },
+      "operations": [
+        "replace kind with personal",
+        "opt out locally while kind is business",
+        "replace data with null, then restore object data"
+      ]
+    },
+    "expected": {
+      "businessVisibleFields": [
+        "name",
+        "vat"
+      ],
+      "businessRequiredFields": [
+        "name",
+        "vat"
+      ],
+      "personalVisibleFields": [
+        "name",
+        "nickname"
+      ],
+      "personalRequiredFields": [],
+      "originalSchemaValidationPreserved": true,
+      "inactiveDataRetained": true,
+      "nullRemainsNull": true,
+      "doesNotInitializeObject": true
+    }
+  },
+  {
+    "id": "conditional-discovery-reference-context",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "$ref": "#/definitions/Branch"
+      },
+      "roots": [
+        {
+          "definitions": {
+            "Branch": {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "business"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "vat": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "vat"
+                ]
+              },
+              "else": {
+                "properties": {
+                  "nickname": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "definitions": {
+            "Branch": {
+              "type": "string"
+            }
+          }
+        }
+      ],
+      "additionalCases": [
+        "cyclic allOf without conditions",
+        "missing reference",
+        "allOf containing minProperties only"
+      ]
+    },
+    "expected": {
+      "discoveryByRoot": [
+        true,
+        false
+      ],
+      "completedSearchCachedPerSchemaAndRoot": true,
+      "cycleTerminates": true,
+      "missingReferenceReportedWithoutLosingBaseFields": true,
+      "constraintOnlyAllOfDoesNotActivateFieldProjection": true
     }
   }
 ]
