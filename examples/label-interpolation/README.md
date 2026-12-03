@@ -198,3 +198,44 @@ no gate.
 Load the JSON assets listed in [the catalog](../catalog.json) into a host
 with the relevant renderer capabilities. No framework registration module is
 required by this package.
+
+
+## Optional host CSS hooks
+
+The supplied config enables `jsonformsExtended.markup.textParamSpans`. On an
+HTML renderer implementing [§9.4a](../../docs/spec.md#94a-styling-named-substitutions),
+the “Both together” summary explicitly opts in with `options.textParamSpans: true`
+and marks the `account`, `plan` and `amount` substitutions even when the host
+default is false. Other interpolated Labels inherit the host default. The
+account-holder Label opts out with `options.textParamSpans: false`, so its
+substitutions remain unmarked even under the supplied true default.
+The summary's `options.part: "membership-summary prominent"` marks the containing layout
+slot under [§5.7](../../docs/spec.md#57-host-styling-markers). The account-holder
+Label supplies a separate `account-holder` part. A host can apply, for example:
+
+```css
+[data-part~="membership-summary"] [data-text-param="plan"] { font-weight: 600; }
+[data-part~="account-holder"] { font-style: italic; }
+```
+
+Install these rules in the form's styling scope; document-level CSS does not
+cross a Shadow Root automatically. The example assets supply names, not styles.
+Native or canvas hosts may map names to native styling or document a no-op;
+either fallback retains all membership text, fields and actions.
+
+Proposed adapter acceptance cases (not executed renderer tests in this package):
+
+- Toggle the host default: Labels without a local override follow it; the
+  summary stays enabled and the account-holder stays disabled. Remove each
+  override to restore inheritance. Text, formatting, links and accessible reading
+  order remain unchanged; effective false creates no spans or tracking parse.
+- In English and Bulgarian, inspect the named substitutions after translation.
+  Repeated or reordered parameters keep their original names. The literal
+  `displayName` Markdown characters remain literal text. Temporarily enable
+  the holder's local option and verify they remain text within the holder span.
+- Remove `options.part` while keeping `i18n`: no element marker is inferred.
+  Inspect a root and a Group region without a layout slot: neither grows a
+  wrapper just to expose a part. A nested layout uses its own parent slot.
+- Run `styling-*` behavior vectors for parsing boundaries, URL security,
+  normalization and the documented native no-op. Record actual results per
+  renderer family; schema validation does not establish support.

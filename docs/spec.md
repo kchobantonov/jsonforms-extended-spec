@@ -164,7 +164,8 @@ A worked shape:
       "security": { "allowScriptEvaluation": false },
       "markup": {
         "markdown": { "enabled": true, "profile": "basic" },
-        "typography": true
+        "typography": true,
+        "textParamSpans": false
       },
       "confirmation": { "default": "always" },
       "showValidationIndicator": true
@@ -497,6 +498,68 @@ Only an explicit `true` stacks; a missing option is horizontal, not
 indeterminate. A group that renders individual controls rather than a grouping
 component MUST still declare a grouping role, or there is nothing for the
 orientation to describe.
+
+### 5.7 Host styling markers
+
+`options.part` supplies stable, authored names that a host can select when
+styling an element. It applies to any element type, including registered custom
+types. It adds no default appearance, behavior, role or accessibility state.
+Renderers MUST NOT assign built-in styles or actions based on these names.
+The host supplies any styling separately.
+
+```json
+{
+  "type": "VerticalLayout",
+  "elements": [
+    { "type": "Label", "text": "Membership summary", "options": { "part": "summary prominent" } },
+    { "type": "Label", "text": "Membership can be changed at any time.", "options": { "part": "supporting-note" } }
+  ]
+}
+```
+
+The authoring value is a string of whitespace-separated tokens. Each token
+matches `[A-Za-z][A-Za-z0-9_-]*`; names are case-sensitive. Empty and
+whitespace-only strings are allowed and supply no marker. Authoring validation
+rejects other tokens and non-string values. As defensive handling of unchecked
+input, a renderer MUST ignore a non-string value, discard invalid tokens,
+remove duplicates while preserving first-occurrence order, and join remaining
+tokens with a single space. No remaining tokens means no marker.
+Whitespace here means the `\s` character class used by the published schemas.
+
+For an HTML renderer implementing this capability, the normalized value MUST
+be emitted as `data-part` on the child's layout slot: the existing wrapper
+through which its parent layout assigns space. A nested layout's own marker
+belongs on its slot in its parent, not on its children. Use token selectors:
+
+```css
+[data-part~="prominent"] { font-weight: 600; }
+[data-part~="supporting-note"] { font-size: 0.875em; }
+```
+
+The marker's location is a wrapper contract, not a promise about internal
+widget structure. Hosts may need to target descendants to reach a widget.
+No extra wrapper is required solely to supply a marker. A root element, or an
+element dispatched without a layout slot, has no marker under this contract.
+This includes Group regions and Category dispatch where no such slot exists;
+renderer-specific extensions MUST document any additional placement.
+A hidden element MUST NOT gain layout space because it has a marker.
+
+Only an explicit `options.part` supplies names. They MUST NOT be inferred from
+`i18n`, `name`, `scope`, type, translated text or data, and are not interpolated.
+There is no global default or enable switch for `part`. This option does not
+author arbitrary HTML attributes, CSS classes, inline styles or a web
+component's `part` attribute; `::part()` does not select `data-part`.
+
+These hooks and the parameter markers in §9.4a are **platform integrations**
+(§1.1). HTML output can expose them to page CSS within the applicable DOM or
+Shadow Root styling boundary. A non-HTML renderer, including a Kotlin renderer
+that paints to a canvas, MAY expose names through native styling callbacks or
+annotated text ranges, or treat both hooks as a no-op. The language alone does
+not decide applicability: a Kotlin renderer producing HTML can implement the
+HTML contract. A no-op MUST preserve content, accessibility, interaction and
+data, and MUST be documented as a platform fallback rather than claimed as
+implemented marker support. Capability declarations distinguish partial,
+unsupported and unverified support; acceptance vectors alone certify no port.
 
 ## 6. Layout types and sizing
 
@@ -1317,6 +1380,79 @@ URL-bearing positions get no protection from value escaping, because the
 destination is the author's own markup. The URL policy (§12) is what covers
 them, and it applies to a resolved destination exactly as to a static one.
 
+### 9.4a Styling named substitutions
+
+`options.textParamSpans` is an optional boolean on a Label. Resolve its effective
+value from the Label's own option, then
+`config.jsonformsExtended.markup.textParamSpans`, then `false`. Explicit local
+`false` overrides a host default of `true`; local `true` enables markers even
+when the host default is absent or `false`. The host setting is a default,
+not a permission gate. Omit the local option to inherit that default; a schema
+validator MUST NOT insert a local `false` for an omitted option. This option
+does not cascade from a parent layout to its descendants.
+
+When the effective value is true, an HTML renderer implementing the capability
+wraps each nonempty substitution of a bare declared parameter name in a
+`span` with `data-text-param` equal to that name. This applies to interpolated
+**Label** text only; it adds no requirement for Control captions, Button labels
+or Link text. Neither this setting nor `options.part` enables interpolation,
+Markdown or data access.
+
+```json
+{
+  "type": "Label",
+  "text": "{member} selected the {plan} membership.",
+  "options": {
+    "interpolate": true,
+    "part": "membership-summary",
+    "textParamSpans": true,
+    "textParams": { "member": "Morgan", "plan": "Studio" }
+  }
+}
+```
+
+With the setting enabled, the text content can be represented as:
+
+```html
+<span data-text-param="member">Morgan</span> selected the <span data-text-param="plan">Studio</span> membership.
+```
+
+A host can use `[data-text-param="plan"]` to style the substituted plan name.
+The attribute uses the declared parameter name, never its expression, data
+path or resolved value. Set attributes through a safe attribute API or escape
+them correctly when serializing HTML. Repeated occurrences receive the same
+name; translated messages may reorder them without changing their names.
+Expressions such as `{seats + 1}`, reserved variables such as `{locale}`, and
+escaped literal braces receive no marker. Missing or empty substitutions
+produce no span; rendered `0` and `false` are nonempty values. Existing failure
+handling and diagnostics (§9.5) remain unchanged.
+
+Markers MUST preserve text content, accessible reading order, link targets,
+and all existing formatting and security decisions. They add no default style,
+role, ARIA state or focus target. When the effective value is false, the renderer
+MUST skip marker-specific processing, including any additional Markdown parse.
+Changing either setting recomputes the effective value without changing content
+or data; removing the local override restores the current host default.
+
+For Markdown, retain §9.4's escape-before-parse order. Insert spans only around
+substitution text in the parsed output, inside the author's formatting nodes;
+`**{member}**` can produce a strong node containing the member span. Never
+insert spans into attributes, including link destinations. A substitution split
+across parsed text nodes may receive several spans with the same name.
+Removing only these generated spans from the result MUST yield the same
+rendered structure and text as rendering with the setting off. This includes
+code, whitespace, punctuation, links and both Markdown profiles.
+
+If the implementation cannot preserve that equivalence for a Label, it MUST
+render that Label without parameter spans. This safe fallback is permitted even
+with the switch on. Boundary-tracking techniques MUST NOT change Markdown
+parsing, leak internal markers into displayed or fallback text, alter URLs
+before §12 checks them, or remove characters belonging to the original content.
+For example, `word**{member}**word` with a punctuation-leading value can change
+emphasis parsing if a sentinel is inserted near a delimiter; emitting unmarked
+content is preferable to changing the message. Native equivalents and no-op
+fallbacks follow §5.7.
+
 ### 9.5 Absent data is not an authoring error
 
 Two failures look alike and are not:
@@ -1471,7 +1607,9 @@ for. An implementation whose parser exposes a token stream MAY build its
 output from that stream directly rather than rendering to markup and
 sanitizing; doing so satisfies the requirement, because nothing unsanitized is
 produced. The set of elements that can be drawn is then an explicit allowlist,
-and attributes other than link targets are dropped.
+and authored attributes other than link targets are dropped. Renderer-generated
+`data-text-param` spans (§9.4a) are permitted without accepting raw HTML or
+arbitrary attributes from authored text.
 
 **Excluding a construct means excluding its grammar, not filtering its
 output.** In a profile without headings, `# Title` renders as those
@@ -1528,11 +1666,16 @@ content, since `<p>` accepts phrasing content only.
   "jsonformsExtended": {
     "markup": {
       "markdown": { "enabled": true, "profile": "basic" },
-      "typography": true
+      "typography": true,
+      "textParamSpans": false
     }
   }
 }
 ```
+
+`textParamSpans` supplies the default for optional Label substitution hooks
+(§9.4a). A Label's `options.textParamSpans` overrides it in either direction.
+`part` remains local to each element (§5.7).
 
 `profile` is `basic` or `extended`. An unrecognized value falls back to
 `basic` without a diagnostic: a profile name is a host setting rather than an
@@ -7699,8 +7842,8 @@ variant   layout    span      weight    width     height
 gridColumns         gap       wrap      minItemWidth
 resizable rows      align     justify   collapsible
 collapsed showDataIndicator   interpolate
-markup    textParams          initial   responsive
-name      size      fullWidth $dynamic
+markup    textParams          textParamSpans       initial   responsive
+name      size      fullWidth $dynamic  part
 ```
 
 Renderer-specific namespaces MUST NOT redefine these with incompatible

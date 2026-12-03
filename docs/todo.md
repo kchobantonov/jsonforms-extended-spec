@@ -13,6 +13,23 @@ Unknown extension keys remain allowed by the schemas. Such acceptance does not
 validate the feature's shape or claim it is supported. We do not publish a second
 schema containing speculative options.
 
+## Accepted optional host styling hooks — adapter verification
+
+The contracts in [§5.7](spec.md#57-host-styling-markers) and
+[§9.4a](spec.md#94a-styling-named-substitutions) are accepted authoring vocabulary,
+with published schema validation. They are optional platform integrations;
+their inclusion does not certify an HTML implementation or require CSS support
+on native or canvas platforms. This differs from speculative options awaiting
+promotion under the TODO policy above.
+
+Run the `styling-*` behavior vectors and the
+[membership walkthrough](../examples/label-interpolation/README.md#optional-host-css-hooks)
+through each adapter before claiming support. Verify slot placement, translated
+substitution names, local/host boolean precedence in both directions, Markdown
+equivalence, URL decisions, accessibility and disabled-path processing. Record native mappings or documented no-op fallbacks
+and Shadow Root styling limits. Renderer execution remains unverified here;
+the config-consumption inventory explicitly records that boundary.
+
 ## TODO — portable input adornment verification
 
 The serialized `startAdornment` / `endAdornment` contract is specified in

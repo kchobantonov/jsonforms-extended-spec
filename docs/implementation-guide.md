@@ -18,7 +18,7 @@ The specification and renderer acceptance guide govern requirements. This guide 
 - Typed JSON values, literal keys, schema constraints and data paths.
 - Renderer selection, option precedence and supported authoring capabilities.
 - Field labels, descriptions, local errors, container errors and action placement.
-- Confirmation, selection, editing, focus and keyboard behavior.
+- Confirmation, selection, editing, focus and keyboard behavior. Independent informational overlays must not acquire dismissal ownership over edit dialogs merely through native stack order.
 - Translated built-in and authored text, including error overrides.
 - Search and sorting based on displayed summaries where specified.
 - Responsive containment, collection boundaries and pagination placement.
@@ -178,3 +178,50 @@ The choice-controls Card detail modes example covers generation with a matching
 registry, registry selection and fallback, inline layouts, and editing a nested
 value. Check the example in English and Bulgarian, including registry fallback
 for Postal mail.
+
+
+## Comparable renderer contract tests
+
+Maintain matching behavioral cases for each supported renderer family. Shared
+helper tests establish the helper policy, while renderer integration tests must
+also verify that the real registry supplies the context, options, validator and
+callbacks required to apply it. Use the same input data, option-precedence cases,
+expected committed values and cancellation outcomes across families. Adapt widget
+selectors and host wrappers to each UI library.
+
+Exercise non-default states as well as initial rendering. Include clearing by
+button and by deleting text, literal dynamic keys, referenced isolated schemas,
+confirmation accept/cancel and policy overrides, locale changes, external data
+replacement, focus retention, array reorder/deletion, and temporal serialization
+and bounds. Rendering an example establishes only the assertions executed by that
+test. Record missing renderer or browser interaction coverage explicitly.
+
+
+## Verify native adapter policy boundaries
+
+After testing shared logic, execute the same operation through each native registry.
+Check script permission and pending action behavior, batch deletion confirmation,
+and accessible unset/invalid primitive status. A rendering slot does not imply its
+operation policy is connected. See [adapter boundaries](implementation-pitfalls.md#adapter-boundaries-must-retain-operation-semantics)
+and the proposed `adapter-operation-policy` and `primitive-presence-presentation`
+vectors. Record actual host test results separately from proposed vectors.
+
+
+## Host styling hooks depend on the rendering platform
+
+Implement the contracts in [§5.7](spec.md#57-host-styling-markers) and
+[§9.4a](spec.md#94a-styling-named-substitutions) at the layout-slot and Label
+text boundaries. Keep host CSS separate from the form definition. A DOM host
+needs access to the relevant styling boundary; document Shadow Root limits.
+A native or canvas renderer may expose equivalent names or document a no-op.
+Do not infer support from the implementation language or report a no-op as
+implemented CSS hooks.
+
+Compare marker-enabled and marker-disabled Markdown output after unwrapping
+only generated spans. Preserve parsing and URL decisions, and use unmarked
+output if equivalence is uncertain. Resolve the Label's own `options.textParamSpans`
+before the host default and then false; explicit false must survive option
+merging. The host default is not a permission gate, and layout options do not
+cascade. Skip tracking and additional parsing when the effective value is false. See the [pitfall](implementation-pitfalls.md#host-styling-markers-must-not-change-content)
+and the acceptance cases in the [Label example](../examples/label-interpolation/README.md).
+Renderer support remains unverified until an adapter executes the cases.

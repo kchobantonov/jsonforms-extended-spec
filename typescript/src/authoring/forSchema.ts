@@ -41,6 +41,8 @@ export type InputAdornment =
 export type InputAdornmentValue = string | InputAdornment | InputAdornment[];
 
 export interface CommonControlOptions {
+  /** Host styling names; HTML layout-slot marker, optional on non-HTML platforms. */
+  part?: string;
   /** Provisional portable input-edge content; support depends on the renderer variant. */
   startAdornment?: InputAdornmentValue;
   endAdornment?: InputAdornmentValue;
@@ -209,7 +211,10 @@ export interface TypedLabelElement<S> {
   type: 'Label';
   text?: string;
   i18n?: string;
-  options?: Record<string, unknown>;
+  options?: Record<string, unknown> & {
+    /** Override the host default for named substitution markers; omit to inherit. */
+    textParamSpans?: boolean;
+  };
   rule?: TypedRule<S>;
   $dynamic?: DynamicSpec<DynamicTarget<TypedLabelElement<S>>>;
 }
@@ -237,6 +242,8 @@ export interface TypedLayout<S> {
   footer?: TypedElement<S>[];
   elements: (TypedElement<S> | TypedCategory<S>)[];
   options?: {
+    /** Host styling names on this element's slot in its parent layout. */
+    part?: string;
     gap?: CssLength;
     wrap?: boolean;
     minItemWidth?: CssLength;

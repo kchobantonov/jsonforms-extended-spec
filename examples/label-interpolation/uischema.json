@@ -93,7 +93,9 @@
               "account": "{data.customerName}",
               "plan": "{translate(\"plan.\" + data.plan)}",
               "amount": "{currency(data.amountDue, \"EUR\")}"
-            }
+            },
+            "part": "membership-summary prominent",
+            "textParamSpans": true
           }
         },
         {
@@ -105,7 +107,9 @@
             "markup": "markdown",
             "textParams": {
               "holder": "{data.displayName}"
-            }
+            },
+            "part": "account-holder",
+            "textParamSpans": false
           }
         },
         {

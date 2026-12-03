@@ -37,6 +37,39 @@ const schema = {
 const f = forSchema(schema);
 
 describe('every element kind is expressible', () => {
+  it('authors Label substitution marker overrides without adding an inherited default', () => {
+    const inherited = f.label({ text: 'Membership details' });
+    expect(inherited.options?.textParamSpans).toBeUndefined();
+    for (const textParamSpans of [true, false]) {
+      const label = f.label({ text: 'Membership details', options: { textParamSpans } });
+      expect(label.options?.textParamSpans).toBe(textParamSpans);
+    }
+    // @ts-expect-error A local override must be boolean.
+    f.label({ text: 'Membership details', options: { textParamSpans: 'true' } });
+  });
+
+  it('preserves host styling parts on controls and layout slots', () => {
+    const control = f.control('email', { options: { part: 'primary contact' } });
+    const ui = f.layout({
+      type: 'VerticalLayout',
+      options: { part: 'contact-section' },
+      elements: [
+        control,
+        f.label({ text: 'Contact details', options: { part: 'heading' } }),
+      ],
+    });
+    expect(ui.options?.part).toBe('contact-section');
+    expect(control.options?.part).toBe('primary contact');
+    // @ts-expect-error Parts use the serialized string shape, not an array.
+    f.control('email', { options: { part: ['primary'] } });
+    f.layout({
+      type: 'VerticalLayout',
+      // @ts-expect-error Layout markers use the same string shape.
+      options: { part: ['contact-section'] },
+      elements: [],
+    });
+  });
+
   it('authors Group regions in the current schema context', () => {
     const ui = f.layout({
       type: 'Group',

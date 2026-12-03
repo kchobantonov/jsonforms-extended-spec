@@ -3,6 +3,9 @@
 These schemas describe the published authoring subset of [spec.md](../docs/spec.md).
 The explicitly provisional input-adornment authoring contract is also validated
 here. Schema validation does not establish renderer support or visual behavior.
+The accepted optional host styling contracts (`options.part` and
+`jsonformsExtended.markup.textParamSpans`) are validated as well; their
+platform-specific implementation and verification status is tracked separately.
 Other provisional and unimplemented features
 belong in [TODO.md](../docs/todo.md), not schema definitions.
 They use draft-07 and preserve unknown options and namespaces. Core configuration
@@ -12,7 +15,7 @@ presentation behavior; their descriptions state that boundary.
 | File | Input |
 | --- | --- |
 | [jsonforms-uischema.schema.json](jsonforms-uischema.schema.json) | Common UI vocabulary |
-| [jsonforms-extended-uischema.schema.json](jsonforms-extended-uischema.schema.json) | Implemented extended UI vocabulary |
+| [jsonforms-extended-uischema.schema.json](jsonforms-extended-uischema.schema.json) | Published extended UI vocabulary |
 | [jsonforms-config.schema.json](jsonforms-config.schema.json) | Common configuration |
 | [jsonforms-extended-config.schema.json](jsonforms-extended-config.schema.json) | Extended configuration |
 | [jsonforms-rule.schema.json](jsonforms-rule.schema.json) | Standalone serialized rule, also referenced by both UI profiles |
@@ -71,7 +74,9 @@ specified host adapter; the old function-source regex is not such an adapter.
 
 Known options inside cell overrides are checked as control options. This checks
 their shape, not whether every renderer is available as a cell. Monaco and grid
-vendor option bags remain open. Global declarations are limited
-to traced config paths. Keep field-dependent `elementLabelProp`,
+vendor option bags remain open. Global declarations use traced config paths
+or an explicitly accepted optional platform contract. The config-consumption
+inventory marks the styling switch as pending verification rather than
+claiming a traced renderer implementation. Keep field-dependent `elementLabelProp`,
 `detail`, `summary` and `cells` on their controls; isolated merged-config readers
 do not establish a common global default.

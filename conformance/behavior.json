@@ -727,5 +727,578 @@
       "typedValueExcludesAdornments": true,
       "passwordRevealDoesNotChangeData": true
     }
+  },
+  {
+    "id": "adapter-operation-policy",
+    "section": "14",
+    "input": {
+      "button": {
+        "action": "save",
+        "paramsOmitted": true,
+        "handlerPending": true
+      },
+      "script": {
+        "body": "return this.params",
+        "allowScriptEvaluation": false
+      },
+      "delete": {
+        "catalogId": "agGrid",
+        "confirmation": "always",
+        "selectedRows": [
+          {
+            "name": "one"
+          },
+          {
+            "name": "two"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "buttonParams": {},
+      "buttonBusyUntilHandlerSettles": true,
+      "duplicateActivationDoesNotRepeatAction": true,
+      "stringScriptNotExecuted": true,
+      "scriptDisabledDiagnostic": true,
+      "batchDeletePromptsOnce": true,
+      "cancelPreservesRows": true,
+      "acceptDeletesOnlySelectedRows": true
+    }
+  },
+  {
+    "id": "primitive-presence-presentation",
+    "section": "18.20, 19",
+    "input": {
+      "switchValues": [
+        {
+          "present": false
+        },
+        {
+          "present": true,
+          "value": null
+        },
+        {
+          "present": true,
+          "value": false
+        },
+        {
+          "present": true,
+          "value": "false"
+        }
+      ],
+      "nullValues": [
+        {
+          "present": false
+        },
+        {
+          "present": true,
+          "value": null
+        },
+        {
+          "present": true,
+          "value": "legacy"
+        }
+      ]
+    },
+    "expected": {
+      "switchStates": [
+        "off-with-localized-unset-description",
+        "off-with-localized-unset-description",
+        "off-without-unset-description",
+        "off-with-localized-invalid-description"
+      ],
+      "nullStates": [
+        "not-set",
+        "set",
+        "invalid"
+      ],
+      "mountDoesNotWriteData": true,
+      "externalReplacementRefreshesStatus": true,
+      "sameSemanticsInCells": true
+    }
+  },
+  {
+    "id": "styling-named-values",
+    "section": "9.4a",
+    "input": {
+      "uischema": {
+        "type": "Label",
+        "text": "{member} selected {plan}; {member} confirmed.",
+        "options": {
+          "interpolate": true,
+          "textParams": {
+            "member": "Morgan",
+            "plan": "Studio"
+          }
+        }
+      },
+      "config": {
+        "jsonformsExtended": {
+          "markup": {
+            "textParamSpans": true
+          }
+        }
+      },
+      "platform": "HTML"
+    },
+    "expected": {
+      "text": "Morgan selected Studio; Morgan confirmed.",
+      "parameterSpans": [
+        "member",
+        "plan",
+        "member"
+      ],
+      "sameTextAndAccessibilityAsDisabled": true
+    }
+  },
+  {
+    "id": "styling-switch-off",
+    "section": "9.4a",
+    "input": {
+      "uischema": {
+        "type": "Label",
+        "text": "{member} selected {plan}; {member} confirmed.",
+        "options": {
+          "interpolate": true,
+          "textParams": {
+            "member": "Morgan",
+            "plan": "Studio"
+          }
+        }
+      },
+      "settings": [
+        {},
+        {
+          "jsonformsExtended": {
+            "markup": {
+              "textParamSpans": false
+            }
+          }
+        }
+      ],
+      "platform": "HTML"
+    },
+    "expected": {
+      "parameterSpans": [],
+      "markerTracking": false,
+      "additionalMarkdownParse": false
+    }
+  },
+  {
+    "id": "styling-eligibility",
+    "section": "9.4a",
+    "input": {
+      "text": "{count} {active} {empty} {optional} {count + 1} {locale} {{count}}",
+      "params": {
+        "count": 0,
+        "active": false,
+        "empty": "",
+        "optional": null
+      },
+      "textParamSpans": true,
+      "interpolate": true,
+      "locale": "en"
+    },
+    "expected": {
+      "parameterSpans": [
+        "count",
+        "active"
+      ],
+      "spanTexts": [
+        "0",
+        "false"
+      ],
+      "absentDataDiagnostic": false,
+      "sameOutputAfterUnwrappingAsDisabled": true
+    }
+  },
+  {
+    "id": "styling-interpolation-off",
+    "section": "9.4a",
+    "input": {
+      "uischema": {
+        "type": "Label",
+        "text": "{member} selected {plan}; {member} confirmed.",
+        "options": {
+          "interpolate": false,
+          "textParams": {
+            "member": "Morgan",
+            "plan": "Studio"
+          }
+        }
+      },
+      "textParamSpans": true
+    },
+    "expected": {
+      "parameterSpans": [],
+      "text": "{member} selected {plan}; {member} confirmed."
+    }
+  },
+  {
+    "id": "styling-translation-order",
+    "section": "9.4a",
+    "input": {
+      "params": {
+        "member": "Morgan",
+        "plan": "Studio"
+      },
+      "messages": [
+        "{member}: {plan}",
+        "{plan}: {member}"
+      ],
+      "interpolate": true,
+      "textParamSpans": true
+    },
+    "expected": {
+      "parameterSpanOrders": [
+        [
+          "member",
+          "plan"
+        ],
+        [
+          "plan",
+          "member"
+        ]
+      ],
+      "namesDerivedFromDataPaths": false
+    }
+  },
+  {
+    "id": "styling-markdown-equivalence",
+    "section": "9.4a",
+    "input": {
+      "profiles": [
+        "basic",
+        "extended"
+      ],
+      "interpolate": true,
+      "textParamSpans": [
+        false,
+        true
+      ],
+      "params": {
+        "member": "(Morgan)",
+        "literal": "*[guide](javascript:alert(1))*",
+        "plan": "Studio",
+        "lines": "First\nSecond",
+        "private": "Member"
+      },
+      "templates": [
+        "**{member}**",
+        "word**{member}**word",
+        "{member}{plan}",
+        "`{member}`",
+        "{lines}",
+        "{private}",
+        "{literal}",
+        "# {member}",
+        "- {member}\n- {plan}",
+        "> {member}",
+        "| Member |\n| --- |\n| {member} |",
+        "```\n{member}\n```"
+      ]
+    },
+    "expected": {
+      "afterUnwrappingGeneratedSpans": "Same rendered tree, text and attributes as the disabled result for every template/profile.",
+      "strongSpanWhenSafe": "**{member}** contains the member span inside strong.",
+      "literalCreatesLink": false,
+      "originalPrivateUseCharactersPreserved": true,
+      "fallback": "Use unmarked Label output when equivalence cannot be guaranteed.",
+      "internalMarkersVisible": false
+    }
+  },
+  {
+    "id": "styling-markdown-urls",
+    "section": "9.4a",
+    "input": {
+      "text": "[{member}]({url})",
+      "params": {
+        "member": "Morgan"
+      },
+      "urlValues": [
+        "https://example.com/membership_a?q=1",
+        "javascript:alert(1)"
+      ],
+      "interpolate": true,
+      "markup": "markdown",
+      "textParamSpans": true,
+      "urlPolicy": "Default §12 policy"
+    },
+    "expected": {
+      "safeHref": "https://example.com/membership_a?q=1",
+      "unsafeHrefRefused": true,
+      "spansInAttributes": false,
+      "urlPolicyReceivesSameUrlAsDisabled": true,
+      "sameOutputAfterUnwrappingAsDisabled": true
+    }
+  },
+  {
+    "id": "styling-part-normalization",
+    "section": "5.7",
+    "input": {
+      "uncheckedParts": [
+        "  summary \"]x summary\tprominent 7notes ",
+        [
+          "summary"
+        ],
+        "",
+        " \t\n",
+        "bad.name 7notes"
+      ]
+    },
+    "expected": {
+      "normalizedParts": [
+        "summary prominent",
+        null,
+        null,
+        null,
+        null
+      ],
+      "emitAttributeForNull": false,
+      "inferredFromI18nNameScopeOrType": false,
+      "addsRoleAriaOrBehavior": false
+    }
+  },
+  {
+    "id": "styling-part-placement",
+    "section": "5.7",
+    "input": {
+      "platform": "HTML",
+      "elements": [
+        "Label",
+        "Control",
+        "Button",
+        "nested layout",
+        "registered custom element"
+      ],
+      "part": "summary prominent",
+      "contexts": [
+        "layout slot",
+        "root without slot",
+        "Group region without slot",
+        "Category dispatch without slot"
+      ],
+      "hiddenChildHasPart": true
+    },
+    "expected": {
+      "attribute": "data-part=\"summary prominent\"",
+      "placementByContext": [
+        "existing parent layout slot",
+        null,
+        null,
+        null
+      ],
+      "tokenSelectors": [
+        "[data-part~=\"summary\"]",
+        "[data-part~=\"prominent\"]"
+      ],
+      "nestedLayoutMarkerOnItsOwnParentSlot": true,
+      "additionalLayoutSpaceForHiddenChild": false,
+      "builtInStyles": false
+    }
+  },
+  {
+    "id": "styling-canvas-noop",
+    "section": "5.7",
+    "input": {
+      "platform": "Non-HTML canvas",
+      "capability": "Documented no-op for both hooks",
+      "uischema": {
+        "type": "Label",
+        "text": "{member} selected {plan}; {member} confirmed.",
+        "options": {
+          "interpolate": true,
+          "textParams": {
+            "member": "Morgan",
+            "plan": "Studio"
+          }
+        }
+      },
+      "part": "summary",
+      "textParamSpans": true
+    },
+    "expected": {
+      "sameContentAccessibilityInteractionAndDataAsWithoutHooks": true,
+      "domRequired": false,
+      "stylingCallbackRequired": false,
+      "reportsImplementedHtmlMarkers": false
+    }
+  },
+  {
+    "id": "styling-label-override-precedence",
+    "section": "9.4a",
+    "input": {
+      "platform": "HTML",
+      "text": "Membership: {plan}",
+      "params": {
+        "plan": "Studio"
+      },
+      "cases": [
+        {
+          "config": {},
+          "options": {
+            "interpolate": true
+          },
+          "expectedEffectiveValue": false
+        },
+        {
+          "config": {},
+          "options": {
+            "interpolate": true,
+            "textParamSpans": false
+          },
+          "expectedEffectiveValue": false
+        },
+        {
+          "config": {},
+          "options": {
+            "interpolate": true,
+            "textParamSpans": true
+          },
+          "expectedEffectiveValue": true
+        },
+        {
+          "config": {
+            "jsonformsExtended": {
+              "markup": {
+                "textParamSpans": false
+              }
+            }
+          },
+          "options": {
+            "interpolate": true
+          },
+          "expectedEffectiveValue": false
+        },
+        {
+          "config": {
+            "jsonformsExtended": {
+              "markup": {
+                "textParamSpans": false
+              }
+            }
+          },
+          "options": {
+            "interpolate": true,
+            "textParamSpans": false
+          },
+          "expectedEffectiveValue": false
+        },
+        {
+          "config": {
+            "jsonformsExtended": {
+              "markup": {
+                "textParamSpans": false
+              }
+            }
+          },
+          "options": {
+            "interpolate": true,
+            "textParamSpans": true
+          },
+          "expectedEffectiveValue": true
+        },
+        {
+          "config": {
+            "jsonformsExtended": {
+              "markup": {
+                "textParamSpans": true
+              }
+            }
+          },
+          "options": {
+            "interpolate": true
+          },
+          "expectedEffectiveValue": true
+        },
+        {
+          "config": {
+            "jsonformsExtended": {
+              "markup": {
+                "textParamSpans": true
+              }
+            }
+          },
+          "options": {
+            "interpolate": true,
+            "textParamSpans": false
+          },
+          "expectedEffectiveValue": false
+        },
+        {
+          "config": {
+            "jsonformsExtended": {
+              "markup": {
+                "textParamSpans": true
+              }
+            }
+          },
+          "options": {
+            "interpolate": true,
+            "textParamSpans": true
+          },
+          "expectedEffectiveValue": true
+        }
+      ]
+    },
+    "expected": {
+      "resolution": "Label option, then host default, then false.",
+      "parameterSpanNamesWhenEffectiveTrue": [
+        "plan"
+      ],
+      "parameterSpansWhenEffectiveFalse": [],
+      "markerTrackingWhenEffectiveFalse": false,
+      "additionalMarkdownParseWhenEffectiveFalse": false,
+      "sameTextAndAccessibilityInEveryCase": true,
+      "hostFalseIsPermissionGate": false
+    }
+  },
+  {
+    "id": "styling-label-override-updates",
+    "section": "9.4a",
+    "input": {
+      "platform": "HTML",
+      "text": "Membership: {plan}",
+      "params": {
+        "plan": "Studio"
+      },
+      "interpolate": true,
+      "steps": [
+        {
+          "hostDefault": false
+        },
+        {
+          "localOverride": true
+        },
+        {
+          "hostDefault": true
+        },
+        {
+          "localOverride": false
+        },
+        {
+          "removeLocalOverride": true
+        },
+        {
+          "hostDefault": false
+        }
+      ],
+      "parentLayoutOptions": {
+        "textParamSpans": true
+      }
+    },
+    "expected": {
+      "effectiveValues": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "parentLayoutOptionCascades": false,
+      "unchangedTextFormattingUrlPolicyAccessibilityAndData": true,
+      "spanRemovalDoesNotRemoveSubstitutionText": true
+    }
   }
 ]

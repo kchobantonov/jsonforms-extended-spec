@@ -74,6 +74,11 @@
             },
             "readonly": {
               "type": "boolean"
+            },
+            "part": {
+              "type": "string",
+              "pattern": "^\\s*([A-Za-z][A-Za-z0-9_-]*(\\s+|$))*$",
+              "description": "Optional host styling names separated by whitespace. HTML implementations expose normalized names as data-part on the layout slot; non-HTML renderers may use a documented no-op. No built-in styling or behavior."
             }
           }
         },
@@ -1134,6 +1139,10 @@
           "properties": {
             "format": {
               "type": "string"
+            },
+            "textParamSpans": {
+              "type": "boolean",
+              "description": "Overrides jsonformsExtended.markup.textParamSpans for this Label, including explicit false. Omit to inherit; otherwise defaults to false. Optional HTML styling markers; documented native or canvas no-op is permitted."
             }
           }
         }

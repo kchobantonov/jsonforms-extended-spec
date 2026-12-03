@@ -186,3 +186,18 @@ The **Static and dynamic properties** tab shows **Inventory details** with schem
 Reference and Quantity fields, followed by editable Warehouse and Handling keys
 in Additional Properties. Both sections belong inside the same object boundary.
 Static fields must not appear again in the dynamic list.
+
+
+## Proposed acceptance cases for clearing values
+
+In a host using the real renderer registry, load an object with an additional
+string property whose schema defines a nonempty default. Activate the field
+clear button, then repeat by deleting all text. Verify that the exact key has
+the empty string value, its editor stays mounted, and the user can enter a new
+value. Verify that explicit Delete removes the key and row. Repeat with an empty
+key and a dotted key through the host's literal-key editor.
+
+For an additional property containing an object with a declared string field,
+clear that nested field and verify its normal absence semantics while its
+additional-property parent and row remain present. These are proposed host
+acceptance cases, not executable tests in this specification package.

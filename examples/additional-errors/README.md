@@ -43,6 +43,13 @@ other stays until its own field changes.
 Comparison is **by value**, not by which path the change named, so rewriting a
 field with what it already held clears nothing.
 
+**Proposed visual acceptance:** In light and dark themes, inspect the Email
+and Phone messages, invalid borders and error indicators on the rendered form
+surface. Repeat in the native demo and Web Component host. Each error must be
+readable without hover or selection; changing one field still removes only its
+own message. This is an acceptance case, not a claim that every renderer has
+passed it.
+
 ## From an editor
 
 Open **Reported**. The JSON has a syntax error, and a message appears under the

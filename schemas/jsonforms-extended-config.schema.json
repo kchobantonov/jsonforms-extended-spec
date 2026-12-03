@@ -291,6 +291,11 @@
           "type": "boolean",
           "default": true,
           "description": "Uses themed typography for rendered text. An element's typography option can override this default."
+        },
+        "textParamSpans": {
+          "type": "boolean",
+          "default": false,
+          "description": "Default for data-text-param spans for named substitutions in interpolated Label text on HTML renderers. A Label's options.textParamSpans overrides this value, including explicit false. Preserve text, Markdown structure and URL policy; non-HTML renderers may use a documented no-op."
         }
       }
     },

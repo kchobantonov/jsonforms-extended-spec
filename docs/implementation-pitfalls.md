@@ -98,6 +98,25 @@ Companion to the [implementation guide](implementation-guide.md). These entries 
 
 **Behavior:** Keep the edited control mounted where practical; preserve caret, focus and selection while values and errors update. Stable identity must not freeze stale summaries or callbacks.
 
+**Unavailable focus targets:** A web platform can keep its active element on a
+connected control after that control becomes hidden, native-disabled, or inert.
+Focus recovery must recognize that unavailable owned target, rather than relying
+only on focus falling back to the document body. Read focus from the owning
+Shadow Root where applicable. If the user has moved focus to another available
+control, preserve that newer ownership instead of reclaiming it.
+
+Native controls can synchronously update framework state from blur handlers.
+Release a retiring header's focus at a safe lifecycle boundary before hiding or
+removing it. A queued transition must not blur a newer focus owner. Keep native
+items, displayed labels, and selection consistent during the transition.
+
+**Additional manual acceptance:** Focus a category header, then hide that category
+while retaining its disabled header in the DOM. Move focus to the selected
+available category. Repeat after moving focus outside the form before hiding the
+category; outside focus must remain untouched. For web renderers, check both
+document and Shadow Root hosts. This is a portable acceptance case, not a claim
+that every renderer adapter has executed it.
+
 **Check:** Type several characters while validation changes and filtering is enabled. No dropped characters, focus jumps or stale values. Keyboard focus remains visible; pointer selection does not require an extra persistent focus ring.
 
 ## P13 — Array positions and missing values need care
@@ -132,6 +151,25 @@ Companion to the [implementation guide](implementation-guide.md). These entries 
 
 **Check:** Light/dark themes, narrow form pane, many tabs, keyboard-only navigation and long translated labels. Avoid unnecessary vertical scrolling in horizontal tab bars.
 
+A dark theme may inherit a destructive token intended for a filled button
+background. When that token also colors validation text and borders, it must
+have readable contrast against the form surface. Check the actual error
+message, invalid border and indicator in both direct and Web Component hosts;
+do not infer text contrast from the button appearance.
+
+**Native writing direction:** A widget can force LTR through its own default
+context even inside an RTL container. Text language and writing direction are
+independent: an English form can still be presented RTL. Forward the effective
+container direction into native widget state, including live host changes,
+so arrow-key navigation agrees with the displayed order rather than changing
+CSS alone.
+
+**Additional manual acceptance:** Render radio choices and rich cards in an
+English RTL container. Verify the RTL arrow-key order, then switch the same
+container to LTR and verify both the layout and native direction update. Repeat
+in a Shadow Root. These are portable acceptance cases; executable coverage is
+owned by each renderer adapter.
+
 ## P17 — Rich choices and summaries retain security boundaries
 
 **Trap:** Treat custom markup/images as trusted because they occur inside a choice card, or enable broader expression/data access during filtering.
@@ -147,6 +185,24 @@ Companion to the [implementation guide](implementation-guide.md). These entries 
 **Behavior:** Verify host updates, translated settings, reconnect/unmount behavior and published-package consumption. Treat lifecycle implementation as platform-specific, while preserving data and interaction behavior.
 
 **Check:** Mount, update schema/data/locale, disconnect and reconnect. Use the packaged implementation as well as source tests. Test nullable and recursive data without automatically materializing infinite children.
+
+### Independent overlays do not inherit dismissal ownership
+
+**Trap:** Treat every later-opened overlay as a child of an earlier overlay
+because a native layer manager orders them that way. Closing a validation
+popover can then dismiss an independent property editor while the user types.
+
+**Behavior:** Preserve logical ownership when adapting native overlay stacks.
+An informational popup closing must not cancel an independent edit dialog or
+discard its draft. Retain explicit Cancel, accept, Escape and actual owner
+teardown behavior, including focus restoration in document and shadow hosts.
+
+**Proposed acceptance case:** Pin a property-name validation popup, open Rename
+for that property, and change the draft until its validation message changes.
+Let the informational popup close; Rename remains open with the draft intact.
+Cancel, verify focus returns to the opener, reopen, and accept a valid name.
+Repeat with translated messages and an isolated component host. This is a
+proposed interaction case, not evidence that any renderer has executed it.
 
 ## Dynamic overlays preserve typed values and committed data
 
@@ -767,13 +823,29 @@ summary, clear meaning, and draft behavior should agree across renderers.
 
 A color picker should expose a labeled Clear value action at the bottom of
 its app-owned panel when a value is present and clearing is allowed. It must
-use the same empty-value contract as the field-level clear action. Opening the
+use the same empty-value contract as the field-level clear action. After
+clearing, its channel and alpha inputs should show no stale value. Changing the
+channel view alone must not commit a fallback color; the next deliberate picker
+edit can establish a new one. Opening the
 field's picker should reveal the color-selection controls immediately; a large
 native color-input swatch inside an app popover creates a second dialog when
 activated. A browser-native color dialog cannot host application buttons, so a
 renderer that needs Clear value in the picker should use an app-owned spectrum
 and controls in that single panel. A renderer that uses a native dialog instead
 must expose clear separately and record that platform limitation.
+
+A composable picker may normalize an unset or invalid value to a default color
+when it mounts. Keep that preview inside the picker until the user edits it;
+opening the panel must not overwrite the form value or clear an invalid imported
+string. Bind channel-view changes separately from the configured save format,
+and use the shared parser and serializer when a selection is committed. If a
+separate alpha field makes the picker hide alpha in its hex field, keep the
+alpha field visible and preserve its value through view changes.
+
+**Check:** Open empty and invalid imported colors, then switch HEX/RGB/HSB
+views without editing; stored data must remain unchanged. Change a channel and
+verify the configured save format and alpha survive. Reopen the picker and
+confirm that its initial view matches the configured format.
 
 **Check:** Open a duration with at least two units. Compare the numeric input
 and Remove unit button centers; compare the input right edges and label start
@@ -800,3 +872,72 @@ Activate the field's picker and verify that saturation, hue and channel editing
 are usable immediately, without activating another swatch or opening a second
 dialog. Use pointer and keyboard editing, then clear from the same panel.
 Test the footer action and the color-selection surface through each renderer.
+
+
+## Clearing a dynamic property keeps its editor
+
+Dynamic rows are discovered from keys present in form data. Delegated controls
+that map an empty input or clear action to undefined can therefore remove the
+row through the form core update handling. Communicate dynamic-property context
+to the delegated editor and preserve the property at its exact path. A cleared
+string stores an empty string even when its schema has a nonempty default.
+Apply the same rule when literal keys require isolated editors. Nested declared
+fields keep their ordinary clear semantics. Delete remains an explicit action
+on the containing object.
+
+Proposed acceptance cases are described in the
+[additional-properties walkthrough](../examples/additional-properties/README.md).
+Host execution is required to establish renderer support.
+
+
+## Adapter boundaries must retain operation semantics
+
+A native component adapter can render a shared feature successfully while omitting
+its operation policy. Reimplementing Button activation can lose script permission,
+ActionEvent normalization and pending-promise semantics. Supplying a grid frame and
+icons without the deletion-policy adapter can silently skip confirmation for a
+batch. Compare real registry interactions across renderer sets, including the host
+callback and stored data, rather than treating shared factory unit tests or example
+mounts as evidence that the adapter wired those behaviors.
+
+Primitive status is another adaptation boundary. A switch has no indeterminate
+state, so expose a localized, associated description for unset and invalid values.
+A null control distinguishes explicit null, absence and an invalid imported value;
+it must not normalize any of them merely by mounting. Preserve these distinctions
+in cells as well as ordinary controls.
+
+Proposed acceptance vectors are `adapter-operation-policy` and
+`primitive-presence-presentation` in `conformance/behavior.json`. They require host
+execution; adding the vectors does not certify a renderer. Exercise a pending Button
+action, a disallowed string script, cancellation and acceptance of batch deletion,
+and external primitive data replacement through each real renderer registry.
+
+
+## Host styling markers must not change content
+
+**Trap:** Insert tracking characters before Markdown parsing and assume they
+cannot affect delimiters. Compare only plain text, losing a changed emphasis
+node or link target. Require HTML spans from a canvas renderer, or derive
+styling names from translated strings or data paths. Treat the host's false
+as a permission gate, or use boolean OR merging and lose a Label's explicit false.
+
+**Behavior:** Treat parts and named substitution hooks as optional platform
+integrations. On HTML, normalize authored part tokens onto existing layout
+slots; root and direct dispatch without slots do not acquire wrappers.
+For Label substitutions, preserve the parsed structure as well as text and URL
+policy. Internal boundary markers must never leak, corrupt user characters,
+or reach URL validation. Fall back to unmarked Label output when equivalence
+cannot be guaranteed. Resolve the Label's own boolean before the host default,
+then false. Omission inherits; local false disables a host true and local true
+overrides a host false. Disabled hooks skip tracking and extra parsing. Native
+callbacks and annotated ranges are optional; a documented no-op preserves the
+form's meaning and is not evidence of marker support.
+
+**Check:** Run the `styling-*` vectors in `conformance/behavior.json` through a
+real adapter. Compare on/off output after removing only generated spans, with
+punctuation near emphasis, adjacent/repeated values, code, line breaks, literal
+private-use characters, safe and refused URLs, and translated parameter order.
+Check all local/host true, false and omitted combinations, then change the
+host default and remove a local override while mounted. Check nested slots,
+root and region dispatch, invalid tokens, and unchanged accessibility and interaction. Exercise a documented canvas no-op separately.
+These are acceptance inputs; this repository does not execute renderer tests.

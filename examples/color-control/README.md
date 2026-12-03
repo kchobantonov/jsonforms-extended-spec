@@ -116,7 +116,10 @@ the stored text is shown beside the swatch exactly as stored.
 
 **Clearing works from inside the picker.** Open any field's picker and use the
 clear affordance in the panel. For Print spot color it is the only one there
-is, which is why it is not optional.
+is, which is why it is not optional. As a proposed acceptance case, clear a
+populated picker while its panel remains open: the stored value and the panel's
+channel and alpha text should become empty. Switching HEX/RGB/HSB views should
+leave the value empty; selecting a new color should populate it again.
 
 **Switch the demo to Bulgarian.** The entry hints, the clear-value tooltip, the
 picker's accessible name and the hex3 guidance all translate. The stored colors

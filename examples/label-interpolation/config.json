@@ -1,8 +1,14 @@
 {
   "jsonformsExtended": {
-    "dynamicValues": { "enabled": true },
+    "dynamicValues": {
+      "enabled": true
+    },
     "markup": {
-      "markdown": { "enabled": true, "profile": "basic" }
+      "markdown": {
+        "enabled": true,
+        "profile": "basic"
+      },
+      "textParamSpans": true
     }
   }
 }
