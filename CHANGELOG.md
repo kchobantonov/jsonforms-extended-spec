@@ -1,5 +1,16 @@
 # @chobantonov/jsonforms-extended-spec
 
+## 0.3.0
+
+### Minor Changes
+
+- bf7d40f: Extend conditionalFields to object-context layout entry points. Define inherited
+  layout ownership, conditional required indicators, independent object/item
+  boundaries and unchanged document validation. Add direct-layout example placement,
+  authoring tests and portable acceptance vectors; other platform support remains
+  unverified until adapters execute them.
+- 082d63d: Define optional element and Label substitution styling hooks, including per-Label overrides of host defaults, HTML placement, safe Markdown fallback, and documented native or canvas no-op behavior. Add authoring schemas, typed part options, membership examples and adapter acceptance vectors.
+
 ## 0.2.0
 
 ### Minor Changes
