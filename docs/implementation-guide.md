@@ -246,3 +246,13 @@ named `locale` is also valid. The host default is not a permission gate, and lay
 cascade. Skip tracking and additional parsing when the effective value is false. See the [pitfall](implementation-pitfalls.md#host-styling-markers-must-not-change-content)
 and the acceptance cases in the [Label example](../examples/label-interpolation/README.md).
 Renderer support remains unverified until an adapter executes the cases.
+
+
+### Conditional discovery and object eligibility
+
+Use the original reference root during both conditional discovery and projection.
+Include supported referenced branches and ordinary allOf field contributions;
+cache only completed searches by schema and reference-root identity. Object-context
+layout eligibility includes type arrays containing object. Preserve null values
+and original document validation. See the conditional discovery pitfall and the
+conditional-layout-discovery-* behavior vectors for adapter acceptance cases.

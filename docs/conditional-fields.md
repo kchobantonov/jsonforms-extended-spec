@@ -40,6 +40,13 @@ both use the root data path.
 
 Existing UI rules and validator behavior are unchanged when omitted.
 
+Discovery and projection use the same supported reference context. An opted-in
+allOf can contribute properties and required names even without an if; ordinary
+constraint-only branches do not introduce a field projection. Object-context
+layout entry accepts an absent type, type object, or a type array containing
+object. This eligibility does not select a union editor or convert null data into
+an object. Original validation remains authoritative for every permitted type.
+
 Evaluate if against the current object using the host validator and original
 reference context. Apply then if it matches and else otherwise; do not derive
 activity from validation error lists. Conditions still apply in NoValidation.

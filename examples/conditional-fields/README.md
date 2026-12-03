@@ -25,3 +25,13 @@ visibility of those base fields.
 
 This example supports graphical authoring through serializable control scopes,
 detail layouts and config. It does not include a drag-and-drop editor.
+
+
+Additional acceptance cases in conformance/behavior.json cover conditions reached
+through allOf/$ref, ordinary allOf properties and required names without an if,
+and direct layouts whose schema type is ["object", "null"]. They reuse explicit
+name/vat/nickname placement. Business data requires name and vat; personal data
+replaces vat with nickname except in the unconditional allOf case. Nullable layouts
+must preserve null through null/object/null transitions. Separate reference-context
+cases check cache isolation, missing references and cycles. These are additional
+acceptance vectors rather than new tabs in the interactive example.

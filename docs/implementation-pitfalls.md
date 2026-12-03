@@ -1045,3 +1045,28 @@ benchmark or a certification of all renderer platforms.
 The `conditional-layout-editor-continuity` and `conditional-layout-static-work`
 behavior vectors describe these acceptance inputs. Renderer projects record their
 executed evidence separately.
+
+
+## Conditional discovery must use the same schema context as projection
+
+**Trap:** Follow references while projecting fields but overlook them when deciding
+whether projection should run. Cache discovery by the referenced schema alone,
+although the same fragment can resolve differently in another document. Reject
+object-containing type arrays because they are not the literal string "object".
+
+**Behavior:** Discover supported referenced conditions and field-bearing allOf
+branches in the original document context. Cache completed searches by immutable
+schema and resolution root; cycle-truncated child searches are not complete results.
+An opted-in allOf can contribute properties or required names without an if.
+Constraint-only branches do not by themselves introduce field presentation.
+Accept type arrays containing object at an object-context layout entry. This does
+not select a union editor or authorize converting null into an object. Preserve
+local opt-out, original validation and unresolved-reference diagnostics.
+
+**Check:** Execute conditional-layout-discovery-reference,
+conditional-layout-discovery-allOf, conditional-layout-discovery-nullable and
+conditional-discovery-reference-context from conformance/behavior.json in each
+adapter. Check stars after object data changes, root-context replacement, cyclic
+and missing references, and null/object transitions without data initialization.
+These vectors are proposed renderer acceptance cases; fixture validation alone
+is not executed renderer certification.

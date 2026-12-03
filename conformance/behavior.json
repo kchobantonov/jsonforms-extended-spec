@@ -2167,5 +2167,351 @@
       "validatorMutationIsolationPreserved": true,
       "noLatencyBenchmarkClaim": true
     }
+  },
+  {
+    "id": "conditional-layout-discovery-reference",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "definitions": {
+          "Branch": {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "business"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "properties": {
+                "vat": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "vat"
+              ]
+            },
+            "else": {
+              "properties": {
+                "nickname": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "$ref": "#/definitions/Branch"
+          }
+        ]
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "options": {
+          "conditionalFields": true
+        },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/name"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vat"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/nickname"
+          }
+        ]
+      },
+      "data": {
+        "kind": "business",
+        "name": "Ada",
+        "vat": "BG1",
+        "nickname": "kept"
+      },
+      "operations": [
+        "replace kind with personal",
+        "opt out locally while kind is business"
+      ]
+    },
+    "expected": {
+      "businessVisibleFields": [
+        "name",
+        "vat"
+      ],
+      "businessRequiredFields": [
+        "name",
+        "vat"
+      ],
+      "personalVisibleFields": [
+        "name",
+        "nickname"
+      ],
+      "personalRequiredFields": [],
+      "originalSchemaValidationPreserved": true,
+      "inactiveDataRetained": true
+    }
+  },
+  {
+    "id": "conditional-layout-discovery-allOf",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "properties": {
+              "vat": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "vat"
+            ]
+          }
+        ]
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "options": {
+          "conditionalFields": true
+        },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/name"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vat"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/nickname"
+          }
+        ]
+      },
+      "data": {
+        "kind": "business",
+        "name": "Ada",
+        "vat": "BG1",
+        "nickname": "kept"
+      },
+      "operations": [
+        "replace kind with personal",
+        "opt out locally while kind is business"
+      ]
+    },
+    "expected": {
+      "businessVisibleFields": [
+        "name",
+        "vat"
+      ],
+      "businessRequiredFields": [
+        "name",
+        "vat"
+      ],
+      "personalVisibleFields": [
+        "name",
+        "vat"
+      ],
+      "personalRequiredFields": [
+        "name",
+        "vat"
+      ],
+      "originalSchemaValidationPreserved": true,
+      "inactiveDataRetained": true
+    }
+  },
+  {
+    "id": "conditional-layout-discovery-nullable",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "business"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "then": {
+          "properties": {
+            "vat": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "vat"
+          ]
+        },
+        "else": {
+          "properties": {
+            "nickname": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "options": {
+          "conditionalFields": true
+        },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/name"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vat"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/nickname"
+          }
+        ]
+      },
+      "data": {
+        "kind": "business",
+        "name": "Ada",
+        "vat": "BG1",
+        "nickname": "kept"
+      },
+      "operations": [
+        "replace kind with personal",
+        "opt out locally while kind is business",
+        "replace data with null, then restore object data"
+      ]
+    },
+    "expected": {
+      "businessVisibleFields": [
+        "name",
+        "vat"
+      ],
+      "businessRequiredFields": [
+        "name",
+        "vat"
+      ],
+      "personalVisibleFields": [
+        "name",
+        "nickname"
+      ],
+      "personalRequiredFields": [],
+      "originalSchemaValidationPreserved": true,
+      "inactiveDataRetained": true,
+      "nullRemainsNull": true,
+      "doesNotInitializeObject": true
+    }
+  },
+  {
+    "id": "conditional-discovery-reference-context",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "$ref": "#/definitions/Branch"
+      },
+      "roots": [
+        {
+          "definitions": {
+            "Branch": {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "business"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "vat": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "vat"
+                ]
+              },
+              "else": {
+                "properties": {
+                  "nickname": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "definitions": {
+            "Branch": {
+              "type": "string"
+            }
+          }
+        }
+      ],
+      "additionalCases": [
+        "cyclic allOf without conditions",
+        "missing reference",
+        "allOf containing minProperties only"
+      ]
+    },
+    "expected": {
+      "discoveryByRoot": [
+        true,
+        false
+      ],
+      "completedSearchCachedPerSchemaAndRoot": true,
+      "cycleTerminates": true,
+      "missingReferenceReportedWithoutLosingBaseFields": true,
+      "constraintOnlyAllOfDoesNotActivateFieldProjection": true
+    }
   }
 ]
