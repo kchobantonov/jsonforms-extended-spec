@@ -71,6 +71,25 @@ after determining active conditional bindings. Project once per owning object bo
 reevaluating the same conditions for every nested layout. Never traverse a child
 Control's options.detail as if it belonged to the parent object.
 
+Filtering a sibling MUST NOT discard a retained editor's focus, draft value or
+pending update merely because its position in the filtered list changed.
+Repeated bindings are separate authored occurrences and MUST retain independent
+editing state. A change to an editor's own binding, selected renderer or value type
+may require replacement; removing an unrelated binding does not. These are
+observable requirements, not a requirement to use a particular component identity
+mechanism. They apply to Group regions and splitter panes as well as ordinary
+layout children.
+
+Renderers SHOULD cache immutable-schema discovery and reuse unchanged presentation
+structure. Editing an ordinary value need not rebuild the presentation when branch
+decisions, dependency presence and effective constraints are unchanged. Equal
+visible field names alone do not establish equal presentation: requiredness and
+constraints can still differ. Always evaluate active conditions against current
+data. Do not remove data-mutation protection from host validator evaluation as a
+performance shortcut. Disabled projection MUST NOT evaluate conditional predicates
+or filter authored layout content; lightweight ownership bookkeeping may remain
+to preserve nested override rules and live configuration behavior.
+
 Only the presentation schema is projected. Original document validation remains
 authoritative, including additionalProperties and branch constraints. Projection
 must retain overlapping property constraints rather than replace earlier ones.
@@ -136,6 +155,20 @@ Record real registry test results in each renderer repository. The explicit
 nested-option conflicts, Group region filtering, whole-value schema preservation
 and empty-slot cases added in this clarification remain unverified until adapters
 execute them; the contract alone does not establish support.
+
+### Svelte source audit (2026-12-03)
+
+Inspection of the Svelte checkout at `d7ae9954` found object-Control conditional
+projection, but did not establish direct-layout entry support. Its discovery
+helper rescans conditional/reference/allOf structure; its layout filter recreates
+containers and traverses `elements`, without filtering Group regions. Portable
+layout and region child keys use positions, so conditional removal before a
+retained editor presents the same identity risk described in the pitfalls.
+The object-detail path passes its projected schema onward; whole-value editor
+restoration needs component-level verification. These are source audit findings,
+not claims that renderer interaction cases were executed or that the port has
+adopted the clarified layout contract. Existing projection/dynamic-tree helper
+tests do not establish focus, draft or performance behavior in native components.
 
 ## Follow-up priorities
 

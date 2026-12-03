@@ -176,6 +176,13 @@ without generating extra controls. See the conditional-fields contract for
 ownership, validation, examples and platform support limits.
 
 
+Preserve retained editors' focus, drafts and pending writes when an earlier
+conditional binding disappears, including Group regions and splitter panes. Keep
+occurrence identity separate from filtered indices and data-binding scope. Cache
+immutable discovery and reuse unchanged projections without caching away current
+condition evaluation. See [editor continuity](implementation-pitfalls.md#conditional-filtering-must-preserve-retained-editing-sessions)
+and [bounded static work](implementation-pitfalls.md#conditional-presentation-needs-a-bounded-static-path).
+
 ## Choice-card branch details
 
 Resolve each branch card's detail mode before dispatching its editor. GENERATE

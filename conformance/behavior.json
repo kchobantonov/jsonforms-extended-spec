@@ -2102,5 +2102,70 @@
       "fixedGapRequired": false,
       "ordinaryHideRuleCanStillHideContainer": true
     }
+  },
+  {
+    "id": "conditional-layout-editor-continuity",
+    "section": "Conditional fields",
+    "input": {
+      "placements": [
+        "VerticalLayout",
+        "HorizontalLayout",
+        "Group header",
+        "Group footer",
+        "splitter panes"
+      ],
+      "authoredBindings": [
+        "branch-only field",
+        "retained field",
+        "second occurrence of retained field"
+      ],
+      "operations": [
+        "focus retained field",
+        "start an uncommitted edit",
+        "deactivate earlier branch-only field",
+        "wait for normal commit",
+        "reactivate earlier field"
+      ],
+      "sameFormInstance": true
+    },
+    "expected": {
+      "retainedFocusPreserved": true,
+      "retainedDraftPreserved": true,
+      "pendingWriteCommittedToOriginalField": true,
+      "duplicateOccurrencesRemainIndependent": true,
+      "splitterSizingDoesNotResetRetainedEditors": true,
+      "inactiveDataRetained": true
+    }
+  },
+  {
+    "id": "conditional-layout-static-work",
+    "section": "Conditional fields",
+    "input": {
+      "schemaLifecycle": "immutable identity until replacement",
+      "operations": [
+        "repeat nonconditional discovery",
+        "edit ordinary value without changing active branches",
+        "switch branches with identical property names but different constraints and requiredness",
+        "disable projection",
+        "replace schema identity"
+      ],
+      "additionalCases": [
+        "cyclic allOf discovery",
+        "independent forms",
+        "different array items",
+        "dynamic scope resolution before filtering"
+      ]
+    },
+    "expected": {
+      "repeatDiscoveryAvoidsAnotherImmutableTraversal": true,
+      "unchangedPresentationAvoidsFullRebuild": true,
+      "currentBranchRequirednessAndConstraintsApplied": true,
+      "disabledPredicateEvaluations": 0,
+      "disabledContentFiltering": false,
+      "ownershipBookkeepingPermitted": true,
+      "schemaReplacementInvalidatesDiscovery": true,
+      "validatorMutationIsolationPreserved": true,
+      "noLatencyBenchmarkClaim": true
+    }
   }
 ]

@@ -985,3 +985,63 @@ code editor beside projected fields, nested objects and distinct array items.
 Mount an independent form inside an opted-out outer form at the same root path
 and verify that the inner form can enable projection. Keep authoring validation tests
 and proposed behavior vectors separate from executed renderer certification.
+
+
+## Conditional filtering must preserve retained editing sessions
+
+**Trap:** Key children by their index after filtering, or by scope alone. A
+branch-only field disappearing before a surviving editor changes the first key;
+two authored occurrences of the same binding collide under the second. Resetting
+an entire splitter to recompute sizes also resets every editor in it. Testing
+focus only on the discriminator before the removed field misses this problem.
+Stable supplied keys are insufficient if a native container replaces them with
+indices internally, or moves retained content between separate title/detail
+slots as earlier content disappears.
+
+**Behavior:** Preserve the identity of each retained authored occurrence across
+conditional and ordinary-rule filtering, including Group regions and splitter
+panes. Internal keys or occurrence metadata are implementation details, not new
+portable UI-schema properties. Keep a surviving editor's focus, draft and pending
+write. Recompute pane sizes without replacing unrelated editors. A field's own
+binding or renderer change is a separate replacement case. Maintain whole-value
+editors' original schemas before renderer selection; object field editors may
+reuse inherited projections.
+
+**Check:** Put a conditional field before a retained text editor. Start an edit,
+then switch the branch before its write commits. The retained editor stays focused
+and its edit commits to the same field. Repeat in a Group header/footer and a
+splitter whose pane count changes. Include duplicate occurrences of one binding,
+local opt-out and live global toggles. Run conditional projection together with
+dynamic scope/type resolution through the real renderer registry. An unchanged
+Control's DOM identity is useful React evidence, but functional preservation is
+the portable assertion.
+
+## Conditional presentation needs a bounded static path
+
+**Trap:** Scan the same immutable schema on every keystroke, clone the entire UI
+tree whenever any data changes, or cache projection using only visible property
+names. Conversely, caching the projection without checking current conditions
+leaves required indicators and overlapping constraints stale. Reusing a
+cycle-truncated search result for a different root can hide reachable conditions.
+
+**Behavior:** Cache completed discovery against immutable schema identity (and
+reference root where relevant), with cycle-safe traversal. Reuse unaffected
+nodes and bounded per-boundary presentation results while active contributions
+are unchanged. New schema/UI identities invalidate these caches. Conditions,
+requiredness and dependency presence still use current object data. Keep caches
+isolated where data and form context affect the result; do not accumulate an
+unbounded history of user values. A disabled boundary may retain lightweight
+ownership handling without evaluating predicates or rebuilding presentation.
+Never sacrifice validator mutation isolation to remove a data copy.
+
+**Check:** Use operation counters to verify that repeated detection of an unchanged
+nonconditional schema avoids another traversal. Repeated ordinary edits with the
+same branch decisions reuse the presentation; switching between branches that
+have the same field names but different requiredness or constraints updates it.
+Exercise cyclic schemas, immutable schema replacement, separate forms and repeated
+array items. Measure large forms separately: reduced work counts are not a latency
+benchmark or a certification of all renderer platforms.
+
+The `conditional-layout-editor-continuity` and `conditional-layout-static-work`
+behavior vectors describe these acceptance inputs. Renderer projects record their
+executed evidence separately.
