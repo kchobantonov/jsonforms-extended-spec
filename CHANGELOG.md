@@ -1,5 +1,18 @@
 # @chobantonov/jsonforms-extended-spec
 
+## 1.1.0
+
+### Minor Changes
+
+- 9823f17: Specify complete numeric formatting overloads and native CEL timestamp formatting, including precision, locale/time-zone behavior, portable acceptance vectors, and environment-isolation guidance.
+- 67f370e: Specify the portable encodeUriComponent and dateTime CEL signatures, URL/markup policy boundaries, locale and time-zone semantics, and adapter acceptance vectors.
+
+### Patch Changes
+
+- 2c1944a: Clarify that Group slot placement affects presentation, not indicator membership. Aggregate bound Controls across cover, header, footer and body children; presentation-only Labels and images do not count. There is no dedicated body slot: unknown names and missing assignments use body placement. Add guidance, an all-region acceptance vector and a footer-only field example. These authored assets require runtime verification by renderer adapters.
+- 67f370e: Document optional manual custom element registration and acceptance checks for import side effects, aliases, per-tag defaults, pre-upgrade inputs, mutable-value isolation, and preserved host behavior.
+- d100405: Clarify that a completed edit matching the current stored value must settle any participating pending state without requiring a data-change acknowledgement. Preserve newer drafts and independent validation. Add implementation guidance and a portable timer/flush acceptance vector; adapters must execute their own runtime checks.
+
 ## 1.0.0
 
 ### Major Changes
