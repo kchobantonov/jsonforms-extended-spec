@@ -45,7 +45,11 @@
     "Incorrect usage": "Incorrect usage",
     "hostLocale.text": "Current language: {language}.",
     "namedLocale.text": "Explicit parameter named locale: {locale}.",
-    "undeclaredLocale.text": "Locale without a declared parameter: \"{locale}\"."
+    "undeclaredLocale.text": "Locale without a declared parameter: \"{locale}\".",
+    "encodedProfile.text": "[{name}](#/users/{encodeUriComponent(id)})",
+    "meetingTime.text": "Meeting: {dateTime(when)}.",
+    "accountId.label": "Account identifier",
+    "meetingAt.label": "Meeting time"
   },
   "bg": {
     "product.text": "Абонирани сте за {product}.",
@@ -93,6 +97,10 @@
     "Incorrect usage": "Неправилна употреба",
     "hostLocale.text": "Текущ език: {language}.",
     "namedLocale.text": "Изрично зададен параметър с име locale: {locale}.",
-    "undeclaredLocale.text": "Език без деклариран параметър: „{locale}“."
+    "undeclaredLocale.text": "Език без деклариран параметър: „{locale}“.",
+    "encodedProfile.text": "[{name}](#/users/{encodeUriComponent(id)})",
+    "meetingTime.text": "Среща: {dateTime(when)}.",
+    "accountId.label": "Идентификатор на акаунта",
+    "meetingAt.label": "Час на срещата"
   }
 }

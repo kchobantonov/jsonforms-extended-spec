@@ -227,3 +227,54 @@ its pending contribution and notify validity consumers without waiting for a
 model echo. Preserve newer queued drafts and independent validation. Verify
 both timer and explicit-flush delivery, including edits after a model update.
 See [pending validity](implementation-pitfalls.md#pending-validity-is-observable-without-a-data-change).
+
+## Optional manual custom element registration
+
+Hosts may provide an explicit registration entry alongside their automatic
+browser entry. Importing the manual entry must leave the default tag undefined;
+only calling its registration function defines the requested tag. Give every
+alias a distinct constructor, including when multiple tags use the same renderer.
+Keep both entry points in the browser/package acceptance checks: shared chunks
+must not pull automatic registration into the manual import.
+
+When registration accepts property defaults, snapshot mutable records and arrays
+at definition and isolate them between instances. Preserve callback, capability
+symbol, and opaque service identities. Instance inputs override defaults;
+attribute removal and an `undefined` property restore the configured fallback.
+Explicit `false`, `null`, and empty strings retain their normal property meaning.
+Defaults apply to whole properties, without silently merging nested configuration.
+Preserve properties assigned before upgrade, attributes, events, slots, and
+renderer styles. Do not write host attributes or children in the custom element
+constructor; apply defaults through internal state or property accessors.
+
+Document repeated-definition behavior. An idempotent API can return the existing
+constructor with its original defaults; it must not silently replace the existing
+tag's definition or modify instances registered earlier. The optional
+`manual-custom-element-registration` vector describes these acceptance checks;
+it does not require every host to expose a registration API or standardize its
+JavaScript function name.
+
+## CEL helpers in browser and native hosts
+
+Register the portable helper signatures in the text-expression environment;
+JavaScript's globals are not automatically CEL functions. Keep component encoding
+locale-independent, preserve UTF-8 and literal percent semantics, and let malformed
+UTF-16 use the existing expression-error path. Continue escaping substituted
+values before Markdown parsing and applying URL policy to resolved link targets.
+Test punctuation that component encoding intentionally leaves unchanged, including
+parentheses and apostrophes. Compare date-time output with a controlled viewer time
+zone and the active form locale; equal offset-bearing instants must agree.
+The `cel-helpers.json` cases and behavior vectors describe adapter acceptance;
+record executable renderer tests separately from these declarative cases.
+
+HTML/JavaScript acceptance runners can load the same JSON artifact after release:
+
+```js
+const vectors = await fetch('/spec/conformance/cel-helpers.json').then(response => response.json());
+```
+
+For a case carrying `utf16CodeUnits`, construct `scope.value` from those code
+units before evaluating its CEL expression. This represents malformed UTF-16
+without requiring a JSON loader to accept an unpaired surrogate escape. The
+spec package exports this artifact at
+`@chobantonov/jsonforms-extended-spec/conformance/cel-helpers.json`.

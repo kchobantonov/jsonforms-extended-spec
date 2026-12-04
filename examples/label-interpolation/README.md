@@ -38,8 +38,8 @@ changing rather than taken on trust.
 | --- | --- |
 | **Interpolation** | static parameters, data through a parameter, a plural, absent data, a literal brace |
 | **Markdown** | Markdown with no interpolation |
-| **Both together** | a value inside the author's own markup, and a value that *contains* markup |
-| **Locale and translation** | `translate()`, `date()`, `currency()`, `number()`, and a value left unformatted |
+| **Both together** | a value inside the author's own markup, a value that *contains* markup, and a component-encoded profile link |
+| **Locale and translation** | `translate()`, `date()`, `dateTime()`, `currency()`, `number()`, and a value left unformatted |
 | **Interpolation off** | what the same text does without the option |
 | **JavaScript names** | a property called `constructor`, and one called `toString` |
 | **Incorrect usage** | the five things that are reported, and why |
@@ -255,3 +255,24 @@ Proposed adapter acceptance cases (not executed renderer tests in this package):
 - Supply a non-boolean local `textParamSpans` through unchecked input: it inherits
   the host default rather than becoming truthy or forcing false. Authoring
   validation must still reject it.
+
+## URL components and date-time instants
+
+The profile link uses `[{name}](#/users/{encodeUriComponent(id)})` with parameters
+bound to `data.customerName` and `data.accountId`. Edit the identifier to include
+`/`, `?`, `&`, `#`, spaces or Unicode: the value remains one encoded component.
+The link label remains literal text even when the account name contains Markdown.
+Percent escapes in the input are encoded again; markup escaping and the resolved
+URL policy still apply. For numeric identifiers, call
+`encodeUriComponent(string(id))` explicitly.
+
+The meeting label calls `dateTime(when)` on `data.meetingAt`. Its medium-date and
+short-time output follows the form locale and viewer time zone. The timestamp
+`2026-10-01T14:30:00+02:00` represents the same instant as the initial value and
+must display identically in the same environment. A calendar date continues to
+use `date`, and a clock-only value uses `time`.
+
+These labels also work when a browser/JavaScript host mounts the same documents:
+the CEL helper belongs to the host evaluator rather than a JavaScript global.
+The portable helper signatures and edge cases are specified in
+[§9.3a](../../docs/spec.md#93a-portable-url-component-and-date-time-helpers).

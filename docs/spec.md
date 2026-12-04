@@ -1430,6 +1430,46 @@ zone renders the previous day for readers west of the meridian, which is a
 one-day error that appears for some readers only; such a value MUST be
 formatted as UTC.
 
+### 9.3a Portable URL-component and date-time helpers
+
+Hosts evaluating the canonical CEL text-expression profile MUST expose these
+case-sensitive signatures, including hosts consumed through HTML or JavaScript.
+They are registered CEL functions, independent of JavaScript globals.
+
+| Signature | Behavior |
+| --- | --- |
+| `encodeUriComponent(string): string` | Encode a single URL path segment or query value using the UTF-8 percent-encoding semantics of JavaScript `encodeURIComponent`. Encoding is locale-independent. |
+| `dateTime(string): string` | For an RFC 3339 date-time with `Z` or an explicit offset, format its instant using the active form locale, a medium date and a short time in the viewer's time zone, equivalent to `Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' })`. |
+
+`encodeUriComponent` MUST encode reserved delimiters such as `/`, `?`, `&`, `#`,
+and `=`, spaces as `%20`, and a literal `%` as `%25`. It MUST retain the same
+unescaped characters as `encodeURIComponent`, including `!`, `~`, `*`, apostrophes,
+and parentheses. It does not detect previously encoded text: `a%2Fb` becomes
+`a%252Fb`. An unpaired UTF-16 surrogate fails the expression. The CEL argument is
+string-only; use `encodeUriComponent(string(id))` for a numeric identifier.
+
+For example, with declared `name` and `id` text parameters:
+
+```md
+[{name}](#/users/{encodeUriComponent(id)})
+```
+
+Component encoding MUST NOT replace the substitution escaping in §9.4 or the
+resolved-destination URL policy in §12. Parentheses and apostrophes left by
+component encoding still pass through the renderer's normal markup escaping.
+
+`dateTime` preserves the instant represented by an offset; equivalent timestamps
+MUST render identically for the same locale and viewer time zone. Switching the
+form locale re-formats the value. The viewer's zone is a host environment input,
+so adapters MUST control it when comparing acceptance output across platforms;
+localized strings may also vary with locale-data versions. Use `date` for calendar
+dates and `time` for clock-only values. Values the formatter cannot parse, wrong
+CEL argument types, and encoding errors follow the existing expression-failure
+policy in §9.2; they MUST NOT take down the surrounding form.
+
+The JSON cases in `conformance/cel-helpers.json` are portable adapter inputs,
+not evidence of execution by a renderer.
+
 ### 9.4 Substitution, escaping and order
 
 **Pipeline:** effective `textParams` → translation and message lookup →

@@ -1232,3 +1232,25 @@ resolution instead of stripping options at the integration boundary; lowercase
 `readonly` wins when both boolean spellings are present at the same source.
 Keep JSON Schema `readOnly`, canonical UI/config `readonly`, and inherited
 compatibility support distinct in documentation and tests.
+
+## Manual registration must stay separate from automatic registration
+
+An exported registration function is insufficient if importing its module still
+registers the default tag through a component import or a shared chunk. Exercise
+the actual emitted manual entry in a fresh browser registry. Each alias also
+needs its own custom element constructor; browsers reject registering the same
+constructor twice. Registration defaults must not overwrite pre-upgrade instance
+properties or leak mutable data/configuration between instances. Clone plain
+records and arrays while retaining callbacks, capability symbols, and service
+instances. Verify removing an override restores its fallback, and that custom
+tags still deliver the same events, slots, and styles as the automatic entry.
+
+## URL component encoding does not replace markup escaping
+
+An identifier containing `/`, `?`, `&` or `#` changes a URL's structure when
+interpolated raw. Encode the identifier as one component, then retain the existing
+markup escaping and URL-policy stages. `encodeURIComponent` intentionally leaves
+parentheses and apostrophes unchanged, and re-encodes an existing percent escape.
+Encoding a whole URL would also encode its structural delimiters. Date-time
+formatting has a separate environment dependency: the viewer's time zone as well
+as the form locale must be fixed for reproducible comparisons between hosts.

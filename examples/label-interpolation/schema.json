@@ -55,6 +55,15 @@
     "toString": {
       "type": "string",
       "title": "toString (a legal property name)"
+    },
+    "accountId": {
+      "type": "string",
+      "title": "Account identifier"
+    },
+    "meetingAt": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Meeting time"
     }
   },
   "required": [

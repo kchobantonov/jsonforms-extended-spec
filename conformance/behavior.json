@@ -3422,5 +3422,99 @@
       "newerDraftRemainsPendingUntilResolved": true,
       "independentPendingValidationPreserved": true
     }
+  },
+  {
+    "id": "manual-custom-element-registration",
+    "section": "Host integration (optional manual registration)",
+    "input": {
+      "when": "the host exposes explicit custom element registration",
+      "defaultTag": "jsonforms-framework-family",
+      "customTag": "json-forms",
+      "defaults": {
+        "locale": "bg",
+        "readonly": true,
+        "data": {
+          "name": "Ada"
+        }
+      },
+      "actions": [
+        "import only the manual browser entry",
+        "assign data to an unregistered custom element before upgrade",
+        "register the custom tag with defaults",
+        "register a second tag using the same renderer",
+        "repeat registration of the first tag with different defaults",
+        "supply instance property and attribute overrides, including false and null",
+        "remove an attribute override and assign undefined to a property",
+        "mutate the original defaults and one instance data/config object",
+        "render, edit, use slots, and listen to host events on the custom tag"
+      ]
+    },
+    "expected": {
+      "manualImportDefinesNoTags": true,
+      "requestedTagsHaveDistinctConstructors": true,
+      "defaultTagRemainsUndefined": true,
+      "firstDefinitionAndDefaultsWin": true,
+      "preUpgradeInputsRetained": true,
+      "explicitInputsOverrideDefaults": true,
+      "removedOrUndefinedOverridesRestoreDefaults": true,
+      "wholePropertyReplacementWithoutImplicitConfigMerge": true,
+      "mutableDefaultsSnapshottedAndIsolated": true,
+      "callbackCapabilityAndServiceIdentitiesRetained": true,
+      "propertiesAttributesEventsSlotsAndStylesPreserved": true
+    }
+  },
+  {
+    "id": "cel-url-component-encoding",
+    "section": "9.3a",
+    "input": {
+      "fixture": "conformance/cel-helpers.json",
+      "message": "[{name}](#/users/{encodeUriComponent(id)})",
+      "name": "A **literal** name",
+      "ids": [
+        "a/b?x=1&y=#frag",
+        "Име 😀",
+        "a(b)!*'~-_.",
+        "a%2Fb"
+      ],
+      "profiles": [
+        "basic",
+        "extended"
+      ]
+    },
+    "expected": {
+      "allEncodingVectorsMatch": true,
+      "oneLinkWithLiteralName": true,
+      "componentDoesNotIntroducePathQueryOrFragmentDelimiters": true,
+      "markupEscapingAndUrlPolicyStillApply": true,
+      "expressionFailuresUseExistingPolicy": true
+    }
+  },
+  {
+    "id": "cel-date-time-formatting",
+    "section": "9.3a",
+    "input": {
+      "expressions": [
+        "dateTime(value)"
+      ],
+      "values": [
+        "2026-10-01T14:30:00+02:00",
+        "2026-10-01T12:30:00Z",
+        "not-a-date"
+      ],
+      "locales": [
+        "en",
+        "bg"
+      ],
+      "viewerTimeZones": [
+        "UTC",
+        "America/New_York"
+      ]
+    },
+    "expected": {
+      "equivalentInstantsRenderIdentically": true,
+      "activeLocaleAndViewerZoneUsed": true,
+      "mediumDateAndShortTime": true,
+      "unparseableValueContributesExpressionFailure": true
+    }
   }
 ]

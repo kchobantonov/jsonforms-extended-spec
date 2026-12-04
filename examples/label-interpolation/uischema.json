@@ -140,6 +140,23 @@
               "scope": "#/properties/displayName"
             }
           ]
+        },
+        {
+          "type": "Label",
+          "i18n": "encodedProfile",
+          "text": "[{name}](#/users/{encodeUriComponent(id)})",
+          "options": {
+            "interpolate": true,
+            "markup": "markdown",
+            "textParams": {
+              "name": "{data.customerName}",
+              "id": "{data.accountId}"
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/accountId"
         }
       ]
     },
@@ -242,6 +259,21 @@
               "scope": "#/properties/reference"
             }
           ]
+        },
+        {
+          "type": "Label",
+          "i18n": "meetingTime",
+          "text": "Meeting: {dateTime(when)}.",
+          "options": {
+            "interpolate": true,
+            "textParams": {
+              "when": "{data.meetingAt}"
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/meetingAt"
         }
       ]
     },

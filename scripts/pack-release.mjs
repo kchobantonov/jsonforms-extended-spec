@@ -36,6 +36,8 @@ try {
       const schema = JSON.parse(readFileSync(new URL(resolve('schemas/jsonforms-extended-uischema.schema.json'))));
       if (!schema.$id) throw new Error('Schema missing');
       JSON.parse(readFileSync(new URL(resolve('examples/object-control/uischemas.json'))));
+      const celHelpers = JSON.parse(readFileSync(new URL(resolve('conformance/cel-helpers.json'))));
+      assert.ok(celHelpers.cases.some(entry => entry.id === 'reserved-delimiters'), 'Portable CEL cases missing');
       const { examples } = await import(resolve('examples'));
       assert.deepEqual(examples.map(e => e.id), catalog.map(e => e.id), 'Example catalog mismatch');
       for (const entry of catalog) {
