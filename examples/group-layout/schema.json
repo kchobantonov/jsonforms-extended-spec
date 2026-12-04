@@ -53,5 +53,8 @@
       "title": "Footer note",
       "i18n": "regionNote"
     }
-  }
+  },
+  "required": [
+    "regionNote"
+  ]
 }

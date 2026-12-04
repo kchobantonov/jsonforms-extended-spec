@@ -175,7 +175,8 @@ The False and zero tab starts collapsed with `false` and `0`: both count as pres
 
 ## Indicators include fields in every region
 
-The **Region bindings** tab has its only bound Control in the footer. It starts
+The **Region bindings** tab has its only bound Control in the footer. That note
+is required, so clearing or removing its value remains invalid. It starts
 collapsed with a populated valid value, so the data indicator appears even though
 the body has no bound fields. Open it and enter `x`: data and error indicators
 appear. Clear the value: only the error indicator remains. Collapsing the Group
