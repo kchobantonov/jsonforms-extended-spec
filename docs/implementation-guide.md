@@ -219,3 +219,11 @@ can otherwise reintroduce aliases. Distinguish known inactive slots from unknown
 names, retain genuine diagnostics, and forward the projection through registered
 layouts. Execute conditional-template-* acceptance vectors and see the associated
 pitfall for focus/selection and DOM staging requirements.
+
+## No-op commits still complete their pending lifetime
+
+A delivered edit matching the current model may produce no data change. Settle
+its pending contribution and notify validity consumers without waiting for a
+model echo. Preserve newer queued drafts and independent validation. Verify
+both timer and explicit-flush delivery, including edits after a model update.
+See [pending validity](implementation-pitfalls.md#pending-validity-is-observable-without-a-data-change).

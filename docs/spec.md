@@ -4013,6 +4013,13 @@ latest draft is valid.
 - **Clear supersedes queued edits**, so an old callback cannot restore the
   cleared value.
 
+A completed commit may equal the value already stored in the current model. In
+that case, any pending contribution for that edit MUST settle without requiring
+a data-change event or a new data snapshot: there may be no such acknowledgement.
+Notify participating validity consumers when this state changes. Preserve newer
+queued drafts, unresolved edits and independent pending validation; completing a
+no-op write does not make those contributions valid.
+
 **Disposal must leave no stale write callback active**, and there are three
 ways a queued write outlives its target — only one of which is disposal:
 

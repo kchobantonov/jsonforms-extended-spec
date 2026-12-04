@@ -3397,5 +3397,30 @@
       "collapseKeepsHeaderVisibleAndHidesBodyAndFooter": true,
       "dataUnchangedByPlacementOrCollapse": true
     }
+  },
+  {
+    "id": "debounced-noop-pending-settlement",
+    "section": "18.4",
+    "input": {
+      "schema": {
+        "type": "string"
+      },
+      "data": "x",
+      "actions": [
+        "type xy then x before the debounce expires",
+        "deliver by timer without changing the model value",
+        "repeat with explicit flush before the timer expires",
+        "repeat after a committed model update",
+        "acknowledge an earlier write while a newer draft is queued"
+      ]
+    },
+    "expected": {
+      "dataAfterNoOp": "x",
+      "completedEditPending": false,
+      "cleanCurrentModelValidAfterSettlement": true,
+      "dataChangeEventRequired": false,
+      "newerDraftRemainsPendingUntilResolved": true,
+      "independentPendingValidationPreserved": true
+    }
   }
 ]

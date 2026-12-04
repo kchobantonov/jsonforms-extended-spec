@@ -1157,6 +1157,21 @@ commands must resolve committable edits before reading current data, and retain
 unresolved/staged drafts for explicit Apply/Cancel. Clear, cancellation, rebinding,
 external replacement and disposal invalidate superseded work.
 
+A no-op commit can finish without any new data prop or change event. Do not
+clear pending edits exclusively in a model-feedback effect: typing `xy` and
+reverting to stored `x` before delivery must settle that edit when the timer or
+an explicit flush runs. Compare with the current model, not the last attempted
+write. Preserve newer drafts while an earlier write is being acknowledged and
+keep independent validation or unresolved drafts pending. This does not require
+all adapters to publish identical intermediate queue states.
+
+**Acceptance:** Start with valid stored `x`, type `xy` then `x` in one debounce
+window, and deliver by both timer and explicit flush. If the edit contributes to
+pending validity, it must stop doing so without a data event. Repeat after a
+model change and with a newer draft awaiting feedback. The proposed behavior
+vector requires renderer execution; fixture validation alone does not prove it.
+
+
 Avoid rescanning every mounted editor on each field render. Maintain per-editor
 pending state and update aggregates only when a contributor changes. Verify both
 correctness and notification cost; a form-wide subscription alone does not prove
