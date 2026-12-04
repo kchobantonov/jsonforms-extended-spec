@@ -278,3 +278,21 @@ units before evaluating its CEL expression. This represents malformed UTF-16
 without requiring a JSON loader to accept an unpaired surrogate escape. The
 spec package exports this artifact at
 `@chobantonov/jsonforms-extended-spec/conformance/cel-helpers.json`.
+
+## Reuse CEL registration without merging evaluator policies
+
+Register numeric formatters for both `int` and `double`: integer literals and
+`size()` results are not the same CEL type as JSON data numbers. Retain integer
+precision through formatting. A host `Date` is classified as a CEL timestamp;
+accepting it in a parser is insufficient without registering that overload.
+Use one temporal registration table so the string and timestamp variants follow
+the same locale and viewer-zone behavior.
+
+A fresh environment factory may accept host-owned evaluator options and limits.
+Keep caller caches and per-form translator bindings isolated. If sharing such a
+factory between common and optional extended evaluators, place the implementation
+below both packages; do not introduce a common-to-extended dependency. Localized
+helpers in a dependency-tracked evaluator also require locale-aware cache and
+invalidation rules. A display serializer is not a replacement for the dynamic
+UI's typed JSON-result policy. Structured JSON joining and epoch-millisecond
+interpretation remain separate capabilities, without implicit adoption here.

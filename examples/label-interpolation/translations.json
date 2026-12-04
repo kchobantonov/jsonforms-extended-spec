@@ -49,7 +49,8 @@
     "encodedProfile.text": "[{name}](#/users/{encodeUriComponent(id)})",
     "meetingTime.text": "Meeting: {dateTime(when)}.",
     "accountId.label": "Account identifier",
-    "meetingAt.label": "Meeting time"
+    "meetingAt.label": "Meeting time",
+    "overloadExamples.text": "Count: {number(count, 2)}; whole ratio: {percent(1)}; timestamp: {dateTime(timestamp(when))}."
   },
   "bg": {
     "product.text": "Абонирани сте за {product}.",
@@ -101,6 +102,7 @@
     "encodedProfile.text": "[{name}](#/users/{encodeUriComponent(id)})",
     "meetingTime.text": "Среща: {dateTime(when)}.",
     "accountId.label": "Идентификатор на акаунта",
-    "meetingAt.label": "Час на срещата"
+    "meetingAt.label": "Час на срещата",
+    "overloadExamples.text": "Брой: {number(count, 2)}; цял дял: {percent(1)}; времеви отпечатък: {dateTime(timestamp(when))}."
   }
 }

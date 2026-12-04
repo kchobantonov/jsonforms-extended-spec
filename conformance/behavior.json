@@ -3516,5 +3516,33 @@
       "mediumDateAndShortTime": true,
       "unparseableValueContributesExpressionFailure": true
     }
+  },
+  {
+    "id": "cel-numeric-and-timestamp-overloads",
+    "section": "9.3",
+    "input": {
+      "fixture": "conformance/cel-helpers.json",
+      "numericCasesKey": "numericCases",
+      "timestampCasesKey": "timestampCases",
+      "locales": [
+        "en",
+        "de",
+        "bg"
+      ],
+      "viewerTimeZones": [
+        "UTC",
+        "America/New_York"
+      ],
+      "timestamp": "2026-10-01T12:30:00Z"
+    },
+    "expected": {
+      "intAndDoubleNumericOverloadsAvailable": true,
+      "fixedFractionDigitsAppliedToIntAndDouble": true,
+      "largeIntegerDigitsRetained": true,
+      "dateTimeAndClockAcceptNativeCelTimestamps": true,
+      "hostDateAndCelTimestampAgreeWithStringInstant": true,
+      "numericEpochValuesAreNotInferred": true,
+      "malformedInputsUseExpressionFailurePolicy": true
+    }
   }
 ]

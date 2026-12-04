@@ -276,3 +276,9 @@ These labels also work when a browser/JavaScript host mounts the same documents:
 the CEL helper belongs to the host evaluator rather than a JavaScript global.
 The portable helper signatures and edge cases are specified in
 [§9.3a](../../docs/spec.md#93a-portable-url-component-and-date-time-helpers).
+
+The locale tab also exercises integer-valued expressions: `number(count, 2)`
+receives a `size()` result, `percent(1)` receives an integer literal, and
+`dateTime(timestamp(when))` receives a native CEL timestamp. These must have the
+same formatting behavior as equivalent data values and timestamp strings. A
+host-provided `Date` follows the same timestamp overload in JavaScript clients.

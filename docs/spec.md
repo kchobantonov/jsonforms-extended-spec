@@ -1430,6 +1430,24 @@ zone renders the previous day for readers west of the meridian, which is a
 one-day error that appears for some readers only; such a value MUST be
 formatted as UTC.
 
+Numeric formatting MUST accept both CEL `int` and `double` values. In
+particular, JSON data numbers and integer-valued literals or computations MUST
+not require different authoring expressions. The portable signatures are
+`number(int|double): string`, `number(int|double, int): string`,
+`currency(int|double, string): string`, and `percent(int|double): string`;
+`int|double` denotes two separate overloads. The second `number` argument fixes
+both minimum and maximum fraction digits. CEL integer precision MUST be retained
+until formatting, including values outside JavaScript's safe integer range.
+
+The temporal functions `date`, `time`, and `dateTime` MUST also accept CEL
+`google.protobuf.Timestamp` values, including a value produced by
+`timestamp("2026-10-01T12:30:00Z")`. A JavaScript host may supply its `Date`
+representation of that type. Format timestamps as instants in the viewer's time
+zone, using medium date, short time, or both respectively. The string overloads
+keep their existing calendar-date, clock-only, and timestamp semantics. This does
+not introduce numeric epoch overloads: a number's units cannot be inferred from
+its CEL type. Unparseable temporal values follow the expression-failure policy.
+
 ### 9.3a Portable URL-component and date-time helpers
 
 Hosts evaluating the canonical CEL text-expression profile MUST expose these
@@ -1439,7 +1457,7 @@ They are registered CEL functions, independent of JavaScript globals.
 | Signature | Behavior |
 | --- | --- |
 | `encodeUriComponent(string): string` | Encode a single URL path segment or query value using the UTF-8 percent-encoding semantics of JavaScript `encodeURIComponent`. Encoding is locale-independent. |
-| `dateTime(string): string` | For an RFC 3339 date-time with `Z` or an explicit offset, format its instant using the active form locale, a medium date and a short time in the viewer's time zone, equivalent to `Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' })`. |
+| `dateTime(string): string` and `dateTime(google.protobuf.Timestamp): string` | For an RFC 3339 date-time with `Z` or an explicit offset, format its instant using the active form locale, a medium date and a short time in the viewer's time zone, equivalent to `Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' })`. |
 
 `encodeUriComponent` MUST encode reserved delimiters such as `/`, `?`, `&`, `#`,
 and `=`, spaces as `%20`, and a literal `%` as `%25`. It MUST retain the same

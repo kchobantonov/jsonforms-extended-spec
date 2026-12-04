@@ -1254,3 +1254,13 @@ parentheses and apostrophes unchanged, and re-encodes an existing percent escape
 Encoding a whole URL would also encode its structural delimiters. Date-time
 formatting has a separate environment dependency: the viewer's time zone as well
 as the form locale must be fixed for reproducible comparisons between hosts.
+
+## CEL overloads follow value types, not how numbers look
+
+A literal `1`, `size(items)`, and JSON data containing `1` can reach different
+CEL overloads. Implement both integer and double variants of numeric formatters,
+including fixed-fraction `number` and `percent`. Converting an integer to a
+JavaScript number first can lose digits. Similarly, a JavaScript `Date` reaches
+a timestamp overload, not a string overload; an `instanceof Date` branch alone
+does not make it callable. Preserve cache isolation and evaluation limits when
+factoring function registration into a reusable environment builder.

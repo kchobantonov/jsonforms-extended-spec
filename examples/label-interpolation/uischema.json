@@ -274,6 +274,18 @@
         {
           "type": "Control",
           "scope": "#/properties/meetingAt"
+        },
+        {
+          "type": "Label",
+          "i18n": "overloadExamples",
+          "text": "Count: {number(count, 2)}; whole ratio: {percent(1)}; timestamp: {dateTime(timestamp(when))}.",
+          "options": {
+            "interpolate": true,
+            "textParams": {
+              "count": "{size([data.plan])}",
+              "when": "{data.meetingAt}"
+            }
+          }
         }
       ]
     },
