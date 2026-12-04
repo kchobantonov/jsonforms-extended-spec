@@ -1168,3 +1168,27 @@ forbidden write or remain blocked by a draft that can no longer be committed.
 Widgets lacking a distinct native readonly mode may need disabled presentation,
 but the integration must document that capability rather than silently allowing
 mutation under separate readonly state.
+
+## Authored frames and projection-owned diagnostics
+
+Conditional filtering can empty a Group header, footer or cover while leaving
+its body intact. Selecting a different outer component from the filtered
+contents can remount unrelated body editors, losing focus, selection, pending
+work or drafts. Derive the frame from the authored regions or otherwise keep
+surviving editors in the same reconciliation positions. Test the final region
+child disappearing and returning, for collapsible and noncollapsible Groups;
+keeping a later region sibling mounted does not cover this transition.
+
+Reusing a projection also reuses its failure information. Its owning boundary
+reports those failures; a descendant reusing the result must not display or emit
+them again. Separate projection data from diagnostic publication ownership.
+Do not deduplicate by message globally: two object paths or independent forms
+can legitimately encounter the same failure. Clear ownership/reporting state
+when the failure resolves or the boundary changes.
+
+JSON Forms core accepts `readOnly` as a UI/config compatibility alias. Removing
+renderer-specific alias code does not remove that core behavior. Preserve core
+resolution instead of stripping options at the integration boundary; lowercase
+`readonly` wins when both boolean spellings are present at the same source.
+Keep JSON Schema `readOnly`, canonical UI/config `readonly`, and inherited
+compatibility support distinct in documentation and tests.

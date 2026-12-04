@@ -2754,6 +2754,14 @@ libraries MUST NOT give these values different meanings.
 | UI-schema options | `options.readonly` requests read-only behaviour independently of schema annotation |
 | JSON Schema | `readOnly` is the standard spelling. Lowercase is **not** the schema keyword |
 
+JSON Forms core integrations also preserve core's compatibility spelling
+`options.readOnly` and `config.readOnly`. Within either source, a boolean
+`readonly` takes precedence over a boolean `readOnly`; the normal source
+precedence below still applies. Adapters MUST NOT silently strip these options
+before core resolves them. Use lowercase `readonly` in portable UI/config
+examples; other integrations MAY support the compatibility alias. This does not
+change the JSON Schema keyword's spelling.
+
 JSON Schema `readOnly` is an **annotation**. Standard validation does not
 compare previous and new values, nor enforce immutability because the
 annotation is present. The rendering integration enforces editing
@@ -8497,6 +8505,13 @@ object boundary; their local options are ignored in both directions. Group
 regions participate in the same filtering. Whole-value editors retain the
 original schema. Nested object, array-item and independent host form boundaries
 resolve independently.
+Filtering the last child from a Group region MUST preserve compatible body
+editor instances, focus and local drafts. Choose a stable enclosing frame from
+the authored layout, or use an equivalent reconciliation strategy. Render only
+active region contents; retaining identity must not expose inactive controls.
+Projection diagnostics belong to the boundary that evaluated the projection.
+Descendants reusing it MUST NOT emit or display its failures again. Independent
+object paths and forms retain their own diagnostics even when messages match.
 Explicit layouts preserve placement and update conditional required indicators
 without generating extra controls. See the conditional-fields contract for
 ownership, validation, examples and platform support limits.

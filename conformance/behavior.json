@@ -2994,5 +2994,107 @@
       "pendingStateCleared": true,
       "readonlyPresentationCapabilityDeclared": true
     }
+  },
+  {
+    "id": "conditional-group-empty-region-identity",
+    "section": "Conditional fields",
+    "input": {
+      "regions": [
+        "header",
+        "footer",
+        "cover"
+      ],
+      "collapsible": [
+        false,
+        true
+      ],
+      "actions": [
+        "focus a body editor and select text",
+        "deactivate the last region field",
+        "reactivate that field"
+      ]
+    },
+    "expected": {
+      "inactiveRegionControlsOmitted": true,
+      "sameBodyEditorInstance": true,
+      "focusSelectionAndDraftPreserved": true,
+      "authoredSchemaUnchanged": true
+    }
+  },
+  {
+    "id": "conditional-projection-diagnostic-ownership",
+    "section": "Conditional fields",
+    "input": {
+      "entryPoints": [
+        "object Control",
+        "object-context layout"
+      ],
+      "nestedSameObjectControl": true,
+      "conditionCannotCompile": true,
+      "independentObjectPaths": [
+        "left",
+        "right"
+      ]
+    },
+    "expected": {
+      "oneReportPerOwningProjection": true,
+      "reuseDoesNotRepeatVisibleMessagesOrCallbacks": true,
+      "independentPathsRetainSeparateFailures": true
+    }
+  },
+  {
+    "id": "core-readonly-compatibility-alias",
+    "section": "15.1",
+    "input": {
+      "integration": "JSON Forms core",
+      "cases": [
+        {
+          "config": {
+            "readOnly": true
+          },
+          "options": {},
+          "readonly": true
+        },
+        {
+          "config": {},
+          "options": {
+            "readOnly": true
+          },
+          "readonly": true
+        },
+        {
+          "config": {},
+          "options": {
+            "readonly": false,
+            "readOnly": true
+          },
+          "readonly": false
+        },
+        {
+          "config": {
+            "readonly": false,
+            "readOnly": true
+          },
+          "options": {},
+          "readonly": false
+        },
+        {
+          "config": {
+            "readonly": true
+          },
+          "options": {
+            "readOnly": false
+          },
+          "readonly": false
+        }
+      ]
+    },
+    "expected": {
+      "coreAliasNotStripped": true,
+      "canonicalBooleanWinsWithinSource": true,
+      "sourcePrecedenceUnchanged": true,
+      "schemaKeywordRemainsReadOnly": true,
+      "otherIntegrationsDeclareAliasCapability": true
+    }
   }
 ]
