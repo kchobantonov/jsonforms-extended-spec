@@ -1101,3 +1101,51 @@ slots, ordered iteration, duplicate placeholders, collision diagnostics, unknown
 names, inactive fallback, dynamic child metadata, null/object contexts and
 local opt-out. Switch both directions; check original validation and retained data.
 Fixtures and schema tests are not executed renderer certification.
+
+## Native input adapters must preserve the editor contract
+
+A correct parser behind a native widget is insufficient if the widget has
+already changed the text. Numeric adapters must retain the original digits
+before conversion: `9007199254740993` must not become `9007199254740992`, and
+`1.9` in an integer editor must not become `1`. Apply the same policy to cells,
+spinners, paste and autocomplete paths. Native UTF-16 `maxlength` is not a
+JSON Schema code-point limit; composition must remain local until completed.
+
+Calendar widgets may normalize February 31 or align an incomplete masked value
+on blur. Preserve impossible/incomplete text as a local draft; do not let masking
+turn it into a different valid date. Test the actual input, blur and picker
+confirmation paths independently. Numeric variable-width month masks must allow
+all months, including unpadded 2–9. Unsupported token masks should report their
+capability and retain usable unmasked entry.
+
+Test hidden required markers on actual native editors and delegated table cells.
+A visual wrapper's `required` prop is not evidence of accessible required state.
+Manual screen-reader and browser geometry acceptance remains separate evidence.
+
+## Pending validity is observable without a data change
+
+An invalid local draft, pending file read or newly published owned error can
+change whether committed data is consumable while that data remains unchanged.
+Notify the host independently of data-change callbacks. Aggregate nested editor
+scopes without allowing one form to inherit another form's pending operations;
+commands must resolve committable edits before reading current data, and retain
+unresolved/staged drafts for explicit Apply/Cancel. Clear, cancellation, rebinding,
+external replacement and disposal invalidate superseded work.
+
+Avoid rescanning every mounted editor on each field render. Maintain per-editor
+pending state and update aggregates only when a contributor changes. Verify both
+correctness and notification cost; a form-wide subscription alone does not prove
+bounded evaluation work.
+
+## Template lookup policies have different ownership boundaries
+
+Do not conflate registered-template lookup with caller slot-content overrides.
+The first exact registered template wins; a later named caller child replaces an
+earlier caller child of the same name, with a diagnostic. Names are literal own
+keys, including `constructor`. An unfilled structural Slot can legitimately use
+fallback or be empty; it is not automatically an unknown-component diagnostic.
+
+Expansion ancestry belongs to the form and exact data path. Independent nested
+forms may reuse the same template/schema; direct or indirect recursion in the
+same form/path must terminate with feedback. Test named-template expansion and
+registry dispatch separately.

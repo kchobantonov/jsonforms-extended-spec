@@ -2869,5 +2869,79 @@
       "noNewObjectDataBinding": true,
       "schemaIdentityDoesNotMergeObjectBoundaries": true
     }
+  },
+  {
+    "id": "native-input-original-text",
+    "section": "Scalar controls and temporal editing",
+    "input": {
+      "cases": [
+        "integer 1.9",
+        "integer 9007199254740993",
+        "integer 1e3",
+        "maxLength:1 supplementary character",
+        "IME intermediate text",
+        "masked February 31",
+        "unpadded months 2–9"
+      ],
+      "boundaries": [
+        "control",
+        "cell",
+        "native picker"
+      ]
+    },
+    "expected": {
+      "fractionNeverTruncated": true,
+      "unsafeDigitsNeverRoundedIntoCommit": true,
+      "exponentNeverParsedAsPrefix": true,
+      "lengthCountsCodePoints": true,
+      "compositionNotPrematurelyCommitted": true,
+      "impossibleDateNotNormalized": true,
+      "validMonthDigitsRetained": true
+    }
+  },
+  {
+    "id": "pending-validity-without-data-change",
+    "section": "Pending edits and validation",
+    "input": {
+      "cases": [
+        "invalid local duration draft",
+        "pending file read",
+        "owner error publication",
+        "command without blur",
+        "clear during read",
+        "nested independent form"
+      ]
+    },
+    "expected": {
+      "hostNotifiedWithoutDataEdit": true,
+      "unresolvedDraftBlocksConsumption": true,
+      "commandReadsFlushedCurrentData": true,
+      "clearInvalidatesRead": true,
+      "hostErrorsPreserved": true,
+      "independentFormDoesNotInheritPending": true
+    }
+  },
+  {
+    "id": "template-lookup-ownership",
+    "section": "Template and Slot",
+    "input": {
+      "cases": [
+        "duplicate registry name",
+        "duplicate caller child name",
+        "literal constructor slot",
+        "unfilled structural slot",
+        "same-form same-path recursive expansion",
+        "independent nested form reuse"
+      ]
+    },
+    "expected": {
+      "firstRegistryWins": true,
+      "laterCallerChildWins": true,
+      "duplicatesDiagnosed": true,
+      "namesUseOwnKeys": true,
+      "unfilledSlotCanUseFallback": true,
+      "sameBoundaryRecursionTerminates": true,
+      "independentFormReuseAllowed": true
+    }
   }
 ]
