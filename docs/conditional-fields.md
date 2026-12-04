@@ -4,8 +4,7 @@
 
 Conditional presentation is opt-in: options.conditionalFields on an object
 Control or an object-context layout entry overrides
-config.jsonformsExtended.conditionalFields, default false. A root VerticalLayout,
-HorizontalLayout, Group or Categorization can therefore activate presentation
+config.jsonformsExtended.conditionalFields, default false. A root VerticalLayout, HorizontalLayout, Group, Categorization, TemplateLayout, Template or Slot can therefore activate presentation
 without a wrapping Control. Categories and all nested layout variants participate
 in that presentation, including tabs, steppers and accordions. A layout does not
 create a data binding: evaluate against the current object schema and data path,
@@ -37,6 +36,24 @@ boundaries resolve their options independently.
 Ownership is also local to the host form instance. An embedded independent form
 must not inherit another form's projection or disabled state merely because
 both use the root data path.
+
+TemplateLayout, registered Template containers and Slot outlets may own an
+object-boundary projection using the same local/global option precedence. A
+registered template's resolved layout inherits its owner's projection; registry
+lookup MUST NOT lose the active field set or create a new object boundary.
+
+For templates, conditional omission MUST NOT erase an authored child address.
+Resolve names and collision rules against the original authored child list,
+including children currently inactive. Unnamed child names use their authored
+decimal position. Preserve named and numeric lookup, ordered iteration and
+repeated occurrences without compacting inactive positions into another child.
+A known inactive slot renders no field, no fallback and no unknown-slot warning.
+Its delegated field renderer MUST NOT be mounted. The authored document and
+inactive data remain unchanged; rendering another branch restores the same slot.
+A genuinely unknown name retains the profile's diagnostic/fallback behavior.
+These rules apply to partials, native Slot components and supported expression
+or component-style references. They do not require a profile to support an
+otherwise unsupported template language or syntax.
 
 Existing UI rules and validator behavior are unchanged when omitted.
 

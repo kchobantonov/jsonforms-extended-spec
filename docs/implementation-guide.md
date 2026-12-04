@@ -162,7 +162,7 @@ duplicate-name diagnostics and cycle protection against the normative requiremen
 
 See [conditional field presentation and graphical authoring](conditional-fields.md).
 Use `options.conditionalFields: true` on an object Control or an object-context
-layout entry (VerticalLayout, HorizontalLayout, Group or Categorization), or use
+layout entry (VerticalLayout, HorizontalLayout, Group, Categorization, TemplateLayout, Template or Slot), or use
 `config.jsonformsExtended.conditionalFields` as the default. Local false opts out.
 The entry owns the projection for descendant layouts and Categories at that
 object boundary; their local options are ignored in either direction. Filter
@@ -256,3 +256,14 @@ cache only completed searches by schema and reference-root identity. Object-cont
 layout eligibility includes type arrays containing object. Preserve null values
 and original document validation. See the conditional discovery pitfall and the
 conditional-layout-discovery-* behavior vectors for adapter acceptance cases.
+
+
+### Templates inside conditional projections
+
+TemplateLayout, Template and Slot participate in object-boundary projection.
+Keep known inactive child slots addressable as empty content. Preserve authored
+numeric addresses and iteration, not just explicit name maps; dense-array fallback
+can otherwise reintroduce aliases. Distinguish known inactive slots from unknown
+names, retain genuine diagnostics, and forward the projection through registered
+layouts. Execute conditional-template-* acceptance vectors and see the associated
+pitfall for focus/selection and DOM staging requirements.

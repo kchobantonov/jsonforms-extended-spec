@@ -45,3 +45,18 @@ test('discovery parity fixtures preserve field constraints and nullable data sem
  }
  // This executes JSON Schema semantics, not a renderer's discovery or UI behavior.
 });
+
+
+test('conditional template example reserves its authored addresses and validates original data', async()=>{
+ const ui=await read('examples/conditional-template-slots/uischema.json');
+ const schema=await read('examples/conditional-template-slots/schema.json');
+ const data=await read('examples/conditional-template-slots/data.json');
+ assert.equal(ui.type,'TemplateLayout');assert.equal(ui.options.conditionalFields,true);
+ assert.deepEqual(ui.elements.map(x=>x.scope),['#/properties/kind','#/properties/vatNumber','#/properties/notes']);
+ assert.match(ui.template,/\{\{>2\}\}/);
+ const validate=new Ajv({strict:false}).compile(schema);assert.equal(validate(data),true);
+ assert.equal(validate({...data,kind:'business',notes:''}),true);
+ assert.equal(validate({...data,kind:'business',vatNumber:undefined}),false);
+ assert.equal(validate({...data,kind:'business',notes:undefined}),false);
+ // Authoring/data checks only; adapters must execute the template acceptance operations.
+});

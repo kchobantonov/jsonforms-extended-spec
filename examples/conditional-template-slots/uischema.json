@@ -1,0 +1,22 @@
+{
+  "type": "TemplateLayout",
+  "lang": "ractive",
+  "options": {
+    "conditionalFields": true
+  },
+  "template": "<section><div data-kind>{{>0}}</div><div data-vat>{{>1}}</div><div data-notes>{{>2}}</div></section>",
+  "elements": [
+    {
+      "type": "Control",
+      "scope": "#/properties/kind"
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/vatNumber"
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/notes"
+    }
+  ]
+}

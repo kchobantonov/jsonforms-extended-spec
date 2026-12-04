@@ -2506,7 +2506,16 @@ stale slot editors.
 
 **Children are addressed by name.** Each named child is available to the
 template as a placeholder that mounts its delegated renderer. Unnamed children
-receive their decimal index as a fallback name; explicit names are recommended.
+receive their authored decimal index as a fallback name; explicit names are recommended.
+Conditional projection MUST preserve the authored address set and collision
+resolution. Known inactive slots render nothing, without unknown-slot diagnostics
+or fallback activation. Ordered child views MUST NOT alias a later child into an
+inactive numeric address, even when the numeric name was explicit. Iteration
+renders only active content while retaining slot identity. A profile that supports
+component-style child references applies the same rule to those references;
+unknown names and unsupported syntax retain their diagnostics. See
+[conditional fields](conditional-fields.md) for object-boundary ownership.
+
 
 Two requirements that are easy to satisfy incorrectly:
 
@@ -8481,7 +8490,7 @@ See the editor-details example.
 
 See [conditional field presentation and graphical authoring](conditional-fields.md).
 Use `options.conditionalFields: true` on an object Control or an object-context
-layout entry (VerticalLayout, HorizontalLayout, Group or Categorization), or use
+layout entry (VerticalLayout, HorizontalLayout, Group, Categorization, TemplateLayout, Template or Slot), or use
 `config.jsonformsExtended.conditionalFields` as the default. Local false opts out.
 The entry owns the projection for descendant layouts and Categories at that
 object boundary; their local options are ignored in both directions. Group

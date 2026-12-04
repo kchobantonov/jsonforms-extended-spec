@@ -1070,3 +1070,34 @@ adapter. Check stars after object data changes, root-context replacement, cyclic
 and missing references, and null/object transitions without data initialization.
 These vectors are proposed renderer acceptance cases; fixture validation alone
 is not executed renderer certification.
+
+
+## Conditional omission must not readdress template children
+
+**Trap:** Delete inactive children before assigning fallback names, diagnose a
+known inactive slot as unknown, or pass an absent component type to the template
+runtime. Fix only the names while leaving a compacted array proxy: an absent
+numeric name can still fall through to another child's array index. Looking up
+registered template content can also lose the parent projection and requiredness.
+
+**Behavior:** Preserve authored slot identity, names, collision decisions and
+occurrence order independently of whether a field is active. Use internal
+presentation metadata or equivalent empty renderable slots; do not add an option
+to serialized authored documents. Known inactive slots do not mount delegated
+controls, activate fallback or emit unknown-slot diagnostics. A reserved inactive
+slot is not an active field binding for container data indicators, error ownership
+or actionable detail summaries. Schema identity alone is not an object boundary:
+inherit projections only within the same host form and exact data path. Keep genuine typo
+and unsupported-syntax diagnostics. Do not globally convert every undefined
+component into empty output. Carry projection ownership through registered
+layouts. Reusing an input node alone does not preserve focus: moving a live slot
+through a detached DOM stage may blur it. Preserve focus/selection for retained
+editors, including inside shadow-root hosts, without restoring removed fields.
+
+**Check:** Execute the conditional-template-* vectors and the conditional-template-slots
+example through each supported template profile and actual renderer registry.
+Cover root and object-detail entry, unnamed and explicit numeric names, named
+slots, ordered iteration, duplicate placeholders, collision diagnostics, unknown
+names, inactive fallback, dynamic child metadata, null/object contexts and
+local opt-out. Switch both directions; check original validation and retained data.
+Fixtures and schema tests are not executed renderer certification.

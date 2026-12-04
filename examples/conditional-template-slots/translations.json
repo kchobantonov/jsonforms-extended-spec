@@ -1,0 +1,16 @@
+{
+  "en": {
+    "kind.label": "Customer type",
+    "kind.personal": "Personal",
+    "kind.business": "Business",
+    "vatNumber.label": "VAT number",
+    "notes.label": "Notes"
+  },
+  "bg": {
+    "kind.label": "Вид клиент",
+    "kind.personal": "Физическо лице",
+    "kind.business": "Фирма",
+    "vatNumber.label": "ДДС номер",
+    "notes.label": "Бележки"
+  }
+}

@@ -2513,5 +2513,361 @@
       "missingReferenceReportedWithoutLosingBaseFields": true,
       "constraintOnlyAllOfDoesNotActivateFieldProjection": true
     }
+  },
+  {
+    "id": "conditional-template-positional",
+    "section": "13.5 / Conditional fields",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "business"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "business"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "then": {
+          "properties": {
+            "vatNumber": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "required": [
+            "vatNumber",
+            "notes"
+          ]
+        }
+      },
+      "uischema": {
+        "type": "TemplateLayout",
+        "lang": "ractive",
+        "options": {
+          "conditionalFields": true
+        },
+        "template": "<section><div data-kind>{{>0}}</div><div data-vat>{{>1}}</div><div data-notes>{{>2}}</div></section>",
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/kind"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vatNumber"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/notes"
+          }
+        ]
+      },
+      "data": {
+        "kind": "personal",
+        "vatNumber": "BG123",
+        "notes": "Retained notes"
+      },
+      "operations": [
+        "personal to business to personal",
+        "render at root and object Control detail",
+        "render the ordered children view",
+        "repeat a known slot reference"
+      ]
+    },
+    "expected": {
+      "knownSlotCount": 3,
+      "personalSlotContent": [
+        "kind",
+        null,
+        "notes"
+      ],
+      "businessSlotContent": [
+        "kind",
+        "vatNumber",
+        "notes"
+      ],
+      "noNumericAliases": true,
+      "knownInactiveMountsControl": false,
+      "knownInactiveActivatesFallback": false,
+      "knownInactiveEmitsUnknownSlot": false,
+      "retainedEditorIdentityAndFocus": true,
+      "retainedTextSelection": true,
+      "originalValidationAndInactiveDataPreserved": true,
+      "inactiveSlotContributesSectionBinding": false
+    }
+  },
+  {
+    "id": "conditional-template-named",
+    "section": "13.5 / Conditional fields",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "business"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "business"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "then": {
+          "properties": {
+            "vatNumber": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "required": [
+            "vatNumber",
+            "notes"
+          ]
+        }
+      },
+      "uischema": {
+        "type": "TemplateLayout",
+        "lang": "ractive",
+        "options": {
+          "conditionalFields": true
+        },
+        "template": "<section><div data-kind>{{>kind}}</div><div data-vat>{{>vatNumber}}</div><div data-notes>{{>notes}}</div></section>",
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/kind",
+            "name": "kind"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vatNumber",
+            "name": "vatNumber"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/notes",
+            "name": "notes"
+          }
+        ]
+      },
+      "data": {
+        "kind": "personal",
+        "vatNumber": "BG123",
+        "notes": "Retained notes"
+      },
+      "operations": [
+        "personal to business to personal",
+        "render at root and object Control detail",
+        "render the ordered children view",
+        "repeat a known slot reference"
+      ]
+    },
+    "expected": {
+      "knownSlotCount": 3,
+      "personalSlotContent": [
+        "kind",
+        null,
+        "notes"
+      ],
+      "businessSlotContent": [
+        "kind",
+        "vatNumber",
+        "notes"
+      ],
+      "noNumericAliases": true,
+      "knownInactiveMountsControl": false,
+      "knownInactiveActivatesFallback": false,
+      "knownInactiveEmitsUnknownSlot": false,
+      "retainedEditorIdentityAndFocus": true,
+      "retainedTextSelection": true,
+      "originalValidationAndInactiveDataPreserved": true,
+      "inactiveSlotContributesSectionBinding": false
+    }
+  },
+  {
+    "id": "conditional-template-explicit-numeric",
+    "section": "13.5 / Conditional fields",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "business"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "business"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "then": {
+          "properties": {
+            "vatNumber": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "required": [
+            "vatNumber",
+            "notes"
+          ]
+        }
+      },
+      "uischema": {
+        "type": "TemplateLayout",
+        "lang": "ractive",
+        "options": {
+          "conditionalFields": true
+        },
+        "template": "<section><div data-kind>{{>0}}</div><div data-vat>{{>1}}</div><div data-notes>{{>2}}</div></section>",
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/kind",
+            "name": "0"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/vatNumber",
+            "name": "1"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/notes",
+            "name": "2"
+          }
+        ]
+      },
+      "data": {
+        "kind": "personal",
+        "vatNumber": "BG123",
+        "notes": "Retained notes"
+      },
+      "operations": [
+        "personal to business to personal",
+        "render at root and object Control detail",
+        "render the ordered children view",
+        "repeat a known slot reference"
+      ]
+    },
+    "expected": {
+      "knownSlotCount": 3,
+      "personalSlotContent": [
+        "kind",
+        null,
+        "notes"
+      ],
+      "businessSlotContent": [
+        "kind",
+        "vatNumber",
+        "notes"
+      ],
+      "noNumericAliases": true,
+      "knownInactiveMountsControl": false,
+      "knownInactiveActivatesFallback": false,
+      "knownInactiveEmitsUnknownSlot": false,
+      "retainedEditorIdentityAndFocus": true,
+      "retainedTextSelection": true,
+      "originalValidationAndInactiveDataPreserved": true,
+      "inactiveSlotContributesSectionBinding": false
+    }
+  },
+  {
+    "id": "conditional-template-missing-name",
+    "section": "13.5 / Conditional fields",
+    "input": {
+      "knownNames": [
+        "vatNumber",
+        "notes"
+      ],
+      "inactiveNames": [
+        "vatNumber"
+      ],
+      "references": [
+        "vatNumber",
+        "notes",
+        "typo"
+      ],
+      "syntaxVariants": [
+        "partial",
+        "native Slot",
+        "supported JSX expression",
+        "supported JSX component"
+      ]
+    },
+    "expected": {
+      "vatNumber": "empty without fallback or unknown-slot diagnostic",
+      "notes": "delegated field renderer",
+      "typo": "normal profile unknown-name diagnostic/fallback",
+      "undefinedComponentGloballyIgnored": false,
+      "unsupportedSyntaxStillDiagnosed": true
+    }
+  },
+  {
+    "id": "conditional-template-ownership",
+    "section": "Conditional fields",
+    "input": {
+      "entryTypes": [
+        "TemplateLayout",
+        "Template",
+        "Slot"
+      ],
+      "global": true,
+      "cases": [
+        "root local true",
+        "root local false",
+        "descendant true below disabled owner",
+        "registered layout resolved after projection",
+        "nested object reuses a schema at a distinct data path"
+      ]
+    },
+    "expected": {
+      "rootTemplateCanOwnProjection": true,
+      "entryLocalFalseWins": true,
+      "descendantCannotOverrideOwner": true,
+      "registeredLayoutInheritsProjection": true,
+      "registeredInactiveOverrideDoesNotUseSlotFallback": true,
+      "noNewObjectDataBinding": true,
+      "schemaIdentityDoesNotMergeObjectBoundaries": true
+    }
   }
 ]
