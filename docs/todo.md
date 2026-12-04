@@ -74,7 +74,7 @@ separate from the experimental descriptor schema and adapter tests.
   environment snapshots and reevaluation when input namespaces change.
 - Resolution before renderer/cell selection, parent-consumed metadata, and
   nested/detail occurrences.
-- Group `cover`, `header`, and `footer` children resolve through dynamic
+- Group children with `slot: "cover"`, `slot: "header"`, and `slot: "footer"` resolve through dynamic
   dispatch. Verify region updates, the effective header Label's accessible
   name, and preservation of the mounted body editor.
 - Immediate draft discard on editor replacement, scope-change editing sessions,

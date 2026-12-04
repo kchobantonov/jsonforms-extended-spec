@@ -222,6 +222,14 @@ Three consequences follow, and each has been got wrong:
   resolves within its own construct; a duplicate *within* one construct is a
   configuration error and MUST be diagnosed rather than resolved by position.
 
+### 2.2 `slot` assigns placement in the immediate parent
+
+`slot` is an optional, nonempty, case-sensitive string field on an element,
+independent of its `name`, label and options. It assigns that child to a named
+destination supported by its immediate parent. Omission uses the parent's normal
+placement. Group destinations and fallback behavior are defined in [§8.1](#81-group).
+This field does not rename a Template or change structural Slot lookup.
+
 ## 3. Runtime context and the action contract
 
 A reference web context:
@@ -791,31 +799,67 @@ does not look like a mistake.
 An ordinary Group presents related controls as a labelled section. Its default
 visual treatment belongs to the renderer family and requires no variant.
 
-Groups may also declare optional structural regions. `cover` is one
-UI-schema element displayed as prominent media in the card; `header` is
-an array of authored elements in the heading area; `footer` is an array of
-elements displayed after the body, including actions or other content. These are
-top-level fields, not `options`, and use ordinary renderer dispatch with the
-Group's schema, data path, enabled state and renderer registry. An empty region
-renders nothing. `elements` remains the body. A renderer family chooses the
-native component and styling for each region; none of these fields requires a
-Card component or a particular pixel arrangement.
+All Group children are authored in `elements`. A direct child may declare the
+optional top-level `slot` field: `"cover"` places it before the heading,
+`"header"` supplies the authored heading, and `"footer"` places it after the
+body. Children not selected for a region form the body in authored relative
+order, including children without `slot`. Group
+orders the regions as cover, heading, body and footer regardless of their
+positions in `elements`. There is no Group-level `slots` mapping or activation
+switch. With no slot assignments, the Group is an ordinary body-only Group.
 
-When `header` is present, its authored elements provide the heading; renderers
-prefer them over `label` and do not repeat the Group label. Without a header,
-`label` remains the title and accessible name. A header may contain two `Label`
-elements for a title and supporting text; renderers give the second a smaller,
-muted treatment. When the header contains a `Label`, the first such Label's
-resolved text is the Group's accessible name, including after a locale change;
-otherwise the Group label remains the accessible name. For a collapsible Group,
-the existing status and chevron stay
-at the far right of the heading row. The cover and one heading area remain
-visible when collapsed. Only the body and footer hide. Keep authored
-interactive content in `header` outside the disclosure trigger. Footer content
-remains outside the trigger too. Group visibility hides all regions;
-enabled/read-only behavior and rule visibility apply to dispatched children as
-usual. Region children do not become body descendants for the Group's
-data-presence or validation indicators; only `elements` define that aggregate.
+Each region uses the **first direct child in authored `elements` order** whose
+`slot` exactly matches that region. Later children with the same slot name remain
+in the body, as if their `slot` were omitted. Unrecognized slot names likewise
+use ordinary body placement. These are valid fallback cases, not configuration
+errors; no child is discarded or rendered twice. Body fallback children follow
+ordinary body collapse, data-presence and validation-indicator behavior.
+
+Authors SHOULD assign only one child to each recognized slot. To intentionally
+compose multiple elements in a region, put them in one ordinary layout assigned
+to that slot. Group does not automatically combine repeated assignments.
+
+`slot` is placement metadata read by the immediate parent, independent of `name`.
+For example, a Template can have `name: "partner-summary"` and `slot: "header"`:
+its name still selects the registered template. A child named `header` without a
+`slot` remains body content. Nested assignments do not fill an ancestor Group's
+regions. Other parent constructs define their own slot support; parents without
+such support retain ordinary child placement.
+`slot` is not `options.slot`, a styling part, or a structural `Slot` element.
+
+Dispatch every region child through the normal registry with the Group's schema,
+data path and enabled state. Generic child traversal uses `elements` for all
+regions. Determine placement and occurrence identity from authored children
+before conditional or rule filtering. Hiding or conditionally omitting the first
+matching child does not promote a later match from the body. A hidden region
+stays assigned and never falls into the body; filtering must not remount surviving body editors. An empty
+region renders nothing. Renderer families choose native components and styling;
+slot assignments require neither a Card component nor identical pixels.
+The former Group-level `cover`, `header` and `footer` child fields are no longer
+part of this contract; migrate their content into slotted `elements` children.
+Open authoring schemas may preserve those unknown keys without validating their
+contents or implying support.
+
+An authored header supplies the heading instead of repeating the Group label.
+When no header content is visible, use `label` as the visible title and accessible
+name. For the header child's own Label, or Labels within its authored layout
+children, the first visible Label in depth-first authored order supplies the
+resolved accessible name. Do not search Control details, registered Template
+expansions or other independent content contexts for a title; when no eligible
+Label exists, use the Group label as the accessible name. Resolve effective Label
+text and recompute after locale, dynamic-text or visibility changes. A header
+layout may contain a title Label followed by a supporting Label; renderers SHOULD
+give the supporting Label a smaller, muted treatment.
+
+For a collapsible Group, the existing status and chevron stay at the far right of
+the heading row. The cover and one heading area remain visible when collapsed;
+only the body and footer hide. Keep authored interactive header and footer content
+outside the disclosure trigger. Group visibility hides every region. Enabled,
+read-only and rule behavior apply to dispatched children as usual. Group data-presence
+and validation indicators aggregate only the body children and their
+descendants, including duplicate/unknown-slot fallback children and excluding
+children selected for regions, even though all children are stored
+in `elements`. This presentation boundary does not change document validation.
 
 For Groups that declare regions, keep the authored content in one card frame.
 In a collapsible presentation, the cover and one heading area stay inside the
@@ -835,13 +879,19 @@ their card library's sections where available, or its documented composition pat
 {
   "type": "Group",
   "options": { "collapsible": true, "collapsed": true },
-  "cover": { "type": "ImageView", "src": "/hotel.jpg", "alt": "Hotel courtyard", "options": { "width": "100%" } },
-  "header": [
-    { "type": "Label", "text": "Hospitality partner" },
-    { "type": "Label", "text": "Verified member since 2018" }
-  ],
-  "elements": [{ "type": "Control", "scope": "#/properties/name" }],
-  "footer": [{ "type": "Button", "label": "View partnership", "action": "viewPartner" }]
+  "elements": [
+    { "type": "ImageView", "slot": "cover", "src": "/hotel.jpg", "alt": "Hotel courtyard", "options": { "width": "100%" } },
+    {
+      "type": "VerticalLayout",
+      "slot": "header",
+      "elements": [
+        { "type": "Label", "text": "Hospitality partner" },
+        { "type": "Label", "text": "Verified member since 2018" }
+      ]
+    },
+    { "type": "Control", "scope": "#/properties/name" },
+    { "type": "Button", "slot": "footer", "label": "View partnership", "action": "viewPartner" }
+  ]
 }
 ```
 
@@ -852,13 +902,13 @@ name control and footer button.
 `ImageView` retains its URL policy and alternative-text rules (§13.1); `Button`
 retains the action, disabled and pending rules (§14). Authors can place any
 supported UI-schema element in a region, but should keep editable fields in
-`elements` so collapse and section indicators have predictable meaning.
+unslotted body children so collapse and section indicators have predictable meaning.
 
 | Option | Default | Behaviour |
 | --- | --- | --- |
 | `collapsible` | `false` | Enables an accessible disclosure control |
 | `collapsed` | `false` | Initializes expansion and synchronizes it when the effective boolean changes. Ignored unless `collapsible` is true |
-| `showDataIndicator` | `false` | Shows a data-presence indicator when at least one bound descendant contains data |
+| `showDataIndicator` | `false` | Shows a data-presence indicator when at least one bound body descendant contains data |
 | `showValidationIndicator` | `false` | Shows an aggregated descendant-error indicator. See §8.3 |
 
 ```json

@@ -97,6 +97,11 @@
         "textParams": {
           "type": "object",
           "additionalProperties": true
+        },
+        "slot": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Placement in the immediate parent’s named destination, independent of name. Group assigns the first authored child for each of cover, header and footer; later matches and unrecognized names use ordinary body placement. Omission uses ordinary placement."
         }
       },
       "allOf": [
@@ -341,21 +346,6 @@
       "properties": {
         "label": {
           "type": "string"
-        },
-        "cover": {
-          "$ref": "#/$defs/element"
-        },
-        "header": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/element"
-          }
-        },
-        "footer": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/element"
-          }
         },
         "elements": {
           "type": "array",

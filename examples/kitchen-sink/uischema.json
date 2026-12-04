@@ -403,14 +403,7 @@
                           "type": "Control",
                           "scope": "#/properties/color",
                           "i18n": "color"
-                        }
-                      ],
-                      "label": "Your next role",
-                      "i18n": "roleGroup",
-                      "options": {
-                        "part": "job-preferences"
-                      },
-                      "footer": [
+                        },
                         {
                           "type": "Label",
                           "i18n": "preferencesSummary",
@@ -422,9 +415,15 @@
                               "position": "{data.position}",
                               "mode": "{translate(\"workMode.\" + data.workMode)}"
                             }
-                          }
+                          },
+                          "slot": "footer"
                         }
-                      ]
+                      ],
+                      "label": "Your next role",
+                      "i18n": "roleGroup",
+                      "options": {
+                        "part": "job-preferences"
+                      }
                     }
                   ]
                 },

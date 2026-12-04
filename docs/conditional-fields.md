@@ -85,7 +85,9 @@ Retained inactive properties are reserved from the additional-property editor.
 
 Moving controls among groups, columns and categories must not change conditional
 semantics or introduce frames. Preserve layout options, regions, rules, order and
-empty authored containers. A Group's header, footer and cover belong to the same
+empty authored containers. Group regions are direct children in `elements`
+assigned through `slot`; preserve their assignments before filtering. A Group's
+header, footer and cover belong to the same
 object boundary as its body: field bindings use the projection and inactive
 branch-only bindings are omitted, including a directly bound cover Control.
 Layouts inside regions inherit the owner's decision; filtering still stops at
@@ -186,7 +188,9 @@ repository. The dated source audit below has its own narrower evidence boundary.
 Inspection of the Svelte checkout at `d7ae9954` found object-Control conditional
 projection, but did not establish direct-layout entry support. Its discovery
 helper rescans conditional/reference/allOf structure; its layout filter recreates
-containers and traverses `elements`, without filtering Group regions. Portable
+containers and traverses `elements`, without filtering the separate Group region
+fields used at that revision. This audit predates the child `slot` contract and
+does not establish support for it. Portable
 layout and region child keys use positions, so conditional removal before a
 retained editor presents the same identity risk described in the pitfalls.
 The object-detail path passes its projected schema onward; whole-value editor

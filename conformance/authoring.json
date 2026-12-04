@@ -2676,5 +2676,248 @@
     },
     "valid": false,
     "section": "9.4a"
+  },
+  {
+    "id": "group-slotted-layout-common",
+    "schema": "jsonforms-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "slot": "header",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Heading"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/name"
+        },
+        {
+          "type": "Label",
+          "slot": "footer",
+          "text": "Summary"
+        }
+      ]
+    },
+    "valid": true,
+    "section": "8.1"
+  },
+  {
+    "id": "group-unknown-slot-common",
+    "schema": "jsonforms-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "Label",
+          "slot": "bottom",
+          "text": "Unknown"
+        }
+      ]
+    },
+    "valid": true,
+    "section": "8.1"
+  },
+  {
+    "id": "group-nonstring-slot-common",
+    "schema": "jsonforms-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "Label",
+          "slot": false
+        }
+      ]
+    },
+    "valid": false,
+    "section": "8.1"
+  },
+  {
+    "id": "group-invalid-slot-content-common",
+    "schema": "jsonforms-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "slot": "header",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": 42
+            }
+          ]
+        }
+      ]
+    },
+    "valid": false,
+    "section": "8.1"
+  },
+  {
+    "id": "slot-empty-common",
+    "schema": "jsonforms-uischema.schema.json",
+    "value": {
+      "type": "Label",
+      "slot": ""
+    },
+    "valid": false,
+    "section": "8.1"
+  },
+  {
+    "id": "group-slotted-layout-extended",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "slot": "header",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Heading"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/name"
+        },
+        {
+          "type": "Label",
+          "slot": "footer",
+          "text": "Summary"
+        }
+      ]
+    },
+    "valid": true,
+    "section": "8.1"
+  },
+  {
+    "id": "group-unknown-slot-extended",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "Label",
+          "slot": "bottom",
+          "text": "Unknown"
+        }
+      ]
+    },
+    "valid": true,
+    "section": "8.1"
+  },
+  {
+    "id": "group-nonstring-slot-extended",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "Label",
+          "slot": false
+        }
+      ]
+    },
+    "valid": false,
+    "section": "8.1"
+  },
+  {
+    "id": "group-invalid-slot-content-extended",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "VerticalLayout",
+          "slot": "header",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": 42
+            }
+          ]
+        }
+      ]
+    },
+    "valid": false,
+    "section": "8.1"
+  },
+  {
+    "id": "slot-empty-extended",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "Label",
+      "slot": ""
+    },
+    "valid": false,
+    "section": "8.1"
+  },
+  {
+    "id": "group-template-name-independent-of-slot",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "Template",
+          "name": "partner-summary",
+          "slot": "header",
+          "elements": []
+        }
+      ]
+    },
+    "valid": true,
+    "section": "8.1"
+  },
+  {
+    "id": "group-duplicate-slot-common",
+    "schema": "jsonforms-uischema.schema.json",
+    "section": "8.1",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "Label",
+          "slot": "header",
+          "text": "First"
+        },
+        {
+          "type": "Label",
+          "slot": "header",
+          "text": "Body fallback"
+        }
+      ]
+    },
+    "valid": true
+  },
+  {
+    "id": "group-duplicate-slot-extended",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "section": "8.1",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "Label",
+          "slot": "header",
+          "text": "First"
+        },
+        {
+          "type": "Label",
+          "slot": "header",
+          "text": "Body fallback"
+        }
+      ]
+    },
+    "valid": true
   }
 ]

@@ -80,3 +80,13 @@ inventory marks the styling switch as pending verification rather than
 claiming a traced renderer implementation. Keep field-dependent `elementLabelProp`,
 `detail`, `summary` and `cells` on their controls; isolated merged-config readers
 do not establish a common global default.
+
+## Group child placement
+
+Both UI profiles validate nonempty top-level child `slot` strings. Group uses
+the first authored direct child for each of `cover`, `header` and `footer`.
+Later matches and unknown slot names are valid and remain in the body, as if
+`slot` were omitted. The schemas accept these fallback cases; determining actual
+placement requires the parent semantics. All region content is under `elements`.
+The removed Group-level region fields are unknown extension keys, not supported
+child locations. `slot` and Template `name` are independent.

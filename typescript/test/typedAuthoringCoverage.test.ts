@@ -74,14 +74,22 @@ describe('every element kind is expressible', () => {
     const ui = f.layout({
       type: 'Group',
       label: 'Contact',
-      cover: f.raw({ type: 'ImageView', src: '/contact.jpg', alt: 'Office' }),
-      header: [f.label({ text: 'Verified' })],
-      elements: [f.control('email')],
-      footer: [f.raw({ type: 'Button', label: 'Verify', action: 'verify' })],
+      elements: [
+        f.raw({ type: 'ImageView', slot: 'cover', src: '/contact.jpg', alt: 'Office' }),
+        f.layout({ type: 'VerticalLayout', slot: 'header', elements: [f.label({ text: 'Verified' })] }),
+        f.control('email'),
+        f.raw({ type: 'Template', name: 'contact-actions', slot: 'footer' }),
+      ],
     });
-    expect(ui.cover?.type).toBe('ImageView');
-    expect(ui.header).toHaveLength(1);
-    expect(ui.footer).toHaveLength(1);
+    expect(ui.elements.map(child => child.slot)).toEqual(['cover', 'header', undefined, 'footer']);
+    expect(ui.elements[3]).toMatchObject({ name: 'contact-actions', slot: 'footer' });
+    f.control('email', { slot: 'header' });
+    f.label({ text: 'Heading', slot: 'header' });
+    f.layout({
+      type: 'Group', elements: [],
+      // @ts-expect-error Group regions are child slot assignments, not separate child fields.
+      header: [],
+    });
   });
 
   it('builds labels, categories, rules and the root scope', () => {

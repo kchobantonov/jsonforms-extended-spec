@@ -97,7 +97,10 @@ the inner.
 ## Cover, header and footer
 
 The **Card regions** tab in `uischema.json` demonstrates the optional structural
-regions. A self-contained courtyard photograph fills the 800px-wide card cover.
+regions through direct `elements` children with `slot: "cover"`,
+`slot: "header"` and `slot: "footer"`. The header uses a VerticalLayout; the
+footer uses a HorizontalLayout for its labels and actions. No Group-level
+`slots` mapping is needed, and unslotted children form the body. A self-contained courtyard photograph fills the 800px-wide card cover.
 Two authored header Labels provide the title and smaller supporting text. The
 footer follows the body with space on both sides of its divider.
 The group starts
@@ -109,6 +112,28 @@ The image uses the ordinary ImageView URL and alternative-text rules; the
 buttons use ordinary action dispatch and enabled/read-only behavior. The two
 buttons select English or Bulgarian through the demo host's `setLocale` action.
 The card's width limit comes from its parent VerticalLayout item constraint.
+
+### Repeated and unknown slot names
+
+Author one child per region, wrapping several items in a layout when needed.
+If a region is assigned more than once, its first authored child fills it and
+later matches stay in the body. An unknown name also stays in the body:
+
+```json
+{
+  "type": "Group",
+  "elements": [
+    { "type": "Label", "slot": "header", "text": "Heading" },
+    { "type": "Label", "slot": "header", "text": "Body first" },
+    { "type": "Label", "slot": "bottom", "text": "Body second" },
+    { "type": "Label", "text": "Body third" }
+  ]
+}
+```
+
+This produces one heading and three body elements, each rendered once. Hiding
+the first header does not move the second Label out of the body. These are
+portable acceptance expectations; renderer adapters must verify them.
 
 ## Not covered: `collapsed` driven from data
 

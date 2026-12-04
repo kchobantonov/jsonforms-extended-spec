@@ -544,3 +544,9 @@ object boundary. Nested object and array-item boundaries resolve independently.
 Explicit layouts preserve placement and update conditional required indicators
 without generating extra controls. See the conditional-fields contract for
 ownership, validation, examples and platform support limits.
+
+Group regions are ordinary children in `elements`, with a top-level
+`slot: 'cover'`, `'header'` or `'footer'`. The typed helpers accept `slot` on
+controls, labels and layouts; use `raw` for a Template whose `name` selects its
+registered content independently of its `slot`. The parent resolves placement: Group uses the first authored match per region;
+later matches and unrecognized names remain in the body.

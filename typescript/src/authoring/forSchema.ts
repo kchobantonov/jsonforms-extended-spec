@@ -197,6 +197,8 @@ export type ControlPath<S> = (DataPath<S> & string) | '';
 
 export interface TypedControl<S, P extends ControlPath<S> = ControlPath<S>> {
   type: 'Control';
+  /** Placement in the immediate parent; Group supports cover, header and footer. */
+  slot?: string;
   scope: Scope<P>;
   label?: string | boolean | TypedLabelDescriptor;
   /** Translation-key prefix for this element, per core's i18n precedence. */
@@ -209,6 +211,8 @@ export interface TypedControl<S, P extends ControlPath<S> = ControlPath<S>> {
 /** An unbound label element. */
 export interface TypedLabelElement<S> {
   type: 'Label';
+  /** Placement in the immediate parent; Group supports cover, header and footer. */
+  slot?: string;
   text?: string;
   i18n?: string;
   options?: Record<string, unknown> & {
@@ -222,6 +226,8 @@ export interface TypedLabelElement<S> {
 /** One tab or step of a `Categorization`. */
 export interface TypedCategory<S> {
   type: 'Category';
+  /** Placement in the immediate parent; Group supports cover, header and footer. */
+  slot?: string;
   label?: string;
   i18n?: string;
   elements: TypedElement<S>[];
@@ -232,14 +238,10 @@ export interface TypedCategory<S> {
 
 export interface TypedLayout<S> {
   type: 'VerticalLayout' | 'HorizontalLayout' | 'Group' | 'Categorization';
+  /** Placement in the immediate parent; Group supports cover, header and footer. */
+  slot?: string;
   label?: string;
   i18n?: string;
-  /** Group's prominent media, dispatched before its heading. */
-  cover?: TypedElement<S>;
-  /** Group's supplemental heading content, outside the disclosure trigger. */
-  header?: TypedElement<S>[];
-  /** Group's content after its body; may contain any supported elements. */
-  footer?: TypedElement<S>[];
   elements: (TypedElement<S> | TypedCategory<S>)[];
   options?: {
     /** Own conditional object presentation for this layout subtree. */
@@ -280,6 +282,8 @@ export interface TypedLayout<S> {
  */
 export interface RawElement {
   type: string;
+  /** Placement in the immediate parent; Group supports cover, header and footer. */
+  slot?: string;
   [key: string]: unknown;
 }
 

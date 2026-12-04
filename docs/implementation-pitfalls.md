@@ -278,18 +278,20 @@ A remembered oneOf selection must not leave a phantom branch editor after the bo
 
 ## Group regions share one collapsible card
 
-`cover`, `header` and `footer` are structural children of Group, rendered
-through the normal registry in the current schema and data context. An authored
-`header` takes precedence over `label` for the visible title. Two
+Group regions are direct `elements` children with `slot: "cover"`,
+`slot: "header"` or `slot: "footer"`, rendered through the normal registry in the current schema and data context. An authored
+header child takes precedence over `label` for the visible title. Two
 Label elements can supply a title and smaller supporting text. Keep all regions
 inside one card frame. Keep the cover and heading visible when collapsed; hide
-the body and footer. The first header Label supplies the Group's resolved
-accessible name; use the Group label when no header Label exists. Recompute
+the body and footer. The first visible Label in the header child or its authored
+layout subtree supplies the Group's resolved accessible name; use the Group label when none
+exists. Do not search Control details or registered Template expansions. Recompute
 that name when locale or effective dynamic header text changes. Resolving a
 dynamic Label only at child dispatch leaves the parent's name stale. Keep
 authored interactive content outside the disclosure trigger: nesting a Button
 inside it makes keyboard and pointer behavior
-ambiguous. Data and validation indicators aggregate only through `elements`. Acceptance:
+ambiguous. Data and validation indicators aggregate only through resolved body
+children (including slot fallback children), not every child in `elements`. Acceptance:
 mount the Card regions tab in `examples/group-layout/uischema.json` closed,
 open it, activate a footer button without changing expansion, close it, then hide
 the Group. Verify region visibility, action dispatch and unchanged data at each step.
@@ -302,6 +304,26 @@ putting the authored header in a second titled area or letting each
 footer child fill a full-width slot obscures its relationship to the title
 and each other. Verify row alignment and responsive wrapping in a wide and a
 narrow host, as well as the disclosure and action independence above.
+
+### Placement metadata is independent of element identity
+
+Do not use `name` to select Group regions: a Template's name already selects its
+registered content. Keep all children in `elements`, and read only a direct
+child's `slot`. A nested `slot: "header"` must not fill an ancestor's header.
+Use one layout child for several region elements. Select the first authored
+match for each recognized region; later matches and unknown slot names remain
+in the body, in authored order, with ordinary body indicators and collapse
+behavior. Do not combine repeated assignments or drop fallback children. There is no Group `slots` map to enable placement. Compute placement from
+authored children before filtering; an invisible header must not become body
+content or promote a later match out of the body, and its disappearance must not
+reset a retained body editor.
+
+**Acceptance:** Place a Template named `partner-summary` in the header using
+`slot`, and an unslotted child named `header` in the body. Verify independent
+registry lookup and placement. Repeat with reordered children, a nested Group,
+unknown and duplicate assignments (rendered once in the body), and a first-match
+header disappearing and returning without promoting its duplicate.
+These are proposed adapter acceptance cases, not executed renderer tests.
 
 ## Equivalent composition feedback
 
