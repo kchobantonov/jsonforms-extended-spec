@@ -811,7 +811,8 @@ switch. With no slot assignments, the Group is an ordinary body-only Group.
 Each region uses the **first direct child in authored `elements` order** whose
 `slot` exactly matches that region. Later children with the same slot name remain
 in the body, as if their `slot` were omitted. Unrecognized slot names likewise
-use ordinary body placement. These are valid fallback cases, not configuration
+use ordinary body placement. There is no dedicated `body` slot; `slot: "body"`
+is an unrecognized name and uses the same fallback. These are valid fallback cases, not configuration
 errors; no child is discarded or rendered twice. Body fallback children follow
 ordinary body collapse, data-presence and validation-indicator behavior.
 
@@ -856,10 +857,11 @@ the heading row. The cover and one heading area remain visible when collapsed;
 only the body and footer hide. Keep authored interactive header and footer content
 outside the disclosure trigger. Group visibility hides every region. Enabled,
 read-only and rule behavior apply to dispatched children as usual. Group data-presence
-and validation indicators aggregate only the body children and their
-descendants, including duplicate/unknown-slot fallback children and excluding
-children selected for regions, even though all children are stored
-in `elements`. This presentation boundary does not change document validation.
+and validation indicators aggregate bound Controls across **all** children in
+`elements` and their descendants, including cover, header, footer and body
+fallback children. Placement does not change binding participation. Labels,
+images and other presentation-only elements do not contribute data or errors
+merely by displaying content or carrying a `scope` field. This presentation boundary does not change document validation.
 
 For Groups that declare regions, keep the authored content in one card frame.
 In a collapsible presentation, the cover and one heading area stay inside the
@@ -901,14 +903,16 @@ name control and footer button.
 
 `ImageView` retains its URL policy and alternative-text rules (§13.1); `Button`
 retains the action, disabled and pending rules (§14). Authors can place any
-supported UI-schema element in a region, but should keep editable fields in
-unslotted body children so collapse and section indicators have predictable meaning.
+supported UI-schema element in any region, including editable fields. A field
+in the footer, header or cover participates in Group indicators just as a body
+field does. Collapse and ordinary visibility rules do not exclude bindings from
+aggregation; conditional omission still removes inactive presentation bindings.
 
 | Option | Default | Behaviour |
 | --- | --- | --- |
 | `collapsible` | `false` | Enables an accessible disclosure control |
 | `collapsed` | `false` | Initializes expansion and synchronizes it when the effective boolean changes. Ignored unless `collapsible` is true |
-| `showDataIndicator` | `false` | Shows a data-presence indicator when at least one bound body descendant contains data |
+| `showDataIndicator` | `false` | Shows a data-presence indicator when at least one bound descendant in any region contains data |
 | `showValidationIndicator` | `false` | Shows an aggregated descendant-error indicator. See §8.3 |
 
 ```json

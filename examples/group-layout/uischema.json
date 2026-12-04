@@ -251,6 +251,47 @@
               ]
             }
           ]
+        },
+        {
+          "type": "Category",
+          "label": "Region bindings",
+          "i18n": "featureNavigation.regionBindings",
+          "elements": [
+            {
+              "type": "Group",
+              "label": "All region bindings",
+              "options": {
+                "collapsible": true,
+                "collapsed": true,
+                "showDataIndicator": true,
+                "showValidationIndicator": true,
+                "showValidationIndicatorCount": true
+              },
+              "elements": [
+                {
+                  "type": "Label",
+                  "text": "Field in the footer",
+                  "i18n": "regionBindings.heading",
+                  "slot": "header"
+                },
+                {
+                  "type": "Label",
+                  "text": "The body contains no bound fields.",
+                  "i18n": "regionBindings.body"
+                },
+                {
+                  "type": "HorizontalLayout",
+                  "slot": "footer",
+                  "elements": [
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/regionNote"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }

@@ -118,7 +118,8 @@ layout entry (VerticalLayout, HorizontalLayout, Group, Categorization, TemplateL
 `config.jsonformsExtended.conditionalFields` as the default. Local false opts out.
 The entry owns the projection for descendant layouts and Categories at that
 object boundary; their local options are ignored in either direction. Traverse every Group child through `elements`; partition direct-child `slot`
-assignments for placement and body-only indicators before filtering. Filter
+assignments for placement before filtering. Indicator traversal visits bound Controls
+across all `elements`, regardless of slot; presentation-only children do not count. Filter
 Group regions as well as bodies, and retain empty authored containers and
 existing layout slots. Whole-value editors retain the original schema; object
 field editors may reuse the projection. Nested object and array-item boundaries

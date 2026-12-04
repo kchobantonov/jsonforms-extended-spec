@@ -35,3 +35,19 @@ test('both authoring profiles declare slot metadata and retire Group child field
     }
   }
 });
+
+test('all-region indicator acceptance includes footer-only fields and unknown body slots', async () => {
+  const vectors = await read('conformance/behavior.json');
+  const vector = vectors.find(vector => vector.id === 'group-child-slot-all-region-indicators');
+  assert.deepEqual(vector.input.placements, ['cover', 'header', 'footer', 'body', 'unknown', null]);
+  assert.equal(vector.expected.groupDataIndicator, true);
+  assert.equal(vector.expected.groupDescendantValidationIndicator, true);
+  assert.equal(vector.expected.presentationOnlyChildrenContribute, false);
+  const ui = await read('examples/group-layout/uischema.json');
+  const category = ui.elements[0].elements.find(category => category.i18n === 'featureNavigation.regionBindings');
+  const group = category.elements[0];
+  assert.equal(group.options.collapsed, true);
+  const footer = group.elements.find(child => child.slot === 'footer');
+  assert.equal(footer.elements[0].scope, '#/properties/regionNote');
+  assert.equal(group.elements.filter(child => !child.slot).some(child => child.type === 'Control'), false);
+});

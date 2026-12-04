@@ -167,8 +167,21 @@ required by this package.
 
 ## Feature navigation
 
-Explore one feature at a time using the tabs: **Identity group**, **Contact group**, **Insurance group**, **Audit group**, **False and zero**, and **Card regions**. Tab titles are localized in English and Bulgarian. The tabs share the existing form data.
+Explore one feature at a time using the tabs: **Identity group**, **Contact group**, **Insurance group**, **Audit group**, **False and zero**, **Card regions**, and **Region bindings**. Tab titles are localized in English and Bulgarian. The tabs share the existing form data.
 
 ## Consolidated demo coverage
 
 The False and zero tab starts collapsed with `false` and `0`: both count as present data.
+
+## Indicators include fields in every region
+
+The **Region bindings** tab has its only bound Control in the footer. It starts
+collapsed with a populated valid value, so the data indicator appears even though
+the body has no bound fields. Open it and enter `x`: data and error indicators
+appear. Clear the value: only the error indicator remains. Collapsing the Group
+does not remove those signals. The header/body Labels are presentation only.
+The same binding participation applies to header and cover Controls, unslotted
+children and unknown-slot fallback children (including `slot: "body"`).
+
+This is a portable acceptance example; the spec validates its assets, while
+renderer adapters must execute the interactions above.

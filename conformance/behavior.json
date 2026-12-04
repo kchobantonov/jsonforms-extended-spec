@@ -3240,14 +3240,15 @@
     }
   },
   {
-    "id": "group-child-slot-body-indicators",
+    "id": "group-child-slot-all-region-indicators",
     "section": "8.1",
     "input": {
       "uischema": {
         "type": "Group",
         "options": {
           "showDataIndicator": true,
-          "showValidationIndicator": true
+          "showValidationIndicator": true,
+          "showValidationIndicatorCount": true
         },
         "elements": [
           {
@@ -3258,26 +3259,91 @@
           {
             "type": "Control",
             "scope": "#/properties/body"
+          },
+          {
+            "type": "Label",
+            "text": "Presentation only",
+            "scope": "#/properties/decoration"
+          },
+          {
+            "type": "ImageView",
+            "src": "/image.png",
+            "scope": "#/properties/decoration"
           }
         ]
       },
       "data": {
-        "regionOnly": "present"
+        "regionOnly": "x"
       },
       "errors": [
         {
           "instancePath": "/regionOnly",
-          "keyword": "pattern",
-          "message": "invalid region value"
+          "keyword": "minLength",
+          "params": {
+            "limit": 2
+          },
+          "message": "too short"
         }
-      ]
+      ],
+      "placements": [
+        "cover",
+        "header",
+        "footer",
+        "body",
+        "unknown",
+        null
+      ],
+      "valueCases": [
+        {
+          "data": {},
+          "hasData": false,
+          "hasError": false
+        },
+        {
+          "data": {
+            "regionOnly": "x"
+          },
+          "hasData": true,
+          "hasError": true
+        },
+        {
+          "data": {
+            "regionOnly": "valid"
+          },
+          "hasData": true,
+          "hasError": false
+        },
+        {
+          "data": {
+            "regionOnly": ""
+          },
+          "hasData": false,
+          "hasError": true
+        }
+      ],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "regionOnly": {
+            "type": "string",
+            "minLength": 2
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      }
     },
     "expected": {
-      "groupDataIndicator": false,
-      "groupDescendantValidationIndicator": false,
+      "groupDataIndicator": true,
+      "groupDescendantValidationIndicator": true,
       "regionControlRetainsLocalError": true,
       "originalDocumentErrorsUnchanged": true,
-      "bodyValueOrErrorIncludedWhenAdded": true
+      "bodyValueOrErrorIncludedWhenAdded": true,
+      "allRegionBindingsIncluded": true,
+      "presentationOnlyChildrenContribute": false,
+      "groupDescendantValidationCount": 1,
+      "collapsedAndRuleHiddenBindingsIncluded": true
     }
   },
   {

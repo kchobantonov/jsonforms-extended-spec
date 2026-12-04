@@ -46,6 +46,12 @@
     "count": {
       "type": "integer",
       "i18n": "presence.count"
+    },
+    "regionNote": {
+      "type": "string",
+      "minLength": 3,
+      "title": "Footer note",
+      "i18n": "regionNote"
     }
   }
 }

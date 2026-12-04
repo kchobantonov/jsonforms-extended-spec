@@ -290,8 +290,11 @@ that name when locale or effective dynamic header text changes. Resolving a
 dynamic Label only at child dispatch leaves the parent's name stale. Keep
 authored interactive content outside the disclosure trigger: nesting a Button
 inside it makes keyboard and pointer behavior
-ambiguous. Data and validation indicators aggregate only through resolved body
-children (including slot fallback children), not every child in `elements`. Acceptance:
+ambiguous. Data and validation indicators aggregate bindings across every
+resolved child in `elements`, including header, cover and footer fields. Labels
+and images do not count merely because they display content. Do not reuse the
+body-placement partition to collect indicator bindings. Ordinary rule-hidden
+Controls still participate; conditionally omitted bindings do not. Acceptance:
 mount the Card regions tab in `examples/group-layout/uischema.json` closed,
 open it, activate a footer button without changing expansion, close it, then hide
 the Group. Verify region visibility, action dispatch and unchanged data at each step.

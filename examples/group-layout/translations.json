@@ -27,7 +27,11 @@
     "regions.tab.label": "Card regions",
     "regions.footer.text": "Preview language",
     "regions.header.title.text": "Hospitality partner",
-    "regions.header.description.text": "Verified service partner · Member since 2018"
+    "regions.header.description.text": "Verified service partner · Member since 2018",
+    "featureNavigation.regionBindings.label": "Region bindings",
+    "regionBindings.heading.text": "Field in the footer",
+    "regionBindings.body.text": "The body contains no bound fields.",
+    "regionNote.label": "Footer note"
   },
   "bg": {
     "group.dataIndicator": "Съдържа данни",
@@ -57,6 +61,10 @@
     "regions.tab.label": "Секции на картата",
     "regions.footer.text": "Език на прегледа",
     "regions.header.title.text": "Партньор в хотелиерството",
-    "regions.header.description.text": "Проверен партньор · Член от 2018 г."
+    "regions.header.description.text": "Проверен партньор · Член от 2018 г.",
+    "featureNavigation.regionBindings.label": "Полета в областите",
+    "regionBindings.heading.text": "Поле в долната част",
+    "regionBindings.body.text": "Основната част не съдържа свързани полета.",
+    "regionNote.label": "Бележка в долната част"
   }
 }
