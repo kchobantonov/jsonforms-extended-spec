@@ -1,5 +1,43 @@
 # @chobantonov/jsonforms-extended-spec
 
+## 0.4.0
+
+### Minor Changes
+
+- 4d79b8b: Specify stable template child addresses and empty known inactive slots under
+  conditional projection, without numeric aliases, fallback activation or false
+  unknown-slot diagnostics. Include TemplateLayout, Template and Slot object-boundary
+  entry and registered layout ownership. Add a portable conditional template example,
+  acceptance vectors, and focus/selection implementation pitfalls.
+- 805ee64: Require explicit text parameters for locale instead of an implicit text variable.
+  Migrate messages using undeclared {locale} by adding a parameter such as
+  `language: "{locale}"` and using {language}, or declare `locale: "{locale}"`.
+  Parameter expressions retain host locale access even with the data-access gate
+  closed; a declared parameter named locale is valid and eligible for styling.
+  Update the bilingual example and generated exports to this contract.
+
+  Clarify unchecked non-boolean textParamSpans fallback, conditional layout ownership
+  in both override directions, ignored option placements, Group region filtering,
+  whole-value editors' original schemas, and empty authored containers and slots.
+  Add portable acceptance vectors and implementation guidance. No renderer adapter
+  was executed; renderer support for these revisions remains unverified.
+
+### Patch Changes
+
+- 5f073e0: Clarify stable Group body identity when conditional regions empty, projection-owned diagnostics, and preservation of JSON Forms core readOnly compatibility. Add portable acceptance vectors and implementation pitfalls.
+- 8f892bf: Add conditional discovery acceptance vectors and implementation guidance for
+  referenced branches, ordinary allOf fields, reference-root cache isolation, and
+  object-containing type unions without null initialization.
+- 5a99d03: Clarify retained editor focus, drafts and pending updates across conditional sibling
+  filtering, including duplicate bindings, Group regions and splitter panes. Document
+  bounded immutable discovery and presentation reuse without suppressing current
+  condition evaluation or validator mutation isolation. Add framework-neutral
+  acceptance inputs; these vectors alone establish no renderer certification.
+- 4670a65: Reconcile documentation status and renderer guidance, separate accepted supplemental contracts from proposals, replace duplicated implementation text with canonical links, and refresh the backlog against published package assets. Check links and anchors in every docs Markdown file.
+- 4670a65: Expand the job-application kitchen sink with conditional layouts, choice cards, chips and multi-select, input adornments, and interpolated summaries with optional styling hooks. Add localized business-facing prompts, a demo guide, and a feature walkthrough distinguishing package validation from renderer acceptance.
+- 8705bfe: Add literal selected-tree editor and queued-permission-change acceptance vectors, with guidance on preserving isolated editor configuration and distinguishing staged writes from already committed edits.
+- cfe5dfa: Document native-adapter text preservation, observable pending validity and form-scoped template lookup pitfalls; add portable acceptance vectors for controls and cells without introducing new runtime options.
+
 ## 0.3.0
 
 ### Minor Changes
