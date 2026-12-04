@@ -1149,3 +1149,22 @@ Expansion ancestry belongs to the form and exact data path. Independent nested
 forms may reuse the same template/schema; direct or indirect recursion in the
 same form/path must terminate with feedback. Test named-template expansion and
 registry dispatch separately.
+
+## Literal tree selections and delayed permissions
+
+A tree can correctly identify a node with a segment array while its delegated
+editor still joins those segments into a dotted control path. Selecting `a.b`
+must edit that literal member, not the distinct nested `a` → `b` value; an empty
+segment must never disappear and bind the containing object. When the core path
+grammar cannot represent a key, isolate the selected value and replace it through
+literal segments. Retain applicable configuration and the original local-schema
+reference context; do not rebundle the whole schema on every keystroke. Rename
+must preserve accepted names exactly, including spaces and punctuation.
+
+Readonly permission must be checked when a queued write is delivered, not only
+when typing schedules it. Cancel superseded work and clear its pending state when
+the editor becomes readonly or disabled; otherwise a host can either consume a
+forbidden write or remain blocked by a draft that can no longer be committed.
+Widgets lacking a distinct native readonly mode may need disabled presentation,
+but the integration must document that capability rather than silently allowing
+mutation under separate readonly state.

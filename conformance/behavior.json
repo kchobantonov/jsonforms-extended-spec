@@ -2943,5 +2943,56 @@
       "sameBoundaryRecursionTerminates": true,
       "independentFormReuseAllowed": true
     }
+  },
+  {
+    "id": "literal-tree-selected-editor",
+    "section": "Mixed tree editing",
+    "input": {
+      "keys": [
+        "a.b",
+        "",
+        " renamed.key ",
+        "constructor"
+      ],
+      "neighbor": {
+        "a": {
+          "b": "distinct value"
+        }
+      },
+      "actions": [
+        "select literal member",
+        "edit selected detail",
+        "rename with punctuation and spaces"
+      ]
+    },
+    "expected": {
+      "selectedValueUsesLiteralSegments": true,
+      "nestedNeighborUnchanged": true,
+      "emptySegmentNotDropped": true,
+      "acceptedRenameNotTrimmed": true,
+      "isolatedEditorRetainsConfiguration": true,
+      "localReferenceContextPreserved": true,
+      "schemaLookupUsesOwnProperties": true,
+      "labelDoesNotInventRenamePermission": true
+    }
+  },
+  {
+    "id": "queued-edit-permission-change",
+    "section": "Readonly and pending edits",
+    "input": {
+      "separateReadonlyFromDisabled": true,
+      "actions": [
+        "type without blur",
+        "make readonly before debounce delivery",
+        "wait for delivery or consume data"
+      ]
+    },
+    "expected": {
+      "notYetCommittedEditCancelled": true,
+      "alreadyCommittedEditNotRolledBack": true,
+      "noWriteThroughOldPermissions": true,
+      "pendingStateCleared": true,
+      "readonlyPresentationCapabilityDeclared": true
+    }
   }
 ]
