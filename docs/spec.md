@@ -30,7 +30,9 @@ fallback that preserves data.
 Sections 1–28 define the model and renderer behavior. Section 29 defines the
 schema artifacts and validation boundary. Section 30 covers host integration,
 demo behavior and accessibility. Appendix A records proposals that are **not
-part of v1 conformance**. The examples are portable assets, with explicit host
+part of v1 conformance**. Appendix B contains accepted supplemental contracts;
+its placement does not make them proposals or certify adapter support. The
+examples are portable assets, with explicit host
 requirements in [the catalog](../examples/catalog.json).
 
 ## Contents
@@ -67,6 +69,7 @@ requirements in [the catalog](../examples/catalog.json).
 - [29. JSON schema artifacts and validation boundary](#29-json-schema-artifacts-and-validation-boundary)
 - [30. Host, demo and accessibility contracts](#30-host-demo-and-accessibility-contracts)
 - [Appendix A. Proposals outside v1 conformance](#appendix-a-proposals-outside-v1-conformance)
+- [Appendix B. Accepted supplemental contracts](#appendix-b-accepted-supplemental-contracts)
 
 ## 1. Purpose and portability
 
@@ -8010,6 +8013,7 @@ for offline validation; no network resolver is required.
 | `jsonforms-config.schema.json` | Common defaults and shared extension configuration |
 | `jsonforms-extended-config.schema.json` | Extended configuration and security blocks |
 | `example.schema.json` | Example catalog entry and host requirements |
+| `jsonforms-dynamic-uischema.schema.json` | Separate experimental `$dynamic` descriptor profile (§11); not static v1 conformance |
 | `jsonforms-rule.schema.json` | Standalone serialized rules, shared by both UI profiles |
 
 Unknown options and extension namespaces remain open. Known fields retain their
@@ -8023,7 +8027,9 @@ schema or config. This is separate from a form validator deliberately applying
 defaults to business data under §15.9.
 
 Structural checks cover option shapes, nested UI elements, mutually exclusive
-Button action/script fields. Future dynamic descriptors are not defined. They cannot prove
+Button action/script fields. The common and extended static UI profiles do not
+define `$dynamic` descriptors; the separate experimental schema validates their
+syntax. Structural checks cannot prove
 that a Control scope resolves, a named category exists, a CSS length is useful,
 an expression is safe to execute, a bound is comparable, or a renderer behaves
 correctly. Those require semantic and behavioral conformance tests. Neither a
@@ -8048,7 +8054,7 @@ claim renderer conformance or execute scripts embedded in example documents.
 
 The detailed host and demo acceptance requirements are maintained in
 [Renderer and demo guide](renderer-and-demo.md). See the
-[documentation coverage map](audit.md) for historical sources.
+[authoring-schema audit and source reconciliation](audit.md) for historical sources.
 
 ### 30.1 Host parity and reusable behavior
 
@@ -8130,6 +8136,13 @@ publish limitations rather than treating a schema definition or a worked example
 as proof of runtime support. External choice providers have no canonical option
 in this version; any relationship to the experimental overlay resolver still needs design.
 
+## Appendix B. Accepted supplemental contracts
+
+These sections supplement the model and renderer requirements above. They are
+accepted contracts, subject to capability declarations and documented platform
+limits; they are not the proposals in Appendix A. Existing section anchors remain
+stable for links from examples and implementation guides.
+
 ### Array panel collapsing
 
 All array presentations (table, expandable items, list with detail, and AG Grid)
@@ -8150,7 +8163,12 @@ shared controls, normal tables, AG Grid and detail editors with English/Bulgaria
 authoring catalogs. It includes valid and deliberately invalid data fixtures.
 Phone validation is an explicit international syntax pattern; it does not prove
 reachability. Standard email/date/time format validation must be enabled by the
-host. See the example for component coverage and library-locale requirements.
+host. Its root layout opts into conditional work-location and relocation fields;
+employment cards, skills chips, language selection, adornments and live translated
+summaries demonstrate additional portable contracts. A separate Demo guide tab
+identifies what to try while applicant-facing captions stay business-oriented.
+Named substitution and slot markers require host styling for a visible effect.
+See the example for component coverage, adapter limits and library-locale requirements.
 
 
 ### Direct errors on arrays and objects
@@ -8438,13 +8456,20 @@ which navigates arbitrary JSON structure.
 
 The selected node's child collection retains native add/delete behavior and
 uses links to child editors rather than recursively expanding their fields.
+Tree rows also expose rename and delete actions. Rename edits the configured
+label property's value, not an object key, and validates the new value against
+its schema. Delete removes the node from its parent's child array and respects
+minItems, read-only ancestors, and deletion confirmation (the mixed catalog).
+The displayed root cannot be deleted. Confirmation rechecks the current target
+and permissions to avoid deleting a replacement node at a reused array index.
 Editing a node preserves sibling data. Node error indicators include descendants
 and follow the container-indicator and validation-visibility settings. After a
 selected node is removed, select its closest remaining parent. Navigation remains
 available in read-only forms; mutations remain disabled.
 
 The recursive-tree example includes a Tree editor tab for comparison. See the
-implementation guide for renderer coverage.
+[implementation guide](implementation-guide.md#recursive-node-tree-presentation)
+for acceptance guidance; renderer projects record their own executed coverage.
 
 ### Array detail resolution
 

@@ -6,12 +6,24 @@ This backlog separates proposals from implementation work. Renderer projects
 record their own coverage and implementation issues.
 
 - **FUTURE:** discuss and refine the design before implementing it.
-- **TODO:** complete or verify implementation and behavior tests before exposing
-  the option in the published schemas.
+- **TODO:** remaining implementation or adapter verification. For a proposed
+  authoring option, complete the promotion checklist before publishing its shape.
+  Verification of an accepted contract does not remove it from the schemas.
+- **EXPERIMENTAL:** a separate opt-in profile whose portable conformance remains
+  unsettled, even when schema/type/example assets already exist.
 
 Unknown extension keys remain allowed by the schemas. Such acceptance does not
-validate the feature's shape or claim it is supported. We do not publish a second
-schema containing speculative options.
+validate the feature's shape or claim it is supported. Speculative options stay
+out of the static schemas; the explicitly experimental `$dynamic` profile has
+its own schema and does not promote those options into static conformance.
+
+## Review boundary
+
+Reviewed against this package on 2026-12-04: schemas, TypeScript authoring,
+examples, behavior vectors and validation tests. This repository ships no
+renderer adapter; the list below does not certify current React, Svelte, Vue or
+native support. Dated source audits retain their stated revision and scope.
+Renderer projects own execution results and remaining implementation issues.
 
 ## Accepted optional host styling hooks — adapter verification
 
@@ -26,9 +38,11 @@ Run the `styling-*` behavior vectors and the
 [membership walkthrough](../examples/label-interpolation/README.md#optional-host-css-hooks)
 through each adapter before claiming support. Verify slot placement, translated
 substitution names, local/host boolean precedence in both directions, Markdown
-equivalence, URL decisions, accessibility and disabled-path processing. Record native mappings or documented no-op fallbacks
-and Shadow Root styling limits. Renderer execution remains unverified here;
-the config-consumption inventory explicitly records that boundary.
+equivalence, URL decisions, accessibility and disabled-path processing. Record
+native mappings or documented no-op fallbacks and Shadow Root styling limits.
+Renderer execution remains unverified here; the
+[config-consumption inventory](../conformance/config-consumption.json) records
+source-level evidence and its limits.
 
 ## TODO — portable input adornment verification
 
@@ -105,12 +119,16 @@ from the overlay resolver and does not grant CEL or trusted-function activation.
 
 ## Proposed authoring features awaiting design or implementation
 
-Composite-dialog removal settings,
-a separate clear-button option, pending-analysis/submit policy, touch-aware
-container summaries, and structured diagnostics require a settled contract and
-behavioral evidence before their authoring shapes are promoted. Their absence
-from the published schemas is intentional; permissive extension keys do not
-promise support.
+Composite-dialog removal settings (`showRemoveButton` / `removeLabel`) and
+additional authoring shapes for pending-analysis/submit policy, touch-aware
+container summaries, and structured diagnostics still need design and behavioral
+evidence before promotion. Their absence from the published schemas is
+intentional; permissive extension keys do not promise support.
+
+The existing `clearable` option is already published. Pending-edit validity
+(§18.4), pre-touch filtering (§15.7), and diagnostic guidance (§21) also have
+accepted contracts; completing their adapter integration is separate from
+designing new serialized settings.
 
 Implementation-specific findings belong in each renderer project.
 
@@ -136,11 +154,13 @@ must never be interpreted as evidence that a renderer implements it.
 Broader conditional composition coverage remains open. Each renderer project
 tracks its own executable work.
 
-- Extend conditional discovery and authored placement across anyOf/oneOf,
-  referenced branches and named templates, with reference-scope regressions.
+- Extend conditional discovery into anyOf/oneOf alternatives. Local-reference,
+  allOf and named-template placement contracts already have examples and
+  acceptance vectors; execute and broaden their adapter coverage rather than
+  treating those contracts as undesigned.
 - Add contains matching-item feedback and explanations of not failures. Do not
   infer editable fields from a negated schema.
-- Implement boolean false presentation with absence as the quiet default:
+- Verify boolean false presentation with absence as the quiet default:
   hide absent optional forbidden fields and exclude them from add choices.
   Existing forbidden data must have visible feedback and an allowed removal
   path, without automatic deletion. Root false and required false properties
@@ -157,10 +177,27 @@ Drag/drop must preserve field bindings and unknown options. These editor feature
 are planned work, not implemented capabilities or new published option shapes.
 See [conditional authoring guidance](conditional-fields.md).
 
+## TODO — accepted conditional and template adapter verification
+
+The [conditional contract](conditional-fields.md) includes direct-layout entry,
+Group regions, whole-value schema preservation, local override ownership,
+reference-aware discovery and Template/Slot address reservation. It is no longer
+limited to direct fields in an object detail. Execute the `conditional-layout-*`,
+`conditional-discovery-*` and `conditional-template-*` cases through each claimed
+adapter. Include retained focus/drafts, stable Group frames, bounded static work,
+independent forms and projection-diagnostic ownership. Keep the dated Svelte
+source findings separate from renderer interaction evidence.
+
+Named-template lookup, caller slot overrides and recursion boundaries also have
+accepted contracts and vectors. Verify diagnostics and cycle termination in
+renderer repositories; missing execution is not a missing authoring design.
+
 ## Completed authoring work
 
-Mixed type-specific details, shared editor detail modes, conditional object field
-discovery and Template/Slot examples now have documented authoring contracts and
-regression coverage. Their implemented slices are in the published schemas.
-Remaining conditional-composition and named-template diagnostic/cycle gaps belong
-in renderer backlogs. The drag-and-drop editor itself remains future work.
+Mixed type-specific details, shared editor detail modes, conditional object and
+layout presentation, Template/Slot placement, `clearable`, and the experimental
+dynamic schema/playground have documented contracts and package validation
+coverage. Static authoring shapes are published; `$dynamic` descriptors use their
+separate experimental schema. These checks validate assets and authoring, not
+renderer interaction. Remaining adapter verification stays above and in renderer
+backlogs. The drag-and-drop editor itself remains future work.

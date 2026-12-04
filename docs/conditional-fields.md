@@ -137,12 +137,14 @@ gap or identical pixels across platforms. Ordinary UI rules may still hide a
 container; styling markers MUST NOT give hidden elements layout space.
 Standard detail GENERATE/REGISTERED/inline semantics remain in effect.
 
-The implemented first slice discovers properties, required names, if/then/else,
+The initial discovery scope covers properties, required names, if/then/else,
 allOf and Draft-07 dependencies at each rendered object boundary. It does not
 infer fields from not, contains or alternatives inside anyOf/oneOf. Arbitrary
 remote references, nested $id rebasing and contradictory editor constraints
-are not certified. Branch ownership under reusable Template/Slot models is not
-filtered by this first slice; author branch fields directly in the detail layout.
+are not certified. Template/Slot ownership and inactive-slot address preservation
+are part of the accepted contract above. The [conditional template example](../examples/conditional-template-slots/README.md)
+and `conditional-template-*` vectors describe acceptance cases; their presence
+does not establish that an adapter implements them.
 
 ## Graphical editor contract
 
@@ -173,12 +175,11 @@ by this feature. Keep JSON Schema validation and UI-schema placement separate.
 
 The conditional-fields example demonstrates both object-Control and direct-layout
 entry points. The conditional-layout behavior vectors are portable acceptance
-inputs, not executed renderer tests. Direct-layout support is being implemented
-for React only; other renderer platforms are unverified for this extension.
-Record real registry test results in each renderer repository. The explicit
-nested-option conflicts, Group region filtering, whole-value schema preservation
-and empty-slot cases added in this clarification remain unverified until adapters
-execute them; the contract alone does not establish support.
+inputs, not executed renderer tests. This package does not certify current React
+or other adapter support for direct-layout entry, Group regions, whole-value
+schema preservation, template slots, editor continuity or diagnostic ownership.
+Record real registry test results and the tested revision in each renderer
+repository. The dated source audit below has its own narrower evidence boundary.
 
 ### Svelte source audit (2026-12-03)
 

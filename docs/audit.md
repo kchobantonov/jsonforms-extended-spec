@@ -5,6 +5,12 @@ Audited on 2026-09-27 against the local `jsonforms-react-renderers` checkout at
 `3.9.0-alpha.1`. The historical comparison used
 `jsonforms-vuetify-webcomponent/packages/example/src/core/jsonschema/specification`.
 
+This is a historical snapshot, not a current renderer inventory. Counts, source
+comparisons and core-version observations below apply to the audited revision.
+Later authoring contracts and their validation boundary are maintained in
+[spec §29](spec.md#29-json-schema-artifacts-and-validation-boundary); current
+adapter verification belongs in renderer projects.
+
 ## Result
 
 The source documents and worked examples were transferred successfully. The
@@ -36,8 +42,9 @@ setting does not establish adapter support.
   standalone `.mjs` hooks where needed. The package tests their imports and the
   UI schemas returned by the object and tuple registries.
 
-The published schemas describe current authoring inputs. `start`/`responsive`
-are reserved, and `showRemoveButton` remains unimplemented.
+The published schemas describe accepted authoring inputs. `start`/`responsive`
+remain reserved in the spec, with no published shape definitions;
+`showRemoveButton` is also absent pending a settled contract and implementation.
 `separateReadonlyFromDisabled` is described without claiming renderer support.
 
 ## Coverage reviewed
@@ -148,3 +155,11 @@ build tools and source filenames were replaced with neutral responsibilities.
 Original source hashes and reconciliation decisions remain in `provenance.json`.
 Redundant historical copies and the separate coverage map have been removed.
 This reconciliation does not certify that every renderer implements every contract.
+
+## Job-application example provenance
+
+This is a job-application example, inspired by the Svelte demo's
+`packages/jsonforms-svelte-demo-common/src/lib/examples/job` schema, UI schemas,
+translations and host actions. Its applicant/job-preference/experience/reference/
+résumé/declaration workflow is the basis for further expansion. This is an adaptation,
+not a direct port: Svelte app-store actions and dynamic defaults are not copied.

@@ -377,7 +377,8 @@
       "config.json"
     ],
     "hostRequirements": [
-      "Register base and extended renderers/cells, including AG Grid and Monaco. Enable standard format validation and load English or Bulgarian renderer messages. Phone validation checks international syntax, not assignment or reachability."
+      "Register base and extended renderers/cells, including AG Grid and Monaco. Enable standard format validation and load English or Bulgarian renderer messages. Phone validation checks international syntax, not assignment or reachability.",
+      "Support conditional object-context layouts, choice cards, chips, multi-select and portable input adornments (semantic lock/information icons). Label interpolation uses dynamicValues; optional part/textParamSpans styling requires host CSS in the form styling scope. Report unsupported capabilities; no experimental $dynamic or template engine is required."
     ]
   },
   {

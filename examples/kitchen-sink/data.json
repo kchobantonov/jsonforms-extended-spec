@@ -28,7 +28,7 @@
   "newsletter": true,
   "active": true,
   "age": 36,
-  "budget": 1250.5,
+  "budget": 65000,
   "allocation": 60,
   "color": "#7c3aed",
   "startDate": "2026-10-01",
@@ -259,5 +259,17 @@
   },
   "policy": "{\n  \"enabled\": true\n}",
   "position": "Research software engineer",
-  "termsAccepted": true
+  "termsAccepted": true,
+  "employmentType": "permanent",
+  "preferredOffice": "London",
+  "homeOfficeLocation": "London, UK",
+  "relocationCity": "Sofia",
+  "languages": [
+    "en",
+    "bg"
+  ],
+  "learningTopics": [
+    "mentoring",
+    "courses"
+  ]
 }

@@ -2,7 +2,7 @@
 
 This is the maintained renderer and demo acceptance guide. It complements
 [spec.md](spec.md), especially §30, and the [renderer selection guide](renderer-selection.md).
-The [coverage map](audit.md) explains the archived sources.
+The [authoring-schema audit](audit.md#documentation-ownership) explains the archived sources.
 Portable data and option semantics are governed by spec.md when wording differs.
 
 For implementation traps and cross-platform acceptance checks, also read the
@@ -59,12 +59,11 @@ The terms **MUST**, **MUST NOT**, **SHOULD**, and **MAY** describe requirements:
 
 ### 3.2 File ownership and structure
 
-- Every renderer MUST have its own file.
-- Every reusable UI component MUST have its own file.
-- Unrelated renderers or UI components MUST NOT be collapsed into a single
-  component-set or adapter file.
-- Index files MAY contain exports and registry entries only. They MUST NOT hide
-  renderer implementations.
+- Keep renderer and reusable component responsibilities independently
+  identifiable and reviewable. A separate file per renderer/component is the
+  recommended web implementation convention, not a portable acceptance rule.
+- Do not obscure unrelated implementations in registry or export code. Native
+  ports may use their platform's normal module and source-file conventions.
 - Shared behavior MAY be placed in focused utility files when it is genuinely
   shared and has tests.
 
@@ -406,8 +405,8 @@ full `oneOf` selectors, and mixed-type selectors.
 - Clearability SHOULD be enabled by default and MAY be disabled with the
   applied `clearable` option or an equivalent documented renderer option.
 - The Clear value action MUST exist only when the control currently has data.
-  Empty string, `undefined`, and `null` normally count as empty; a valid false
-  or zero value MUST still count as data.
+  Use the editor's storage/empty-value contract: permitted empty-string or null
+  choices remain selected values. False and zero MUST still count as data.
 - The icon SHOULD be visually revealed when the control or its wrapper has
   focus, when its selection UI is active, or when the pointer hovers over it.
   It SHOULD remain hidden at other times so it does not compete with the
@@ -452,8 +451,10 @@ boolean enum values, and MUST display translated labels when available.
 
 Selection controls MUST represent an absent value as genuinely unselected:
 
-- When data is `undefined`, `null`, or the renderer's established empty value,
+- When data is absent or has the renderer's established no-selection value,
   the trigger MUST show a placeholder and MUST NOT preselect the first item.
+  A permitted empty-string or null choice MUST remain selected, distinct from
+  absence; a mixed null value likewise selects the null type.
 - Merely rendering or opening a dropdown MUST NOT initialize form data.
 - A schema or application default MAY appear selected only after that default
   has actually been applied to the JSON Forms data model.
@@ -469,7 +470,8 @@ Selection controls MUST represent an absent value as genuinely unselected:
 - Native `input[type=date]`, `input[type=time]`, or
   `input[type=datetime-local]` MUST NOT be used merely as a shortcut when the
   UI library provides a picker.
-- Date values MUST remain `YYYY-MM-DD` strings.
+- Date values default to `YYYY-MM-DD` strings; an explicit save format follows
+  §9.3.1 without implicit conversion on mount or locale changes.
 - Time values MUST retain the precision required by the schema/example.
 - Date-time values MUST use the project's established ISO representation.
 - Picker popovers MUST be keyboard accessible and correctly themed.
@@ -533,8 +535,10 @@ syntax without changing the option names.
 
 - Object properties MUST render as object fields, never as an array or generic
   mixed-type selector.
-- Generated object UI Schemas SHOULD use a vertical layout unless the example
-  or registered UI Schema requests another layout.
+- Preserve explicit and registered detail layouts. Generated root details may
+  use VerticalLayout; generated nested details may use Group. Keep the single
+  object boundary and title described in
+  [the object layout contract](spec.md#object-titles-and-layout-boundaries).
 - A named nested object SHOULD have a visible group/card title.
 - Root objects SHOULD avoid redundant outer titles and borders.
 - Object controls MUST support dynamic properties governed by `properties`,
@@ -548,7 +552,9 @@ syntax without changing the option names.
   the mixed-type renderer; the array control itself MUST NOT report that no
   applicable renderer exists. This includes JSON Schema `examples` arrays.
 - Array items MUST have stable paths and keys.
-- Add MUST create a schema-valid default item of the correct type.
+- Add MUST initialize an item of the correct type under
+  [§18.7](spec.md#187-array-add-item-initialization). It may need user completion;
+  initialization is not a guarantee of full schema validity.
 - Remove MUST target the intended indexes and respect `minItems` when
   `restrict` is enabled.
 - Add MUST respect `maxItems` when `restrict` is enabled.
@@ -570,8 +576,9 @@ Dynamic object-property support includes `patternProperties` and
 renderer MUST provide:
 
 - a `Property Name` input and compact add icon/action;
-- an inline, translated validation message for invalid, empty, or duplicate
-  names;
+- inline, translated feedback for invalid or duplicate name drafts, following
+  the [empty-name feedback policy](spec.md#1816-object-controls-and-dynamic-properties);
+  a schema-permitted empty name is allowed when `allowEmptyPropertyNames` is enabled;
 - one rendered value control per dynamic property;
 - compact rename and delete icon actions aligned with the property;
 - a UI-library dialog for rename confirmation;
@@ -593,8 +600,11 @@ text buttons when the UI library's pattern is icon-based.
   custom formats, keywords, draft behavior, and AJV options remain consistent.
 - A name already present in the object MUST be rejected, except that a Rename
   operation may retain its current name until a different name is committed.
-- Names that cannot be represented safely by JSON Forms' data-path syntax MUST
-  be rejected with a useful error instead of writing to the wrong path.
+- Schema-permitted literal names, including dots and enabled empty names,
+  MUST use safe segment-based updates or isolated editors under the
+  [literal-key contract](spec.md#1816-object-controls-and-dynamic-properties).
+  Ordinary Controls that cannot address a name safely must report that
+  limitation rather than write to a different path.
 - When `additionalProperties` is `false` and `patternProperties` is present,
   Add and Rename MUST accept names matching at least one allowed pattern and
   reject names matching none. Explicit `propertyNames` constraints still
@@ -654,14 +664,15 @@ discarding, or replacing the existing value.
 
 #### 9.6.3 Mutation and synchronization
 
-- Add MUST preserve the new key even when its schema-valid default is empty or
-  undefined according to the renderer's normal initialization rules.
-- Clearing a dynamic property's value control MUST preserve the property key
-  and reset its value to the schema-derived default (including an explicit
-  schema `default`; otherwise `""` for strings, `0` for numbers/integers,
-  `false` for booleans, `[]` for arrays, `{}` for objects, and `null` for the
-  null type). Only the property's explicit Delete action may remove that key
-  from the object.
+- Add MUST preserve the new key with a JSON-representable initial value under
+  the dynamic-property initialization contract. Do not store `undefined` where
+  it would disappear on serialization; initialization may still need completion.
+- Clearing a dynamic property's value control MUST preserve the key. A string
+  clears to `""`, including when its schema has a nonempty default. Other types
+  use their documented JSON-representable empty value, or retain a local empty
+  draft when no suitable value exists. Do not universally substitute defaults,
+  null or zero. Follow [§18.16](spec.md#1816-object-controls-and-dynamic-properties);
+  only explicit deletion or an enclosing replacement/removal removes the key.
 - Rename MUST preserve the property's value and object-key ordering as far as
   JavaScript object semantics allow. It MUST be atomic: validation failure
   leaves the original key and value unchanged.
@@ -701,8 +712,9 @@ Rules:
   variant or the user explicitly selects one.
 - Switching alternatives MUST create or retain data according to JSON Forms'
   combinator semantics; it MUST NOT leave data in an unrelated JSON type.
-- Registered detail UI Schemas MUST take precedence over generated detail UI
-  Schemas.
+- Inline details and `GENERATE` take precedence over registry lookup. Otherwise
+  use the ranked registry before generation, following
+  [§18.6](spec.md#186-shared-detail-ui-schema-selection).
 - Mixed-type fallback renderers MUST NOT claim schemas handled by a dedicated
   combinator renderer.
 
@@ -716,7 +728,8 @@ object, or other schema for which a more specific renderer exists.
 The renderer MUST derive its available choices from the resolved schema. Its
 selection MUST follow the current data type, with JSON Schema `number`
 accepting integer data. Selecting a different type MUST replace the value with
-a schema-valid default of that type. A registered per-type detail UI Schema, such as
+a schema-derived initial value of that type; it may still require user completion.
+A registered per-type detail UI Schema, such as
 `object-detail` or `array-detail`, MUST be honored.
 
 When deriving that value, a schema `default` MUST be used only when its runtime
@@ -742,8 +755,8 @@ and behave like a normal one-line form control:
   value absent and the selector unselected. This requirement also applies to
   type selectors in structured mixed-value headers and tree-node details.
   Dynamic-property values remain subject to the explicit-delete rule in
-  Section 9.6.3: clearing MUST preserve the key and reset its value to the
-  schema-derived default, rather than remove the property.
+  Section 9.6.3: clearing MUST preserve the key and use the editing mode's
+  empty-value or local-draft policy.
 - The control for the selected primitive appears beside it in the remaining
   width and SHOULD have the same visual height as the dropdown.
 - For a boolean value, the checkbox or switch MUST retain its native size and
@@ -1228,8 +1241,8 @@ Before a renderer-set change is considered complete:
 
 1. **Inventory the UI library.** Identify its provider, theme system, icons,
    form controls, pickers, layouts, overlays, tables, and accessibility APIs.
-2. **Create the base renderer package.** Keep every renderer, cell, and reusable
-   UI component in its own file.
+2. **Create the base renderer package.** Keep renderer, cell and reusable
+   component responsibilities clear under the platform's source conventions (§3.2).
 3. **Implement primitive controls.** Establish labels, descriptions, errors,
    value conversion, and read-only behavior first.
 4. **Implement layouts and complex renderers.** Include objects, arrays,
@@ -1254,7 +1267,7 @@ Before a renderer-set change is considered complete:
 A new renderer set is ready when all answers are yes:
 
 - [ ] Does it use real UI-library components rather than simplified adapters?
-- [ ] Is every renderer and reusable component in its own file?
+- [ ] Are renderer and component responsibilities independently reviewable under the platform's source conventions?
 - [ ] Are base, extended, Web Component, and demo projects separated?
 - [ ] Do package and demo builds work with the documented framework toolchain?
 - [ ] Does the independent demo implement the complete shared shell contract?

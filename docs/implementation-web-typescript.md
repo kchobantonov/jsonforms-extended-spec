@@ -34,8 +34,5 @@ Map logical placements to native components: field error below the editor, cell 
 
 ## Example provenance
 
-This is a job-application example, inspired by the Svelte demo's
-`packages/jsonforms-svelte-demo-common/src/lib/examples/job` schema, UI schemas,
-translations and host actions. Its applicant/job-preference/experience/reference/
-résumé/declaration workflow is the basis for further expansion. This is an adaptation,
-not a direct port: Svelte app-store actions and dynamic defaults are not copied.
+The job-application adaptation and source inspiration are recorded in the
+[source audit](audit.md#job-application-example-provenance).

@@ -9,6 +9,13 @@
       "draggable": true,
       "resizable": true,
       "maximizable": true
+    },
+    "markup": {
+      "markdown": {
+        "enabled": true,
+        "profile": "basic"
+      },
+      "textParamSpans": true
     }
   }
 }

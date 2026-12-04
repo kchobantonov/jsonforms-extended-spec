@@ -510,6 +510,105 @@
     "termsAccepted": {
       "type": "boolean",
       "const": true
+    },
+    "employmentType": {
+      "type": "string",
+      "enum": [
+        "permanent",
+        "fixed-term",
+        "contract"
+      ],
+      "title": "Employment type"
+    },
+    "languages": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "en",
+          "bg",
+          "de",
+          "fr"
+        ]
+      },
+      "title": "Working languages"
+    },
+    "learningTopics": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "mentoring",
+          "conferences",
+          "courses"
+        ]
+      },
+      "title": "Development interests"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "workMode": {
+            "const": "remote"
+          }
+        },
+        "required": [
+          "workMode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "homeOfficeLocation": {
+            "type": "string",
+            "minLength": 2,
+            "title": "Home-office location"
+          }
+        },
+        "required": [
+          "homeOfficeLocation"
+        ]
+      },
+      "else": {
+        "properties": {
+          "preferredOffice": {
+            "type": "string",
+            "minLength": 2,
+            "title": "Preferred office"
+          }
+        },
+        "required": [
+          "preferredOffice"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "active": {
+            "const": true
+          }
+        },
+        "required": [
+          "active"
+        ]
+      },
+      "then": {
+        "properties": {
+          "relocationCity": {
+            "type": "string",
+            "minLength": 2,
+            "title": "Preferred relocation city"
+          }
+        },
+        "required": [
+          "relocationCity"
+        ]
+      }
+    }
+  ]
 }

@@ -35,6 +35,13 @@
                   },
                   "elements": [
                     {
+                      "type": "Label",
+                      "i18n": "identityGuide",
+                      "options": {
+                        "markup": "markdown"
+                      }
+                    },
+                    {
                       "type": "VerticalLayout",
                       "elements": [
                         {
@@ -131,6 +138,12 @@
                                 "layout": {
                                   "weight": 1,
                                   "minWidth": 240
+                                },
+                                "startAdornment": {
+                                  "kind": "icon",
+                                  "icon": "lock",
+                                  "label": "Account security",
+                                  "i18n": "accountSecurity"
                                 }
                               }
                             },
@@ -167,6 +180,13 @@
                     "showValidationIndicator": true
                   },
                   "elements": [
+                    {
+                      "type": "Label",
+                      "i18n": "contactGuide",
+                      "options": {
+                        "markup": "markdown"
+                      }
+                    },
                     {
                       "type": "Control",
                       "scope": "#/properties/address",
@@ -213,8 +233,15 @@
                   },
                   "elements": [
                     {
-                      "type": "VerticalLayout",
+                      "type": "Group",
                       "elements": [
+                        {
+                          "type": "Label",
+                          "i18n": "preferencesGuide",
+                          "options": {
+                            "markup": "markdown"
+                          }
+                        },
                         {
                           "type": "HorizontalLayout",
                           "options": {
@@ -248,11 +275,67 @@
                         },
                         {
                           "type": "Control",
+                          "scope": "#/properties/employmentType",
+                          "i18n": "employmentType",
+                          "options": {
+                            "format": "cards",
+                            "choices": [
+                              {
+                                "value": "permanent",
+                                "label": "Permanent",
+                                "i18n": "employmentType.permanent",
+                                "content": {
+                                  "type": "Label",
+                                  "i18n": "employmentType.permanentBody",
+                                  "options": {
+                                    "markup": "markdown"
+                                  }
+                                }
+                              },
+                              {
+                                "value": "fixed-term",
+                                "label": "Fixed term",
+                                "i18n": "employmentType.fixed-term",
+                                "content": {
+                                  "type": "Label",
+                                  "i18n": "employmentType.fixed-termBody",
+                                  "options": {
+                                    "markup": "markdown"
+                                  }
+                                }
+                              },
+                              {
+                                "value": "contract",
+                                "label": "Contract",
+                                "i18n": "employmentType.contract",
+                                "content": {
+                                  "type": "Label",
+                                  "i18n": "employmentType.contractBody",
+                                  "options": {
+                                    "markup": "markdown"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "type": "Control",
                           "scope": "#/properties/workMode",
                           "i18n": "workMode",
                           "options": {
                             "format": "radio"
                           }
+                        },
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/preferredOffice",
+                          "i18n": "preferredOffice"
+                        },
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/homeOfficeLocation",
+                          "i18n": "homeOfficeLocation"
                         },
                         {
                           "type": "Control",
@@ -266,6 +349,11 @@
                           "options": {
                             "toggle": true
                           }
+                        },
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/relocationCity",
+                          "i18n": "relocationCity"
                         },
                         {
                           "type": "HorizontalLayout",
@@ -292,6 +380,12 @@
                                 "layout": {
                                   "weight": 1,
                                   "minWidth": 220
+                                },
+                                "startAdornment": "€",
+                                "endAdornment": {
+                                  "kind": "text",
+                                  "text": "/ year",
+                                  "i18n": "salaryPeriod"
                                 }
                               }
                             }
@@ -310,6 +404,26 @@
                           "scope": "#/properties/color",
                           "i18n": "color"
                         }
+                      ],
+                      "label": "Your next role",
+                      "i18n": "roleGroup",
+                      "options": {
+                        "part": "job-preferences"
+                      },
+                      "footer": [
+                        {
+                          "type": "Label",
+                          "i18n": "preferencesSummary",
+                          "options": {
+                            "markup": "markdown",
+                            "interpolate": true,
+                            "part": "preferences-summary",
+                            "textParams": {
+                              "position": "{data.position}",
+                              "mode": "{translate(\"workMode.\" + data.workMode)}"
+                            }
+                          }
+                        }
                       ]
                     }
                   ]
@@ -322,6 +436,13 @@
                     "showValidationIndicator": true
                   },
                   "elements": [
+                    {
+                      "type": "Label",
+                      "i18n": "scheduleGuide",
+                      "options": {
+                        "markup": "markdown"
+                      }
+                    },
                     {
                       "type": "Control",
                       "scope": "#/properties/startDate",
@@ -340,7 +461,16 @@
                     {
                       "type": "Control",
                       "scope": "#/properties/duration",
-                      "i18n": "duration"
+                      "i18n": "duration",
+                      "options": {
+                        "endAdornment": {
+                          "kind": "icon",
+                          "icon": "information",
+                          "label": "About contract duration",
+                          "tooltip": "Choose the duration you can commit to.",
+                          "i18n": "durationHelp"
+                        }
+                      }
                     },
                     {
                       "type": "Control",
@@ -361,6 +491,13 @@
                       "type": "VerticalLayout",
                       "elements": [
                         {
+                          "type": "Label",
+                          "i18n": "collectionsGuide",
+                          "options": {
+                            "markup": "markdown"
+                          }
+                        },
+                        {
                           "type": "ListWithDetail",
                           "scope": "#/properties/experience",
                           "i18n": "experience"
@@ -368,7 +505,23 @@
                         {
                           "type": "Control",
                           "scope": "#/properties/tags",
-                          "i18n": "tags"
+                          "i18n": "tags",
+                          "options": {
+                            "variant": "chips"
+                          }
+                        },
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/languages",
+                          "i18n": "languages",
+                          "options": {
+                            "variant": "multi-select"
+                          }
+                        },
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/learningTopics",
+                          "i18n": "learningTopics"
                         },
                         {
                           "type": "Control",
@@ -407,6 +560,13 @@
                     "showValidationIndicator": true
                   },
                   "elements": [
+                    {
+                      "type": "Label",
+                      "i18n": "tableGuide",
+                      "options": {
+                        "markup": "markdown"
+                      }
+                    },
                     {
                       "type": "Control",
                       "scope": "#/properties/team",
@@ -505,6 +665,13 @@
                     "showValidationIndicator": true
                   },
                   "elements": [
+                    {
+                      "type": "Label",
+                      "i18n": "gridGuide",
+                      "options": {
+                        "markup": "markdown"
+                      }
+                    },
                     {
                       "type": "Control",
                       "scope": "#/properties/gridTeam",
@@ -669,6 +836,13 @@
                   },
                   "elements": [
                     {
+                      "type": "Label",
+                      "i18n": "workSampleGuide",
+                      "options": {
+                        "markup": "markdown"
+                      }
+                    },
+                    {
                       "type": "Control",
                       "scope": "#/properties/policy",
                       "i18n": "policy",
@@ -691,6 +865,13 @@
                   },
                   "elements": [
                     {
+                      "type": "Label",
+                      "i18n": "integrationGuide",
+                      "options": {
+                        "markup": "markdown"
+                      }
+                    },
+                    {
                       "type": "Control",
                       "scope": "#/properties/payload",
                       "i18n": "payload"
@@ -706,9 +887,59 @@
                   },
                   "elements": [
                     {
+                      "type": "Label",
+                      "i18n": "reviewGuide",
+                      "options": {
+                        "markup": "markdown"
+                      }
+                    },
+                    {
+                      "type": "Label",
+                      "i18n": "applicationSummary",
+                      "options": {
+                        "markup": "markdown",
+                        "interpolate": true,
+                        "textParamSpans": true,
+                        "part": "application-summary prominent",
+                        "textParams": {
+                          "applicant": "{data.firstName + \" \" + data.lastName}",
+                          "position": "{data.position}",
+                          "mode": "{translate(\"workMode.\" + data.workMode)}",
+                          "salary": "{currency(data.budget, \"EUR\")}"
+                        }
+                      }
+                    },
+                    {
+                      "type": "Label",
+                      "i18n": "contactSummary",
+                      "options": {
+                        "markup": "markdown",
+                        "interpolate": true,
+                        "textParamSpans": false,
+                        "part": "application-contact",
+                        "textParams": {
+                          "email": "{data.email}"
+                        }
+                      }
+                    },
+                    {
                       "type": "Control",
                       "scope": "#/properties/termsAccepted",
                       "i18n": "termsAccepted"
+                    }
+                  ]
+                },
+                {
+                  "type": "Category",
+                  "label": "Demo guide",
+                  "i18n": "demoGuide",
+                  "elements": [
+                    {
+                      "type": "Label",
+                      "i18n": "featureGuide",
+                      "options": {
+                        "markup": "markdown"
+                      }
                     }
                   ]
                 }
@@ -718,5 +949,9 @@
         }
       ]
     }
-  ]
+  ],
+  "options": {
+    "conditionalFields": true,
+    "part": "application-form"
+  }
 }

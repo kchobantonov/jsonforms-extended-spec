@@ -11,7 +11,7 @@ This guide is for new renderer implementations, including ports to other languag
 5. [Web and TypeScript notes](implementation-web-typescript.md), where applicable.
 6. [Behavior vectors](../conformance/behavior.json) and [examples](../examples/README.md).
 
-The specification and renderer acceptance guide govern requirements. This guide explains how to preserve them; it does not turn gaps in an existing implementation into the contract. The [Draft-07 audit](draft-07-visual-support.md) records known limits, not a universal certification. If these documents conflict, identify and reconcile the conflict instead of silently copying a reference implementation.
+The specification and renderer acceptance guide govern requirements. This guide explains how to preserve them; it does not turn gaps in an existing implementation into the contract. The [Draft-07 checklist](draft-07-visual-support.md) defines editing cases to verify, not a universal certification. If these documents conflict, identify and reconcile the conflict instead of silently copying a reference implementation.
 
 ## What a comparable implementation preserves
 
@@ -33,7 +33,7 @@ Use native components and theme tokens. A native error icon may differ in shape;
 | Input adornment | Apply to supported input-like variants, including time, duration, cron and password where they expose a coherent text-entry surface. By default, start sits before native leading icons and end after native trailing icons. Use an established library slot order where applicable; translated content remains accessible without entering the value or obscuring built-in actions. |
 | Invalid ordinary control | Native invalid styling, accessible state and the applicable error indicator; readable error text below the control. Tooltip-only feedback is insufficient. |
 | Table cell | Column header supplies the label. Compact local feedback belongs beside/in the cell; error text is available through the accessible indicator/tooltip instead of expanding every row. |
-| Container | Direct errors stay at the container boundary; descendant errors use a localized summary and do not replace field-level feedback. |
+| Container | Direct errors stay at the container boundary; descendant summaries follow the container-specific contract and do not replace field-level feedback. Object direct-error feedback excludes a child-error notice. |
 | Dynamic property | One property-name label. Name error indicator stays beside it, with edit/delete actions aligned separately. |
 | Object | The resolved Group identifies the object boundary. Do not replace it with a VerticalLayout merely because the title is absent. Omit empty static sections and redundant internal frames. |
 | Collection | Pagination remains inside the collection boundary, below its content. |
@@ -61,98 +61,50 @@ When work reveals an ambiguity or a commonly overlooked behavior:
 4. Record platform limits explicitly. Keep normative requirements separate from optimization advice and implementation certification.
 5. Link the new material from the relevant example or guide.
 
-Do not catalogue every typo, missing import or accidental regression. Record lessons another competent implementer could reasonably miss when reading the schema/specification. Describe the final behavior rather than a chronological bug history. The entries below were seeded from renderer fixes and existing spec material; they are not an exhaustive audit of all historical changes.
+Do not catalogue every typo, missing import or accidental regression. Record lessons another competent implementer could reasonably miss when reading the schema/specification. Describe the final behavior rather than a chronological bug history. The [pitfalls](implementation-pitfalls.md) collect these lessons; they are not an exhaustive audit of all historical changes.
 
-### Authoring mixed values as JSON code
+## Authoring mixed values as JSON code
 
-Set `options.structuredLayout: "code"` on a mixed Control, or `jsonformsExtended.mixed.structuredLayout: "code"` in config. Tree remains the default. Code mode edits the entire value, including scalars and null, without a separate type selector. It requires the extended Monaco renderer registry and the additional-error provider (`ExtendedJsonForms`, or the additional-error store integration).
-
-Monaco validates the bound section schema, with local references resolved against the document schema. Invalid JSON text stays in the editor and contributes an owner-scoped additional error; it must not overwrite the last parsed value. Parsed values update normally and AJV reports schema errors. Do not duplicate Monaco schema diagnostics into additional errors. Hosts must gate submission on additional errors as well as schema errors, because an invalid draft is newer than the stored value. Multiple editor models must retain independent schema registrations and clean them up on unmount.
-
+Use the [mixed code contract](spec.md#authoring-mixed-values-as-json-code) for
+configuration and parsing/error semantics. Verify independent model registrations,
+local-reference context, additional-error ownership and submission gating through
+the actual host integration. An invalid draft must remain editable without
+replacing the last parsed value.
 
 ## Recursive node tree presentation
 
-A Control can opt into a tree with a selected-node detail pane using
-`options.recursiveTree: { childrenProperty: "children", labelProperty: "name" }`.
-Both properties name direct members of each node, not dotted paths. The tree
-omits intermediate collection and scalar-property entries. Unnamed nodes use
-an index label. The optional `detail` UI schema is relative to the selected node;
-it must not enable recursiveTree again. Branch layouts from the UI schema
-registry remain available. Without this option, recursive controls retain their
-existing nested presentation. This differs from mixed `structuredLayout: "tree"`,
-which navigates arbitrary JSON structure.
-
-The selected node's child collection retains native add/delete behavior and
-uses links to child editors rather than recursively expanding their fields.
-Tree rows also expose rename and delete actions. Rename edits the configured
-label property's value, not an object key, and validates the new value against
-its schema. Delete removes the node from its parent's child array and respects
-minItems, read-only ancestors, and deletion confirmation (the mixed catalog).
-The displayed root cannot be deleted. Confirmation rechecks the current target
-and permissions to avoid deleting a replacement node at a reused array index.
-Editing a node preserves sibling data. Node error indicators include descendants
-and follow the container-indicator and validation-visibility settings. After a
-selected node is removed, select its closest remaining parent. Navigation remains
-available in read-only forms; mutations remain disabled.
-
-The recursive-tree example includes a Tree editor tab for comparison.
+The [recursive node tree contract](spec.md#recursive-node-tree-presentation)
+distinguishes node-label renaming from mixed-tree object-key renaming. Exercise
+child creation, ancestor permissions, confirmation after target replacement,
+root deletion prevention and parent selection after removal. Use the
+[recursive-tree example](../examples/recursive-tree/README.md); publish executed
+adapter results separately from the example's acceptance instructions.
 
 ## Array detail resolution
 
-Array controls support these case-insensitive string modes:
-
-| detail | Behavior |
-| --- | --- |
-| Omitted or DEFAULT | Keep normal array presentation. Schema nesting may still require a nested editor. |
-| GENERATE | Use a nested editor and generate its detail UI schema without consulting the registry. |
-| REGISTERED | Use a nested editor; consult the UI-schema registry, then generate if no entry matches. |
-| Other strings, including GENERATED | Same registry-first behavior as REGISTERED, matching JSON Forms core. |
-| Inline UI schema | Use that layout for the item, with scopes relative to the item schema. |
-
-GENERATE is the canonical upstream implementation spelling. The upstream controls
-webpage says GENERATED, but that spelling does not bypass the registry in core.
-An explicit table option retains this project's table-selection precedence.
-Registry lookup and detail rendering are separate from renderer selection:
-DEFAULT does not force a table for structurally nested items.
-Use the existing detail mechanism for custom layouts instead of inventing a
-second generated/registered switch.
-
-The array-detail-modes example demonstrates a matching registry entry, generation,
-inline layout, DEFAULT, and registry fallback.
+Follow [§18.6](spec.md#186-shared-detail-ui-schema-selection) and the
+[array mode table](spec.md#array-detail-resolution). Verify registry bypass for
+`GENERATE`, registry-first handling for `GENERATED`, and normal nested selection
+with `DEFAULT` through the real registry. The
+[array-detail-modes example](../examples/array-detail-modes/README.md) provides
+matching, fallback and inline cases.
 
 ## Editor detail modes and mixed type overrides
 
-The detail resolver is also used for object and mixed editors. Explicit editor
-details in composite cells, tuple-field editors, recursiveTree.detail, and row
-editors accept the same string modes or inline layout. GENERATE bypasses registry
-lookup and preserves that intent through a fallback Control. REGISTERED and other
-strings use the registry before the context-specific fallback. DEFAULT preserves
-normal presentation; it does not mean table outside array selection. An omitted
-option retains the editor's existing default, which may already be a registered
-layout. Scopes in inline layouts are relative to the edited value's schema.
-
-Tuple container detail remains a position layout scoped to the whole tuple.
-Do not apply an array-item editor layout to each tuple position.
-
-Mixed controls accept object-detail, array-detail, string-detail, number-detail,
-integer-detail, boolean-detail, and null-detail. For the current mixed value,
-the selected type's option takes precedence over detail, including string modes.
-This is a project extension, not a new upstream detail mode. It does not change
-structuredLayout (tree/nested/code). Tree mode uses it for that mixed value's root
-detail pane; it does not impose a root-specific layout on every descendant.
-Code presentation edits the whole value and does not use these field layouts.
-Null retains the existing no-value-control presentation.
-
-See the editor-details example.
+Use the [editor detail contract](spec.md#editor-detail-modes-and-mixed-type-overrides)
+and [editor-details example](../examples/editor-details/README.md). Check that
+registry-bypass intent survives fallback dispatch, inline scopes remain relative
+to the edited value, and mixed root-specific details do not leak to descendants.
+Keep tuple position layouts distinct from item editor layouts.
 
 ## Named templates are separate from ranked detail lookup
 
-Resolve Template.name against entry.uischema.name in registry order without
-calling testers. Slot.name resolves the inherited caller-content map, with local
-named children overriding it; fallback is the first Slot.elements child.
-Preserve schema, path and enabled state through both dispatches. A UI-model name
-is not a data binding. Named-only registry entries should return -1 from testers
-so ordinary detail selection does not accidentally choose them.
+Follow [Template and Slot lookup](spec.md#134-template-and-slot) independently
+of ranked detail selection. Preserve schema, path and enabled state through
+both dispatches. Named-only registry entries should return -1 from testers so
+ordinary detail selection does not accidentally choose them. See the
+[lookup ownership pitfall](implementation-pitfalls.md#template-lookup-policies-have-different-ownership-boundaries)
+for duplicate names and recursion boundaries.
 
 The template-slots example covers supplied content, fallback, empty slots and
 nested overrides. Implementations should also check missing-name diagnostics,
@@ -185,12 +137,10 @@ and [bounded static work](implementation-pitfalls.md#conditional-presentation-ne
 
 ## Choice-card branch details
 
-Resolve each branch card's detail mode before dispatching its editor. GENERATE
-must bypass registry selection, including a previously selected registered
-layout; REGISTERED uses the resolved branch schema with the control's schema
-scope, data path and document root. Inline layouts remain relative to the branch
-value. Missing registrations fall back to generation. Value-choice cards do not
-use branch editors.
+Apply the [choice-card detail contract](spec.md#choice-cards) before dispatching
+the branch editor. Check registry bypass even after a registered detail was
+selected, then verify nested scope and reference-root preservation through the
+actual renderer. Value-choice cards do not use branch editors.
 
 The choice-controls Card detail modes example covers generation with a matching
 registry, registry selection and fallback, inline layouts, and editing a nested

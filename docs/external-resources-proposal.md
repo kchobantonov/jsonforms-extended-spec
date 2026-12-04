@@ -1,8 +1,14 @@
 # JSON Forms Extended — External Resources and Reactive Data Binding
 
-**Status:** Proposed design for specification review  
+**Status:** Proposed design for specification review; outside static v1 conformance\
 **Scope:** Portable UI schema contract, host-provided resource resolution, runtime integration, security, and optional interaction capabilities  
 **Target runtimes:** React, Vue, Svelte, Kotlin/Android, and other JSON Forms-compatible implementations
+
+This document does not define published authoring options or current adapter
+support. It proposes an extension to the [experimental `$dynamic` profile](spec.md#11-dynamic-values-and-path-grammar);
+`resources` is not an existing evaluation namespace. Requirements and “V1” below
+refer to a future resource profile, not the consolidated specification's v1.
+See the [backlog](todo.md#future--other-designs) for promotion status.
 
 ## 1. Executive decision
 
@@ -51,7 +57,7 @@ A Camunda task form needs to select an assignee. The host may retrieve users fro
 ```text
 Extended UI Schema
   ├── Control / Layout / custom renderer options
-  ├── $resource references (virtual names + parameters)
+  ├── $resources aliases (virtual names + parameters)
   └── $dynamic bindings (arbitrary target paths)
                 │
                 ▼

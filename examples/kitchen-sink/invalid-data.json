@@ -259,5 +259,17 @@
   },
   "policy": "{\n  \"enabled\": true\n}",
   "position": "Research software engineer",
-  "termsAccepted": true
+  "termsAccepted": true,
+  "employmentType": "permanent",
+  "preferredOffice": "London",
+  "homeOfficeLocation": "London, UK",
+  "relocationCity": "Sofia",
+  "languages": [
+    "en",
+    "bg"
+  ],
+  "learningTopics": [
+    "mentoring",
+    "courses"
+  ]
 }
