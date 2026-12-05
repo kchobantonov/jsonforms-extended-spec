@@ -1,5 +1,11 @@
 # @chobantonov/jsonforms-extended-spec
 
+## 1.1.1
+
+### Patch Changes
+
+- 7090b17: Document literal template child-name handling across runtime and engine registry boundaries, and add a proposed acceptance vector for prototype-like names, fallback, placeholder escaping and editor continuity.
+
 ## 1.1.0
 
 ### Minor Changes
