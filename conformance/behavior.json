@@ -3544,5 +3544,46 @@
       "numericEpochValuesAreNotInferred": true,
       "malformedInputsUseExpressionFailurePolicy": true
     }
+  },
+  {
+    "id": "template-literal-child-names",
+    "section": "13.5",
+    "input": {
+      "childNames": [
+        "__proto__",
+        "constructor",
+        "toString",
+        "hasOwnProperty",
+        "ordinary",
+        "slot\"{{data.selected}}%",
+        "a[[data.selected]]b",
+        "a[[[data.selected]]]b",
+        "p[0]"
+      ],
+      "referenceModes": [
+        "static",
+        "dynamic",
+        "iteration"
+      ],
+      "missingNames": [
+        "__proto__",
+        "constructor",
+        "toString",
+        "hasOwnProperty"
+      ],
+      "bindingUpdates": [
+        "initial",
+        "replacement"
+      ]
+    },
+    "expected": {
+      "allNamesAddressable": true,
+      "namesEnumerateAsOwnKeys": true,
+      "missingNamesUseProfileFallbackAndDiagnostics": true,
+      "inactiveNamesStayEmptyWithoutFallback": true,
+      "placeholderNamesRemainLiteral": true,
+      "retainedEditorNodesFocusAndDraftsPreserved": true,
+      "hostEngineRegistryUnchanged": true
+    }
   }
 ]

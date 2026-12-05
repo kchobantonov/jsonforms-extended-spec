@@ -52,6 +52,23 @@ Companion to the [implementation guide](implementation-guide.md). These entries 
 
 **Check:** A long string is document-valid via Long text while Short text is displayed. Compare enabled/disabled feedback and verify unchanged host validity. Check compilation reuse and nested validation cost. See [mixed control](../examples/mixed-control/README.md).
 
+### Bound reactive feedback across nested branches
+
+Keeping document and displayed-branch errors separate also requires bounded
+subscriptions. A derived branch error list that reads its parent's error list and
+the same root data can create many dependency paths through nested compositions.
+A host replacement may then spend more time traversing the reactive graph than
+validating the document. Reuse equivalent error snapshots at each branch boundary,
+or use the platform's equivalent subscription boundary. Preserve current local
+feedback and independent document validity when errors appear and disappear.
+
+Adapter acceptance case: render five nested object/array composition levels, edit
+the deepest name, import a sixth level rejected by the final array's maxItems,
+and restore the original data. Verify both the descendant error and its removal,
+retained depth limits, and responsive replacement with browser coverage enabled
+where supported. This is proposed cross-platform acceptance; the Svelte
+`tests/demos/tree-max-depth.spec.ts` journey exercises these replacements.
+
 ## P07 — Enclosing fields are not a second scalar editor
 
 **Trap:** Generate a whole-value editor after removing a composition keyword, producing an unrestricted duplicate scalar input; omit enclosing object fields entirely.
@@ -1264,3 +1281,42 @@ JavaScript number first can lose digits. Similarly, a JavaScript `Date` reaches
 a timestamp overload, not a string overload; an `instanceof Date` branch alone
 does not make it callable. Preserve cache isolation and evaluation limits when
 factoring function registration into a reusable environment builder.
+
+
+## Template child names must remain literal through engine registries
+
+**Behavior:** Treat authored child names as literal keys, including `__proto__`,
+`constructor`, `toString` and `hasOwnProperty`. Preserve own-key enumeration and
+static, dynamic and iterated child references. An absent name must not resolve
+through a language runtime's object prototype; apply the profile's missing-slot
+fallback and diagnostics. Known inactive slots remain known and empty.
+
+**Trap:** Assign names into ordinary objects, or assume a null-prototype input
+map protects a third-party engine's internal registry. Ractive 1.4.4 copies
+partials into a registry inheriting from its constructor's registry, so an
+ordinary prototype anywhere on that chain can consume `__proto__` assignments.
+An isolated constructor with a null-prototype partial registry preserves both
+registration and the engine's later parsed-partial cache writes. Do not mutate
+the host application's global engine registry. Other engines need equivalent
+verification at their own lookup and cache boundaries.
+
+Generated placeholder markup also crosses a second parser boundary. Escape HTML
+attribute syntax and template delimiters: DOM attribute serialization quotes
+HTML, but literal `{{`, `[[` and `[[[` delimiters may still become template
+expressions when the engine parses the serialized placeholder. Ractive uses
+square-bracket delimiters for one-time interpolation; escape both delimiter
+families so names cannot evaluate form data into DOM attributes. Keep literal
+percent sequences and quotes unchanged in the resolved slot name.
+
+**Check:** Execute `template-literal-child-names` through each supported profile:
+place prototype-like names statically, by dynamic selection and by iteration;
+verify missing-slot fallback, retained input nodes/focus/drafts after binding
+updates, literal markup-like names, and isolation from the host engine registry.
+The vector is proposed adapter acceptance, not certification of every renderer.
+
+Component bridges should subscribe to the slot address as a stable scalar and
+keep reactive reads performed during delegated mounting outside the mounting
+subscription. A host's coarse props/store update can otherwise rerun that
+subscription even when the name is unchanged, disposing an editor that should
+retain its focus and draft. Verify actual DOM/node identity rather than only
+structural equality of the rendered controls.

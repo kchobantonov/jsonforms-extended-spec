@@ -296,3 +296,15 @@ helpers in a dependency-tracked evaluator also require locale-aware cache and
 invalidation rules. A display serializer is not a replacement for the dynamic
 UI's typed JSON-result policy. Structured JSON joining and epoch-millisecond
 interpretation remain separate capabilities, without implicit adoption here.
+
+
+## Literal template child names
+
+Use own-key lookup and preserve arbitrary authored names through registration,
+engine caches and generated placeholder markup. A safe input dictionary alone
+does not establish safe third-party engine behavior. Verify static, dynamic and
+iterated references, missing-name fallback, literal template delimiters in names,
+editor continuity and host-engine isolation. See the
+[registry-boundary pitfall](implementation-pitfalls.md#template-child-names-must-remain-literal-through-engine-registries)
+and proposed `template-literal-child-names` behavior vector; report executed
+adapter tests separately.
