@@ -5877,6 +5877,20 @@ contract.
 
 This project extension selects a `Control` targeting a string with schema
 `contentEncoding: "base64"`, `format: "byte"`, or `format: "binary"`.
+UI `options.format: "file"` MUST also select the file picker for a string
+Control, including when its schema has `format: "uri"`.
+The option selects presentation only; it MUST NOT rewrite the data schema or
+change the encoding chosen from that schema. It also selects homogeneous arrays of string items (including item references);
+it does not select non-string items, tuple schemas or boolean item schemas.
+Schema `format: "uri"` alone MUST NOT select a file picker.
+
+For a file picker bound to `format: "uri"`, store the complete data URI, such as
+`data:image/png;base64,...`. For raw Base64 storage, use `contentEncoding: "base64"`
+or `format: "byte"` without `format: "uri"`. A complete data URI is not itself
+a Base64 payload: do not add `contentEncoding: "base64"` merely to select a picker
+for URI data. The filename-bearing `format: "binary"` project convention also
+stores a complete data URL and must not claim raw Base64 content encoding.
+Validators may enforce that keyword against the whole string.
 The widget selects one local file, checks supported constraints before reading
 it, and converts an accepted file into the representation stored at the scope.
 This describes local file attachment, not an implicit network upload.
@@ -5889,7 +5903,8 @@ zones or image previews that increase row height. Descriptions in ordinary
 controls follow the shared focus and showUnfocusedDescription rules.
 
 The file control also selects arrays with a homogeneous items schema resolving
-to a supported file string (including an item $ref). A string selects one file;
+to a supported file string (including an item $ref), or homogeneous string
+items when the Control requests UI `options.format: "file"`. A string selects one file;
 an array enables multiple selection and appends accepted encoded values in
 chooser order. Tuple, boolean-item and ordinary string-array schemas do not
 select this renderer.
@@ -5952,6 +5967,8 @@ and an array-valued file column alongside a single-file column.
 | --- | --- |
 | Schema `contentEncoding: "base64"` or `format: "byte"` | Selects the file renderer; the ordinary storage path writes the base64 payload. |
 | Schema `format: "binary"` | Existing project storage convention: a data URL including an encoded filename. This is not a general JSON Schema definition of binary serialization. |
+| UI `format: "file"` on a string or homogeneous string-array Control | Explicitly selects a file picker without changing schema-driven storage encoding; arrays use item-schema encoding. |
+| Schema `format: "uri"` with the explicit file option | Stores a complete data URI; URI alone retains ordinary URI editing. |
 | UI `accept` | Explicit file-dialog filter, taking precedence over schema-derived filtering. Supports platform filter syntax such as MIME types and file extensions. |
 | Schema `contentMediaType` | Fallback source for the file-dialog filter when UI accept is absent; use it when a meaningful platform filter can be derived. |
 | UI `formatMinimum`, `formatMaximum` | Inclusive lower/upper limits on original file size in bytes. |

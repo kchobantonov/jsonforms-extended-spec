@@ -1320,3 +1320,85 @@ subscription. A host's coarse props/store update can otherwise rerun that
 subscription even when the name is unchanged, disposing an editor that should
 retain its focus and draft. Verify actual DOM/node identity rather than only
 structural equality of the rendered controls.
+
+
+## File-picker selection and content encoding are independent
+
+**Trap:** Add `contentEncoding: "base64"` to a URI schema just to select the
+upload widget. A data URI includes a media header and comma; validators that
+assert contentEncoding reject the complete URI even when a browser validator
+treats the keyword as metadata. This is a conflicting configuration: URI storage
+and raw Base64 content encoding describe different representations of the same
+string. The same conflict applies to the project's `format: "binary"` convention,
+which stores a filename-bearing data URL. Removing only URI/Base64 combinations
+leaves binary/Base64 declarations inconsistent too. Rendering successfully and passing the demo's browser validation do not
+establish that the configuration is consistent across validators.
+
+The conflict can be missed when a renderer uses `contentEncoding` as its picker
+selection signal while using `format` to choose storage. A frontend validator
+that treats content keywords as annotations then accepts the value; an asserting
+backend validator rejects it with a `contentEncoding` error on submission.
+Do not infer schema compatibility from renderer selection or one validator's
+annotation policy.
+
+Conflicting schema for a data-URI upload:
+
+```json
+{ "type": "string", "format": "uri", "contentEncoding": "base64" }
+```
+
+Consistent schema and UI presentation:
+
+```json
+{
+  "schema": { "type": "string", "format": "uri", "contentMediaType": "image/png" },
+  "uischema": { "type": "Control", "scope": "#", "options": { "format": "file" } }
+}
+```
+
+**Behavior:** Use UI `options.format: "file"` for a string Control and preserve
+schema `format: "uri"` to store a full data URI. Keep the original schema intact.
+URI alone must remain an ordinary URI editor. Existing raw Base64, byte and
+filename-bearing binary storage conventions retain their behavior.
+
+**Check:** Through the real renderer registry, select a file for a URI string
+using the UI option, assert that the complete data URI is committed, and validate
+against that unchanged schema. Omit the UI option and check ordinary URI editing;
+apply it to a number or a non-string array item and check that it does not select a file picker. See the
+[file-control](../examples/file-control/README.md) and
+[job-application](../examples/job-application/README.md) examples and proposed
+`file-picker-uri-selection` behavior vector. Audit every canonical example JSON document, including named forms, embedded
+configuration schemas and referenced definitions, for conflicting URI/Base64
+and binary/Base64 declarations in addition to testing their rendered behavior. The
+example consistency tests check declarations and presentation selection; they do
+not certify an external validator or renderer adapter.
+
+
+## File presentation options must reach every adapter boundary
+
+**Trap:** Add the `format: "file"` option only to the scalar renderer tester.
+The selected widget can then disagree with array mode, cell dispatch, adornment
+capability or grid filtering. A URI array may render as a scalar upload, and a
+grid may expose Base64 content as search text because it classifies files only
+from schema keywords.
+
+**Behavior:** Pass authored Control/cell options through file classification,
+homogeneous item/reference resolution, the native upload component, and default
+grid filter/sort value handling. Exclude explicit file pickers from text input
+adornments. Preserve schema-driven encoding and original form data. URI alone
+remains ordinary URI editing; options cannot turn non-string/tuple/boolean items
+into file arrays. Explicit presentation must outrank generic string editing.
+
+**Check:** Test scalar and referenced-array URI uploads through each native
+registry and cell registry. Check multiple-selection mode, committed complete
+data URIs, readonly/clear permissions, unsupported adornments, and actual grid
+quick filtering/sorting. Nameless files contribute empty search text, never an
+encoded payload. Unit tester/helper results alone do not establish adapter parity.
+
+
+Broad coverage claims need a representative kitchen-sink scenario as well as
+focused examples. Include scalar and referenced-array file pickers, ordinary
+URI editing without the file option, and normal-table/AG Grid file cells. Check
+that cell options reach upload mode and filename filtering. A global schema audit
+finds conflicting declarations; renderer interaction tests establish behavior.
+See the [kitchen-sink file walkthrough](../examples/kitchen-sink/README.md#file-presentation-and-encoding).

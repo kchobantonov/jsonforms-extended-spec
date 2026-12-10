@@ -26,10 +26,17 @@ Receipt              format: byte, base64 payload, at most 1 MiB
 Small text attachment text filter, more than 0 and less than 1024 bytes
 ```
 
-The logo combines `contentEncoding: "base64"` with `format: "uri"` to
-select the file editor and preserve the complete data URL. `format: "binary"`
+The logo uses UI `options.format: "file"` to select the file editor and schema
+`format: "uri"` to preserve the complete data URL. It omits `contentEncoding`
+because the whole data URL is not a raw Base64 payload. `format: "binary"`
 is the project's filename-bearing data URL convention. Neither branch sends
 files to a server.
+
+**Configuration pitfall:** Do not add `contentEncoding: "base64"` to the logo's
+URI schema to select an upload widget. That conflicts with storing the complete
+data URI and can fail backend content-encoding validation even when the browser
+validator accepts it. Keep selection in `options.format: "file"`; see the
+[file-picker configuration pitfall](../../docs/implementation-pitfalls.md#file-picker-selection-and-content-encoding-are-independent).
 
 ## Validation state
 

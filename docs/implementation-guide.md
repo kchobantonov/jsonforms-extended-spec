@@ -308,3 +308,18 @@ editor continuity and host-engine isolation. See the
 [registry-boundary pitfall](implementation-pitfalls.md#template-child-names-must-remain-literal-through-engine-registries)
 and proposed `template-literal-child-names` behavior vector; report executed
 adapter tests separately.
+
+
+## File picker selection without encoding constraints
+
+Use [§18.18.4](spec.md#18184-file-control) and the
+[file-picker encoding pitfall](implementation-pitfalls.md#file-picker-selection-and-content-encoding-are-independent).
+Exercise UI `options.format: "file"` with a URI string through each real registry;
+keep schema-driven storage independent of presentation. The file-control example
+uses this path for its logo. Behavior vectors describe proposed acceptance;
+executed renderer tests must be recorded separately.
+
+
+Verify explicit file selection through array mode, cell dispatch, adornment
+capability and grid filename filtering, not just scalar tester ranking. See the
+[adapter-boundary pitfall](implementation-pitfalls.md#file-presentation-options-must-reach-every-adapter-boundary).

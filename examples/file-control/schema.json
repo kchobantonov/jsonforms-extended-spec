@@ -6,7 +6,6 @@
       "type": "string",
       "title": "Supplier logo",
       "format": "uri",
-      "contentEncoding": "base64",
       "contentMediaType": "image/*"
     },
     "contract": {

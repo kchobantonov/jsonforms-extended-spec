@@ -3585,5 +3585,72 @@
       "retainedEditorNodesFocusAndDraftsPreserved": true,
       "hostEngineRegistryUnchanged": true
     }
+  },
+  {
+    "id": "file-picker-uri-selection",
+    "section": "18.18.4",
+    "input": {
+      "schema": {
+        "type": "string",
+        "format": "uri",
+        "contentMediaType": "image/png"
+      },
+      "uischema": {
+        "type": "Control",
+        "scope": "#",
+        "options": {
+          "format": "file"
+        }
+      },
+      "file": {
+        "name": "logo.png",
+        "mediaType": "image/png",
+        "utf8Contents": "logo"
+      }
+    },
+    "expected": {
+      "renderer": "file",
+      "committedValue": "data:image/png;base64,bG9nbw==",
+      "schemaUnchanged": true,
+      "withoutFileOption": "ordinary URI editor",
+      "numberControlWithFileOption": "does not select file renderer"
+    }
+  },
+  {
+    "id": "file-picker-array-cell-options",
+    "section": "18.18.4",
+    "input": {
+      "schema": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/image"
+        },
+        "definitions": {
+          "image": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "uischema": {
+        "type": "Control",
+        "scope": "#",
+        "options": {
+          "format": "file"
+        }
+      },
+      "acceptedValues": [
+        "data:image/png;base64,bG9nbw=="
+      ]
+    },
+    "expected": {
+      "renderer": "multiple-file",
+      "schemaUnchanged": true,
+      "storedValuesUnchanged": true,
+      "gridSearchTextWithSameCellOptions": "",
+      "supportsInputAdornments": false,
+      "withoutFileOption": "ordinary array editor",
+      "nonStringTupleOrBooleanItems": "does not select file renderer"
+    }
   }
 ]

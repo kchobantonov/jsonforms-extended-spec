@@ -340,6 +340,22 @@
               "minLength": 1
             },
             "title": "Skills"
+          },
+          "image": {
+            "type": "string",
+            "format": "uri",
+            "contentMediaType": "image/*",
+            "title": "Reference image",
+            "i18n": "referenceImage"
+          },
+          "images": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "$ref": "#/definitions/uploadImage"
+            },
+            "title": "Reference images",
+            "i18n": "referenceImages"
           }
         }
       },
@@ -407,6 +423,22 @@
               "minLength": 1
             },
             "title": "Skills"
+          },
+          "image": {
+            "type": "string",
+            "format": "uri",
+            "contentMediaType": "image/*",
+            "title": "Reference image",
+            "i18n": "referenceImage"
+          },
+          "images": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "$ref": "#/definitions/uploadImage"
+            },
+            "title": "Reference images",
+            "i18n": "referenceImages"
           }
         }
       },
@@ -494,8 +526,7 @@
       "type": "string",
       "title": "Résumé (PDF)",
       "format": "binary",
-      "contentMediaType": "application/pdf",
-      "contentEncoding": "base64"
+      "contentMediaType": "application/pdf"
     },
     "policy": {
       "type": "string",
@@ -547,6 +578,20 @@
         ]
       },
       "title": "Development interests"
+    },
+    "portfolioImage": {
+      "type": "string",
+      "format": "uri",
+      "contentMediaType": "image/*",
+      "title": "Portfolio image"
+    },
+    "supportingImages": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/definitions/uploadImage"
+      },
+      "title": "Supporting images"
     }
   },
   "allOf": [
@@ -610,5 +655,12 @@
         ]
       }
     }
-  ]
+  ],
+  "definitions": {
+    "uploadImage": {
+      "type": "string",
+      "format": "uri",
+      "contentMediaType": "image/*"
+    }
+  }
 }

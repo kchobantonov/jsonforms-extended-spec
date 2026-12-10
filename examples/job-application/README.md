@@ -18,6 +18,13 @@ space is limited.
 The sample profile picture is an inline PNG. `config.json` opts into image data
 URLs so hosts can display that picture under the URL policy.
 
+The picture's schema uses `format: "uri"`; its Control explicitly selects the
+file picker with `options.format: "file"`. It deliberately omits
+`contentEncoding: "base64"`: a complete data URI is not a raw Base64 payload.
+Combining those schema settings can pass browser validation yet fail an asserting
+backend validator. See the
+[file-picker configuration pitfall](../../docs/implementation-pitfalls.md#file-picker-selection-and-content-encoding-are-independent).
+
 The English and Bulgarian catalogs group `static-text` and field labels as nested
 JSON objects. Hosts resolve dotted keys through those objects while preserving
 literal dotted-key precedence (see [internationalization](../../docs/spec.md#98-renderer-owned-strings)).

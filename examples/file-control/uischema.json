@@ -46,6 +46,7 @@
               "type": "Control",
               "scope": "#/properties/logo",
               "options": {
+                "format": "file",
                 "formatMaximum": 1048576
               }
             },

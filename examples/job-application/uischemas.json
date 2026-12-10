@@ -18,7 +18,8 @@
             },
             {
               "type": "Control",
-              "scope": "#/properties/applicant/properties/profilePicture"
+              "scope": "#/properties/applicant/properties/profilePicture",
+              "options": { "format": "file" }
             }
           ],
           "options": {

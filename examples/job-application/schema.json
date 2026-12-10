@@ -66,8 +66,7 @@
         "profilePicture": {
           "type": "string",
           "format": "uri",
-          "contentMediaType": "image/*",
-          "contentEncoding": "base64"
+          "contentMediaType": "image/*"
         }
       },
       "required": ["firstName", "lastName", "gender", "dateOfBirth", "email"]
@@ -169,8 +168,7 @@
     "resume": {
       "type": "string",
       "format": "binary",
-      "contentMediaType": "application/pdf",
-      "contentEncoding": "base64"
+      "contentMediaType": "application/pdf"
     },
     "references": {
       "type": "array",

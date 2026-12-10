@@ -603,6 +603,12 @@
                               "+##############",
                               "+###############"
                             ]
+                          },
+                          "image": {
+                            "format": "file"
+                          },
+                          "images": {
+                            "format": "file"
                           }
                         },
                         "rowDetail": {
@@ -708,6 +714,12 @@
                               "+##############",
                               "+###############"
                             ]
+                          },
+                          "image": {
+                            "format": "file"
+                          },
+                          "images": {
+                            "format": "file"
                           }
                         },
                         "rowDetail": {
@@ -807,6 +819,24 @@
                           "type": "Control",
                           "scope": "#/properties/attachment",
                           "i18n": "attachment"
+                        },
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/portfolioImage",
+                          "i18n": "portfolioImage",
+                          "options": {
+                            "format": "file",
+                            "formatMaximum": 1048576
+                          }
+                        },
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/supportingImages",
+                          "i18n": "supportingImages",
+                          "options": {
+                            "format": "file",
+                            "formatMaximum": 1048576
+                          }
                         },
                         {
                           "type": "Spacer",

@@ -49,7 +49,11 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": [
+        "data:image/png;filename=portrait.png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNwav0CAALIAbyWt4nEAAAAAElFTkSuQmCC"
+      ],
+      "image": "data:image/png;filename=portrait.png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNwav0CAALIAbyWt4nEAAAAAElFTkSuQmCC"
     },
     {
       "name": "Colleague 2",
@@ -63,7 +67,11 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": [
+        "data:image/png;filename=support.png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNwav0CAALIAbyWt4nEAAAAAElFTkSuQmCC"
+      ],
+      "image": "data:image/png;filename=support.png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNwav0CAALIAbyWt4nEAAAAAElFTkSuQmCC"
     },
     {
       "name": "Colleague 3",
@@ -77,7 +85,8 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": []
     },
     {
       "name": "Colleague 4",
@@ -91,7 +100,8 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": []
     },
     {
       "name": "Colleague 5",
@@ -105,7 +115,8 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": []
     },
     {
       "name": "Colleague 6",
@@ -119,7 +130,8 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": []
     },
     {
       "name": "Colleague 7",
@@ -133,7 +145,8 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": []
     }
   ],
   "gridTeam": [
@@ -149,7 +162,11 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": [
+        "data:image/png;filename=portrait.png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNwav0CAALIAbyWt4nEAAAAAElFTkSuQmCC"
+      ],
+      "image": "data:image/png;filename=portrait.png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNwav0CAALIAbyWt4nEAAAAAElFTkSuQmCC"
     },
     {
       "name": "Colleague 2",
@@ -163,7 +180,11 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": [
+        "data:image/png;filename=support.png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNwav0CAALIAbyWt4nEAAAAAElFTkSuQmCC"
+      ],
+      "image": "data:image/png;filename=support.png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNwav0CAALIAbyWt4nEAAAAAElFTkSuQmCC"
     },
     {
       "name": "Colleague 3",
@@ -177,7 +198,8 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": []
     },
     {
       "name": "Colleague 4",
@@ -191,7 +213,8 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": []
     },
     {
       "name": "Colleague 5",
@@ -205,7 +228,8 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": []
     },
     {
       "name": "Colleague 6",
@@ -219,7 +243,8 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": []
     },
     {
       "name": "Colleague 7",
@@ -233,7 +258,8 @@
       "skills": [
         "Research",
         "Writing"
-      ]
+      ],
+      "images": []
     }
   ],
   "experience": [
@@ -271,5 +297,9 @@
   "learningTopics": [
     "mentoring",
     "courses"
+  ],
+  "portfolioImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNwav0CAALIAbyWt4nEAAAAAElFTkSuQmCC",
+  "supportingImages": [
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNwav0CAALIAbyWt4nEAAAAAElFTkSuQmCC"
   ]
 }

@@ -15,7 +15,9 @@ Use the demo language selector to switch locale.
 - Collections: normal table and AG Grid with seven rows, three per page, nested
   object/array cell dialogs, row details, list/detail, string array, additional
   properties and a tuple.
-- Advanced: mixed data, a text attachment and a bounded JSON editor.
+- Documents: a filename-bearing PDF attachment, an explicit URI image picker,
+  referenced URI-image arrays, and scalar/multiple file cells in both tables.
+- Advanced: mixed data and a bounded JSON editor.
 - Skills chips, working-language multi-select and development-interest checkboxes.
 - Category validation markers, localized validation messages and translated field labels.
 - Interpolated application summaries, named text substitutions and layout styling hooks.
@@ -110,6 +112,7 @@ The following are adapter acceptance instructions, not executed renderer tests.
 | Job → Experience and skills | Chips, multi-select and checkbox choices | Add a skill chip, choose several working languages, and tick development interests. Choices preserve stored values after locale changes. |
 | Finish → Declarations | Interpolation, Markdown and locale formatting | Change the applicant, position, work mode or salary, then return. English/Bulgarian summaries reorder named parameters; salary formatting follows the locale. Enter Markdown punctuation in a name and verify it stays literal. |
 | Finish → Declarations | Local span overrides and slot markers | Inspect `application-summary` and `application-contact`. The summary enables named substitution spans; the contact line opts out even with the supplied host default enabled. |
+| Finish → Résumé and documents; References → table / AG Grid | Explicit file presentation and schema-driven storage | Replace the portfolio image and select several supporting images. Inspect complete data URIs in the data pane. Edit the image cells in both tables; array cells allow multiple files. Grid search/sort uses persisted filenames, never encoded contents. |
 | References → table / AG Grid | Pagination, complex cells and row dialogs | Browse past page one. Edit address/skills in a cell detail and the contact in a row detail. Resize/maximize the dialog; these are separate sample collections. |
 | Job → Experience and skills | Dynamic properties and tuple editing | Add/rename/delete an additional detail, then change latitude/longitude without changing tuple positions. |
 | Finish → Integration metadata / Technical work sample | Mixed tree and code editor | Select and edit a nested integration value. The work sample is JSON text with language feedback, not a parsed object or a connected service. |
@@ -173,3 +176,27 @@ option or validator keyword. These capabilities have separate fixtures:
 
 Package tests validate the authoring assets, localization and conditional data
 semantics. They do not mount renderer adapters or certify visual interactions.
+
+
+### File presentation and encoding
+
+The résumé uses the project's `format: "binary"` convention: a complete data URL
+with an encoded filename. The portfolio image uses schema `format: "uri"` and
+UI `options.format: "file"`. Supporting images use the same option on an array
+whose items reference the root URI-image definition. Neither representation
+claims `contentEncoding: "base64"`; only a raw Base64 payload can make that claim.
+The Website field remains an ordinary URI editor without the file option.
+
+Both References tables pass `format: "file"` through the image columns' cell
+options, including the array column. The first two preloaded rows contain
+filename metadata to demonstrate filename filtering and sorting. Newly selected
+URI uploads need not retain filenames; nameless persisted values contribute no
+search text. Encoded content must never appear in the grid search/sort value.
+Switch locale, paginate, and use readonly mode to check labels and permissions.
+These are adapter acceptance instructions, not a claim that this example has
+been executed through every renderer.
+
+See the [encoding conflict](../../docs/implementation-pitfalls.md#file-picker-selection-and-content-encoding-are-independent)
+and [adapter-boundary](../../docs/implementation-pitfalls.md#file-presentation-options-must-reach-every-adapter-boundary)
+pitfalls. Example-schema validation alone does not prove upload representation
+compatibility with an asserting backend validator.
