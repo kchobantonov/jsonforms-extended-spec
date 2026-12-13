@@ -6462,8 +6462,11 @@ Use schema.multipleOf as the increment, otherwise 1. The numeric text input's
 options.step precedence does not automatically apply to sliders. Preserve integer
 values for integer schemas even when multipleOf is fractional. Bounds determine
 the track range; respect exclusive limits and applicable preventive constraints.
-Schema multipleOf is measured from zero, not from minimum. A native widget whose
-steps start at minimum must be adapted so it does not invent another allowed set.
+Schema `multipleOf` is measured from zero. If a native widget steps from its
+minimum, adapt its selectable positions to the schema. Verify that the widget
+preserves valid incoming values and that keyboard and pointer input commit only
+values on the schema's step grid.
+See [the native slider adapter pitfall](implementation-pitfalls.md#a-sliders-minimum-can-shift-its-step-grid).
 
 ``` json
 {

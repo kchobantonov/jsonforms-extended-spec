@@ -1164,6 +1164,28 @@ Test hidden required markers on actual native editors and delegated table cells.
 A visual wrapper's `required` prop is not evidence of accessible required state.
 Manual screen-reader and browser geometry acceptance remains separate evidence.
 
+### A slider's minimum can shift its step grid
+
+Passing schema bounds and `multipleOf` directly to a native slider can put its
+steps on the wrong grid. With `minimum: 1`, `maximum: 10`, and `multipleOf: 2`,
+a widget that steps from its minimum may display a stored value of `2` at `1`
+and emit `3` or `5` on keyboard input. All three odd values fail schema validation.
+
+Compute the selectable positions from the intersection of the bounds, the
+multiples of the increment measured from zero, and the integer constraint when
+applicable. Configure the widget with an explicit set of positions, a zero-based
+step origin, or the first and last selectable positions as its effective bounds.
+Keep the authored schema bounds for validation. Preserve the incoming data on
+mount, and diagnose a range with no selectable positions.
+
+**Adapter acceptance.** Start with stored `2` under the schema above. Confirm
+that the thumb shows `2` and mounting causes no data write. Press Home, ArrowRight
+twice, and End. The thumb should show `2`, `4`, `6`, and `10`, and every emitted
+value should validate. Repeat with pointer input and an off-grid upper bound of
+`9`, where End and the right edge should select `8`. Run the check against the
+native widget in each renderer family. See the [slider contract](spec.md#slider-control)
+and the [numeric controls walkthrough](../examples/numeric-controls/README.md).
+
 ## Pending validity is observable without a data change
 
 An invalid local draft, pending file read or newly published owned error can

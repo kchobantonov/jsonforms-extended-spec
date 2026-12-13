@@ -55,6 +55,15 @@ should be replaced by a default or a placeholder. The slider shows `0` rather
 than jumping to its `default` of `10` - the truthiness fallback the spec
 forbids, and the bug this example was written to catch.
 
+**Check a slider whose minimum is off the step grid.** In a copy of the example,
+set the Batches schema to `minimum: 1`, `maximum: 10`, `multipleOf: 2`, and
+`default: 2`. Set stored `batchCount` to `2` and use `options.slider: true` on its
+control in place of `options.step`. Verify that it opens at `2` without writing
+data, then press Home, ArrowRight twice, and End. The thumb should show
+`2`, `4`, `6`, and `10`. Confirm the committed values and validation state as
+well as the thumb position. With `maximum: 9`, End and the right edge of the
+track should select `8`. See the [native slider adapter pitfall](../../docs/implementation-pitfalls.md#a-sliders-minimum-can-shift-its-step-grid).
+
 **Switch the demo to Bulgarian.** The error messages carry `{limit}` and
 `{multipleOf}` placeholders filled from `error.params`. Core does no
 interpolation of its own - the spec puts that on the translator - so a catalog
