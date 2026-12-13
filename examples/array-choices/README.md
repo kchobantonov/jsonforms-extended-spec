@@ -1,7 +1,7 @@
 # Example: array choices and tokens
 
 **Example ID:** `array-choices`\
-**Demo entry:** **Spec: Array choices and tokens** (`#spec-array-choices`)\
+**Demo entry:** **Spec: Array choices and tokens** (`#/examples/spec-array-choices`)\
 **Domain:** notification preferences\
 **Specs covered:**
 

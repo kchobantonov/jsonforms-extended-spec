@@ -1,7 +1,7 @@
 # Example: validator profile (Ajv)
 
 **Example ID:** `validator-profile`\
-**Demo entry:** **Spec: Validator profile (Ajv)** (`#spec-validator-profile`)\
+**Demo entry:** **Spec: Validator profile (Ajv)** (`#/examples/spec-validator-profile`)\
 **Domain:** course enrolment\
 **Specs covered:**
 

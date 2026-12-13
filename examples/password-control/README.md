@@ -1,7 +1,7 @@
 # Example: password control
 
 **Example ID:** `password-control`\
-**Demo entry:** **Spec: Password control** (`#spec-password-control`)\
+**Demo entry:** **Spec: Password control** (`#/examples/spec-password-control`)\
 **Domain:** account credentials\
 **Specs covered:**
 

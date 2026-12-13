@@ -1,7 +1,7 @@
 # Example: additional errors, from the server and from an editor
 
 **Example ID:** `additional-errors`\
-**Demo entry:** **Spec: Additional errors: server and editor** (`#spec-additional-errors`)\
+**Demo entry:** **Spec: Additional errors: server and editor** (`#/examples/spec-additional-errors`)\
 **Domain:** deployment notes\
 **Specs covered:**
 

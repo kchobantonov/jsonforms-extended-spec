@@ -1,7 +1,7 @@
 # Specification examples
 
-These 50 example groups share the portable [specification](../docs/spec.md). Each
-folder contains authored JSON, English/Bulgarian translations and a walkthrough.
+The catalog examples share the portable [specification](../docs/spec.md). Each
+contains authored JSON, English/Bulgarian translations and a walkthrough.
 The [catalog](catalog.json) lists files and required host capabilities.
 
 | Example | Primary spec section |
@@ -55,6 +55,13 @@ The [catalog](catalog.json) lists files and required host capabilities.
 | [Tree: maximum five levels](tree-max-depth/README.md) | [Appendix A](../docs/spec.md#finite-tree-depth) |
 | [Tuple control](tuple-control/README.md) | [18.11](../docs/spec.md#1811-tuple-control-positional-array-fields) |
 | [Validator profile (Ajv)](validator-profile/README.md) | [15.9](../docs/spec.md#159-data-schemas-rules-and-validator-profile) |
+
+## Custom fonts
+
+[Custom fonts in a form](web-component-fonts/README.md) provides a shared form
+fixture for loading a custom face. Its browser example can run with any of the
+listed React, Svelte or Vue custom elements. Compose hosts can reuse the fixture
+with their typography APIs.
 
 ## Dynamic playground
 

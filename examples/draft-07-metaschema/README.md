@@ -1,6 +1,6 @@
 # Draft-07 metaschema
 
-Demo: **Spec: Draft-07 metaschema** (`#spec-draft-07-metaschema`).
+Demo: **Spec: Draft-07 metaschema** (`#/examples/spec-draft-07-metaschema`).
 
 `schema.json` is an unmodified copy fetched from https://json-schema.org/draft-07/schema on 2026-10-01. Its canonical `$id` is retained. The example data is a schema for inventory items, not an inventory item. Editing the data therefore authors a JSON Schema document.
 

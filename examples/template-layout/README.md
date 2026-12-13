@@ -1,7 +1,7 @@
 # Example: template layout, three engines
 
 **Example ID:** `template-layout`\
-**Demo entry:** **Spec: Template layout: three engines** (`#spec-template-layout`)\
+**Demo entry:** **Spec: Template layout: three engines** (`#/examples/spec-template-layout`)\
 **Domain:** event registration\
 **Specs covered:**
 

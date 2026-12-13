@@ -1,7 +1,7 @@
 # Example: choice controls
 
 **Example ID:** `choice-controls`\
-**Demo entry:** **Spec: Choice controls** (`#spec-choice-controls`)\
+**Demo entry:** **Spec: Choice controls** (`#/examples/spec-choice-controls`)\
 **Domain:** appointment options\
 **Specs covered:**
 

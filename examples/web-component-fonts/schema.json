@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Your name"
+    }
+  },
+  "examples": [
+    {
+      "name": "Alex Morgan"
+    },
+    {
+      "name": "Taylor Hayes"
+    }
+  ]
+}

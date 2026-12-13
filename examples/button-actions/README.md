@@ -1,7 +1,7 @@
 # Example: button actions
 
 **Example ID:** `button-actions`\
-**Demo entry:** **Spec: Button actions** (`#spec-button-actions`)\
+**Demo entry:** **Spec: Button actions** (`#/examples/spec-button-actions`)\
 **Domain:** a subscription sign-up\
 **Specs covered:**
 

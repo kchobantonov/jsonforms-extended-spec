@@ -1,7 +1,7 @@
 # Example: label interpolation
 
 **Example ID:** `label-interpolation`\
-**Demo entry:** **Spec: Label interpolation** (`#spec-label-interpolation`)\
+**Demo entry:** **Spec: Label interpolation** (`#/examples/spec-label-interpolation`)\
 **Domain:** a subscription billing summary\
 **Specs covered:**
 

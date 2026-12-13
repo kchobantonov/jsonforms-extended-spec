@@ -1,7 +1,7 @@
 # Example: layout sizing
 
 **Example ID:** `layout-sizing`\
-**Demo entry:** **Spec: Layout sizing** (`#spec-layout-sizing`)\
+**Demo entry:** **Spec: Layout sizing** (`#/examples/spec-layout-sizing`)\
 **Domain:** order intake\
 **Specs covered:**
 

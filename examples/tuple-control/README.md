@@ -1,7 +1,7 @@
 # Example: tuple control
 
 **Example ID:** `tuple-control`\
-**Demo entry:** **Spec: Tuple control** (`#spec-tuple-control`)\
+**Demo entry:** **Spec: Tuple control** (`#/examples/spec-tuple-control`)\
 **Domain:** work order\
 **Specs covered:**
 

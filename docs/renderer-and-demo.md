@@ -348,10 +348,10 @@ Demo URLs MUST support these query parameters:
 For compatibility with different routers, implementations MUST read supported
 parameters from either the normal URL query or the query portion following the
 example hash. Hash-query values take precedence when both are present. Web
-demos that use the hash as the example route SHOULD write the canonical form:
+demos that use the hash as the example route MUST use the `#/examples/<name>` form:
 
 ```text
-/#mixed?form-only=true&active-tab=schema
+/#/examples/mixed?form-only=true&active-tab=schema
 ```
 
 Writers SHOULD omit values equal to their defaults, preserve unrelated query
@@ -360,8 +360,8 @@ changes it. Only the literal value `true` enables a Boolean parameter. Browser
 back/forward navigation and direct URL loading MUST update the corresponding
 view without resetting the selected example or its data.
 
-Example hash routes MUST be percent-encoded when written and decoded before
-matching an example name. Labels or legacy example identifiers containing
+The example name MUST be percent-encoded when written
+and decoded before matching. Example identifiers containing
 spaces or other reserved URL characters MUST therefore open on the first
 selection and remain selected after `hashchange` or browser navigation.
 
@@ -1125,6 +1125,9 @@ renderer implementation.
 - It MUST emit data/error changes and action events with stable event shapes.
 - Shadow DOM styles MUST contain the actual UI-library styles required by the
   renderer components.
+- Bundled and supported custom faces MUST load in Web Component mode on the
+  adapter's supported browsers. Verify actual font loading independently of
+  computed typography. See the [font-loading acceptance check](implementation-pitfalls.md#shadow-dom-styles-can-hide-font-loading-failures).
 - The Web Component MUST NOT use a hand-written approximation of the UI
   library's controls.
 - Light/dark tokens, dimensions, typography, validation states, descriptions,

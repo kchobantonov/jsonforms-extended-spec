@@ -1,7 +1,7 @@
 # Example: split layout
 
 **Example ID:** `split-layout`\
-**Demo entry:** **Spec: Split layout** (`#spec-split-layout`)\
+**Demo entry:** **Spec: Split layout** (`#/examples/spec-split-layout`)\
 **Domain:** project board\
 **Specs covered:**
 

@@ -1,7 +1,7 @@
 # Example: presentation elements
 
 **Example ID:** `presentation`\
-**Demo entry:** **Spec: Presentation elements** (`#spec-presentation`)\
+**Demo entry:** **Spec: Presentation elements** (`#/examples/spec-presentation`)\
 **Domain:** a course handbook page\
 **Specs covered:**
 

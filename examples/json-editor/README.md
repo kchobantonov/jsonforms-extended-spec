@@ -4,7 +4,7 @@ Start with an empty value. Choose any JSON type, or paste JSON into the Data edi
 
 ## Try it
 
-1. Open **Spec: JSON editor: any JSON type** (`#spec-json-editor`).
+1. Open **Spec: JSON editor: any JSON type** (`#/examples/spec-json-editor`).
 2. Paste this into the demo's Monaco **Data** editor and click **Apply data changes**:
 
 ```json

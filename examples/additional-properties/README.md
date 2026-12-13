@@ -1,7 +1,7 @@
 # Example: additional properties
 
 **Example ID:** `additional-properties`\
-**Demo entry:** **Spec: Additional properties** (`#spec-additional-properties`)\
+**Demo entry:** **Spec: Additional properties** (`#/examples/spec-additional-properties`)\
 **Domain:** inventory metadata\
 **Specs covered:**
 

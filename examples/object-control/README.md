@@ -1,7 +1,7 @@
 # Example: object control
 
 **Example ID:** `object-control`\
-**Demo entry:** **Spec: Object control** (`#spec-object-control`)\
+**Demo entry:** **Spec: Object control** (`#/examples/spec-object-control`)\
 **Domain:** customer profile\
 **Specs covered:**
 

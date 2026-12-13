@@ -1,7 +1,7 @@
 # Example: pre-touch error filtering
 
 **Example ID:** `pre-touch-errors`\
-**Demo entry:** **Spec: Pre-touch error filtering** (`#spec-pre-touch-errors`)\
+**Demo entry:** **Spec: Pre-touch error filtering** (`#/examples/spec-pre-touch-errors`)\
 **Domain:** supplier onboarding\
 **Specs covered:**
 

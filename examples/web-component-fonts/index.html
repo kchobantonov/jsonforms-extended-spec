@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JSON Forms custom font example</title>
+    <style>
+      :root { font-family: system-ui, sans-serif; }
+      main { margin: 2rem auto; max-width: 36rem; padding: 0 1rem; }
+      select, button { font: inherit; }
+      #demo-forms { margin-top: 1rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Custom fonts in a form</h1>
+      <p>The host page uses its system font. The forms request Patrick Hand.</p>
+      <form method="get">
+        <label for="renderer">Browser renderer</label>
+        <select id="renderer" name="renderer" required>
+          <option value="">Select the bundle you installed</option>
+        </select>
+        <button>Run font example</button>
+      </form>
+      <p><a href="./README.html">Setup and Compose instructions</a></p>
+      <p id="status" role="status"></p>
+      <div id="demo-forms"></div>
+    </main>
+    <script type="module" src="./example.mjs"></script>
+  </body>
+</html>

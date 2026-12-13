@@ -1,7 +1,7 @@
 # Numeric controls: numbers and integers
 
 **Example ID:** `numeric-controls`\
-**Demo entry:** **Spec: Numeric controls: numbers and integers** (`#spec-numeric-controls`)\
+**Demo entry:** **Spec: Numeric controls: numbers and integers** (`#/examples/spec-numeric-controls`)\
 **Domain:** office stock line\
 **Specs covered:**
 

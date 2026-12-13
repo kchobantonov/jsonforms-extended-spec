@@ -1,7 +1,7 @@
 # Example: cron control
 
 **Example ID:** `cron-control`\
-**Demo entry:** **Spec: Cron control** (`#spec-cron-control`)\
+**Demo entry:** **Spec: Cron control** (`#/examples/spec-cron-control`)\
 **Domain:** an overnight replenishment job\
 **Specs covered:**
 

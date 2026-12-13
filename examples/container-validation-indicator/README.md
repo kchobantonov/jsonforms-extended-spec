@@ -1,7 +1,7 @@
 # Example: container validation indicator
 
 **Example ID:** `container-validation-indicator`\
-**Demo entry:** **Spec: Container validation indicator** (`#spec-container-validation-indicator`)\
+**Demo entry:** **Spec: Container validation indicator** (`#/examples/spec-container-validation-indicator`)\
 **Domain:** employee onboarding\
 **Specs covered:**
 

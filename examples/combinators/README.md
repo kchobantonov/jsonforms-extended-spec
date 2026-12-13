@@ -1,7 +1,7 @@
 # Example: combinators, and schema conditions
 
 **Example ID:** `combinators`\
-**Demo entry:** **Spec: Combinators and schema conditions** (`#spec-combinators`)\
+**Demo entry:** **Spec: Combinators and schema conditions** (`#/examples/spec-combinators`)\
 **Domain:** a meeting-room request\
 **Specs covered:**
 

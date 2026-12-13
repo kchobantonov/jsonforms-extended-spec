@@ -1,7 +1,7 @@
 # Example: mixed control
 
 **Example ID:** `mixed-control`\
-**Demo entry:** **Spec: Mixed control** (`#spec-mixed-control`)\
+**Demo entry:** **Spec: Mixed control** (`#/examples/spec-mixed-control`)\
 **Domain:** product listing attributes\
 **Specs covered:**
 

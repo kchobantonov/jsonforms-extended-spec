@@ -1262,6 +1262,44 @@ records and arrays while retaining callbacks, capability symbols, and service
 instances. Verify removing an override restores its fallback, and that custom
 tags still deliver the same events, slots, and styles as the automatic entry.
 
+## Shadow DOM styles can hide font-loading failures
+
+A web component can render successfully while its custom face falls back to a
+system font. A shadow-local `font-family` declaration can appear in computed
+style even when the browser did not load the face. Browser handling of
+shadow-local `@font-face` varies. [CSS names and Shadow DOM interoperability](https://developer.chrome.com/docs/css-ui/css-names#browser_specific_bugs)
+
+Register the required faces once per owning document through a page stylesheet,
+a document-level font registry, or the Font Loading API. Keep control styles and
+font-family assignments inside the shadow root. If collecting font faces from
+CSS, preserve the original base URL of each font source and keep distinct faces
+for weights, styles, and Unicode ranges.
+
+Repeating a stylesheet per element can reuse cached font bytes while still
+creating duplicate CSS rules and style nodes. A stable ID can identify one
+shared style element per document and namespace. Track contributions per
+instance so a common ID cannot make the last mounted or updated instance
+overwrite other fonts. Release instance-owned rules when they are no longer
+needed, while retaining any shared face that another instance still uses.
+When a component moves to another document, release its custom contribution
+from the old document and register it in the new one.
+
+Use the browser CSS parser to recognize face rules, including rules under
+supported conditions. Preserve those conditions when lifting a face. Verify
+this path in a browser, where font availability and shadow-root rendering can
+both be observed.
+
+**Check:** Open a fresh page that has no host copy of the font. Mount two
+instances that share a face and each provide a different custom face. Verify
+that the actual faces load through the Font Loading API or rendered metrics,
+that the shared declaration occurs once, and that updating or removing one
+instance leaves the other instance's faces available.
+
+The [Web Component font example](../examples/web-component-fonts/README.md)
+shows the clean-host check with a shared form fixture and a selectable browser
+renderer. Canvas and native hosts can reuse the fixture and apply the face
+through their platform typography APIs.
+
 ## URL component encoding does not replace markup escaping
 
 An identifier containing `/`, `?`, `&` or `#` changes a URL's structure when

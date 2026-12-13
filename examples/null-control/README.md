@@ -1,7 +1,7 @@
 # Example: null control
 
 **Example ID:** `null-control`\
-**Demo entry:** **Spec: Null control** (`#spec-null-control`)\
+**Demo entry:** **Spec: Null control** (`#/examples/spec-null-control`)\
 **Domain:** project declarations\
 **Specs covered:**
 

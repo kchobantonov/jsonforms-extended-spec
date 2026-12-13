@@ -1,7 +1,7 @@
 # Example: temporal controls
 
 **Example ID:** `temporal-controls`\
-**Demo entry:** **Spec: Temporal controls** (`#spec-temporal-controls`)\
+**Demo entry:** **Spec: Temporal controls** (`#/examples/spec-temporal-controls`)\
 **Domain:** an appointment booking\
 **Specs covered:**
 

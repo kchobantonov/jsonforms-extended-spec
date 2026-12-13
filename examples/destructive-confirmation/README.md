@@ -1,7 +1,7 @@
 # Example: destructive-change confirmation
 
 **Example ID:** `destructive-confirmation`\
-**Demo entry:** **Spec: Destructive-change confirmation** (`#spec-destructive-confirmation`)\
+**Demo entry:** **Spec: Destructive-change confirmation** (`#/examples/spec-destructive-confirmation`)\
 **Domain:** project cleanup\
 **Specs covered:**
 

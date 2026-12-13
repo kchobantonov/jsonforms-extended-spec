@@ -4,7 +4,7 @@ No schema or initial data is supplied. Paste valid JSON into the Data editor, th
 
 ## Try it
 
-1. Open **Spec: JSON inference: paste data without a schema** (`#spec-json-inference`).
+1. Open **Spec: JSON inference: paste data without a schema** (`#/examples/spec-json-inference`).
 2. Paste this into the demo's Monaco **Data** editor and click **Apply data changes**:
 
 ```json

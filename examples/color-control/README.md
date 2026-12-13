@@ -1,7 +1,7 @@
 # Example: color control
 
 **Example ID:** `color-control`\
-**Demo entry:** **Spec: Color control** (`#spec-color-control`)\
+**Demo entry:** **Spec: Color control** (`#/examples/spec-color-control`)\
 **Domain:** processing label theme\
 **Specs covered:**
 

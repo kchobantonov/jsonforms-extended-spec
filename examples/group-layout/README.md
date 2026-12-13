@@ -1,7 +1,7 @@
 # Example: group layout
 
 **Example ID:** `group-layout`\
-**Demo entry:** **Spec: Group layout** (`#spec-group-layout`)\
+**Demo entry:** **Spec: Group layout** (`#/examples/spec-group-layout`)\
 **Domain:** supplier record\
 **Specs covered:**
 

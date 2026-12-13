@@ -1,7 +1,7 @@
 # Input adornments
 
 **Example ID:** `input-adornments`\
-**Demo entry:** **Spec: Input adornments** (`#spec-input-adornments`)\
+**Demo entry:** **Spec: Input adornments** (`#/examples/spec-input-adornments`)\
 **Spec:** [§18.3a](../../docs/spec.md#183a-input-adornments)
 
 The single page groups String, Multiline, Masked, Number, Integer, Choice, Password,

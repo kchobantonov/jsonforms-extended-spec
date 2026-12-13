@@ -1,7 +1,7 @@
 # Example: string controls
 
 **Example ID:** `string-controls`\
-**Demo entry:** **Spec: String controls** (`#spec-string-controls`)\
+**Demo entry:** **Spec: String controls** (`#/examples/spec-string-controls`)\
 **Domain:** customer intake\
 **Specs covered:**
 

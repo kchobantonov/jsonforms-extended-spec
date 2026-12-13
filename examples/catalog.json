@@ -645,5 +645,17 @@
     "hostRequirements": [
       "Install the extended validator profile in spec.md; plain JSON Schema validation does not implement transforms, dynamic defaults or custom error messages."
     ]
+  },
+  {
+    "id": "web-component-fonts",
+    "title": "Custom fonts in a form",
+    "files": [
+      "schema.json",
+      "uischema.json"
+    ],
+    "hostRequirements": [
+      "Use the first two values in schema.examples as initial data for two forms.",
+      "Apply the bundled Patrick Hand face through the host font API and verify the remaining form after removing its peer."
+    ]
   }
 ]

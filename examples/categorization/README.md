@@ -1,7 +1,7 @@
 # Example: categorization — tabs, stepper and accordion
 
 **Example ID:** `categorization`\
-**Demo entry:** **Spec: Categorization: tabs, stepper, accordion** (`#spec-categorization`)\
+**Demo entry:** **Spec: Categorization: tabs, stepper, accordion** (`#/examples/spec-categorization`)\
 **Domain:** equipment order\
 **Specs covered:**
 

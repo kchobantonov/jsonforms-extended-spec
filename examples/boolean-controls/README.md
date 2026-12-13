@@ -1,7 +1,7 @@
 # Example: boolean controls
 
 **Example ID:** `boolean-controls`\
-**Demo entry:** **Spec: Boolean controls** (`#spec-boolean-controls`)\
+**Demo entry:** **Spec: Boolean controls** (`#/examples/spec-boolean-controls`)\
 **Domain:** employee onboarding consent\
 **Specs covered:**
 

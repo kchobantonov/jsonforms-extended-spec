@@ -1,7 +1,7 @@
 # Example: markup labels
 
 **Example ID:** `markup-label`\
-**Demo entry:** **Spec: Markup labels** (`#spec-markup-label`)\
+**Demo entry:** **Spec: Markup labels** (`#/examples/spec-markup-label`)\
 **Domain:** a workshop registration form\
 **Specs covered:**
 

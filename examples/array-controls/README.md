@@ -1,7 +1,7 @@
 # Example: array controls
 
 **Example ID:** `array-controls`\
-**Demo entry:** **Spec: Array controls** (`#spec-array-controls`)\
+**Demo entry:** **Spec: Array controls** (`#/examples/spec-array-controls`)\
 **Domain:** conference programme\
 **Specs covered:**
 
