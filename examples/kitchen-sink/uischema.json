@@ -955,6 +955,14 @@
                       "type": "Control",
                       "scope": "#/properties/termsAccepted",
                       "i18n": "termsAccepted"
+                    },
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/signature",
+                      "i18n": "signature",
+                      "options": {
+                        "format": "signature"
+                      }
                     }
                   ]
                 },

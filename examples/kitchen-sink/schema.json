@@ -585,6 +585,12 @@
       "contentMediaType": "image/*",
       "title": "Portfolio image"
     },
+    "signature": {
+      "type": "string",
+      "format": "uri",
+      "contentMediaType": "image/png",
+      "title": "Sample signature"
+    },
     "supportingImages": {
       "type": "array",
       "maxItems": 3,

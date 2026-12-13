@@ -1,6 +1,7 @@
 {
   "script": "const service = 'catalog';\nconsole.log(service);",
   "markup": "<main>\n  <h1>Catalog service</h1>\n</main>",
+  "configuration": "{\n  \"host\": \"localhost\",\n  \"port\": 8080\n}",
   "document": {
     "service": "catalog",
     "replicas": 2

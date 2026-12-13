@@ -26,6 +26,9 @@ may use ordinary editors with correctly located validation feedback. `not` and
 must remain editable where the schema permits it. Arbitrary remote reference
 retrieval is a host capability, not an implicit renderer guarantee.
 
+See the [schema-driven visual editing proposal](schema-visual-support-proposal.md)
+for proposed content editors and coverage beyond Draft-07.
+
 ## Metaschema example
 
 [Draft-07 metaschema](../examples/draft-07-metaschema/README.md) uses the upstream

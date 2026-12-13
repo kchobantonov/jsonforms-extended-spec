@@ -1,0 +1,22 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "scope": "#/properties/newSignature",
+      "label": "New signature",
+      "options": {
+        "format": "signature"
+      }
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/savedSignature",
+      "label": "Saved signature",
+      "options": {
+        "format": "signature",
+        "clearable": true
+      }
+    }
+  ]
+}

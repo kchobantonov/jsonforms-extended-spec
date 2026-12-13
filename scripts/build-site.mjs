@@ -41,7 +41,9 @@ for (const name of [
   'implementation-web-typescript',
   'todo',
   'audit',
+  'draft-07-visual-support',
   'external-resources-proposal',
+  'schema-visual-support-proposal',
 ]) await render(`docs/${name}.md`, `docs/${name}.html`);
 await render('schemas/README.md', 'schemas/README.html');
 await render('examples/README.md', 'examples/README.html');

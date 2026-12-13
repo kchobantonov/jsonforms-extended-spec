@@ -1,20 +1,26 @@
 {
   "en": {
-    "intro.text": "Compare a growing editor with fixed rows, then edit an object as JSON. Language switching and published diagnostics are demonstrated in Additional errors.",
+    "intro.text": "Compare a growing editor with fixed rows, then edit JSON stored as an object or as text. See Additional errors for language switching and published diagnostics.",
     "script.label": "Startup script",
     "markup.label": "Status page",
     "document.label": "Deployment settings",
+    "configuration.label": "Server configuration",
+    "configuration.description": "Try setting port to 70000. Monaco reports the range error while the form stores the JSON text.",
     "featureNavigation.section1.label": "Script",
     "featureNavigation.section2.label": "Markup",
-    "featureNavigation.section3.label": "Structured document"
+    "featureNavigation.section3.label": "Structured document",
+    "featureNavigation.jsonString.label": "JSON string"
   },
   "bg": {
-    "intro.text": "Сравнете редактор с автоматична височина и редактор с фиксирани редове, след което редактирайте обект като JSON. Смяната на езика и публикуваните грешки са показани в примера за допълнителни грешки.",
+    "intro.text": "Сравнете редакторите с автоматична и фиксирана височина, след което редактирайте JSON, съхранен като обект или като текст. Примерът за допълнителни грешки показва смяната на езика и публикуването на диагностични съобщения.",
     "script.label": "Скрипт за стартиране",
     "markup.label": "Страница за състояние",
     "document.label": "Настройки за внедряване",
+    "configuration.label": "Конфигурация на сървъра",
+    "configuration.description": "Задайте стойност 70000 за port. Monaco показва грешка за допустимия диапазон, а формулярът съхранява JSON текста.",
     "featureNavigation.section1.label": "Скрипт",
     "featureNavigation.section2.label": "Маркиране",
-    "featureNavigation.section3.label": "Структуриран документ"
+    "featureNavigation.section3.label": "Структуриран документ",
+    "featureNavigation.jsonString.label": "JSON низ"
   }
 }

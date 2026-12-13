@@ -10,6 +10,15 @@
       "type": "string",
       "title": "Status page"
     },
+    "configuration": {
+      "type": "string",
+      "title": "Server configuration",
+      "description": "Try setting port to 70000. Monaco reports the range error while the form stores the JSON text.",
+      "contentMediaType": "application/json",
+      "contentSchema": {
+        "$ref": "#/definitions/serverConfiguration"
+      }
+    },
     "document": {
       "type": "object",
       "title": "Deployment settings",
@@ -23,6 +32,25 @@
         }
       },
       "required": ["service", "replicas"]
+    }
+  },
+  "definitions": {
+    "serverConfiguration": {
+      "type": "object",
+      "properties": {
+        "host": {
+          "type": "string",
+          "description": "Hostname or address the server listens on."
+        },
+        "port": {
+          "type": "integer",
+          "description": "TCP port the server listens on.",
+          "minimum": 1,
+          "maximum": 65535
+        }
+      },
+      "required": ["host", "port"],
+      "additionalProperties": false
     }
   }
 }

@@ -1016,14 +1016,17 @@ The established selection and value options are:
 | `monaco.options`                    | Passes supported standalone-editor construction options through to Monaco. |
 | `monaco.initActions`                | Runs named Monaco actions after initialization.                            |
 
-- A string control with `format: "code"` and either `language` or
-  `:language` MUST be eligible for this renderer.
+- A string control with `format: "code"` MUST be eligible for this renderer.
+  `contentMediaType` and `contentSchema` alone do not make a control eligible.
 - A non-string JSON value MAY use the renderer when `language: "json"` and
   `convertJson: true` are both present.
 - `:language` takes precedence over `language`. It MUST react to changes in
   the referenced form data and update the existing Monaco model language so
   tokenization, validation, and language services change immediately.
-- Without a valid language option, the editor SHOULD use `plaintext`.
+- With neither language option specified, infer `json` for unencoded
+  `application/json` strings. Use plaintext when there is no supported mapping
+  or the explicit language is unusable. See the
+  [code-editor profile](spec.md#1826-code-editor-profile).
 - Ordinary code values MUST remain strings. An empty optional string SHOULD
   use the renderer set's normal cleared value, usually `undefined`.
 - With `convertJson`, valid edits MUST update the form with the parsed JSON
@@ -1031,6 +1034,14 @@ The established selection and value options are:
   editable in Monaco and MUST NOT replace the last valid form value.
 - External data changes MUST update the editor without causing feedback loops,
   cursor loss from unnecessary model replacement, or duplicate change events.
+
+For unencoded JSON strings, associate the model URI with its resolved
+`contentSchema` in Monaco's JSON diagnostics configuration. Enable schema
+diagnostics for the model and scope each association to its intended URI.
+Use shared registration ownership because the JSON language service options
+apply across models. Preserve host and sibling registrations when replacing
+or disposing a model's association. Remote schema loading follows host policy.
+[Monaco JSON diagnostics options](https://microsoft.github.io/monaco-editor/typedoc/interfaces/languages_features_json_register.DiagnosticsOptions.html)
 
 The renderer MUST use the normal control wrapper for label, description,
 required state, errors, focus, and accessibility. Disabled and read-only state

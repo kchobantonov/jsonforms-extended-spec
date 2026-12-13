@@ -32,6 +32,7 @@ document that tie and its ordering in the implementation.
 | Numeric slider; formatted numeric input | Range/format-specific scalar presentation | §18.19 |
 | Date; time; date-time; duration | Temporal format and editing options | §18.2a, §18.19 |
 | File; color; mask; null; cron | Specialized string/null profiles | §18.18, §18.25, §18.27 |
+| Signature capture | Optional extended renderer selected by explicit signature format on a resolved string Control | [§18.18.8](spec.md#18188-signature-capture) |
 | Object editor; additional-property editor | Object fields and dynamic keys | §18.16 |
 | Mixed-value editor | Genuinely unconstrained or multi-type values | §18.20 |
 | Array table | Primitive and flat object arrays | §18.7–18.14, §5.3a |

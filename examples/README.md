@@ -46,6 +46,7 @@ The [catalog](catalog.json) lists files and required host capabilities.
 | [Presentation elements](presentation/README.md) | [13](../docs/spec.md#13-imageview-separator-link-and-templates) |
 | [Property pagination: booking](property-pagination/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |
 | [Recursive tree: files and folders](recursive-tree/README.md) | [Appendix A](../docs/spec.md#recursive-node-tree-presentation) |
+| [Signature capture](signature-capture/README.md) | [18.18.8](../docs/spec.md#18188-signature-capture) |
 | [Split layout](split-layout/README.md) | [7.3](../docs/spec.md#73-splitter) |
 | [String controls](string-controls/README.md) | [18.18.6](../docs/spec.md#18186-masked-string-control) |
 | [Table row details: recruitment](table-row-details/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |

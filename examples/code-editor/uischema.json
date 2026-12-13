@@ -70,6 +70,23 @@
               }
             }
           ]
+        },
+        {
+          "type": "Category",
+          "label": "JSON string",
+          "i18n": "featureNavigation.jsonString",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/configuration",
+              "options": {
+                "format": "code",
+                "monaco": {
+                  "rows": 8
+                }
+              }
+            }
+          ]
         }
       ]
     }

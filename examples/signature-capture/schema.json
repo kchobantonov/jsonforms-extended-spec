@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "title": "Workshop checkout",
+  "properties": {
+    "newSignature": {
+      "$ref": "#/definitions/signatureImage"
+    },
+    "savedSignature": {
+      "$ref": "#/definitions/signatureImage"
+    }
+  },
+  "definitions": {
+    "signatureImage": {
+      "type": "string",
+      "format": "uri",
+      "contentMediaType": "image/png"
+    }
+  }
+}

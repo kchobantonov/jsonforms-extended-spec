@@ -8,9 +8,9 @@ Covers the [portable UI model, the renderer contract — Monaco](../../docs/spec
 
 | File                | Purpose                                                          |
 | ------------------- | ---------------------------------------------------------------- |
-| `schema.json`       | Two strings and a structured deployment object.                  |
+| `schema.json`       | Script, markup, an embedded JSON string with a referenced content schema, and a structured deployment object. |
 | `uischema.json`     | Growing and fixed editors, formatting actions and `convertJson`. |
-| `data.json`         | Valid script, markup and deployment settings.                    |
+| `data.json`         | Valid script, markup, server configuration and deployment settings. |
 | `translations.json` | English and Bulgarian labels and guidance.                       |
 | the host registration          | Registers the example.                                           |
 
@@ -22,6 +22,7 @@ No global config or detail UI schema is required.
 Startup script       JavaScript, grows from 2 to 10 rows
 Status page          HTML, fixed 10 rows
 Deployment settings  JSON, fixed 8 rows, stored as an object
+Server configuration JSON, fixed 8 rows, stored as a string
 ```
 
 `monaco.initActions` requests `editor.action.formatDocument` on editor mount.
@@ -44,6 +45,25 @@ and `convertJson: true`, valid JSON commits a structured value. Invalid JSON
 remains an editor draft and must not replace the last committed object. A
 syntactically valid object with `replicas: 0` commits and produces a schema
 error; syntax validity and schema validity are separate.
+
+In **JSON string**, the Control opts into Monaco with `options.format: "code"`.
+The schema's `contentMediaType: "application/json"` supplies the language.
+Its `contentSchema` refers to the server definition in the same schema resource.
+This example uses Draft-07 for its data schema and passes `contentSchema` as
+editor metadata.
+
+- Ask for completions inside the JSON object and look for `host` and `port`.
+  Set `port` to `70000` for a schema diagnostic, then remove the closing brace
+  for a syntax diagnostic. The data pane continues to show a string, including
+  invalid text. The diagnostics stay in Monaco with the example's default
+  settings.
+- In a host test, remove `options.format` and confirm that the annotations alone
+  leave the field as an ordinary string control. Set the format to `file` to
+  select a file picker, or restore `format: "code"` and add
+  `language: "plaintext"` to override inference.
+- Mount two independent copies with different referenced port limits and test
+  an edit that fails in only one. Change or unmount that copy and verify that
+  the other retains its association and diagnostics.
 
 See [Additional errors](../additional-errors) for dynamic `:language`,
 `propagateErrors`, editor diagnostics and coexistence with server errors.
@@ -71,4 +91,4 @@ required by this package.
 
 ## Feature navigation
 
-Explore one feature at a time using the tabs: **Script**, **Markup**, **Structured document**. Tab titles are localized in English and Bulgarian. The tabs share the existing form data.
+Explore one feature at a time using the **Script**, **Markup**, **Structured document** and **JSON string** tabs. Tab titles are localized in English and Bulgarian. The tabs share the existing form data.

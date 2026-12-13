@@ -3617,6 +3617,70 @@
     }
   },
   {
+    "id": "signature-capture-session",
+    "section": "18.18.8",
+    "input": {
+      "example": "signature-capture",
+      "scope": "#/properties/savedSignature",
+      "selectionVariants": [
+        { "format": "signature" },
+        {},
+        { "format": "file", "accept": "image/png" }
+      ],
+      "independentScenarios": [
+        ["sign", "accept empty draft"],
+        ["sign", "draw", "clear drawing", "cancel"],
+        ["sign", "draw", "resize", "accept", "reload"],
+        ["sign", "draw", "accept with export pending", "replace value externally", "export completes"],
+        ["sign", "draw", "set readonly", "accept"]
+      ]
+    },
+    "expected": {
+      "selectionRoles": ["signature", "ordinary URI", "file"],
+      "initialPreview": "saved PNG",
+      "draftStartsBlank": true,
+      "scenarioResults": [
+        "Accept unavailable and original value preserved",
+        "original value preserved byte for byte",
+        "draft proportions retained and one replacement PNG data URL committed and previewed",
+        "external value preserved and stale export discarded",
+        "original value preserved and stale Accept cannot commit"
+      ],
+      "savedRemovalUsesClearable": true,
+      "clearDrawingIndependentOfSavedRemoval": true
+    }
+  },
+  {
+    "id": "code-editor-json-string",
+    "section": "18.26",
+    "input": {
+      "example": "code-editor",
+      "scope": "#/properties/configuration",
+      "sourceEdits": [
+        "{\"host\":\"localhost\",\"port\":70000}",
+        "{\"host\":\"localhost\",\"port\":8080"
+      ],
+      "optionsVariants": [
+        {},
+        { "format": "file" },
+        { "format": "code", "language": "plaintext" }
+      ],
+      "siblingModelPortMaximum": 80000
+    },
+    "expected": {
+      "language": "json",
+      "contentSchemaReference": "#/definitions/serverConfiguration",
+      "propertyCompletions": ["host", "port"],
+      "diagnosticsForSourceEdits": ["port exceeds maximum", "invalid JSON syntax"],
+      "committedValues": "exact edited strings",
+      "outerSchemaErrors": [],
+      "additionalErrorsByDefault": [],
+      "renderersForOptionsVariants": ["ordinary string", "file", "code in plaintext mode"],
+      "siblingModelAcceptsPort70000": true,
+      "siblingSchemaRegistrationSurvivesUnmount": true
+    }
+  },
+  {
     "id": "file-picker-array-cell-options",
     "section": "18.18.4",
     "input": {

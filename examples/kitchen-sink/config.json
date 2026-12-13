@@ -2,6 +2,11 @@
   "showUnfocusedDescription": true,
   "jsonformsExtended": {
     "showValidationIndicator": true,
+    "security": {
+      "urlPolicy": {
+        "allowImageDataUrls": true
+      }
+    },
     "dynamicValues": {
       "enabled": true
     },

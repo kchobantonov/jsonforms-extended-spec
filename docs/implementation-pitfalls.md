@@ -367,6 +367,36 @@ When container indicators are enabled, each array item header must indicate erro
 
 Code editors validate a section while local references still belong to the document schema. Assign each editor a unique model and schema registration; preserve registrations owned by other editors. Keep malformed text across blur and contribute an owner-scoped additional error instead of overwriting stored data. Gate Apply/submit on these errors so an older parsed value cannot silently replace the visible draft. Schema diagnostics should remain Monaco markers and ordinary AJV errors, not duplicate additional errors.
 
+### Embedded JSON strings have a separate editing contract
+
+Select the editor through the UI Schema before reading the content annotations.
+The same JSON string schema may be used with a file picker or an ordinary text
+control. The parsed document belongs to editor analysis. The form field
+continues to hold the source string. Applying the
+mixed-control conversion above would change its data type. Content annotations
+leave enclosing-document validation independent of embedded syntax and schema
+feedback. Schema-aware editors still need the original reference context and
+model-specific ownership when they register a content schema. A content schema
+inside a nested resource inherits that resource's reference base. Register a
+model association to the authored subschema location when it is available.
+Keep the association stable through editor resizing and text edits. See the
+[code-editor example](../examples/code-editor/README.md#expected-behavior)
+for local references, malformed text and independent editors.
+
+## Unevaluated keywords use validator feedback
+
+Successful schema branches and references can contribute evaluated properties or
+items. Static property lists and tuple positions alone cannot identify which
+locations the unevaluated keywords apply to. Reuse normal validation feedback
+and keep imported data editable under the existing operation rules.
+
+Ajv 8.20.0 can identify a forbidden property's name in an
+`unevaluatedProperties: false` error. An `unevaluatedItems: false` error can
+instead report a limit at the array path. Keep that feedback at the array when
+the error does not identify a specific index. The compiled validator's
+`evaluated` field is not a nested per-location result for renderer use.
+See the [unevaluated keyword notes](schema-visual-support-proposal.md#unevaluated-keywords).
+
 ## Nested array selection and composed table cells
 
 The presence of item properties does not make an array suitable for a table by default. Apply nested-array detection before selecting the default table presentation; explicit table options can still opt in. Such tables need a composite detail cell for anyOf, oneOf and allOf values as well as object, array and mixed types. Keep specialized enum and scalar cells ahead of the composite fallback.
@@ -1381,6 +1411,24 @@ subscription even when the name is unchanged, disposing an editor that should
 retain its focus and draft. Verify actual DOM/node identity rather than only
 structural equality of the rendered controls.
 
+
+## A signature draft and its saved image have separate lifetimes
+
+Loading a saved image into the pad for re-signing can let Accept re-encode the
+same image without a new stroke. Asynchronous repaint can also restore cleared
+content or overwrite a newer draft. Preview the committed PNG separately and
+start each capture with a blank draft. Clearing strokes affects the draft only.
+An asynchronous export belongs to that session and must settle without writing
+after cancellation, target replacement or permission changes.
+
+Give the Sign and Replace buttons their own accessible action names. A field
+label associated with the button can otherwise mask its visible action text.
+The field name can identify the control group.
+
+Check a saved value through Sign, draw, Clear drawing, and Cancel. The saved
+string survives byte for byte. Then accept a new draft and reopen the committed
+preview. See the [signature contract](spec.md#18188-signature-capture) and
+the `signature-capture-session` behavior case.
 
 ## File-picker selection and content encoding are independent
 

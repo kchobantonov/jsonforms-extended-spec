@@ -71,6 +71,12 @@ local-reference context, additional-error ownership and submission gating throug
 the actual host integration. An invalid draft must remain editable without
 replacing the last parsed value.
 
+For a [JSON string field](spec.md#json-stored-as-a-string), apply its content
+annotations after the UI Schema selects code editing. Verify the JSON mode and
+model-specific `contentSchema` registration through a real editor. Check that
+the same data schema still works with an explicitly selected file picker or
+an ordinary text control, and that JSON diagnostics leave the stored text intact.
+
 ## Recursive node tree presentation
 
 The [recursive node tree contract](spec.md#recursive-node-tree-presentation)
@@ -323,3 +329,13 @@ executed renderer tests must be recorded separately.
 Verify explicit file selection through array mode, cell dispatch, adornment
 capability and grid filename filtering, not just scalar tester ranking. See the
 [adapter-boundary pitfall](implementation-pitfalls.md#file-presentation-options-must-reach-every-adapter-boundary).
+
+## Signature capture sessions
+
+Follow the [signature contract](spec.md#18188-signature-capture) and exercise
+both the blank and saved fields in the
+[signature example](../examples/signature-capture/README.md). Treat the preview
+as a read path. An adapter that loads drawing code on demand should verify that
+preview-only forms do not load it and that cancelled loading or export cannot
+mutate data. Check resize and focus through the real input surface. Record
+platform limits separately from the portable behavior.

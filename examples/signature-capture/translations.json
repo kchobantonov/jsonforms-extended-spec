@@ -1,0 +1,10 @@
+{
+  "en": {
+    "newSignature.label": "New signature",
+    "savedSignature.label": "Saved signature"
+  },
+  "bg": {
+    "newSignature.label": "Нов подпис",
+    "savedSignature.label": "Запазен подпис"
+  }
+}

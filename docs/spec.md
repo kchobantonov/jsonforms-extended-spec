@@ -6153,6 +6153,86 @@ Register the control in the cells registry as well as the renderer registry.
 A column dispatches through the cells registry, so a control registered only
 as a renderer falls back to a text cell (§18.14).
 
+#### 18.18.8 Signature capture
+
+Signature capture is an optional JSON Forms Extended renderer for a string
+Control. A supporting adapter registers it in its extended renderer set.
+It matches `options.format: "signature"` after resolving the Control's scope
+and schema references. The resolved type must be string.
+Image metadata alone leaves ordinary renderer selection in effect. A host
+may register a custom schema format as a fallback when the UI Schema leaves
+the presentation open. An explicit applicable choice such as
+`options.format: "file"` takes precedence over that fallback.
+
+**Stored value.** Save one self-contained PNG data URL
+(`data:image/png;base64,…`) as the field's string value. Authors may describe
+the string with `format: "uri"` and `contentMediaType: "image/png"`.
+The Base64 portion belongs inside the URL. Use a schema that accepts this
+representation. File schemas that specify raw Base64 or the filename-bearing
+binary format use their own storage contract. PNG URLs describe the captured
+image. The host owns any identity verification, signing workflow or audit record.
+[Data URL syntax](https://www.rfc-editor.org/rfc/rfc2397#section-3)
+
+| Action | Expected behavior |
+| --- | --- |
+| Preview | Display the committed image at its aspect ratio within the control. Apply the host image URL policy (§12) and bound encoded size and decoded image dimensions. If policy blocks the preview or the value is unreadable or unsupported, show accessible feedback and preserve the string. |
+| Sign or replace | Open a blank draft. Keep the committed image until a replacement is accepted. |
+| Clear drawing | Clear only the draft. |
+| Accept | Enable only for a nonempty draft. Encode and commit once after rechecking that the current target and mutation permissions still match the session. An export failure leaves the draft available and the stored value intact. |
+| Cancel or dismiss | Discard the draft and preserve the committed value. |
+| Remove saved signature | Use a separate action subject to the shared `clearable` and clear-value rules. Ordinary schema validation still applies to the resulting value. |
+
+A staged draft never writes on blur or form flush. Closing or disposing the
+control, rebinding its scope, external replacement of the value, or losing edit
+permission invalidates the session and any outstanding export. An ordinary
+resize keeps the draft and its proportions. Read-only and disabled controls
+can display the committed image and must prevent mutation.
+
+Use localized actions, an accessible name and status for the drawing surface
+and preview, and keyboard access to the session actions. Return focus to an
+available control action when closing the session and focus still belongs to
+that session. Drawing may require pointer input. Document the platform's
+drawing capabilities and support an alternative path when the host supplies
+one, such as a separately authored file picker that stores the same PNG data
+URL. Follow the host's accessible alternative when a form requires a signature.
+The drawing surface, dependency loading and input technology are adapter choices.
+
+Example field schema and UI Schema:
+
+```json
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "signature": {
+        "type": "string",
+        "format": "uri",
+        "contentMediaType": "image/png"
+      }
+    }
+  },
+  "uischema": {
+    "type": "Control",
+    "scope": "#/properties/signature",
+    "options": { "format": "signature" }
+  }
+}
+```
+
+An upload-based alternative binds the same field:
+
+```json
+{
+  "type": "Control",
+  "scope": "#/properties/signature",
+  "options": { "format": "file", "accept": "image/png" }
+}
+```
+
+The file filter guides selection. Use the host's image validation when the
+contents of uploaded PNG files are a business requirement. See the
+[signature capture example](../examples/signature-capture/README.md).
+
 ### 18.19 Scalar controls and temporal editing
 
 #### Schema references and renderer applicability
@@ -7495,13 +7575,38 @@ Example: Scheduled jobs.
 
 `options.format: "code"` requests the code-editor profile. `language` is a fixed
 language identifier; `:language` is a root-data path and takes precedence.
-Language changes update the current editor model. An absent or unusable language
-falls back to plaintext. These presentation choices never change schema format.
+Language changes update the current editor model. With neither language option
+specified, an opted-in string Control infers `json` from
+`contentMediaType: "application/json"` when `contentEncoding` is absent.
+Adapters may document other supported text mappings. Use plaintext when no
+language can be inferred or the explicit choice is unusable. Content annotations
+configure an already selected editor and do not select it. An ordinary string
+Control or an explicitly requested file picker can bind the same schema.
+The code editor works on text and does not decode encoded payloads or render
+binary media.
 
 Ordinary code is a string. With `language: "json"` and `convertJson: true`,
 serialize the JSON value for editing and commit only successfully parsed JSON.
 Keep invalid JSON as an editable draft; it must not overwrite committed data.
 Keep the original schema and data path for validation and updates.
+
+#### JSON stored as a string
+
+For an opted-in string Control in JSON mode with unencoded
+`contentMediaType: "application/json"`, use the outer schema's `contentSchema`
+as the JSON language service's schema when present. Associate it with the
+editor model to provide schema diagnostics and completions for the embedded
+document. Resolve references with the original schema resource and dialect
+context under the host's reference policy. The code-editor profile recognizes
+`contentSchema` as editor metadata in Draft-07 forms as well as in dialects
+that define it. Embedded checks are limited to the language service's supported
+keywords. If schema assistance is unavailable, retain JSON source editing and
+document the limitation.
+
+Keep ordinary string edits and clearing semantics, including malformed JSON
+text. The enclosing validator still validates the string under the outer schema.
+Content diagnostics follow the existing opt-in `propagateErrors` policy.
+This string profile leaves `convertJson` off.
 
 | Option | Meaning |
 | --- | --- |
@@ -7524,6 +7629,9 @@ Language-service diagnostics remain inside the editor unless publication is
 explicitly enabled. Publish error-level diagnostics only; warnings and hints do
 not invalidate the form. Retraction, language switching and target changes
 follow §15.6. JSON parse errors and pending language analysis remain distinct.
+
+See the [code-editor example](../examples/code-editor/README.md#expected-behavior)
+for embedded JSON and structured-value editing.
 
 ### 18.27 File and color profile details
 
@@ -8125,6 +8233,13 @@ formats, options, validator dialect/extensions, runtime integrations and known
 limitations. Registration rank and escape-hatch namespaces belong in that
 family's documentation. A native runtime can offer an equivalent grid/editor
 without claiming exact compatibility with a named web integration.
+
+Report validator coverage independently of renderer schema resolution, visual
+editing, and graphical schema authoring coverage. For `unevaluatedProperties`
+and `unevaluatedItems`, reuse ordinary validator feedback. The keyword alone
+does not define renderer selection, visibility, or mutation controls. See the
+[newer-dialect visual support proposal](schema-visual-support-proposal.md#visual-support-for-newer-dialects)
+for candidate cases beyond the existing contracts.
 
 The serialized spec and examples do not depend on a selected component library.
 Use the chosen UI library's components when it supports the required interaction.

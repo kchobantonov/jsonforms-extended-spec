@@ -167,7 +167,38 @@ tracks its own executable work.
   need an impossibility explanation, since deleting data cannot make them valid.
   In a graphical schema editor, prohibitions remain visible to the author.
 - Settle explicit default/example actions and writeOnly summary/preview policy.
-- Broaden reference-scope coverage and assess useful format/content editors.
+- Broaden reference-scope coverage.
+
+## TODO — embedded JSON editor verification
+
+The [code-editor example](../examples/code-editor/README.md#expected-behavior)
+passed local Chromium checks in React Ant Design and shadcn and in Svelte
+shadcn, Flowbite and Skeleton. Monaco inferred JSON, resolved the content
+schema, reported the port limit and offered property completion. Adapter
+tests also covered malformed text commits and registration cleanup, including
+independent models in Svelte. These runs used the native demo renderers.
+Verify the `code-editor-json-string` case for other adapters and packaged
+Web Component hosts before claiming the same support there.
+
+## TODO — signature capture adapter verification
+
+React Ant Design and shadcn passed registry integration checks for referenced
+string selection, cancellation, commit and read-only changes using a mocked
+canvas. Both React demos also ran the unreleased fixture in Chromium and
+verified pointer drawing, draft preservation while the mounted control narrows,
+PNG export and cancellation. Crossing the shadcn demo's layout breakpoint
+remounts the form. The unaccepted draft closes and the committed image survives.
+Svelte shadcn, Flowbite and Skeleton passed Chromium checks for drawing, PNG
+export, clear, cancel, read-only changes and host preview policy.
+
+The remaining `signature-capture-session` checks include touch input, resizing
+in the Svelte families, host replacement during capture, and the host's
+accessible alternative.
+
+## FUTURE — optional content editors and newer-dialect visual support
+
+The [schema-driven visual editing proposal](schema-visual-support-proposal.md)
+tracks optional content validation, nested editing and newer-dialect visual gaps.
 
 ## FUTURE — graphical authoring for Draft-07 constraints
 
