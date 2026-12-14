@@ -1096,6 +1096,39 @@
       "declaredAfter": true
     },
     {
+      "path": "config.signaturePenColor",
+      "status": "consumed",
+      "evidence": [
+        "packages/jsonforms-react-antd-extended-renderers/src/renderers/AntdSignatureControlRenderer.tsx",
+        "packages/jsonforms-svelte-extended/src/lib/signature/SignatureControl.svelte"
+      ],
+      "finding": "The signature control reads the default from merged form config and local options when opening a new draft.",
+      "declaredBefore": false,
+      "declaredAfter": true
+    },
+    {
+      "path": "config.signatureBackgroundColor",
+      "status": "consumed",
+      "evidence": [
+        "packages/jsonforms-react-extended-renderers/src/signature/signatureCanvas.ts",
+        "packages/jsonforms-svelte-extended/src/lib/signature/signatureCanvas.ts"
+      ],
+      "finding": "Read through merged form config and local options when opening a new draft. A valid color is included in a newly captured image.",
+      "declaredBefore": false,
+      "declaredAfter": true
+    },
+    {
+      "path": "config.signatureStrokeWidth",
+      "status": "consumed",
+      "evidence": [
+        "packages/jsonforms-react-antd-extended-renderers/src/renderers/AntdSignatureControlRenderer.tsx",
+        "packages/jsonforms-svelte-extended/src/lib/signature/SignatureControl.svelte"
+      ],
+      "finding": "The signature control reads the default from merged form config and local options when opening a new draft.",
+      "declaredBefore": false,
+      "declaredAfter": true
+    },
+    {
       "path": "config.suggestion",
       "status": "consumed",
       "evidence": [

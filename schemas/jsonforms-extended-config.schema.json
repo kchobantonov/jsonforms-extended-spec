@@ -20,6 +20,15 @@
           ],
           "description": "Settings for template engines, editor diagnostics, colors, markup and security."
         },
+        "signaturePenColor": {
+          "$ref": "jsonforms-extended-uischema.schema.json#/$defs/controlOptions/properties/signaturePenColor"
+        },
+        "signatureBackgroundColor": {
+          "$ref": "jsonforms-extended-uischema.schema.json#/$defs/controlOptions/properties/signatureBackgroundColor"
+        },
+        "signatureStrokeWidth": {
+          "$ref": "jsonforms-extended-uischema.schema.json#/$defs/controlOptions/properties/signatureStrokeWidth"
+        },
         "monaco": {
           "description": "Code-editor defaults for row sizing, automatic growth, editor options and initialization actions. A control's monaco object replaces this default object.",
           "allOf": [

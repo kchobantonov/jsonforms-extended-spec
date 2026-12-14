@@ -1,41 +1,38 @@
 # Signature capture
 
-**Example ID** `signature-capture` · **Domain** Workshop checkout
+**Example ID** `signature-capture` · **Domain** Workshop acknowledgment
 
-The optional JSON Forms Extended
-[signature capture renderer](../../docs/spec.md#18188-signature-capture)
-uses a string Control with `options.format: "signature"`. Both fields bind to
-the same PNG data URL schema. **New signature** starts unset. **Saved
-signature** starts with a synthetic stroke sample for preview and replacement.
-The example host configuration permits inline image previews through
-`jsonformsExtended.security.urlPolicy.allowImageDataUrls`.
+The optional [signature capture renderer](../../docs/spec.md#18188-signature-capture)
+uses `options.format: "signature"` to select the pad. The example enables PNG
+data URL previews through the host's image URL policy.
 
-## Try the example
+1. **New signature** fills the form's available width, starts empty and is
+   required. Its schema describes a PNG
+   data URL. Open the pad, draw a stroke, and switch themes before choosing
+   **Accept**. The draft stays in place and the exported PNG has a transparent
+   background. Try a stroke near the edge. After Accept, the stroke stays in
+   place and the default ink remains visible when you switch themes.
+2. **Styled signature** uses a plain string schema. The UI Schema selects the
+   pad and sets the ink, stroke width, and cream paper. Open **Sign again**,
+   draw, then clear or cancel. The original preview survives. Accept a new
+   draft to see the configured paper in the saved image. The separate removal
+   action clears the saved value. Drag the divider beside the pad to resize
+   the pane while drawing. The frame keeps its height and the draft scales
+   proportionally within it. The accepted preview fits in the same position.
+3. **Recorded signature** displays a saved image in read-only mode alongside
+   the styled pad. Its layout limits the preview to 640 CSS pixels.
+4. **Imported signature** contains transcribed text. The renderer shows
+   preview feedback and lets the user sign again to replace the value. Widen
+   the form to compare its 640 CSS pixel layout limit with the full-width
+   **New signature** above.
 
-1. Open **New signature** and try Accept before drawing. Accept is unavailable.
-   Draw a mark and accept it. Verify the field contains a single PNG data URL
-   and that the preview appears after reload.
-2. Open **Saved signature**. The drawing surface starts blank. Draw, clear the
-   drawing and cancel. The original preview and string are preserved. Open it
-   again, draw and accept to replace the saved image.
-3. Open a draft and replace the committed value from the host, or switch the
-   form to read-only. The previous draft cannot write to the field. The
-   committed image remains available for preview.
-4. Remove the saved signature through its separate removal action. Repeat
-   with `clearable: false` and confirm that the draft can still be cleared.
+Check that the frame and feedback follow the theme, that transparent images
+stay readable, and that the saved PNG survives a theme change byte for byte.
+The host can provide a PNG upload control for a non-drawing path.
 
-Check keyboard access to the actions, visible focus when entering and leaving
-a session, and preservation of a draft when the viewing area narrows. An
-application can provide a PNG upload alternative using the same field schema
-and `options.format: "file"`. The host supplies and validates any alternative
-capture path required by its workflow.
-
-## Adapter verification
-
-See the [verification backlog](../../docs/todo.md#todo--signature-capture-adapter-verification)
-for executed adapter cases and remaining checks.
-
-The web implementations use pointer input on a fixed 640 × 240 canvas that
-scales with the layout. Incoming previews are limited to PNG data URLs up to
-2 MiB in string length, 4096 pixels on either axis, and 4 megapixels overall.
-The host supplies a non-drawing path where required.
+See the [adapter verification backlog](../../docs/todo.md#todo--signature-capture-adapter-verification)
+for executed checks and remaining cases. The web implementations use pointer
+input and a 240 CSS pixel signing surface. The backing canvas is sized when the
+draft opens and stays stable through resizes. Incoming previews are limited to
+PNG data URLs up to 2 MiB in string length, 4096 pixels on either axis, and 4
+megapixels overall.

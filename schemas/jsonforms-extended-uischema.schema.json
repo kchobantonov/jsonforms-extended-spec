@@ -526,6 +526,24 @@
           "type": "string",
           "description": "Presentation hint; never rewrites the data schema format. Unknown or unavailable formats remain valid authoring values; renderer capability determines their presentation."
         },
+        "signaturePenColor": {
+          "type": "string",
+          "pattern": "^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$",
+          "default": "#182230",
+          "description": "Opaque hexadecimal RGB ink color for the signature renderer."
+        },
+        "signatureBackgroundColor": {
+          "type": "string",
+          "pattern": "^#(?:[0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$",
+          "description": "Opaque hexadecimal RGB paper color for the draft and newly captured PNG."
+        },
+        "signatureStrokeWidth": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 12,
+          "default": 3,
+          "description": "Nominal signature stroke thickness in pixels on a 240-pixel-high reference surface."
+        },
         "variant": {
           "type": "string",
           "description": "Canonical presentation selector. OTP applies to password strings with minLength and positive maxLength; tuple/chips/multi-select/ag-grid apply to appropriate arrays. This schema cannot resolve applicability against the external data schema. Unsupported values remain open for extensions and are diagnosed at runtime.",

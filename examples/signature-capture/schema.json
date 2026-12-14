@@ -1,14 +1,32 @@
 {
   "type": "object",
-  "title": "Workshop checkout",
+  "title": "Workshop acknowledgment",
   "properties": {
+    "participant": {
+      "type": "string",
+      "title": "Participant",
+      "minLength": 2
+    },
     "newSignature": {
       "$ref": "#/definitions/signatureImage"
     },
     "savedSignature": {
+      "type": "string",
+      "title": "Styled signature",
+      "description": "The UI schema opens the signing pad and configures the paper and ink."
+    },
+    "readonlySignature": {
       "$ref": "#/definitions/signatureImage"
+    },
+    "importedSignature": {
+      "type": "string",
+      "title": "Imported signature"
     }
   },
+  "required": [
+    "participant",
+    "newSignature"
+  ],
   "definitions": {
     "signatureImage": {
       "type": "string",

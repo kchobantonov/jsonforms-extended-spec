@@ -1,10 +1,30 @@
 {
   "en": {
     "newSignature.label": "New signature",
-    "savedSignature.label": "Saved signature"
+    "savedSignature.label": "Styled signature",
+    "readonlySignature.label": "Recorded signature",
+    "importedSignature.label": "Imported signature",
+    "newSignature.error.required": "Sign to acknowledge the workshop.",
+    "intro.text": "Draw your signature, then choose Accept to save it. Drag the divider to resize the styled signing area.",
+    "requiredGroup.label": "Full-width signature",
+    "styledGroup.label": "Custom paper and ink",
+    "readonlyGroup.label": "Read-only preview",
+    "importedGroup.label": "Width-limited signature",
+    "participant.label": "Participant",
+    "savedSignature.description": "The UI schema opens the signing pad and configures the paper and ink."
   },
   "bg": {
+    "requiredGroup.label": "Подпис по цялата ширина",
+    "styledGroup.label": "Цвят на фона и мастилото",
+    "readonlyGroup.label": "Преглед само за четене",
+    "importedGroup.label": "Подпис с ограничена ширина",
+    "participant.label": "Участник",
     "newSignature.label": "Нов подпис",
-    "savedSignature.label": "Запазен подпис"
+    "savedSignature.label": "Подпис с персонализирани цветове",
+    "readonlySignature.label": "Записан подпис",
+    "importedSignature.label": "Импортиран подпис",
+    "newSignature.error.required": "Подпишете, за да потвърдите участието си.",
+    "savedSignature.description": "UI схемата задава подложката и мастилото на подписа.",
+    "intro.text": "Нарисувайте подписа си и изберете „Приеми“, за да го запазите. Плъзнете разделителя, за да промените ширината на полето с персонализирани цветове."
   }
 }

@@ -339,3 +339,26 @@ as a read path. An adapter that loads drawing code on demand should verify that
 preview-only forms do not load it and that cancelled loading or export cannot
 mutate data. Check resize and focus through the real input surface. Record
 platform limits separately from the portable behavior.
+
+Exercise the idle activation button, the highlighted drawing area, and the
+saved preview with its re-sign action. Switch between light and dark while a
+draft is open and again after accepting it. Verify visible ink and unchanged
+draft and saved values. Draw near the edge and check the stroke stays in place
+after Accept. Check that the transparent preview follows the theme after a
+reload as well. Use the styled signature to check the configured ink,
+thickness and paper in the PNG. Resize its splitter pane with a draft open
+and compare the full-width required field with the 640 CSS pixel limit on
+the imported field. Check that the signing frame keeps its height across
+widths and that the draft and accepted preview fit with the same proportions.
+Check that read-only shows only the preview
+and that an unsupported value gets readable feedback and stays available to
+repair.
+
+## Slider stepping and committing
+
+Exercise native pointer and keyboard input for [slider controls](spec.md#slider-control).
+Use a fractional lower bound without `multipleOf`, a short open interval,
+a grid whose interior loses precision, and an unset or invalid value when only
+one position is available. Verify the precision diagnostic on a disabled slider.
+When an adapter uses the numeric editor, verify that it keeps the original
+field binding, schema validation, and readonly state.

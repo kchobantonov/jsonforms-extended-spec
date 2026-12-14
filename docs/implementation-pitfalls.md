@@ -1201,12 +1201,36 @@ steps on the wrong grid. With `minimum: 1`, `maximum: 10`, and `multipleOf: 2`,
 a widget that steps from its minimum may display a stored value of `2` at `1`
 and emit `3` or `5` on keyboard input. All three odd values fail schema validation.
 
-Compute the selectable positions from the intersection of the bounds, the
-multiples of the increment measured from zero, and the integer constraint when
-applicable. Configure the widget with an explicit set of positions, a zero-based
-step origin, or the first and last selectable positions as its effective bounds.
-Keep the authored schema bounds for validation. Preserve the incoming data on
-mount, and diagnose a range with no selectable positions.
+Intersect authored `multipleOf` values measured from zero with the bounds and
+the integer constraint when applicable. For a number without `multipleOf`,
+anchor the fallback increment at the effective lower bound. Applying a zero
+origin here leaves a range such as 0.1 to 0.9 without any positions. Moving open
+endpoints inward by a full step can also erase a valid short interval. Where
+the widget supports continuous movement, use representable endpoints inside
+the interval. Test Home and End on a closed interval shorter than the fallback
+increment. Some widgets snap these keys to step positions, so the upper end
+may need a smaller UI increment.
+
+Even when the endpoints and increment are representable, an interior position
+can round to a value that the commit handler rejects. With the range 0 to
+600000000000 and `multipleOf: 0.0003`, the exact decimal 567355943585.8863
+rounds to 567355943585.8864 in JavaScript. Check the whole grid with a bounded
+calculation. If the grid cannot be represented, show a precision diagnostic
+on the disabled slider or use the numeric editor. A grid with only one value
+still needs an explicit commit action. Many native widgets emit no change event
+when the thumb is already at that position. Verify pointer and keyboard
+activation through the native widget when it stays in place.
+Diagnose an empty grid when the authored constraints leave no selectable value.
+
+Exercise the widget's pointer and keyboard paths separately. A widget may round
+pointer input while emitting a raw floating-point sum for keyboard input, or use
+different rounding for scientific-notation steps. Normalize widget events to
+the exact grid when they differ only by floating-point noise. Verify that a
+pointer release or a navigation key can confirm a displayed provisional value
+even when the widget emits no change. If the slider previews a stored numeric
+string as a number, check the original value when deciding whether the user
+still needs to confirm it. For example, Home on the provisional `2` for
+`"2"` should commit the number once.
 
 **Adapter acceptance.** Start with stored `2` under the schema above. Confirm
 that the thumb shows `2` and mounting causes no data write. Press Home, ArrowRight
@@ -1341,6 +1365,16 @@ supported conditions. Preserve those conditions when lifting a face. Verify
 this path in a browser, where font availability and shadow-root rendering can
 both be observed.
 
+Preserve stylesheet order when registering asynchronously loaded font faces.
+A bundled stylesheet that contributes fonts only through imports can finish
+after the form's custom stylesheet. Keep its rules before the custom rules in
+the owning document so the custom face can override the same family and
+descriptors.
+
+For nested imports, cache each fetched stylesheet's own rules and expand its
+imports with a cycle guard per traversal. Caching the fully expanded promise
+can deadlock when two forms start at opposite ends of an import cycle.
+
 **Check:** Open a fresh page that has no host copy of the font. Mount two
 instances that share a face and each provide a different custom face. Verify
 that the actual faces load through the Font Loading API or rendered metrics,
@@ -1421,11 +1455,31 @@ start each capture with a blank draft. Clearing strokes affects the draft only.
 An asynchronous export belongs to that session and must settle without writing
 after cancellation, target replacement or permission changes.
 
-Give the Sign and Replace buttons their own accessible action names. A field
+Give the Tap to sign and Sign again buttons their own accessible action names. A field
 label associated with the button can otherwise mask its visible action text.
-The field name can identify the control group.
+The field name can identify the control group. Keep the empty editable prompt
+inside the signing area. An icon-only removal action needs a localized name.
+Keep the action positions stable when focus changes. Revealing a description
+above a button on focus can move it between pointer-down and pointer-up.
 
-Check a saved value through Sign, draw, Clear drawing, and Cancel. The saved
+A fixed white canvas can make the pad look out of place in dark mode.
+Theme the control and its default drawing surface, and keep the default ink
+visible as the theme changes. Keep the preview in the same area as the draft so accepting a signature
+does not shrink or reposition its strokes. A fixed preview matte can look
+like paper baked into the PNG. Default transparent ink can follow the theme
+on screen while the exported PNG retains its original pixels. Keep authored
+ink and paper visible as saved.
+
+Using the canvas backing width as a CSS maximum leaves unused space in a
+wide pane. Let the signing area fill its layout allocation and apply an
+authored `options.layout.maxWidth` through the parent layout. Check an
+uncapped field above 640 CSS pixels, then narrow the pane with a draft open.
+Deriving the frame height from the backing aspect ratio makes wide pads grow
+vertically. Keep the frame height stable and fit the draft and its accepted
+preview uniformly inside it. Check that an edge stroke keeps the same placement
+on acceptance. Compare with a width-limited field in the same example.
+
+Check a saved value through Sign again, draw, Clear, and Cancel. The saved
 string survives byte for byte. Then accept a new draft and reopen the committed
 preview. See the [signature contract](spec.md#18188-signature-capture) and
 the `signature-capture-session` behavior case.

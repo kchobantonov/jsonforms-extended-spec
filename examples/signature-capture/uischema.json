@@ -2,21 +2,88 @@
   "type": "VerticalLayout",
   "elements": [
     {
-      "type": "Control",
-      "scope": "#/properties/newSignature",
-      "label": "New signature",
-      "options": {
-        "format": "signature"
-      }
+      "type": "Label",
+      "text": "Draw your signature, then choose Accept to save it. Drag the divider to resize the styled signing area.",
+      "i18n": "intro"
     },
     {
       "type": "Control",
-      "scope": "#/properties/savedSignature",
-      "label": "Saved signature",
+      "scope": "#/properties/participant"
+    },
+    {
+      "type": "Group",
+      "label": "Full-width signature",
+      "i18n": "requiredGroup",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/newSignature",
+          "options": {
+            "format": "signature"
+          }
+        }
+      ]
+    },
+    {
+      "type": "HorizontalLayout",
       "options": {
-        "format": "signature",
-        "clearable": true
-      }
+        "variant": "splitter"
+      },
+      "elements": [
+        {
+          "type": "Group",
+          "label": "Custom paper and ink",
+          "i18n": "styledGroup",
+          "options": {
+            "layout": { "weight": 2 }
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/savedSignature",
+              "options": {
+                "format": "signature",
+                "clearable": true,
+                "showUnfocusedDescription": true,
+                "signaturePenColor": "#1a3d8f",
+                "signatureStrokeWidth": 5,
+                "signatureBackgroundColor": "#fff8e1"
+              }
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Read-only preview",
+          "i18n": "readonlyGroup",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/readonlySignature",
+              "options": {
+                "format": "signature",
+                "readonly": true,
+                "layout": { "maxWidth": 640 }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Group",
+      "label": "Width-limited signature",
+      "i18n": "importedGroup",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/importedSignature",
+          "options": {
+            "format": "signature",
+            "layout": { "maxWidth": 640 }
+          }
+        }
+      ]
     }
   ]
 }

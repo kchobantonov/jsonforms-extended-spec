@@ -191,9 +191,28 @@ remounts the form. The unaccepted draft closes and the committed image survives.
 Svelte shadcn, Flowbite and Skeleton passed Chromium checks for drawing, PNG
 export, clear, cancel, read-only changes and host preview policy.
 
-The remaining `signature-capture-session` checks include touch input, resizing
-in the Svelte families, host replacement during capture, and the host's
-accessible alternative.
+The updated signature example passed mouse-driven Chromium checks across all
+five native demos. The checks covered activation and active border styling,
+configured ink color and width, PNG export after narrowing the mounted control,
+cancellation and focus after saved-image removal.
+
+Chromium also verified that the required pad grows beyond 640 CSS pixels,
+the imported pad respects its authored 640 CSS pixel maximum, and the styled
+pad keeps its frame height when the pane widens or narrows. The draft pixels
+survive resizing and the accepted PNG fits at the same size and position as
+the resized drawing. These checks ran in both React demos and all three
+Svelte demos.
+
+Chromium also exercised light and dark mode in the React Ant Design and shadcn
+demos and the Svelte Flowbite, Skeleton and shadcn demos. The pad changed theme
+with a live draft, the read-only and accepted images survived theme switches,
+configured paper appeared in the PNG, and imported text showed preview
+feedback. The two React and four Svelte standalone Web Components also kept
+an open draft and its accepted PNG through a light-to-dark switch in Chromium.
+The local Vue renderer sets do not yet register signature capture.
+
+The remaining `signature-capture-session` checks include touch input, host
+replacement during capture, and the host's accessible alternative.
 
 ## FUTURE — optional content editors and newer-dialect visual support
 

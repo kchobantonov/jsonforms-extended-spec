@@ -3617,11 +3617,41 @@
     }
   },
   {
+    "id": "slider-fallback-grid-and-single-value",
+    "section": "Slider control",
+    "input": {
+      "minimumRelative": { "type": "number", "minimum": 0.1, "maximum": 0.9, "default": 0.1 },
+      "openInterval": { "type": "number", "minimum": 0.1, "maximum": 0.9, "exclusiveMinimum": 0.1, "exclusiveMaximum": 0.9, "default": 0.5 },
+      "precision": { "type": "number", "minimum": 0, "maximum": 600000000000, "multipleOf": 0.0003, "default": 0 },
+      "subnormalPrecision": { "type": "number", "minimum": 0, "maximum": 5e-323, "multipleOf": 5e-324, "default": 0 },
+      "decimalNavigation": { "type": "number", "minimum": 0.2, "maximum": 1, "multipleOf": 0.1, "default": 0.2 },
+      "scientificNotation": { "type": "number", "minimum": 0, "maximum": 0.000001, "multipleOf": 2e-7, "default": 2e-7 },
+      "provisionalInitialValues": ["unset", 0.15],
+      "numericStringPreview": "0.2",
+      "singlePosition": { "type": "number", "minimum": 1, "maximum": 2, "multipleOf": 2, "default": 2 },
+      "singlePositionInitialValues": ["unset", 1]
+    },
+    "expected": {
+      "minimumRelativeStepOrigin": 0.1,
+      "minimumRelativeStoredValue": "preserve an in-bounds value such as 0.5",
+      "openInterval": "keeps the field editable and excludes both authored endpoints",
+      "precisionPresentations": ["disabled slider with a precision diagnostic", "numeric editor with the original schema"],
+      "decimalNavigationFromPointTwo": [0.3, 0.4],
+      "scientificNotationPointerTarget": "commit 4e-7 at that position or show a precision diagnostic without writing",
+      "provisionalCommit": "Home at the displayed minimum or pointer release at the displayed position commits 0.2",
+      "numericStringConfirmation": "if the adapter previews the string as 0.2, Home at that position commits numeric 0.2 once",
+      "singlePositionCommit": 2,
+      "writesBeforeUserAction": 0,
+      "readonlyCommit": "unavailable"
+    }
+  },
+  {
     "id": "signature-capture-session",
     "section": "18.18.8",
     "input": {
       "example": "signature-capture",
       "scope": "#/properties/savedSignature",
+      "selectionSchema": { "type": "string", "format": "uri", "contentMediaType": "image/png" },
       "selectionVariants": [
         { "format": "signature" },
         {},
@@ -3648,6 +3678,49 @@
       ],
       "savedRemovalUsesClearable": true,
       "clearDrawingIndependentOfSavedRemoval": true
+    }
+  },
+  {
+    "id": "signature-capture-presentation-and-ink",
+    "section": "18.18.8",
+    "input": {
+      "example": "signature-capture",
+      "scope": "#/properties/savedSignature",
+      "themes": ["light", "dark"],
+      "optionVariants": [
+        { "signaturePenColor": "#1a3d8f", "signatureStrokeWidth": 5, "signatureBackgroundColor": "#fff8e1" },
+        { "signaturePenColor": "transparent", "signatureStrokeWidth": 0, "signatureBackgroundColor": "invalid" }
+      ]
+    },
+    "expected": {
+      "emptyEditableArea": "localized activation button within the signing area",
+      "activeArea": "distinct appearance with Clear, Cancel and Accept actions",
+      "savedArea": "preview uses the same area and stroke placement as the drawing, with its aspect ratio and a re-sign action",
+      "inkVariants": [
+        { "color": "#1a3d8f", "nominalWidth": 5, "exportedBackground": "#fff8e1" },
+        { "color": "#182230", "nominalWidth": 3, "exportedBackground": "transparent" }
+      ],
+      "themeChange": "default pad and transparent default ink follow the theme before and after accepting, draft and saved bytes survive, explicit paper and ink retain their colors",
+      "readonly": "shows a preview with no editing actions",
+      "invalidStoredValue": "shows readable feedback without a broken image or a data change"
+    }
+  },
+  {
+    "id": "signature-capture-layout-width",
+    "section": "18.18.8",
+    "input": {
+      "example": "signature-capture",
+      "formWidth": "wide enough to allocate more than 640 CSS pixels to the required and imported fields",
+      "fullWidthScope": "#/properties/newSignature",
+      "limitedScope": "#/properties/importedSignature",
+      "splitterScope": "#/properties/savedSignature",
+      "splitterActions": ["sign again", "draw", "widen the signing pane", "narrow the signing pane", "accept"]
+    },
+    "expected": {
+      "fullWidthField": "fills the allocated width above and below 640 CSS pixels",
+      "limitedField": "fills the allocated width up to the authored 640 CSS pixel maximum",
+      "frameHeight": "stays constant when the form or signing pane changes width, including idle, active, and accepted states",
+      "splitterField": "follows the pane width, retains draft proportions during resizing, and displays the accepted image with the same placement as the draft"
     }
   },
   {
@@ -3715,6 +3788,22 @@
       "supportsInputAdornments": false,
       "withoutFileOption": "ordinary array editor",
       "nonStringTupleOrBooleanItems": "does not select file renderer"
+    }
+  },
+  {
+    "id": "web-component-font-import-order",
+    "section": "Shadow DOM styles can hide font-loading failures",
+    "input": {
+      "bundledStylesheet": "an import-only stylesheet whose face arrives after the custom stylesheet",
+      "customStylesheet": "a direct face with the same family and descriptors as the bundled face",
+      "nestedStylesheet": "outer.css imports nested/faces.css, which declares a face with a relative source URL",
+      "concurrentImports": ["a.css imports b.css", "b.css imports a.css"]
+    },
+    "expected": {
+      "renderedOverride": "the custom face",
+      "nestedFace": "registered with the original import conditions and a source URL relative to nested/faces.css",
+      "concurrentImports": "both traversals complete and each stylesheet is fetched once per owning document during the run",
+      "sourceOrder": "imported faces precede their own sheet's direct faces"
     }
   }
 ]

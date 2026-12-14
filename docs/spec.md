@@ -6182,6 +6182,34 @@ image. The host owns any identity verification, signing workflow or audit record
 | Cancel or dismiss | Discard the draft and preserve the committed value. |
 | Remove saved signature | Use a separate action subject to the shared `clearable` and clear-value rules. Ordinary schema validation still applies to the resulting value. |
 
+In the idle state, show a dedicated signing area with a localized activation
+button when the editable field is empty. Show the saved preview in that area
+and offer a re-sign action when a value is present. During capture, visually
+distinguish the active surface and present Clear, Cancel and Accept as separate
+actions. A compact removal affordance still needs an accessible name.
+Use the active theme for the control frame, default drawing surface, feedback,
+and actions. Keep the default ink visible while drawing in either theme. An
+adapter may adjust the draft's on-screen contrast independently of its PNG
+encoding. Switching themes must preserve the draft and saved value. At the same
+layout size, use the same drawing area for the accepted preview. Fit imported images
+within that area at their original aspect ratio. The display may adapt
+transparent default ink for contrast. Preserve authored colors and paper in
+the preview and keep the stored image unchanged. Fill the width allocated by
+the parent layout, including any authored `options.layout.maxWidth` (§6). A
+width-only resize keeps the signing frame at the same height. Fit the draft
+and accepted image within the frame at their original aspect ratio. The backing
+resolution is an adapter choice and can differ from the displayed dimensions.
+
+| UI Schema option | Meaning |
+| --- | --- |
+| `signaturePenColor` | Opaque ink color as a three- or six-digit hexadecimal RGB string beginning with `#`. Default `#182230`. |
+| `signatureBackgroundColor` | Optional opaque paper color as a three- or six-digit hexadecimal RGB string beginning with `#`. Apply it behind the draft and include it in the newly captured PNG. Without a valid override, the exported background is transparent. |
+| `signatureStrokeWidth` | Nominal ink thickness from 1 to 12, inclusive, in pixels on a reference surface 240 pixels high. Default 3. Adapters scale ink uniformly with the drawing and may vary the width naturally within a stroke. |
+
+Control options override form-wide configuration for each setting. Use the
+defaults for invalid option values. Apply the options when opening a new draft.
+The options influence new captures and leave existing images intact.
+
 A staged draft never writes on blur or form flush. Closing or disposing the
 control, rebinding its scope, external replacement of the value, or losing edit
 permission invalidates the session and any outstanding export. An ordinary
@@ -6538,14 +6566,28 @@ Render a labelled horizontal track with minimum/maximum labels and a current-
 value indication. Provide keyboard operation and accessible value information.
 Shared descriptions, validation, readonly/disabled, and clear behavior apply.
 
-Use schema.multipleOf as the increment, otherwise 1. The numeric text input's
-options.step precedence does not automatically apply to sliders. Preserve integer
-values for integer schemas even when multipleOf is fractional. Bounds determine
-the track range; respect exclusive limits and applicable preventive constraints.
-Schema `multipleOf` is measured from zero. If a native widget steps from its
-minimum, adapt its selectable positions to the schema. Verify that the widget
-preserves valid incoming values and that keyboard and pointer input commit only
-values on the schema's step grid.
+Use `schema.multipleOf` as the increment when present. Its multiples are
+measured from zero. Intersect them with the integer constraint for integer
+schemas, including when `multipleOf` is fractional. Without `multipleOf`, use
+integer positions for integer schemas and a UI increment of 1 from the effective
+lower bound for number schemas. A native widget may offer an inclusive endpoint
+between steps or use continuous movement to keep a short or open interval
+editable. The UI increment constrains slider movement only. A stored in-bounds
+number between slider positions remains valid and unchanged until the user
+edits it. The numeric text input's `options.step` precedence does not apply to
+the slider.
+
+Respect inclusive and exclusive bounds when choosing positions. Adapt a native
+widget's effective bounds or its position mapping so keyboard and pointer
+input commit selectable values. Verify that the full grid can be represented
+and committed, including its interior. If the widget or number representation
+cannot support the full grid, disable the slider and explain the precision limit,
+or offer the ordinary numeric editor under the same schema. If just one
+position is available, let an editable control commit that
+value explicitly, including when the field is unset or contains an invalid
+value. Let users also confirm a displayed default or nearest selectable
+position on a track with several positions, even when that action leaves the
+thumb in place. Keep missing or invalid data unchanged until the user acts.
 See [the native slider adapter pitfall](implementation-pitfalls.md#a-sliders-minimum-can-shift-its-step-grid).
 
 ``` json

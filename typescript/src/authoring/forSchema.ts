@@ -139,6 +139,12 @@ export type OptionsFor<Sub> = CommonControlOptions &
         format?: string;
         mask?: string;
         returnMaskedValue?: boolean;
+        /** Opaque hexadecimal RGB ink color for the signature renderer. */
+        signaturePenColor?: string;
+        /** Opaque hexadecimal RGB paper color for new signature images. */
+        signatureBackgroundColor?: string;
+        /** Nominal stroke thickness on a 240-pixel-high reference surface. */
+        signatureStrokeWidth?: number;
         language?: string;
         propagateErrors?: boolean;
         monaco?: Record<string, unknown>;
