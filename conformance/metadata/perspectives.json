@@ -1,0 +1,43 @@
+{
+  "description": "Editor interaction fixtures. Targets are synthetic capability summaries for one Control, independent of any live registry.",
+  "input": {
+    "schema": { "type": "string" },
+    "uischema": { "type": "Control", "scope": "#", "options": { "multi": true, "customSize": "wide", "opaque": false } }
+  },
+  "targets": {
+    "one": { "multi": true, "customSize": ["compact", "wide"] },
+    "two": { "multi": true, "customSize": ["compact"] },
+    "offline": {}
+  },
+  "cases": [
+    {
+      "id": "perspective.shared",
+      "targets": ["one", "two"],
+      "perspective": "Portable",
+      "expected": { "sharedSizeChoices": ["compact"], "incompatibleWith": ["two"], "preserveSize": "wide" }
+    },
+    {
+      "id": "perspective.unknown",
+      "targets": ["one", "offline"],
+      "perspective": "Portable",
+      "expected": { "sharedSizeChoices": [], "unknownFor": ["offline"], "genericEditing": true }
+    },
+    {
+      "id": "perspective.target",
+      "targets": ["one"],
+      "perspective": "Target-specific",
+      "expected": { "sizeChoices": ["compact", "wide"], "verifiedByPreview": false }
+    },
+    {
+      "id": "perspective.raw",
+      "targets": [],
+      "perspective": "Advanced",
+      "expected": { "rawEditing": true, "opaque": false, "genericEditing": true }
+    }
+  ],
+  "afterEachSwitch": {
+    "documentEqualsInput": true, "selectionPreserved": true,
+    "draftPreserved": true, "dirtyStatePreserved": true, "historyUnchanged": true,
+    "documentChangeEvents": 0, "liveResourceRequests": 0
+  }
+}

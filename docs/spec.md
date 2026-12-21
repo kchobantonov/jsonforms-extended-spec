@@ -3,8 +3,7 @@
 **Status:** consolidated v1 specification; future proposals are explicitly marked.\
 **Scope:** portable UI-model semantics and runtime/renderer behaviour layered
 on JSON Forms.\
-**Out of scope:** visual-editor UX, palette/inspector design, editor
-versioning, editor design mode, and implementation-specific source organization.
+**Optional profiles** cover portable editor interoperability (§20), scoped composition (§31) and resources (§32). Concrete editor design and source organization remain implementation choices.
 
 ## About this document
 
@@ -29,7 +28,7 @@ fallback that preserves data.
 
 Sections 1–28 define the model and renderer behavior. Section 29 defines the
 schema artifacts and validation boundary. Section 30 covers host integration,
-demo behavior and accessibility. Appendix A records proposals that are **not
+demo behavior and accessibility. Sections 31–32 cover optional composition and resource binding. Appendix A records proposals that are **not
 part of v1 conformance**. Appendix B contains accepted supplemental contracts;
 its placement does not make them proposals or certify adapter support. The
 examples are portable assets, with explicit host
@@ -68,6 +67,8 @@ requirements in [the catalog](../examples/catalog.json).
 - [28. Capability declarations](#28-capability-declarations)
 - [29. JSON schema artifacts and validation boundary](#29-json-schema-artifacts-and-validation-boundary)
 - [30. Host, demo and accessibility contracts](#30-host-demo-and-accessibility-contracts)
+- [31. Scoped renderer composition](#31-scoped-renderer-composition)
+- [32. External resources](#32-external-resources)
 - [Appendix A. Proposals outside v1 conformance](#appendix-a-proposals-outside-v1-conformance)
 - [Appendix B. Accepted supplemental contracts](#appendix-b-accepted-supplemental-contracts)
 
@@ -87,6 +88,12 @@ resolution layer MAY preprocess extended UI-schema elements before ordinary
 tester dispatch.
 
 ### 1.1 Portability classes
+
+Requirements involving an optional or experimental capability apply when
+that capability is supported and enabled. Its disabled-state and safety
+requirements still apply when inactive. References to §11 elsewhere do
+not require overlays for static conformance. Label interpolation
+(`dynamicValues`) and typed overlays (`dynamic`) are independent.
 
 | Class | Portable? | Example | Other implementations |
 | --- | --- | --- | --- |
@@ -147,8 +154,12 @@ like, because this specification places them explicitly:
 `showUnfocusedDescription`, `hideRequiredAsterisk`, `disableAdd`,
 `disableRemove`, `restrict`.
 
-**Blocks that live under `jsonformsExtended`:** `layoutDefaults`,
-`dynamicValues`, `dynamic`, `security`, `markup`, `confirmation`.
+The [extended config schema](../schemas/jsonforms-extended-config.schema.json)
+defines serialized keys and types. Sections 31 and 32 reserve the `jsonformsExtended.` prefix for standard actions and runtime Slots on opt-in. Examples under `jsonformsExtended` include
+`layoutDefaults`, `dynamicValues`, `dynamic`, `security`, `markup`, `confirmation`,
+`collapsed` and `showValidationIndicatorCount`. This spec defines precedence,
+effective defaults and security. Schema default annotations MUST NOT write
+values into authored configuration.
 
 A worked shape:
 
@@ -231,6 +242,26 @@ placement. Group destinations and fallback behavior are defined in [§8.1](#81-g
 This field does not rename a Template or change structural Slot lookup.
 
 ## 3. Runtime context and the action contract
+
+FormContext is the common logical source for form-wide state and host
+capabilities. `external` is the host-provided data member. Derive each
+occurrence's local bindings from this source and invalidate affected readers
+on changes, including independent updates to errors, additional errors,
+external data and locale. A single mutable instance is unnecessary.
+
+Trusted renderers may use the host API. Portable declarative expressions
+receive only permitted, read-only JSON projections and registered safe
+functions. Exclude credentials, callbacks, getters, provider handles and
+private configuration, including through nested values. Apply the same
+member restrictions through every supported spelling. No new roots are
+implied. In particular:
+
+| Consumer | Access boundary |
+| --- | --- |
+| Label parameter | §9.1 and §12 gate. Host projects permitted config and context fields, including any custom fields. Locale remains independently available. |
+| Translated text | Declared parameters only, with §9 expression rules. |
+| Experimental overlay | §11.3 roots. Core errors remain separate from additional errors. No general context access. |
+| Template engine | §13 engine trust policy. Enabling interpolation grants no script, action or network permission. |
 
 A reference web context:
 
@@ -433,6 +464,7 @@ Array item enums select choice **cells**, not a different outer-array renderer.
 
 | Element | Variant | Applicability | Intended UI | Fallback |
 | --- | --- | --- | --- | --- |
+| Control | `composed` | homogeneous array under §31.2 | Author-placed item details and actions | Ordinary array selection |
 | Control | `chips` | array of string values | Removable tokens | Automatic array |
 | Control | `multi-select` | array + finite choices | Multiple-choice dropdown | Automatic array |
 | Categorization | `stepper` | Categorization | Ordered steps | Family default |
@@ -816,6 +848,11 @@ is an unrecognized name and uses the same fallback. These are valid fallback cas
 errors; no child is discarded or rendered twice. Body fallback children follow
 ordinary body collapse, data-presence and validation-indicator behavior.
 
+Renderers or authoring tools SHOULD warn the author about an unknown
+Group region, an unsupported requested region or an excess assignment to
+a single-child region. Omission needs no warning. Preserve body order and
+the same fallback even when diagnosing an assignment.
+
 Authors SHOULD assign only one child to each recognized slot. To intentionally
 compose multiple elements in a region, put them in one ordinary layout assigned
 to that slot. Group does not automatically combine repeated assignments.
@@ -1149,39 +1186,33 @@ every render. Measured over 242 containers in an 880-field form, a per-container
 scan costs 3.7 ms at 200 errors and 9.0 ms at 1000 — over half a frame — while
 an index stays at 0.067 ms and 0.334 ms.
 
-**Build an ancestor index once per validation.** Walk each error's instance
-path and add every ancestor prefix to a set:
+**Build an ancestor index once per validation revision.** Use exact segments
+or [JSON Pointer](https://www.rfc-editor.org/rfc/rfc6901) internally.
+For `/emergencyContact/phone`, index the root (empty string),
+`/emergencyContact` and `/emergencyContact/phone`. Preserve validator
+instance paths. When an error is attributed to a missing or additional
+property, append that exact property as one escaped segment. Count a
+displayable error once per covered container, even with overlapping bindings.
 
-```text
-error at /emergencyContact/phone
-  ->  add ''  ,  'emergencyContact'  ,  'emergencyContact.phone'
-```
+`/a.b` differs from `/a/b`, `/` from the root and `/employees/10` from
+`/employees/1`. Resolve numeric tokens in their parent object or array.
+Apply the same lossless addressing to mutations and lookups while retaining
+public JSON Forms scope and path contracts. When core has already lost
+boundaries, do not infer them by splitting dots. Document limitations,
+avoid ambiguous writes and report unresolved errors at a known ancestor.
 
-A container's check becomes a single set lookup. Building costs
-O(errors × depth), and depth is three to five in practice.
-
-**Correctness falls out of the shape.** An ancestor set gives the
-segment-boundary rule for free: `employees.10.name` inserts `employees`,
-`employees.10` and `employees.10.name`, never `employees.1`. A prefix-string
-test is exactly where that bug otherwise lives, and there is no prefix test
-here.
-
-**Share the index** across containers, keyed on the identity of the errors
-array, which validation replaces wholesale. Rebuilding it per container is
-worse than the scan it replaces.
-
-**Scope-less containers collect their descendants once**, cached by UI-schema
-element identity — the collection depends only on the UI schema and does not
-belong in a per-render path at all. One traversal serves both the data-presence
-and the validation indicator, which ask different questions of the same set of
-bound paths.
+Share indexes within a form for unchanged inputs. Invalidate on relevant
+error or display-policy changes. For scope-less containers cache static
+discovery, then resolve effective bindings for the current occurrence,
+including registered details and conditional or overlay changes (§11.7).
+Do not assume authored object identity establishes runtime identity.
 
 ### 8.5 Runtime expansion is not UI-schema state
 
 Runtime expansion MUST NOT mutate the UI schema. A renderer initializes
 expansion from the effective `collapsed` option and synchronizes when that
-boolean changes, whether it came from static configuration or dynamic
-resolution.
+boolean changes, including changes from §11 resolution in an enabled
+overlay implementation.
 
 Header interaction may change local expansion between those updates.
 Unrelated re-renders, or replacement UI elements carrying the same effective
@@ -1195,8 +1226,11 @@ accessible disclosure control reflecting the current local state.
 
 Undefined resolution falls back to the ordinary static value; an absent
 effective `collapsed` defaults to false. **A non-boolean value, including
-`null`, is invalid and produces a configuration diagnostic — with no
-truthiness coercion.** Disabling dynamic resolution leaves ordinary static
+`null`, is invalid and produces a configuration diagnostic.** Ignore that
+candidate and continue with the next applicable boolean. A failed or generically invalid overlay retains the accumulated setting
+under §11. A successfully resolved string or null replaces the local
+setting, so skip that level and consult the applicable config defaults. Never coerce
+strings or numbers to booleans. Disabling dynamic resolution leaves ordinary static
 values, subject to the same synchronization behaviour.
 
 ### 8.6 Categorization
@@ -1222,7 +1256,8 @@ current step before moving.** These actions change runtime selection, not form
 data and not the UI schema.
 
 `options.initial` references a direct Category `name`. Sibling names SHOULD be
-unique. A missing target falls back to the first visible category **with a
+unique. Diagnose an ambiguous initial reference and treat it as missing.
+A missing target falls back to the first visible category **with a
 diagnostic** — reported to the author, not rendered to the person filling in
 the form, who can do nothing about it.
 
@@ -1270,9 +1305,27 @@ visible one; when none are visible, no panel is open. **Preserve the selected ca
 modifies neither data nor UI schema. Closing a category preserves its data and
 validation.
 
-Accordion expansion uses `options.collapsed`, then `config.jsonformsExtended.collapsed`; the default is false. Without an explicit `initial` selection, true starts all panels closed. Explicit initial selection takes precedence on mount. Changing the effective collapsed setting updates expansion; unrelated updates preserve user selection. Tabs and steppers ignore collapse settings.
+Track a unique authored name when available, otherwise the surviving
+runtime occurrence. Names remain optional. If a replacement leaves active
+identity ambiguous, use the same fallback as removal.
 
-Mixed object/array outer frames use the same `collapsible` and `collapsed` options as Group: local options override namespaced config. The global collapsed key is `config.jsonformsExtended.collapsed`. Mixed frames default to collapsible and expanded. A non-collapsible frame stays open and has no collapse action. Changes to the effective `collapsed` setting update expansion; unrelated data changes preserve user expansion. This does not control expansion of tree nodes or array items.
+When the effective `collapsed` setting changes to true, remember the open
+category by identity and close all panels. The visible headers remain
+available. On a change to false, keep an already open visible panel or
+restore the remembered category if still present and visible. Otherwise
+open the first visible category, or none if all are hidden. Never replay
+`initial` on this transition. Reordering must preserve the remembered identity.
+Discard it on removal, ambiguous replacement or when the instance ends.
+
+A manual selection supersedes the remembered choice. A manual close clears
+it and survives unrelated updates. With no remembered choice, an explicit
+transition to expanded uses the first-visible fallback. Keep this state
+local to the mounted accordion occurrence, including within repeated rows.
+Hiding the whole accordion by a rule is a separate visibility operation (§8.7).
+
+Accordion expansion uses `options.collapsed`, then `config.jsonformsExtended.accordion.collapsed`, then `config.jsonformsExtended.collapsed`; the default is false. Without an explicit `initial` selection, true starts all panels closed. Explicit initial selection takes precedence on mount. Changing the effective collapsed setting updates expansion; unrelated updates preserve user selection. Tabs and steppers ignore collapse settings.
+
+Mixed object/array outer frames use the same `collapsible` and `collapsed` options as Group: local options override `config.jsonformsExtended.mixed.collapsed` for expansion, which overrides the shared default. The global collapsed key is `config.jsonformsExtended.collapsed`. Mixed frames default to collapsible and expanded. A non-collapsible frame stays open and has no collapse action. Changes to the effective `collapsed` setting update expansion; unrelated data changes preserve user expansion. This does not control expansion of tree nodes or array items.
 
 Accordion panels are stacked vertically; the `vertical` orientation option and
 the stepper-only `showNavButtons` do not alter this presentation.
@@ -1360,12 +1413,16 @@ language?**
 | a plural or gender conditional | the **text**, because each language branches differently |
 | reading data, looking a key up, formatting a number or a date | the **parameter**, because the call is identical in every language |
 
-`{translate("plan." + plan)}` and `{currency(amount, "EUR")}` are the same
+`{translate("plan." + data.plan)}` and `{currency(data.amount, "EUR")}` are the same
 expression in English and in Bulgarian, so they belong on the right-hand side.
 Put them in the text and every translator has to reproduce them correctly in
 every language — and one who drops the `translate(...)` wrapper silently
 renders the untranslated key. A catalog entry should carry the words and the
 grammar, not the plumbing.
+
+Evaluate substitutions once. Repeating, reordering or omitting declared
+parameters in a translation is permitted. Never evaluate braces in a result
+again, even when they resemble an expression, path or action.
 
 Parameters see the namespaces and **not each other**; a reference from one
 parameter to another would need an evaluation order and a cycle check for a
@@ -1386,7 +1443,7 @@ evaluator satisfies this needs **no script-evaluation gate**, because there is
 nothing to execute. One that compiles expressions into host code does need it,
 and is gated like a template engine (§13).
 
-### 9.2 Plural and gender are written by hand
+### 9.2 Plural and gender in CEL
 
 An expression language is not a message format, and the difference is a real
 cost that a specification should name rather than hide.
@@ -1397,12 +1454,10 @@ cost that a specification should name rather than hide.
 {seats} {seats == 1 ? "seat" : "seats"}
 ```
 
-This is adequate for languages with two plural categories and inadequate for
-languages with more, where the conditional grows a branch per category and the
-author must know the rules. Because the whole string including its expression
-lives in the **catalog**, each language writes its own test — which is the
-mechanism that makes this workable, and the reason a translated string is the
-unit of translation rather than a set of parameters.
+This English example assumes nonnegative whole counts. Even languages with
+two categories differ on zero and decimals. Translate the entire sentence so
+each language can supply its own condition and word order. See the
+[translation review](localization-review.md) for the optional ICU catalog profile (§9.10).
 
 The canonical expression profile is CEL. ICU message patterns are not part of
 this profile. A host offering another message system must identify it as a
@@ -1422,7 +1477,7 @@ identifier — it would render `2026` as `2,026` — and there is no way to opt
 out of it. There is nothing to opt out of with a function.
 
 These functions are part of the implementation's published contract: a
-catalog string containing `{currency(amount, "EUR")}` depends on them, and
+parameter expression containing `{currency(data.amount, "EUR")}` depends on them, and
 removing one breaks that string in every language.
 
 A date-only value is a **calendar date**. Formatting it in the viewer's time
@@ -1483,7 +1538,7 @@ so adapters MUST control it when comparing acceptance output across platforms;
 localized strings may also vary with locale-data versions. Use `date` for calendar
 dates and `time` for clock-only values. Values the formatter cannot parse, wrong
 CEL argument types, and encoding errors follow the existing expression-failure
-policy in §9.2; they MUST NOT take down the surrounding form.
+policy in §9.5. They MUST NOT take down the surrounding form.
 
 The JSON cases in `conformance/cel-helpers.json` are portable adapter inputs,
 not evidence of execution by a renderer.
@@ -1506,9 +1561,22 @@ Escaping after parsing is too late; escaping everything is too much. An
 implementation that cannot distinguish the two has not split the template into
 literal and expression segments, which is the structure this requires.
 
-URL-bearing positions get no protection from value escaping, because the
-destination is the author's own markup. The URL policy (§12) is what covers
-them, and it applies to a resolved destination exactly as to a static one.
+Escaping means protecting the value as literal content in its actual
+position. A parser can isolate substitutions as opaque tokens before
+parsing and insert text into the resulting tree. A fixed punctuation list
+alone cannot ensure that a substituted entity, newline, list marker,
+reference definition, autolink or code delimiter stays literal. Preserve
+authored formatting around substitutions in text, code and link labels,
+including punctuation and legitimate bidirectional text. Substitutions
+cannot supply markup structure, attribute names or reference identifiers.
+Diagnose unsupported positions and render safely as plain text.
+
+In authored link and permitted image destinations, resolve only the URL
+value. Apply §12 component encoding where required, then check the complete
+destination against policy. Keep a complete authored URL parameter intact
+for that check. Never let a closing parenthesis or quote escape the
+destination into surrounding syntax. Sanitization remains independently
+required (§10).
 
 ### 9.4a Styling named substitutions
 
@@ -1595,8 +1663,8 @@ Two failures look alike and are not:
 - **An authoring error** is wrong however the form is filled in — a name the
   text does not declare, a namespace that does not exist, a function that does
   not exist, a type mismatch. It MUST be reported.
-- **Absent data is normal.** An optional field nobody has filled in, an empty
-  list, an object not yet created: the expression is correct and the value is
+- **Absent data is normal.** An optional field nobody has filled in, a missing
+  list entry, an object not yet created: the expression is correct and the value is
   not there *yet*. It MUST render as empty text and MUST NOT be reported.
 
 A form being filled in is mostly empty, so reporting absence would put a
@@ -1607,6 +1675,14 @@ The line is drawn at the **namespace**: the root of an expression must
 resolve — `data`, `item`, `config`, `context`, or a declared parameter — and
 anything reached *through* it may be missing without complaint, at any depth,
 including an index past the end of a list.
+
+Distinguish successful values (including null, false, zero, empty strings
+and empty collections), missing valid lookups and evaluation errors at the
+resolver boundary. Absence does not create a new CEL value or silently
+coerce to null, zero or false. Preserve CEL presence, short circuit and
+error semantics. A failed operation is not itself evidence of absence.
+Typed bindings use §11.4's accumulated fallback. Guard optional fields in
+authored expressions where the supported CEL subset permits it.
 
 Text and templates still differ in what they do with the result:
 
@@ -1680,52 +1756,133 @@ like `Delete {name}` renders literally unless the translator substitutes. A
 message showing a raw placeholder to the user is the symptom of a renderer
 that skipped this.
 
-**Always supply the default message.** A translator that returns `undefined`
+**Always supply the default for a renderer-owned string.** A translator that returns `undefined`
 for an absent key renders an empty control. A renderer MUST therefore pass its
-documented default with every lookup, never a bare key.
+localized default from §9.9 with each such lookup. Optional validation probes must preserve a missing result so that later fallbacks can run. For a CEL-interpolated Label return the translated template unchanged to §9.4 to avoid double substitution. For explicitly marked ICU catalogs use §9.10.
 
 ### 9.9 A missing translation falls back to the locale, then to the default
 
-Routing strings through the translator is only half of the problem. If the
-fallback is a single table in one language, a form switched to another
-language keeps that language wherever its own catalog does not carry the key —
-which is **most** keys, because a form's catalog is authored for the form's own
-labels, not for the renderer set's internal strings.
+Resolve each key independently. A form catalog contains translations supplied
+by the author or application. A renderer bundle supplies built-in messages
+such as file actions and accessible names. For a renderer-owned key, the
+host and renderer MUST apply **locale before source**.
 
-Resolution is therefore three-deep:
+1. Start with the requested locale. At each locale try the form override,
+   then the renderer bundle for that same locale, using §9.8 key lookup.
+2. If both miss, repeat for progressively less specific language tags
+   following [RFC 4647 lookup](https://www.rfc-editor.org/rfc/rfc4647.html#section-3.4).
+   Compare locale tags case-insensitively. Keep message keys case-sensitive.
+   A partially populated bundle cannot stop lookup for a missing key.
+3. Repeat for the host's fallback locale (English `en` by default), skipping
+   already visited tags. Never select a sibling region or silently insert
+   the platform's locale.
+4. If no source supplies the key, use its documented default. Keep the
+   requested formatting locale for dates, numbers and currencies.
 
-| Source | When it answers |
-| --- | --- |
-| The form's catalog | Whenever it carries the key |
-| A **locale bundle** for the renderer set's own strings | The form's catalog does not, and that language is carried |
-| The documented default | Neither of the above |
+For example, with `fr-CA` and the default fallback, look up each key in
+this order.
 
-The ordering MUST NOT be re-implemented by inspection. The bundle's string is
-handed to the translator **as its default message**, so the precedence falls
-out of the translator's own contract. A locale falls back to its language —
-a regional tag uses the base language's bundle — because reverting to the
-default language over a region nobody translated separately is worse.
+| Locale | First | Second |
+| --- | --- | --- |
+| `fr-CA` | Canadian French form override | Canadian French renderer bundle |
+| `fr` | French form override | French renderer bundle |
+| `en` | English form override | English renderer bundle |
 
-**Whatever supplies the default message decides the language.** A call site
-that passes its own hard-coded default *does* call the translator and looks
-correct, while pinning the string to that default in every language whose
-catalog lacks the key. This is the single most common way the rule above is
-violated while appearing to be followed.
+A Canadian French renderer message therefore wins over a general French
+form override. A French renderer message wins over an English form override.
+For authored text use only the applicable form sources and its authored
+fallback. Preserve the key precedence in §9.8 and the separate validation
+probe sequence, including intentional empty error messages.
 
-**A test that supplies a translator answering every key cannot detect it.**
-Such a guard returns the marker and the site passes. The guard that finds it
-renders with a locale and **no translator at all**, which is what a form with
-no catalog actually is.
+Coordinate lookup in the locale-aware host integration. A renderer supplying
+a default to the JSON Forms translator uses the best available bundle
+message, then the documented default. The integration must preserve the
+matched locale so a less specific form hit cannot mask that message. For
+example, the host can merge the two sources at each locale before searching
+less specific locales. No new UI-schema setting is needed. An opaque callback
+that performs its own fallback cannot establish this ordering by itself.
+Test with partial catalogs, with no form translator and after a locale change.
+Format the selected message once. A missing optional validation probe must
+remain missing. See the [locale cases](../conformance/localization.json).
 
 Whether these bundles load synchronously or asynchronously is a family
 decision, but strings that are on screen the moment a control mounts SHOULD
 resolve synchronously: an asynchronous load shows one language and replaces it
 in front of the user.
 
+### 9.10 Optional ICU MessageFormat catalog profile
+
+A host MAY supply a catalog explicitly identified as `icu-messageformat-1`.
+This profile uses a portable subset of classic
+[ICU MessageFormat](https://unicode-org.github.io/icu/userguide/format_parse/messages/).
+It is separate from MessageFormat 2 and the default CEL text syntax.
+The host pairs a locale and catalog with the profile identifier outside
+the UI schema. Use a separate catalog for another dialect. No new UI
+option or inferred brace detection is involved. Existing catalogs and
+translator callbacks keep their current behavior.
+
+A portable exchange record for a catalog has this shape. Hosts may keep
+the same metadata separately from the message map. Only `messages` enters
+key lookup. Keys and locale matching follow §§9.8–9.9.
+
+```json
+{
+  "locale": "en",
+  "profile": "icu-messageformat-1",
+  "messages": {
+    "review.matches": "{count, plural, =0 {No reviewers found} one {# reviewer found} other {# reviewers found}}"
+  }
+}
+```
+
+- Accept plain text, simple named arguments, cardinal `plural`, `select`,
+  nested branches, exact nonnegative integer selectors and ICU `#` within
+  a plural branch. Use classic ICU apostrophe quoting. Require a unique
+  `other` branch and unique selectors per choice. Exact matches win before
+  locale plural categories. Use the winning catalog's locale for grammar.
+  Use the requested formatting locale for displayed numbers, including
+  `#`. Preserve the catalog locale during cross-language fallback.
+- For this baseline, names are ASCII identifiers beginning with a letter
+  or underscore and continuing with letters, digits or underscores.
+  Simple substitutions and `select` take strings. Plural counts take
+  nonnegative integers up to 9007199254740991. Never coerce strings to
+  counts. Offsets, ordinal or fractional selection, date or number skeletons,
+  rich text, markup interpretation and custom formatters are outside this
+  baseline. Advertise extensions separately.
+- For a plain interpolated Label, evaluate declared `textParams` once
+  under §9.1 and preserve their types. Only the selected ICU translation
+  replaces the normal CEL **text** pass. A Label with interpolation off
+  cannot activate a parameterized ICU pattern. For renderer messages the
+  renderer supplies documented named arguments, including numeric `count`
+  for count messages. Existing translator APIs may implement the profile.
+  Keep validation probe precedence unchanged.
+- Validate the pattern and names against the argument contract. Reject
+  unsupported constructs, missing required values, incompatible types and
+  unsafe access. Bound pattern size, nesting, work and output. On a failed
+  or unsupported entry, diagnose without exposing values, skip the entry
+  and continue §9.9 lookup. Use a safe authored or documented fallback
+  in its own dialect when exhausted. Never parse a rejected ICU entry as
+  CEL. Never process formatted output as a template, Markdown, URL or
+  code. Treat angle brackets and braces in argument values as literal text.
+- The editor preserves the original catalog and dialect through import,
+  editing and export. When supported, show typed arguments, source locale,
+  diagnostics and branch previews. Unknown dialects remain editable as
+  source without execution. Verify [the portable cases](../conformance/icu.json)
+  before claiming this optional profile. Record formatter and locale-data
+  versions separately from renderer and editor evidence.
+
 ## 10. Markdown policy
 
 The **basic** profile supports paragraphs and line breaks, bold, italic,
 strikethrough, inline code, links, and ordered and unordered lists.
+
+Use [CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/) conventions
+for the included constructs, plus [GFM](https://github.github.com/gfm/)
+strikethrough and, in extended mode, tables. Links include reference links
+and angle-bracket autolinks. Do not auto-link bare URLs or enable thematic
+breaks. Preserve hard breaks and treat a soft break as ordinary whitespace.
+Neither profile enables indented code blocks. These profiles
+select grammar features and do not require an entire parser implementation.
 
 Basic **excludes** raw HTML, images, media, iframes, tables, blockquotes,
 headings and fenced code. An implementation MAY offer an extended profile
@@ -1874,7 +2031,7 @@ is no implicit options-only shorthand.
 }
 ```
 
-An overlay can target any UI-element property, including `type`, `scope`,
+Subject to §32.3, overlays can target UI-element properties including `type`, `scope`,
 `elements`, `rule`, `i18n`, `name` and deeply nested extension keys. The current
 element's own `$dynamic` is resolver metadata: strip it before dispatch and do
 not allow an overlay to replace that same metadata. Descriptors on nested
@@ -1986,8 +2143,9 @@ Recommended explicit environment:
 | `config` | Permitted application configuration, excluding `jsonformsExtended`. |
 | `errors` | Read-only current core schema-validation errors. Additional host and editor-owned errors remain outside this initial portable root. |
 
+Sections 31–32 define separately gated extensions for scoped consumers.
 This is an environment contract, not unrestricted access to FormContext.
-Recommend `external` for new host bindings. Label `context` bindings and namespace gates use their declared contracts.
+Recommend `external` for new host bindings. Label `context` bindings use the §12 gate and §3 projection.
 The reference integrations expose `external` as
 `context.external` to templates, including TemplateLayoutRenderer. Replacing the
 host-owned external object updates both environments without changing form data.
@@ -1997,7 +2155,7 @@ reserved or required namespace; hosts may use keys such as `branding` or `sessio
 Where the host API also accepts `context.external`, a defined
 `external` takes precedence, including an empty object; omitting it or
 setting it to undefined restores the host context value. Neither source is mutated
-by the bridge. Template security and interpolation namespace gates remain unchanged.
+by the bridge. Template security and the interpolation gate remain unchanged.
 
 Keep UI navigation state in host-owned `external` initially. The resolver reads
 snapshots and never writes back. A separate mutable `state` API is deferred.
@@ -2032,7 +2190,8 @@ Recommended evaluation algorithm:
    a missing, non-boolean or failed result skips it with a diagnostic.
 3. Resolve matching overlays and merge valid results. Later matching values
    win. Resolution is independent of UI-element field names: any key can be
-   overlaid except the current element's own `$dynamic` metadata. The selected
+   overlaid except the current element's own `$dynamic`, `$resources` and
+   `$resourceActions` metadata and the protected targets in §32.3. The selected
    renderer or UI-schema validator owns the meaning and applicability of each
    effective field. Reject unsafe keys, getters, functions, cycles and values
    outside JSON rather than forwarding them to a renderer.
@@ -2056,7 +2215,7 @@ Unknown static and dynamic extension fields survive resolution. No central
 allowlist or registration is required to forward an element key or option.
 Renderers remain responsible for interpreting and validating effective fields;
 generic resolution cannot certify that a custom value is semantically valid.
-A renderer's semantic rejection does not cause the resolver to restore a prior
+Except for the pre-install target check in §32.3, a renderer's semantic rejection does not cause the resolver to restore a prior
 overlay or static value. The renderer follows its ordinary invalid-field behavior
 and reports a diagnostic where its contract requires one. Apply existing URL,
 markup, validation and permission policies after resolution as for static values.
@@ -2445,11 +2604,7 @@ Recommended configuration:
   "jsonformsExtended": {
     "layoutDefaults": { "gridColumns": 16, "gap": 16, "wrap": false },
     "dynamicValues": {
-      "enabled": false,
-      "namespaces": {
-        "data": true, "item": true, "locale": true,
-        "config": false, "context": false
-      }
+      "enabled": false
     },
     "security": {
       "allowScriptEvaluation": false,
@@ -2468,6 +2623,12 @@ Recommended configuration:
   }
 }
 ```
+
+Only `jsonformsExtended.dynamicValues.enabled: true` opens Label parameter
+access to the four §9.1 namespaces. The portable config has no per-member
+`namespaces` switch. Do not rely on such a key to withhold values. Apply §3
+projection before exposing any host values. This switch does not activate
+§11, and §11 activation does not open Label access.
 
 **Defaults when extension config is absent:** `restrict` true unless explicitly
 false; dynamic values disabled; script evaluation disabled; schemes
@@ -2583,6 +2744,8 @@ structural composition alone requires no script permission.
 - **Slot** dispatches supplied named content, or a fallback, in the current
   template context.
 
+For the reserved runtime Slot prefix under §31.3, use that section instead of structural lookup and fallback.
+
 `Template.elements` supplies named slot contents, merged over inherited
 contents with local names taking precedence. Unnamed supplied children do not
 fill slots; later children with the same name replace earlier ones. Slot fallback
@@ -2697,6 +2860,8 @@ per language.
 `action` and `script` are mutually exclusive. **Where an element carries both,
 `action` wins** — it is the portable half, and the one a host can intercept.
 Carrying both is an authoring error, and a diagnostic SHOULD say so.
+
+In a scoped profile §31.1 governs reserved identifiers, including script calls and name fallback.
 
 When neither `action` nor `script` is present, a stable element `name` supplies
 the command identifier. Without `name`, the host receives an empty action name.
@@ -3827,7 +3992,7 @@ Rules remain the portable mechanism for data-driven visibility and enablement.
 
 External application state — role, feature flags, entitlements, workflow mode
 — may influence which UI schema, config or context the host supplies. A host
-may also expose safe values through the permitted dynamic `context` namespace
+may also expose safe values through the permitted Label parameter `context` namespace
 for non-sensitive presentation options.
 
 > **UI visibility is never an authorization boundary.**
@@ -8091,6 +8256,26 @@ edit writes UI options. Selecting a widget should not silently add, remove or
 change a schema format. Conflicting schema and UI formats, and incompatible
 save formats, should be made visible.
 
+The [authoring profile](renderer-metadata.md) is normative for implementations
+claiming its publisher or editor role. Report these independently of renderer
+support. Manifest IDs never replace tester selection.
+
+An editor claiming this role MUST support ordinary JSON Forms authoring with
+no manifest, extended renderer, or live target. Create and bind fields, arrange
+standard layouts, edit labels and rules, preview where available, undo and export
+without injecting extension options or requiring renderer changes. Keep unknown
+features editable and preserve them on unrelated edits. A target with no
+metadata has unknown capabilities. Report what was observed in an actual
+preview separately. The common and extended schemas in §29 describe this
+package's profiles. Neither is a universal import filter for JSON Forms.
+
+The editor uses a single authored document across Portable, Target-specific
+and Advanced perspectives. These filter the authoring choices as described
+in the [authoring profile](renderer-metadata.md#authoring-perspectives).
+Switching perspective or target MUST preserve authored content, pending
+edits, selection and document history. Keep these preferences out of the
+form and out of the renderer selection algorithm.
+
 ### 20.1 Authoring the model in a typed language
 
 Where a model document is authored in a statically typed language rather than
@@ -8106,7 +8291,7 @@ implementation offering this must make them:
 
 - **A dot-delimited authoring helper must refuse ambiguous property names.**
   The `forSchema` helper treats dots in its path argument as segment separators
-  and has no escape for a literal dot. Its `control` and `scope` helpers therefore
+  and has no escape for a literal dot. The empty path denotes the root, so exclude empty property segments too. Its `control` and `scope` helpers therefore
   refuse a property containing a dot rather than emitting a valid but wrong
   pointer. The property itself remains legal; a JSON Pointer can encode it,
   but JSON Forms core's dotted data-path conversion does not reliably edit it
@@ -8173,7 +8358,10 @@ resizable rows      align     justify   collapsible
 collapsed showDataIndicator   interpolate
 markup    textParams          textParamSpans       initial   responsive
 name      size      fullWidth $dynamic  part
+$resources          $resourceActions    layoutTemplate    emptyDetail
 ```
+
+Sections 31–32 also reserve the `jsonformsExtended.` action and runtime Slot prefix when those profiles are active.
 
 Renderer-specific namespaces MUST NOT redefine these with incompatible
 meanings.
@@ -8207,6 +8395,15 @@ finding about the specification, not a failure of the example.
 ## 25. Conformance suites
 
 Portable implementations MUST share machine-readable conformance vectors.
+Use the [portable interaction protocol](conformance.md) for comparable
+case-level evidence. Record unsupported and unverified requirements alongside
+executed results. [Visual references](visual-references.md) illustrate semantic
+relationships, with no pixel matching requirement.
+Report restricted path lookup, path templates, text expressions and overlay
+CEL evaluation separately. Pin locale, time zone and locale-data version
+where relevant. Allow locale-specific spacing or punctuation differences
+when checking semantic formatting, while preserving specified precision,
+instant and calendar fields. See [review cases](../conformance/review.json).
 
 Current areas: implemented interpolation namespace access and safety;
 undefined, null, false, zero and empty behaviour; template escaping and invalid
@@ -8308,7 +8505,10 @@ for offline validation; no network resolver is required.
 | `jsonforms-extended-uischema.schema.json` | Implemented extended UI vocabulary, recursively through layouts and details |
 | `jsonforms-config.schema.json` | Common defaults and shared extension configuration |
 | `jsonforms-extended-config.schema.json` | Extended configuration and security blocks |
+| `example-registry.schema.json` | Named templates and ranked example matches ([evaluation](../examples/README.md#loading-and-validation)) |
 | `example.schema.json` | Example catalog entry and host requirements |
+| `renderer-manifest.schema.json` | Optional authoring manifest (§20) |
+| `jsonforms-scoped-uischema.schema.json` | Scoped UI vocabulary (§§31–32) including dynamic syntax |
 | `jsonforms-dynamic-uischema.schema.json` | Separate experimental `$dynamic` descriptor profile (§11); not static v1 conformance |
 | `jsonforms-rule.schema.json` | Standalone serialized rules, shared by both UI profiles |
 
@@ -8404,6 +8604,316 @@ Test JSON shapes and emitted values rather than snapshots of a library's interna
 markup. Build packages, demos and web components separately; test representative
 light/dark, RTL, narrow-screen and ShadowRoot behavior where applicable.
 
+## 31. Scoped renderer composition
+
+Sections 31 and 32 define optional profiles. A claim covers the selected
+profile and its dependencies. Neither section changes automatic selection or
+requires additions to a static v1 renderer. Validate authoring syntax with
+[the scoped schema](../schemas/jsonforms-scoped-uischema.schema.json).
+The following rules also apply after resolving registered UI schemas.
+Report missing capabilities before enabling a form that depends on them.
+
+### 31.1 Ownership and standard actions
+
+Use the §3 context at each logical renderer occurrence. Keep the root schema,
+root data, registry, locale, validation and inherited access through delegated
+dispatch. Bind a child to the actual local schema, lossless data path and
+current occurrence. Independent forms start a fresh scope. Preserve occurrence
+identity through known moves, even for equal values. Ambiguous replacement
+invalidates the old target, subscriptions, pending edits and confirmations.
+A remounted component or a reused source index cannot establish identity.
+
+In these profiles reserve the case-sensitive prefix `jsonformsExtended.` for
+action IDs and runtime Slot names. Inventory existing host actions and named
+slots before opting in and rename collisions. This reservation covers explicit
+actions, §14 name fallback, script calls and semantic events. Use §14 dispatch
+with a trusted originating occurrence supplied by the runtime. Keep Button
+`params`, pending, duplicate activation and error semantics. Hosts may deny a
+command. Never route a reserved command to an arbitrary host handler.
+
+Resolve at the nearest owner of that family, including a disabled collection
+or pager. An item command additionally requires a live item of that owner.
+A missing owner, unknown command, unsupported operation, disposed target or
+denial disables execution and produces an author diagnostic. Never continue
+at an outer owner. No authored path, element, DOM reference or parameter can
+select an occurrence. Recheck availability, current target and permissions at
+execution and after asynchronous work. Enforce §§14–15 including confirmation,
+repair, bounds and read-only semantics even for calls without a visible Button.
+
+| Suffix after the reserved prefix | Operation |
+| --- | --- |
+| `array.add` | Append using the normal item initialization and reveal rules. |
+| `array.remove` | Remove the originating item. |
+| `array.moveUp`, `array.moveDown` | Move one place in source order. Disable at the respective end or under view sorting/filtering. |
+| `pagination.first`, `pagination.previous`, `pagination.next`, `pagination.last` | Navigate the owning collection, without mutating data. Disable unavailable directions. |
+
+The scoped metadata capability is optional. A renderer may expose read-only `renderer` to §11 with explicit host projection.
+Use `collection.count` for the authorized collection length, `item.index` for
+the zero-based source index, `item.visibleIndex` for the zero-based position on
+the current page, and `item.first` and `item.last` for source boundaries.
+`pagination.page` is zero-based, `pageSize` and `pageCount` are counts.
+`actions` maps exact full IDs to `available` (provided in this scope) and
+`enabled` (currently executable) booleans. Omit inapplicable or unauthorized
+metadata. Reuse §11 `item` for the value. Resolve parents and children against
+a coherent revision. No overlay evaluator is required for actions or layout.
+
+### 31.2 Composed Array
+
+Use [the customer example](../examples/composed-array/README.md) when the
+same editable detail should fill multiple columns with author-placed actions.
+Select `options.variant: "composed"` on a homogeneous array Control. It wins
+over automatic table, choice or expandable selection. Tuple positions and
+specialized file arrays retain their own editors. Diagnose incompatible or
+unsupported requests and use normal selection without the composed options.
+Do not combine competing explicit modes such as `table: true` with this
+variant. On conflict ignore the composed request. Leave existing detail modes
+and automatic selection unchanged elsewhere.
+
+Use §18.6 `options.detail` for each item and `options.layoutTemplate` for
+one collection shell. The latter is a UI element, including a named Template.
+Bind the shell to the collection. Dispatch each detail against its item,
+including primitive root scope `#` and nested arrays. The default shell
+presents a vertical sequence, ordinary permitted collection and item actions,
+empty feedback and a pager below. An explicit shell owns action placement.
+It gets no implicit Add, Remove or move buttons. Use §14 Buttons, including
+in Group regions. Existing disable flags, `showSortButtons` and mutation
+guards still apply. Hiding a button never grants or revokes permission.
+
+### 31.3 Runtime Slots
+
+Only a reserved `Slot.name` selects a runtime region. Unprefixed names
+including `items` use §13.4. Lowercase `slot` still assigns immediate-parent
+placement. Resolve ordinary Templates within the owner, then expand runtime
+regions in authored order before allocating layout. Guard cycles and bound
+expansion. Never substitute ordinary fallback children or search ancestors for
+an empty, unknown or unavailable reserved region.
+
+| Suffix | Placement and result |
+| --- | --- |
+| `array.items` | Exactly once per explicit shell. Emit one sibling per visible source item in order, including zero siblings. |
+| `array.empty` | At most once per shell. For an empty array only, dispatch `options.emptyDetail` in collection context or show localized empty feedback. |
+| `array.itemActions` | At most once per item detail. Place the default permitted item actions here instead of duplicating them. |
+| `pagination.controls` | Zero or more per shell, all sharing one pager state. Emit nothing when paging is disabled. |
+
+A parent of `array.items` MUST accept a sequence, such as a VerticalLayout
+or HorizontalLayout body. Never wrap the sequence into a single grid cell.
+Runtime Slot `options.layout` overrides corresponding resolved fragment-root
+fields, then use ordinary defaults and sizing conflict rules. Do not mutate
+registered details or change ordinary Slot sizing. Diagnose invalid parent,
+wrong scope, unknown reserved name, cycle or wrong cardinality. Recover with
+the default shell for an invalid shell and omit invalid optional item placements
+without duplicating editors. Recheck required placements after visibility
+changes. Invalid collection data uses §19 repair, never the empty state.
+
+Use §18.21.1 pagination, local setting then `config.jsonformsExtended.array.pagination`
+then false. Each setting replaces the whole value. Count items independently
+of columns. Preserve absolute paths, validation, drafts, page reconciliation
+and reveal behavior. If multiple pages exist without reachable navigation,
+diagnose and restore the standard pager. On a single page, navigation can be omitted.
+Retain the page-size selector when a choice can affect the visible result (§18.21.1). Read-only
+users must still reach every page by keyboard or equivalent platform input.
+
+### 31.4 Optional object and tuple regions
+
+These are separate capabilities. In object `options.detail`, a single
+`jsonformsExtended.object.additionalProperties` places the existing dynamic
+entry section, including pattern entries. In tuple `options.detail`, a single
+`jsonformsExtended.tuple.additionalItems` places the trailing section. Append
+`.pagination` to the respective Slot name to place its pager separately,
+sharing state. Without that pager placement keep the section's own pager.
+Only a successful section placement suppresses its default position. On
+missing, invalid or duplicate placement use the existing section exactly once.
+Keep `additionalProperties.pagination` and `additionalItems.pagination`.
+
+Preserve the ordinary entry editor, all matching schemas, literal key and
+name-entry flow. A declared key matching a pattern still appears once.
+`jsonformsExtended.object.addProperty`, `.renameProperty` and `.removeProperty`
+use that flow and its existing constraints, with rename and remove scoped to
+the live property. Reject collisions. Preserve value and reselect its editor
+after rename. Keep fixed tuple scopes per dialect, outside trailing pagination.
+Tail actions use array commands with absolute indices and cannot cross into
+the fixed prefix. Preserve correction of imported invalid entries. These
+regions grant no new evaluated-property or dialect support.
+
+## 32. External resources
+
+Use §3 `external` for data already supplied by the host. Use a resource for
+an authorized read whose inputs, loading state or lifetime follow the form.
+A directory picker illustrates the difference. A form stores the reviewer's
+ID, while a provider supplies current choices. No provider mutates schema
+enums, form data or the submitted collection. The [invoice reviewer](../examples/resource-reviewer/README.md)
+uses a fixture-specific renderer contract. There is no universal item shape,
+network client or additional Control type.
+
+### 32.1 Declaration and lifetime
+
+On any UI element, `$resources` maps nonblank literal aliases to declarations.
+Each requires a nonblank virtual `source` registered by the host. Optional
+`params` maps names to §11 JSON values or descriptors. Wrap descriptor-shaped
+data with `literal`. For example a team picker can declare the following
+element field.
+
+```json
+{
+  "$resources": {
+    "users": {
+      "source": "workflow.assignees",
+      "params": { "groupId": { "bind": "data.groupId" } }
+    }
+  }
+}
+```
+
+Require `config.jsonformsExtended.resources.enabled: true` (default false)
+and trusted host registration, principal authorization and form permission.
+For declarative overlay consumption require §11 activation as well. An
+overlay-only consumer with overlays off issues no queries. Hosts may separately
+register direct snapshot consumers without overlays. No flag grants trust.
+Disabled capabilities leave the static UI and issue no requests.
+
+Bind at the declaring occurrence and inherit through its descendants. Siblings
+are independent. Resolve the nearest alias. Reject duplicate declarations
+before map conversion where possible. A protected alias cannot be shadowed.
+Any rejected local declaration blocks that name, even when an ancestor has
+an authorized result. Repeated items have separate logical bindings under
+§31.1, independently of any shared cache.
+
+Activate when the owner is logically active and visible. Hidden controls,
+inactive categories, unused templates and off-page items start no default
+requests. A host may explicitly declare authorized prefetch or lazy opening.
+Deactivation releases observation and cancels unneeded work. Disposal also
+invalidates command targets. Track a generation per binding. Ignore every
+obsolete completion, including an earlier A after A → B → A. Never depend on
+transport cancellation alone.
+
+Evaluate parameters from permitted §11 roots and independently permitted
+renderer metadata. Forbid resource dependencies, including indirect reads,
+aliases and feedback through effective UI. Missing required input leaves
+the binding idle. Omit missing optional parameters. Explicit null is a value.
+Invalid inputs or evaluation errors diagnose and fail before transport.
+Provider contracts define types, ranges, permitted transmission and results.
+Reevaluate only affected inputs. Compare JSON structurally, disregarding
+object member order. Equal inputs in the same authorization and host context
+reuse the query. Partition by resolved source and revision, parameters,
+tenant, principal, permissions and all result-affecting context. Changing
+identity clears prior results before any new publication. Cache sharing never
+shares interaction parameters, command targets or authorization.
+
+### 32.2 Atomic snapshots
+
+The authorized provider exposes observation, cancellation and disposal.
+Publish a coherent JSON snapshot per transition. All five fields are required.
+`data` is JSON, always null when `hasData` is false. A present error contains
+a safe string `message` and optional string `code` only.
+
+| Transition | status | hasData | isFetching | error |
+| --- | --- | --- | --- | --- |
+| Inactive or missing required input | idle | false | false | null |
+| First load or retry without data | pending | false | true | null |
+| Success, including null | success | true | false | null |
+| Refresh or retry with usable data | success | true | true | null |
+| Failure without data or authorization denial | error | false | false | sanitized error |
+| Refresh failure, same authorized query | success | true | false | sanitized error |
+
+Cancellation while active restores the prior authorized settled state or
+idle. Revocation immediately removes data and invalidates affected caches,
+requests and commands. Never retain data on denial. Reactivation may restore
+only currently authorized results. Keep user feedback separate from author
+diagnostics. Exclude credentials, raw responses, internal URLs, stack traces
+and unnecessary personal data from snapshots, messages and logs.
+
+### 32.3 Binding and target policy
+
+For authorized consumers extend §11.3 with read-only `resources`, keyed by
+alias. Where qualified views are offered, `context.resources` and
+`context.renderer` MUST use exactly the same projection, provenance,
+shadowing and revision as shorthand. This adds no general overlay context
+root. Label parameters require §9 and explicit host member permission.
+Never expose handles or initiate work by reading a value. Preserve §11
+fallback on missing aliases. Guard data with `hasData`, as in the
+[ordered rules](../examples/resource-reviewer/uischema.json). Empty lists
+apply. Validate a successful null against the actual target. On failure
+diagnose and retain this evaluation's accumulated fallback.
+
+In these profiles no overlay may add, replace or remove `$resources` or
+`$resourceActions`, even via ancestor replacement. This restriction and
+the following rules take precedence over §11.4. Allow resource-dependent
+writes only to exact, typed, data-only paths declared by the trusted
+selected renderer and allowed by the host. Apply the check to values,
+conditions, aliases, indirect expressions and aggregate replacements.
+Treat uncertain dependencies as resource-derived. Reject whole-option
+replacement, selection inputs, type, scope, elements, detail, shell, templates,
+executable text, action IDs, security and mutation policy. A declared path
+used by a tester cannot be an allowed target. Keep provider strings inert
+through rendering. Update in place without discarding drafts. No resource
+result or option change automatically clears a saved selection.
+
+### 32.4 Optional interactions
+
+Use §31.1 dispatch without requiring composition. Buttons use top-level
+`params`, for example
+`{"type":"Button","action":"jsonformsExtended.resource.refresh","params":{"resource":"users"}}`.
+The optional `$resourceActions` field maps a renderer's documented semantic
+events to commands. An items-only renderer cannot promise remote search.
+
+```json
+{
+  "$resourceActions": {
+    "searchChange": {
+      "resource": "users",
+      "command": "setParams",
+      "args": { "query": { "bind": "event.query" } }
+    },
+    "endReached": { "resource": "users", "command": "loadMore" }
+  }
+}
+```
+
+Resolve the static `resource` alias at the trusted origin. Evaluate optional
+`args` like parameters with the validated JSON `event` root available only
+during that invocation. Map to `jsonformsExtended.resource.<command>` with
+Button-equivalent `params` containing `resource` and optional nested `args`.
+Validate arguments and reauthorize each invocation. Reject unavailable,
+stale and unknown targets without host or ancestor fallback.
+
+- `refresh` reloads the current query. `retry` repeats a failed operation.
+- `setParams` patches only provider-approved interaction inputs. Never
+  overwrite host or declarative inputs. Debounce search as declared by the
+  provider, with latest query winning independently of Button pending state.
+- `loadMore` serializes or deduplicates appends. Reset accumulation on query
+  change. Providers own cursor, ordering and duplicate handling.
+
+Providers may expose `hasMore`, `isLoadingMore` and nonnegative `total`
+(unknown means omitted or null). Document accumulation versus page replacement.
+Numbered navigation may use §31.1 pagination commands with explicit
+`params.resource`. Disable unsupported directions, including last for an
+unknown cursor end. Never guess totals. Read-only presentation may allow
+authorized navigation and search. For selections outside the page, hydrate
+by a separate authorized ID lookup or retain the saved ID visibly. Backend
+submission authorization remains independent.
+
+### 32.5 Transport boundary
+
+The host maps virtual sources to providers or independently administered
+registry entries. Require timeouts, bounded concurrency, retries, request
+budgets per form, response size limits and result validation. No remote
+mutations. A trusted provider may optionally support managed connection-relative
+locations. Direct URLs require a separate grant. Both are off by default,
+regardless of parameter spelling, template trust or §12 URL policy.
+
+Before cache exposure or transport, validate and authorize the normalized
+destination, scheme, origin, port, path, method and outgoing parameters.
+Default to HTTPS and GET. Reject ambiguous encodings, userinfo, traversal
+and absolute or network-path escapes from managed connections. Encode each
+component. Attach destination-specific credentials and CSRF handling only
+in the host. Disable redirects unless every hop can be authorized before
+following. Use a trusted gateway where a client cannot enforce policy.
+Server/native hosts must constrain actual connections, DNS changes, proxies
+and private, link-local and metadata destinations, allowing only explicitly
+approved internal services. Browser CORS and CSP confer no authorization.
+Denied operations issue no request and expose no cached data. See the
+[OWASP SSRF guidance](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).
+
 ## Appendix A. Proposals outside v1 conformance
 
 ### A.1 Timezone conversion and selector design
@@ -8429,8 +8939,7 @@ integration and universal container pre-touch filtering remain implementation
 work tracked in [TODO.md](todo.md). They are not claims of current support.
 A reference implementation may support only part of them. Implementations must
 publish limitations rather than treating a schema definition or a worked example
-as proof of runtime support. External choice providers have no canonical option
-in this version; any relationship to the experimental overlay resolver still needs design.
+as proof of runtime support. The optional §32 binding uses §11 without promoting arbitrary overlays to static conformance. Resource graphs, remote mutation, generic event routing, custom property-entry wrappers and a portable HTTP request language remain outside these profiles.
 
 ## Appendix B. Accepted supplemental contracts
 
@@ -8733,9 +9242,12 @@ Mixed controls support `options.structuredLayout`: `nested`, `code`, or `tree` (
 
 ### Authoring mixed values as JSON code
 
-Set `options.structuredLayout: "code"` on a mixed Control, or `jsonformsExtended.mixed.structuredLayout: "code"` in config. Tree remains the default. Code mode edits the entire value, including scalars and null, without a separate type selector. It requires the extended Monaco renderer registry and the additional-error provider (`ExtendedJsonForms`, or the additional-error store integration).
+Set `options.structuredLayout: "code"` on a mixed Control, or `jsonformsExtended.mixed.structuredLayout: "code"` in config. Tree remains the default. Code mode edits the entire value, including scalars and null, without a separate type selector. Use a code editor with an owner-scoped additional-error provider. The
+reference web integration uses the extended Monaco registry and
+`ExtendedJsonForms` or its additional-error store integration. Other hosts
+may use native equivalents. Report language-service limitations separately.
 
-Monaco validates the bound section schema, with local references resolved against the document schema. Invalid JSON text stays in the editor and contributes an owner-scoped additional error; it must not overwrite the last parsed value. Parsed values update normally and AJV reports schema errors. Do not duplicate Monaco schema diagnostics into additional errors. Hosts must gate submission on additional errors as well as schema errors, because an invalid draft is newer than the stored value. Multiple editor models must retain independent schema registrations and clean them up on unmount.
+Validate the bound section in the document schema context, including local references. Invalid JSON text stays in the editor and contributes an owner-scoped additional error; it must not overwrite the last parsed value. Parsed values update normally and the form validator reports schema errors. Do not duplicate language-service schema diagnostics into additional errors. Hosts must gate submission on additional errors as well as schema errors, because an invalid draft is newer than the stored value. Multiple editor models must retain independent schema registrations and clean them up on unmount.
 
 
 ### Recursive node tree presentation

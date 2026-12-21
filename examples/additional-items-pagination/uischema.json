@@ -11,8 +11,9 @@
           "elements": [
             {
               "type": "Control",
-              "scope": "#/properties/manifest",
-              "label": "Paginated shipment",
+              "scope": "#/properties/syllabus",
+              "i18n": "course.0",
+              "label": "Paginated course",
               "options": {
                 "additionalItems": {
                   "pagination": true
@@ -28,8 +29,9 @@
           "elements": [
             {
               "type": "Control",
-              "scope": "#/properties/allPackages",
-              "label": "Unpaginated shipment (config default)"
+              "scope": "#/properties/allLessons",
+              "i18n": "course.1",
+              "label": "Unpaginated course (config default)"
             }
           ]
         }

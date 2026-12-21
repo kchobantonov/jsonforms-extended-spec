@@ -1,12 +1,13 @@
 {
   "type": "object",
   "properties": {
-    "manifest": {
+    "syllabus": {
       "type": "array",
       "items": [
         {
           "type": "string",
-          "title": "Shipment reference"
+          "title": "Course code",
+          "i18n": "course.reference"
         }
       ],
       "additionalItems": {
@@ -14,12 +15,13 @@
       },
       "minItems": 1
     },
-    "allPackages": {
+    "allLessons": {
       "type": "array",
       "items": [
         {
           "type": "string",
-          "title": "Shipment reference"
+          "title": "Course code",
+          "i18n": "course.reference"
         }
       ],
       "additionalItems": {

@@ -1,0 +1,810 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Portable renderer scenarios",
+  "type": "object",
+  "properties": {
+    "protocol": {
+      "const": 1
+    },
+    "timeoutMs": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "profile": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fixture": {
+            "$ref": "#/$defs/fixture"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/step"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "section",
+          "profile",
+          "fixture",
+          "steps"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "protocol",
+    "timeoutMs",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "fixture": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "type": "object"
+            },
+            "uischema": {
+              "type": "object"
+            },
+            "data": {},
+            "config": {
+              "type": "object"
+            },
+            "authorized": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "schema",
+            "uischema",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "example": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "example"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "example": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authorized": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "example",
+            "authorized"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "pointer": {
+      "type": "object",
+      "properties": {
+        "pointer": {
+          "type": "string",
+          "pattern": "^(?:/(?:[^~/]|~[01])*)*$"
+        }
+      },
+      "required": [
+        "pointer"
+      ],
+      "additionalProperties": false
+    },
+    "step": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "undo",
+                "revoke",
+                "confirmIfOpen",
+                "confirm",
+                "cancelConfirmation"
+              ]
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "resize"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "action",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "clearAll",
+                "beginSignature",
+                "stroke",
+                "clearDrawing",
+                "cancelSignature",
+                "acceptSignature",
+                "focus",
+                "blur",
+                "removeItem",
+                "deleteProperty"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/pointer"
+            }
+          },
+          "required": [
+            "action",
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "updateData",
+                "resolveMock"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "action",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "activate"
+            },
+            "target": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "action"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "action",
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "pressKey"
+            },
+            "target": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "chooseFile",
+                "failFileRead"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/pointer"
+            },
+            "value": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mediaType": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "base64": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "name",
+                "mediaType",
+                "base64"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "select",
+                "edit",
+                "patchData"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/pointer"
+            },
+            "value": {}
+          },
+          "required": [
+            "action",
+            "target",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "inputText"
+            },
+            "target": {
+              "$ref": "#/$defs/pointer"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "action",
+            "target",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "setOption"
+            },
+            "target": {
+              "$ref": "#/$defs/pointer"
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {}
+          },
+          "required": [
+            "action",
+            "target",
+            "key",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "enum": [
+                "data"
+              ]
+            },
+            "expected": {}
+          },
+          "required": [
+            "assert",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "enum": [
+                "uischema",
+                "regions"
+              ]
+            },
+            "expected": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "assert",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "enum": [
+                "requests"
+              ]
+            },
+            "expected": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "assert",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "enum": [
+                "editorText"
+              ]
+            },
+            "expected": {
+              "type": "string",
+              "minLength": 1
+            },
+            "target": {
+              "$ref": "#/$defs/pointer"
+            }
+          },
+          "required": [
+            "assert",
+            "expected",
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "enum": [
+                "localFeedback"
+              ]
+            },
+            "expected": {
+              "enum": [
+                "none",
+                "warning",
+                "error"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/pointer"
+            }
+          },
+          "required": [
+            "assert",
+            "expected",
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "enum": [
+                "valid",
+                "twoColumns",
+                "originalData",
+                "submittable",
+                "confirmation"
+              ]
+            },
+            "expected": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "assert",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "enum": [
+                "filePicker",
+                "multiline",
+                "canClearAll",
+                "canAccept",
+                "committedPng",
+                "visible",
+                "focused",
+                "required",
+                "cellError",
+                "descendantNotice",
+                "fieldError"
+              ]
+            },
+            "expected": {
+              "type": "boolean"
+            },
+            "target": {
+              "$ref": "#/$defs/pointer"
+            }
+          },
+          "required": [
+            "assert",
+            "expected",
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "enum": [
+                "choices"
+              ]
+            },
+            "expected": {
+              "type": "array"
+            },
+            "target": {
+              "$ref": "#/$defs/pointer"
+            }
+          },
+          "required": [
+            "assert",
+            "expected",
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "enum": [
+                "richText",
+                "expanded",
+                "visibleItems",
+                "additionalPaths"
+              ]
+            },
+            "expected": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "assert",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "failMock"
+            },
+            "value": {
+              "$ref": "#/$defs/providerError"
+            }
+          },
+          "required": [
+            "action",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "const": "snapshot"
+            },
+            "expected": {
+              "$ref": "#/$defs/snapshot"
+            }
+          },
+          "required": [
+            "assert",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "const": "boundScope"
+            },
+            "expected": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "assert",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "const": "bindingRejected"
+            },
+            "expected": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "assert",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "const": "updateConfig"
+            },
+            "value": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "action",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "providerError": {
+      "type": "object",
+      "required": [
+        "message"
+      ],
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "required": [
+        "status",
+        "hasData",
+        "isFetching",
+        "data",
+        "error"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "status": {
+              "const": "idle"
+            },
+            "hasData": {
+              "const": false
+            },
+            "isFetching": {
+              "const": false
+            },
+            "error": {
+              "type": "null"
+            },
+            "data": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "const": "pending"
+            },
+            "hasData": {
+              "const": false
+            },
+            "isFetching": {
+              "const": true
+            },
+            "error": {
+              "type": "null"
+            },
+            "data": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "const": "error"
+            },
+            "hasData": {
+              "const": false
+            },
+            "isFetching": {
+              "const": false
+            },
+            "error": {
+              "$ref": "#/$defs/providerError"
+            },
+            "data": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "const": "success"
+            },
+            "hasData": {
+              "const": true
+            },
+            "isFetching": {
+              "const": false
+            },
+            "error": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "const": "success"
+            },
+            "hasData": {
+              "const": true
+            },
+            "isFetching": {
+              "const": true
+            },
+            "error": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "const": "success"
+            },
+            "hasData": {
+              "const": true
+            },
+            "isFetching": {
+              "const": false
+            },
+            "error": {
+              "$ref": "#/$defs/providerError"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

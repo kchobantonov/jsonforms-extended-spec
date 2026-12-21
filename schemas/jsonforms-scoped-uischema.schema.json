@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kchobantonov.github.io/jsonforms-extended-spec/schemas/jsonforms-scoped-uischema.schema.json",
+  "title": "Optional scoped renderer and resource authoring profiles",
+  "description": "Validates syntax at UI boundaries. Registry expansion, binding scope, cardinality, target policy and authorization require runtime checks.",
+  "allOf": [
+    { "$ref": "jsonforms-dynamic-uischema.schema.json" },
+    { "$ref": "#/$defs/scoped" }
+  ],
+  "$defs": {
+    "name": { "type": "string", "pattern": "\\S" },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": { "$ref": "jsonforms-dynamic-uischema.schema.json#/$defs/value" }
+    },
+    "declaration": {
+      "type": "object",
+      "required": ["source"],
+      "properties": {
+        "source": { "$ref": "#/$defs/name" },
+        "params": { "$ref": "#/$defs/inputs" }
+      },
+      "additionalProperties": false
+    },
+    "command": {
+      "type": "object",
+      "required": ["resource", "command"],
+      "properties": {
+        "resource": { "$ref": "#/$defs/name" },
+        "command": { "enum": ["refresh", "retry", "setParams", "loadMore"] },
+        "args": { "$ref": "#/$defs/inputs" }
+      },
+      "additionalProperties": false
+    },
+    "tree": {
+      "allOf": [
+        { "$ref": "jsonforms-extended-uischema.schema.json" },
+        { "$ref": "#/$defs/scoped" }
+      ]
+    },
+    "scoped": {
+      "type": "object",
+      "properties": {
+        "$resources": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/name" },
+          "additionalProperties": { "$ref": "#/$defs/declaration" }
+        },
+        "$resourceActions": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/name" },
+          "additionalProperties": { "$ref": "#/$defs/command" }
+        },
+        "elements": { "items": { "$ref": "#/$defs/scoped" } },
+        "options": {
+          "properties": {
+            "layoutTemplate": { "$ref": "#/$defs/tree" },
+            "emptyDetail": { "$ref": "#/$defs/tree" },
+            "detail": { "if": { "type": "object" }, "then": { "$ref": "#/$defs/scoped" } }
+          }
+        }
+      }
+    }
+  }
+}

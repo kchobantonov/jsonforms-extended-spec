@@ -11,7 +11,7 @@ that agreement. This is what that looks like, what it catches, and — the part
 that matters more — what it does not.
 
 Helpers: `@chobantonov/jsonforms-extended-spec/typescript`
-([`src/authoring/`](src/authoring)).
+([`forSchema.ts`](src/authoring/forSchema.ts)).
 Everything below is compiled and asserted in
 [`test/typedAuthoring.test.ts`](test/typedAuthoring.test.ts).
 
@@ -38,6 +38,13 @@ profile. Neither TypeScript nor the schema can prove an expression's result
 type, so the runtime still validates resolved values. See
 [`typedDynamic.test.ts`](test/typedDynamic.test.ts) for positive and negative
 compile-time cases.
+
+The optional [scoped profile](../docs/spec.md#31-scoped-renderer-composition)
+adds typed `$resources` and `$resourceActions` on elements and accepts the
+composed array variant with `layoutTemplate` and `emptyDetail`. Nested shell
+trees use the raw element boundary. Check them against the scoped schema and
+test placement, authorization and target applicability in the host. For shared
+runtime candidates see [the reuse assessment](../docs/typescript-reuse.md).
 
 ## The shape of it
 
@@ -202,15 +209,13 @@ property called `a` and resolve to nothing.
 f.scope('first.name');   // compile error
 ```
 
-JSON Forms addresses data with dotted paths and **the grammar has no
-escape**, so a property literally called `first.name` has no scope at all:
-it splits into two segments and yields `#/properties/first/properties/name`,
-which is well-formed, points at nothing, and reports no error anywhere. Core
-has the same limitation — `getPropPath` splits on `.` too — so it is not
-something these helpers could route around.
-
-So such a name is left out of the offered paths. A compile error is the
-honest answer; a pointer that silently resolves to nothing is not.
+The helper reads `first.name` as two segments. A literal property with
+that spelling has a valid pointer, `#/properties/first.name`, but this
+helper cannot express it. If a nested field also exists, that dotted path
+addresses only the nested field. The empty path always addresses the root,
+so empty keys are also excluded from the helper's property segments.
+Use exact segments wherever the target supports them and report ambiguous
+runtime bindings before permitting writes.
 
 The name itself is perfectly legal, and the data validates — this is an
 addressing limit, not a restriction on JSON.
@@ -400,7 +405,7 @@ tester ranks.
 
 **2. Options this map does not know.** `OptionsFor` is a curated subset — the
 options these renderers read for each schema kind — not something generated
-from the published JSON Schemas in [`schemas/`](../schemas). It will lag them.
+from the published JSON Schemas in [`schemas/`](../schemas/README.md). It will lag them.
 Adding one is a line in `forSchema.ts`.
 
 **3. Anything built as a variable first.** TypeScript's excess property

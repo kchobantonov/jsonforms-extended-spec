@@ -362,3 +362,24 @@ a grid whose interior loses precision, and an unset or invalid value when only
 one position is available. Verify the precision diagnostic on a disabled slider.
 When an adapter uses the numeric editor, verify that it keeps the original
 field binding, schema validation, and readonly state.
+
+## A practical first port
+
+Start with [the protocol](conformance.md), [visual gallery](visual-references.md)
+and [authoring profile](renderer-metadata.md). Keep a per-capability list of
+the spec sections, positive and negative case IDs, platform limits and actual
+results. Build one vertical slice from registry through editing, validation
+and external replacement before adding variants. Run only affected profiles
+during development, then all claimed profiles against the pinned release.
+Keep one negative control in each driver to prove it detects incorrect output.
+A missing observer is a coverage gap.
+
+For an implementation task, supply the pinned revision, target family, example,
+relevant pitfalls, case IDs, native component and verification command. Where
+two ports disagree, isolate the smallest input and compare to the spec before
+copying either. Ask the owner only about materially different outcomes the
+contract leaves open, with a recommended choice and its compatibility cost.
+Record the decision once in the spec, pitfalls and shared regression suite.
+
+See [localization](localization-review.md) and [TypeScript reuse](typescript-reuse.md)
+before selecting a message engine or copying a helper into a web port.

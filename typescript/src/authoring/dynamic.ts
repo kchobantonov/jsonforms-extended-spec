@@ -40,8 +40,8 @@ export type DynamicValue<T> =
 
 /** Known fields retain their types; adapters may forward unknown extension fields. */
 export type DynamicOverlay<T> = {
-  readonly [K in keyof T as K extends '$dynamic' ? never : K]?: DynamicValue<T[K]>;
-} & { readonly $dynamic?: never; readonly [extension: string]: DynamicExtension };
+  readonly [K in keyof T as K extends '$dynamic' | keyof ResourceFields ? never : K]?: DynamicValue<T[K]>;
+} & { readonly $dynamic?: never; readonly $resources?: never; readonly $resourceActions?: never; readonly [extension: string]: DynamicExtension };
 
 export type DynamicRule<T> = {
   readonly when?: boolean | { readonly expression: string };
@@ -50,8 +50,19 @@ export type DynamicRule<T> = {
 
 export type DynamicSpec<T> = DynamicOverlay<T> | readonly DynamicRule<T>[];
 
-/** Type and scope may select a different renderer, so overlays may change them. */
-export type DynamicTarget<T> = Omit<T, 'type' | 'scope' | '$dynamic'> & {
+/** Optional scoped profile. Host validation and authorization still apply. */
+export type ResourceInputs = Readonly<Record<string, DynamicValue<DynamicJson>>>;
+export interface ResourceFields {
+  $resources?: Record<string, { source: string; params?: ResourceInputs }>;
+  $resourceActions?: Record<string, {
+    resource: string;
+    command: 'refresh' | 'retry' | 'setParams' | 'loadMore';
+    args?: ResourceInputs;
+  }>;
+}
+
+/** Non-resource overlays may change type and scope. */
+export type DynamicTarget<T> = Omit<T, 'type' | 'scope' | '$dynamic' | keyof ResourceFields> & {
   type: string;
   scope?: string;
 };
@@ -75,8 +86,8 @@ export type TrustedDynamicValue<T> =
       : never);
 
 export type TrustedDynamicOverlay<T> = {
-  readonly [K in keyof T as K extends '$dynamic' ? never : K]?: TrustedDynamicValue<T[K]>;
-} & { readonly $dynamic?: never; readonly [extension: string]: unknown };
+  readonly [K in keyof T as K extends '$dynamic' | keyof ResourceFields ? never : K]?: TrustedDynamicValue<T[K]>;
+} & { readonly $dynamic?: never; readonly $resources?: never; readonly $resourceActions?: never; readonly [extension: string]: unknown };
 
 export type TrustedDynamicRule<T> = {
   readonly when?: boolean | { readonly expression: string } | TrustedDynamicFunction<boolean>;

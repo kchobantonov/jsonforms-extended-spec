@@ -1,0 +1,14 @@
+{
+  "en": {
+    "customers.label": "Customers",
+    "customers.name.label": "Name",
+    "customers.remove.label": "Remove customer",
+    "customers.add.label": "Add customer"
+  },
+  "bg": {
+    "customers.label": "Клиенти",
+    "customers.name.label": "Име",
+    "customers.remove.label": "Премахване на клиент",
+    "customers.add.label": "Добавяне на клиент"
+  }
+}

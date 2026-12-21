@@ -1,11 +1,15 @@
 # JSON Forms Extended Specification
 
-One portable specification, authoring schemas and 32 worked examples for JSON
+One portable specification, authoring schemas and worked examples for JSON
 Forms renderer implementations.
 
 - [Read the specification](docs/spec.md)
 - [Implement a new renderer or port](docs/implementation-guide.md)
 - [Review easily overlooked behaviors](docs/implementation-pitfalls.md)
+- [Run portable interaction checks](docs/conformance.md) and [compare UI relationships](docs/visual-references.md)
+- [Describe a renderer for visual authoring](docs/renderer-metadata.md)
+- [Compose customer cards](examples/composed-array/README.md) or [bind a reviewer directory](examples/resource-reviewer/README.md)
+- [Read the consistency review](docs/review.md), [translation review](docs/localization-review.md) and [TypeScript reuse assessment](docs/typescript-reuse.md)
 - [Browse the examples](examples/README.md)
 - [Use the JSON schemas](schemas/README.md)
 - [Read the authoring-schema audit](docs/audit.md)
@@ -21,9 +25,11 @@ No component library is required by this package.
 | Path | Purpose |
 | --- | --- |
 | `docs/spec.md` | The single specification, organized by topic |
-| `schemas/` | Six JSON schemas with offline-resolvable references |
+| `schemas/` | JSON schemas with offline-resolvable references |
 | `examples/` | Authored schemas, UI schemas, data, config, translations and walkthroughs |
 | `conformance/authoring.json` | Executable positive and negative schema vectors |
+| `conformance/scenarios.json` | Ordered driver actions, fixtures and assertions for portable interaction profiles |
+| `conformance/check.mjs` | Optional comparator for observed JSON evidence |
 | `conformance/behavior.json` | Behavioral scenarios for renderer adapter suites |
 | `provenance.json` | Source document hashes and reconciliation decisions |
 
@@ -114,8 +120,7 @@ See [the TypeScript guide](typescript/README.md) for schema-aware authoring help
 
 Use [the renderer/demo acceptance guide](docs/renderer-and-demo.md),
 [renderer selection](docs/renderer-selection.md), and the
-[authoring-schema audit](docs/audit.md). These maintained guides contain the
-portable requirements; renderer implementation gaps belong in their renderer repositories.
+[authoring-schema audit](docs/audit.md). The specification and acceptance guide govern behavior. The audit records historical findings. See the [cross-adapter review](docs/adapter-cross-check.md) for open differences.
 
 ## Automatic example discovery
 

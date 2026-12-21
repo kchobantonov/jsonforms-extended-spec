@@ -45,3 +45,18 @@ test('every source UI-schema registry is JSON', async () => {
     );
   }
 });
+
+test('registry authoring rejects malformed pointers, missing names and executable testers', async () => {
+  const { validators } = await import('../scripts/validation.mjs');
+  const validate = (await validators('.'))['example-registry.schema.json'];
+  const uischema = { type:'Control', scope:'#' };
+  const match = { rank:2, schemaPointer:'/properties/a~1b', exists:true };
+  assert.ok(validate([{uischema,match}]));
+  assert.ok(validate([{uischema,match:{rank:2,schemaPointer:'',equals:false}}]));
+  assert.ok(validate([{uischema:{...uischema,name:'contact'}}]));
+  for (const entry of [
+    {uischema}, {uischema,match,tester:'call()'}, {uischema,match:{...match,rank:-1}},
+    {uischema,match:{...match,schemaPointer:'/a~2b'}}, {uischema,match:{...match,schemaPointer:'name'}},
+    {uischema,match:{...match,exists:false}}
+  ]) assert.equal(validate([entry]), false);
+});

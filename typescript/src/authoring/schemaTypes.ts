@@ -79,7 +79,7 @@ export type DataPath<S, D extends number = 6> = D extends 0
   ? never
   : S extends { properties: infer P }
   ? {
-      [K in keyof P & string]: K extends `${string}.${string}`
+      [K in keyof P & string]: K extends '' | `${string}.${string}`
         ? /* not addressable - see UnaddressableName */ never
         :
             | K
@@ -90,32 +90,28 @@ export type DataPath<S, D extends number = 6> = D extends 0
   : never;
 
 /**
- * A property whose name contains a dot is **not addressable**, and is left
- * out of {@link DataPath} rather than mis-addressed.
- *
- * JSON Forms addresses data with dotted paths and the grammar has no escape,
- * so a property literally called `first.name` has no scope: it splits into
- * two segments and produces `#/properties/first/properties/name`, which
- * points at a property that does not exist. Core has the same limitation -
- * its own `getPropPath` splits on `.` too - so this is not something these
- * helpers could route around.
- *
- * Adjustment 14 states the runtime half: such names are legal, are not
- * refused, and are edited through a control that uses no path at all. What
- * this type can do is refuse to hand out a pointer that would be wrong.
+ * A dot separates segments and the empty path denotes the whole document.
+ * Omit names that cannot be represented by this helper. Both remain legal
+ * JSON keys for consumers with lossless segment paths.
  *
  * `/` and `~` are a different matter. They are legal in a pointer once
  * escaped, so they stay addressable and the escaping is done for you.
  */
 export type UnaddressableName<S> = S extends { properties: infer P }
   ? {
-      [K in keyof P & string]: K extends `${string}.${string}` ? K : never;
+      [K in keyof P & string]: K extends '' | `${string}.${string}` ? K : never;
     }[keyof P & string]
   : never;
 
+type EscapeSegment<S extends string> = S extends `${infer Head}~${infer Tail}`
+  ? `${EscapeSegment<Head>}~0${EscapeSegment<Tail>}`
+  : S extends `${infer Head}/${infer Tail}`
+  ? `${Head}~1${EscapeSegment<Tail>}`
+  : S;
+
 type PointerBody<P extends string> = P extends `${infer H}.${infer R}`
-  ? `properties/${H}/${PointerBody<R>}`
-  : `properties/${P}`;
+  ? `properties/${EscapeSegment<H>}/${PointerBody<R>}`
+  : `properties/${EscapeSegment<P>}`;
 
 /**
  * `address.city` -> `#/properties/address/properties/city`, and `''` -> `#`.
@@ -130,7 +126,9 @@ export type Scope<P extends string> = P extends ''
 export type SchemaAtPath<
   S,
   P extends string
-> = P extends `${infer H}.${infer R}`
+> = P extends ''
+  ? S
+  : P extends `${infer H}.${infer R}`
   ? S extends { properties: infer Props }
     ? H extends keyof Props
       ? SchemaAtPath<Props[H], R>

@@ -15,7 +15,7 @@
   },
   {
     "id": "additional-items-pagination",
-    "title": "Additional items pagination: shipping",
+    "title": "Additional items pagination for courses",
     "files": [
       "config.json",
       "data.json",
@@ -188,6 +188,21 @@
       "uischema.json"
     ],
     "hostRequirements": []
+  },
+  {
+    "id": "composed-array",
+    "profiles": ["scoped"],
+    "title": "Customer cards with scoped actions",
+    "files": [
+      "config.json",
+      "data.json",
+      "schema.json",
+      "translations.json",
+      "uischema.json"
+    ],
+    "hostRequirements": [
+      "Enable composed arrays, scoped actions and local pagination."
+    ]
   },
   {
     "id": "conditional-fields",
@@ -370,6 +385,7 @@
     "id": "kitchen-sink",
     "title": "Kitchen sink: job application",
     "files": [
+      "invalid-data.json",
       "schema.json",
       "uischema.json",
       "data.json",
@@ -528,6 +544,21 @@
       "uischemas.json"
     ],
     "hostRequirements": []
+  },
+  {
+    "id": "resource-reviewer",
+    "profiles": ["scoped"],
+    "title": "Invoice reviewer from a directory",
+    "files": [
+      "config.json",
+      "data.json",
+      "schema.json",
+      "translations.json",
+      "uischema.json"
+    ],
+    "hostRequirements": [
+      "Register the fixture directory and a string choice renderer consuming items, loading and error. Enable scoped resources and guarded overlays only for this example."
+    ]
   },
   {
     "id": "signature-capture",

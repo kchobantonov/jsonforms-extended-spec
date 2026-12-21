@@ -19,6 +19,9 @@ presentation behavior; their descriptions state that boundary.
 | [jsonforms-config.schema.json](jsonforms-config.schema.json) | Common configuration |
 | [jsonforms-extended-config.schema.json](jsonforms-extended-config.schema.json) | Extended configuration |
 | [jsonforms-rule.schema.json](jsonforms-rule.schema.json) | Standalone serialized rule, also referenced by both UI profiles |
+| [jsonforms-scoped-uischema.schema.json](jsonforms-scoped-uischema.schema.json) | Optional composition and resource syntax including experimental overlays. Check registered details separately and enforce runtime policy in the host. |
+| [renderer-manifest.schema.json](renderer-manifest.schema.json) | Optional renderer metadata for offline authoring |
+| [example-registry.schema.json](example-registry.schema.json) | Ordered JSON matches and named UI schemas in example registries |
 | [example.schema.json](example.schema.json) | Example catalog entries |
 
 Register every file by its `$id` before compiling a profile. All `$ref` targets
@@ -40,8 +43,7 @@ checks and renderer interactions require semantic tests. See the separate
 [behavior vectors](../conformance/behavior.json). Deliberate authoring failures in
 examples are listed in [expected-invalid.json](../conformance/expected-invalid.json).
 
-`$dynamic` is excluded from the published common/extended schemas and current
-conformance vectors. The separate `jsonforms-dynamic-uischema.schema.json`
+`$dynamic` is excluded from the published common/extended schemas as a typed field. Optional profile vectors cover it. The separate `jsonforms-dynamic-uischema.schema.json`
 validates the experimental portable descriptor syntax only. Reserved
 layout hints and unimplemented options are likewise omitted. Unknown extension
 keys remain permitted for interoperability; this is not validation of their
@@ -67,10 +69,9 @@ respectively). READONLY and WRITABLE reflect the audited core 3.9.0-alpha.1;
 hosts using an older core must check effect support.
 
 Core's `validate` condition requires a JavaScript function. A string containing
-function source is not a portable JSON rule and is rejected. Likewise, ranked
-`uischemas` registry testers are functions; the worked registries use trusted
-`.mjs` modules. A JSON registry containing tester strings needs a separately
-specified host adapter; the old function-source regex is not such an adapter.
+function source is not a portable JSON rule and is rejected. The [portable registries](../examples/README.md#loading-and-validation)
+use declarative JSON matches. Host adapters translate matches into ranked
+testers. Do not interpret source strings as executable tester functions.
 
 Known options inside cell overrides are checked as control options. This checks
 their shape, not whether every renderer is available as a cell. Monaco and grid

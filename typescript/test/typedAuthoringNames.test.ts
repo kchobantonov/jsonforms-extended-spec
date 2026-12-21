@@ -88,3 +88,23 @@ describe('property names that collide with the addressing scheme', () => {
     expect(validate({ 'first.name': 'Ada', 'a/b': 'x' })).toBe(true);
   });
 });
+
+it('keeps escaped literal scope types aligned with runtime output', () => {
+  const fields = forSchema({
+    type: 'object',
+    properties: {
+      'a~/b': { type: 'object', properties: { 'c/~1': { type: 'string' } } },
+      '': { type: 'string' },
+      nested: { type: 'object', properties: { '': { type: 'string' } } },
+    },
+  } as const);
+  const scope: '#/properties/a~0~1b/properties/c~1~01' = fields.scope('a~/b.c/~1');
+  expect(scope).toBe('#/properties/a~0~1b/properties/c~1~01');
+  expect(fields.scope('')).toBe('#');
+  // @ts-expect-error the empty path is the whole object, not its empty string key
+  fields.control('', { options: { multi: true } });
+  // @ts-expect-error empty segments cannot be addressed with a dotted path
+  fields.scope('nested.');
+  const scalar = forSchema({ type: 'string' } as const);
+  expect(scalar.control('', { options: { multi: true } }).scope).toBe('#');
+});

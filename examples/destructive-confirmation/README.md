@@ -128,7 +128,7 @@ building anything first:
 | Child | Value | Type change asks? |
 | --- | --- | --- |
 | `supplier` | `"Cascade Supplies"` | No — a string is not complex |
-| `assignment` | `{ origin, destination }` | Yes — a nonempty object |
+| `assignment` | `{ project, reviewer }` | Yes — a nonempty object |
 | `phases` | `["PLAN-REVIEW", "REVIEW-DONE"]` | Yes — a nonempty array |
 | `blank` | `{}` | No — an empty container is a value, but not a complex one |
 

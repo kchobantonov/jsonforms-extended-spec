@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kchobantonov.github.io/jsonforms-extended-spec/schemas/example-registry.schema.json",
+  "title": "Portable example detail and template registry",
+  "description": "Ordered declarations for example hosts. An upstream host can use its own registry API.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["uischema"],
+    "additionalProperties": false,
+    "properties": {
+      "uischema": { "$ref": "jsonforms-extended-uischema.schema.json" },
+      "match": {
+        "type": "object",
+        "required": ["rank", "schemaPointer"],
+        "additionalProperties": false,
+        "properties": {
+          "rank": { "type": "number", "minimum": 0 },
+          "schemaPointer": { "type": "string", "pattern": "^(?:/(?:[^~/]|~[01])*)*$" },
+          "schemaPath": { "type": "string" },
+          "notSchemaPath": { "type": "string" },
+          "exists": { "const": true },
+          "equals": {}
+        },
+        "anyOf": [{ "required": ["exists"] }, { "required": ["equals"] }]
+      }
+    },
+    "if": { "not": { "required": ["match"] } },
+    "then": {
+      "properties": {
+        "uischema": {
+          "required": ["name"],
+          "properties": { "name": { "type": "string", "minLength": 1 } }
+        }
+      }
+    }
+  }
+}

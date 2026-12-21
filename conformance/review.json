@@ -1,0 +1,110 @@
+[
+  {
+    "id": "review.context",
+    "section": "3",
+    "input": {
+      "external": { "title": "A", "private": "withheld" },
+      "project": ["/external/title"],
+      "textParams": { "title": "{context.external.title}", "other": "{context.external.private}" },
+      "text": "{title}/{other}",
+      "interpolate": true,
+      "dynamicValues": { "enabled": true },
+      "replaceExternal": { "title": "B", "private": "still withheld" }
+    },
+    "expected": { "textSequence": ["A/", "B/"], "exposedPrivateValues": [], "actionCalls": 0, "networkRequests": 0 }
+  },
+  {
+    "id": "review.literal-paths",
+    "section": "8.4",
+    "input": {
+      "data": { "a.b": 1, "a": { "b": 2 }, "": 3, "a/b~": 4 },
+      "visibleErrors": [
+        { "instancePath": "/a.b", "keyword": "minimum" },
+        { "instancePath": "/a/b", "keyword": "minimum" },
+        { "instancePath": "/", "keyword": "minimum" },
+        { "instancePath": "", "keyword": "additionalProperties", "params": { "additionalProperty": "a/b~" } }
+      ],
+      "edit": { "pointer": "/a.b", "value": 5 }
+    },
+    "expected": {
+      "countsBeforeEdit": { "": 4, "/a": 1, "/a/b": 1, "/a.b": 1, "/": 1, "/a~1b~0": 1 },
+      "data": { "a.b": 5, "a": { "b": 2 }, "": 3, "a/b~": 4 }
+    }
+  },
+  {
+    "id": "review.group-body",
+    "section": "8.1",
+    "input": {
+      "type": "Group",
+      "elements": [
+        { "type": "Label", "text": "A" },
+        { "type": "Label", "text": "B", "slot": "header" },
+        { "type": "Label", "text": "C", "slot": "haeder" },
+        { "type": "Label", "text": "D", "slot": "header" }
+      ]
+    },
+    "expected": { "header": "B", "body": ["A", "C", "D"], "recommendedWarningsAt": ["/elements/2/slot", "/elements/3/slot"] }
+  },
+  {
+    "id": "review.accordion-transitions",
+    "section": "8.8",
+    "input": {
+      "names": ["a", "b", "c"],
+      "initial": "b",
+      "collapsed": true,
+      "updates": [
+        { "collapsed": false }, { "activate": "c" }, { "collapsed": true },
+        { "reorder": ["b", "c", "a"] }, { "collapsed": false }, { "hide": "c" },
+        { "activate": "b" }, { "locale": "fr" }
+      ]
+    },
+    "expected": { "openAtMountAndAfterEachUpdate": ["b", "b", "c", null, null, "c", "b", null, null] }
+  },
+  {
+    "id": "review.accordion-unavailable",
+    "section": "8.8",
+    "input": {
+      "names": ["a", "b", "c"],
+      "initial": "b",
+      "collapsed": false,
+      "updates": [
+        { "activate": "c" }, { "collapsed": true }, { "hide": "c" },
+        { "collapsed": false }, { "activate": "a" }, { "locale": "fr" }
+      ]
+    },
+    "expected": { "openAtMountAndAfterEachUpdate": ["b", "c", null, null, "a", null, null] }
+  },
+  {
+    "id": "review.catalog",
+    "section": "9.1",
+    "input": {
+      "interpolate": true,
+      "textParams": { "name": "{data.name}", "seats": 0, "unused": false },
+      "data": { "name": "{seats}" },
+      "dynamicValues": { "enabled": true },
+      "translated": "{seats} {seats == 1 ? 'seat' : 'seats'} / {name} / {name} / {data.name}"
+    },
+    "expected": { "text": "0 seats / {seats} / {seats} / ", "diagnosed": ["data.name"] }
+  },
+  {
+    "id": "review.markdown-literals",
+    "section": "9.4",
+    "input": {
+      "text": "**{value}**",
+      "values": ["<https://x>", "&copy;", "x\n===", "[x]: /url", "1. item", "`x`", "x\n- y", "a\\b", "مرحبا"],
+      "profiles": ["basic", "extended"],
+      "textParamSpans": [true, false]
+    },
+    "expected": { "strong": true, "literalTextPerValue": true, "links": 0, "lists": 0, "headings": 0, "codeNodes": 0 }
+  },
+  {
+    "id": "review.typed-absence",
+    "section": "11.4",
+    "input": {
+      "static": { "options": { "probe": 1 } },
+      "rules": [{ "overlay": { "options": { "probe": 2 } } }, { "overlay": { "options": { "probe": { "bind": "data.x" } } } }],
+      "dataSequence": [{ "x": 0 }, {}, { "x": false }, { "x": null }, { "x": "" }, { "x": [] }]
+    },
+    "expected": { "probeBeforeTargetValidation": [0, 2, false, null, "", []] }
+  }
+]

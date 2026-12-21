@@ -2919,5 +2919,398 @@
       ]
     },
     "valid": true
+  },
+  {
+    "id": "resource-guarded-reviewer",
+    "schema": "jsonforms-scoped-uischema.schema.json",
+    "value": {
+      "type": "Control",
+      "scope": "#/properties/reviewer",
+      "i18n": "reviewer",
+      "options": {
+        "items": [],
+        "loading": false,
+        "error": null
+      },
+      "$resources": {
+        "users": {
+          "source": "workflow.assignees"
+        }
+      },
+      "$dynamic": [
+        {
+          "overlay": {
+            "options": {
+              "loading": {
+                "bind": "resources.users.isFetching"
+              },
+              "error": {
+                "bind": "resources.users.error"
+              }
+            }
+          }
+        },
+        {
+          "when": {
+            "expression": "resources.users.hasData"
+          },
+          "overlay": {
+            "options": {
+              "items": {
+                "bind": "resources.users.data"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "valid": true,
+    "section": "32"
+  },
+  {
+    "id": "composed-two-column",
+    "schema": "jsonforms-scoped-uischema.schema.json",
+    "value": {
+      "type": "Control",
+      "scope": "#/properties/customers",
+      "options": {
+        "variant": "composed",
+        "pagination": {
+          "pageSize": 2,
+          "pageSizeOptions": [
+            2,
+            4
+          ]
+        },
+        "detail": {
+          "type": "Group",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/name",
+              "i18n": "customers.name"
+            },
+            {
+              "type": "Button",
+              "action": "jsonformsExtended.array.remove",
+              "label": "Remove customer",
+              "i18n": "customers.remove"
+            }
+          ]
+        },
+        "layoutTemplate": {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "HorizontalLayout",
+              "options": {
+                "gridColumns": 12,
+                "wrap": true
+              },
+              "elements": [
+                {
+                  "type": "Slot",
+                  "name": "jsonformsExtended.array.items",
+                  "options": {
+                    "layout": {
+                      "span": 6
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "Slot",
+              "name": "jsonformsExtended.array.empty"
+            },
+            {
+              "type": "Slot",
+              "name": "jsonformsExtended.pagination.controls"
+            },
+            {
+              "type": "Button",
+              "action": "jsonformsExtended.array.add",
+              "label": "Add customer",
+              "i18n": "customers.add"
+            }
+          ]
+        }
+      }
+    },
+    "valid": true,
+    "section": "31"
+  },
+  {
+    "id": "composed-shell-requires-element",
+    "schema": "jsonforms-scoped-uischema.schema.json",
+    "value": {
+      "type": "Control",
+      "scope": "#/properties/x",
+      "options": {
+        "layoutTemplate": []
+      }
+    },
+    "valid": false,
+    "section": "31"
+  },
+  {
+    "id": "composed-empty-requires-element",
+    "schema": "jsonforms-scoped-uischema.schema.json",
+    "value": {
+      "type": "Control",
+      "scope": "#/properties/x",
+      "options": {
+        "emptyDetail": {}
+      }
+    },
+    "valid": false,
+    "section": "31"
+  },
+  {
+    "id": "resource-activation-boolean",
+    "schema": "jsonforms-extended-config.schema.json",
+    "value": {
+      "jsonformsExtended": {
+        "resources": {
+          "enabled": 1
+        }
+      }
+    },
+    "valid": false,
+    "section": "32"
+  },
+  {
+    "id": "resource-missing-source",
+    "schema": "jsonforms-scoped-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Test",
+          "$resources": {
+            "users": {}
+          }
+        }
+      ]
+    },
+    "valid": false,
+    "section": "32"
+  },
+  {
+    "id": "resource-blank-source",
+    "schema": "jsonforms-scoped-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Test",
+          "$resources": {
+            "users": {
+              "source": " "
+            }
+          }
+        }
+      ]
+    },
+    "valid": false,
+    "section": "32"
+  },
+  {
+    "id": "resource-headers",
+    "schema": "jsonforms-scoped-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Test",
+          "$resources": {
+            "users": {
+              "source": "users",
+              "headers": {}
+            }
+          }
+        }
+      ]
+    },
+    "valid": false,
+    "section": "32"
+  },
+  {
+    "id": "resource-bad-bind",
+    "schema": "jsonforms-scoped-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Test",
+          "$resources": {
+            "users": {
+              "source": "users",
+              "params": {
+                "group": {
+                  "bind": 42
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "valid": false,
+    "section": "32"
+  },
+  {
+    "id": "resource-command-setParams",
+    "schema": "jsonforms-scoped-uischema.schema.json",
+    "value": {
+      "type": "Control",
+      "scope": "#/properties/reviewer",
+      "i18n": "reviewer",
+      "options": {
+        "items": [],
+        "loading": false,
+        "error": null
+      },
+      "$resources": {
+        "users": {
+          "source": "workflow.assignees"
+        }
+      },
+      "$dynamic": [
+        {
+          "overlay": {
+            "options": {
+              "loading": {
+                "bind": "resources.users.isFetching"
+              },
+              "error": {
+                "bind": "resources.users.error"
+              }
+            }
+          }
+        },
+        {
+          "when": {
+            "expression": "resources.users.hasData"
+          },
+          "overlay": {
+            "options": {
+              "items": {
+                "bind": "resources.users.data"
+              }
+            }
+          }
+        }
+      ],
+      "$resourceActions": {
+        "searchChange": {
+          "resource": "users",
+          "command": "setParams",
+          "args": {
+            "query": {
+              "bind": "event.query"
+            }
+          }
+        }
+      }
+    },
+    "valid": true,
+    "section": "32"
+  },
+  {
+    "id": "resource-command-delete",
+    "schema": "jsonforms-scoped-uischema.schema.json",
+    "value": {
+      "type": "Control",
+      "scope": "#/properties/reviewer",
+      "i18n": "reviewer",
+      "options": {
+        "items": [],
+        "loading": false,
+        "error": null
+      },
+      "$resources": {
+        "users": {
+          "source": "workflow.assignees"
+        }
+      },
+      "$dynamic": [
+        {
+          "overlay": {
+            "options": {
+              "loading": {
+                "bind": "resources.users.isFetching"
+              },
+              "error": {
+                "bind": "resources.users.error"
+              }
+            }
+          }
+        },
+        {
+          "when": {
+            "expression": "resources.users.hasData"
+          },
+          "overlay": {
+            "options": {
+              "items": {
+                "bind": "resources.users.data"
+              }
+            }
+          }
+        }
+      ],
+      "$resourceActions": {
+        "searchChange": {
+          "resource": "users",
+          "command": "delete",
+          "args": {
+            "query": {
+              "bind": "event.query"
+            }
+          }
+        }
+      }
+    },
+    "valid": false,
+    "section": "32"
+  },
+  {
+    "id": "deny-overlay-resources",
+    "schema": "jsonforms-scoped-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [],
+      "$dynamic": [
+        {
+          "overlay": {
+            "$resources": {}
+          }
+        }
+      ]
+    },
+    "valid": false,
+    "section": "32.3"
+  },
+  {
+    "id": "deny-overlay-resourceActions",
+    "schema": "jsonforms-scoped-uischema.schema.json",
+    "value": {
+      "type": "Group",
+      "elements": [],
+      "$dynamic": [
+        {
+          "overlay": {
+            "$resourceActions": {}
+          }
+        }
+      ]
+    },
+    "valid": false,
+    "section": "32.3"
   }
 ]

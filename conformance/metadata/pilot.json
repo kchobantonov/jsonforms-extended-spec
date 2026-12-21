@@ -1,0 +1,70 @@
+{
+  "manifestVersion": 1,
+  "rendererSet": "example.offline",
+  "rendererVersion": "1.0.0",
+  "specRevision": "1.3.0",
+  "renderers": {
+    "string": {
+      "title": "Text",
+      "elementType": "Control",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "multi": { "$ref": "https://kchobantonov.github.io/jsonforms-extended-spec/schemas/jsonforms-extended-uischema.schema.json#/$defs/controlOptions/properties/multi" },
+          "placeholder": { "$ref": "https://kchobantonov.github.io/jsonforms-extended-spec/schemas/jsonforms-extended-uischema.schema.json#/$defs/controlOptions/properties/placeholder" }
+        }
+      },
+      "inspector": {
+        "type": "Group",
+        "label": "Text",
+        "elements": [
+          { "type": "Control", "scope": "#/properties/multi", "label": "Multiline" },
+          { "type": "Control", "scope": "#/properties/placeholder" }
+        ]
+      },
+      "support": { "/options/multi": "supported", "/options/placeholder": "supported" },
+      "dynamicTargets": ["/options/placeholder"],
+      "presets": {
+        "textarea": {
+          "title": "Text area",
+          "schema": { "type": "string" },
+          "uischema": { "type": "Control", "scope": "#", "options": { "multi": true } }
+        }
+      }
+    },
+    "stack": {
+      "title": "Vertical layout",
+      "elementType": "VerticalLayout",
+      "optionsSchema": { "$ref": "https://kchobantonov.github.io/jsonforms-extended-spec/schemas/jsonforms-uischema.schema.json#/$defs/layoutContainerOptions" },
+      "support": { "/options/gap": "supported" }
+    },
+    "group": {
+      "title": "Section",
+      "elementType": "Group",
+      "optionsSchema": { "$ref": "https://kchobantonov.github.io/jsonforms-extended-spec/schemas/jsonforms-extended-uischema.schema.json#/$defs/group/properties/options" },
+      "support": {
+        "/options/collapsible": "supported",
+        "/options/collapsed": { "condition": "Only when collapsible" }
+      }
+    },
+    "command": {
+      "title": "Action",
+      "elementType": "Button",
+      "elementSchema": { "$ref": "https://kchobantonov.github.io/jsonforms-extended-spec/schemas/jsonforms-extended-uischema.schema.json#/$defs/button" },
+      "support": { "/action": "supported", "/script": "unsupported" }
+    },
+    "map": {
+      "title": "Map",
+      "elementType": "Map",
+      "elementSchema": { "type": "object", "properties": { "latitudeScope": { "type": "string" } } },
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "mapProvider": { "enum": ["local", "offline"] },
+          "zoom": { "type": "integer", "minimum": 0, "maximum": 20 },
+          "showTraffic": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

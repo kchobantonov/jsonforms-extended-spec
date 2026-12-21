@@ -2,7 +2,7 @@
 
 **Example ID:** `layout-sizing`\
 **Demo entry:** **Spec: Layout sizing** (`#/examples/spec-layout-sizing`)\
-**Domain:** order intake\
+**Domain:** sample review\
 **Specs covered:**
 
 - [Layout types and semantics](../../docs/spec.md#6-layout-types-and-sizing)
@@ -51,7 +51,7 @@ renderer default → 16.
 
 ### Weight, of what is left
 
-The second row asks for 2 / 2 / 1, so Origin and Destination each take twice
+The second row asks for 2 / 2 / 1, so Author and Reviewer each take twice
 Priority's share. **Auto is weight 1** in a horizontal layout, which is why a
 row of plain controls divides evenly — equal shares are a result, not a rule.
 

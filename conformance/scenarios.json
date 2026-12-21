@@ -1,0 +1,3327 @@
+{
+  "protocol": 1,
+  "timeoutMs": 5000,
+  "cases": [
+    {
+      "id": "file.uri",
+      "section": "18.18.4",
+      "profile": "file",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/file",
+          "options": {
+            "format": "file"
+          }
+        },
+        "data": {}
+      },
+      "steps": [
+        {
+          "assert": "filePicker",
+          "expected": true,
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "action": "chooseFile",
+          "target": {
+            "pointer": "/file"
+          },
+          "value": {
+            "name": "hello.txt",
+            "mediaType": "text/plain",
+            "base64": "aGVsbG8="
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "file": "data:text/plain;base64,aGVsbG8="
+          }
+        },
+        {
+          "assert": "valid",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "file.raw",
+      "section": "18.18.4",
+      "profile": "file",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "contentEncoding": "base64"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/file",
+          "options": {}
+        },
+        "data": {}
+      },
+      "steps": [
+        {
+          "assert": "filePicker",
+          "expected": true,
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "action": "chooseFile",
+          "target": {
+            "pointer": "/file"
+          },
+          "value": {
+            "name": "hello.txt",
+            "mediaType": "text/plain",
+            "base64": "aGVsbG8="
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "file": "aGVsbG8="
+          }
+        },
+        {
+          "assert": "valid",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "file.ordinary-uri",
+      "section": "18.18.4",
+      "profile": "file",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/file",
+          "options": {}
+        },
+        "data": {}
+      },
+      "steps": [
+        {
+          "assert": "filePicker",
+          "expected": false,
+          "target": {
+            "pointer": "/file"
+          }
+        }
+      ]
+    },
+    {
+      "id": "accordion.closure",
+      "section": "8.8",
+      "profile": "accordion",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "Alpha": {
+              "type": "string"
+            },
+            "Beta": {
+              "type": "string"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Categorization",
+          "options": {
+            "variant": "accordion"
+          },
+          "elements": [
+            {
+              "type": "Category",
+              "name": "Alpha",
+              "label": "Alpha",
+              "elements": [
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Alpha",
+                  "options": {}
+                }
+              ]
+            },
+            {
+              "type": "Category",
+              "name": "Beta",
+              "label": "Beta",
+              "elements": [
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Beta",
+                  "options": {}
+                }
+              ]
+            }
+          ]
+        },
+        "data": {}
+      },
+      "steps": [
+        {
+          "assert": "expanded",
+          "expected": [
+            "Alpha"
+          ]
+        },
+        {
+          "action": "pressKey",
+          "target": {
+            "name": "Beta"
+          },
+          "value": "Enter"
+        },
+        {
+          "assert": "expanded",
+          "expected": [
+            "Beta"
+          ]
+        },
+        {
+          "action": "activate",
+          "target": {
+            "name": "Beta"
+          }
+        },
+        {
+          "action": "updateData",
+          "value": {
+            "Alpha": "saved"
+          }
+        },
+        {
+          "assert": "expanded",
+          "expected": []
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "Alpha": "saved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "group.first-owner",
+      "section": "8.1",
+      "profile": "group",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "hide": {
+              "type": "boolean"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Group",
+          "elements": [
+            {
+              "type": "Label",
+              "name": "one",
+              "text": "one",
+              "slot": "header",
+              "rule": {
+                "effect": "HIDE",
+                "condition": {
+                  "scope": "#/properties/hide",
+                  "schema": {
+                    "const": true
+                  }
+                }
+              }
+            },
+            {
+              "type": "Label",
+              "name": "two",
+              "text": "two",
+              "slot": "header"
+            },
+            {
+              "type": "Label",
+              "name": "three",
+              "text": "three",
+              "slot": "haeder"
+            }
+          ]
+        },
+        "data": {
+          "hide": false
+        }
+      },
+      "steps": [
+        {
+          "assert": "regions",
+          "expected": {
+            "header": [
+              "one"
+            ],
+            "body": [
+              "two",
+              "three"
+            ]
+          }
+        },
+        {
+          "action": "updateData",
+          "value": {
+            "hide": true
+          }
+        },
+        {
+          "assert": "regions",
+          "expected": {
+            "header": [],
+            "body": [
+              "two",
+              "three"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "path.siblings",
+      "section": "8.4",
+      "profile": "paths",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "a.b": {
+              "type": "string"
+            },
+            "a": {
+              "type": "object",
+              "properties": {
+                "b": {
+                  "type": "string"
+                }
+              }
+            },
+            "a/b~": {
+              "type": "string"
+            }
+          }
+        },
+        "uischema": {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/a.b",
+              "options": {}
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/a/b~",
+              "options": {}
+            }
+          ]
+        },
+        "data": {
+          "a.b": "first",
+          "a": {
+            "b": "second"
+          },
+          "a/b~": "third"
+        }
+      },
+      "steps": [
+        {
+          "action": "edit",
+          "target": {
+            "pointer": "/a.b"
+          },
+          "value": "changed"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "a.b": "changed",
+            "a": {
+              "b": "second"
+            },
+            "a/b~": "third"
+          }
+        },
+        {
+          "action": "edit",
+          "target": {
+            "pointer": "/a~1b~0"
+          },
+          "value": "last"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "a.b": "changed",
+            "a": {
+              "b": "second"
+            },
+            "a/b~": "last"
+          }
+        }
+      ]
+    },
+    {
+      "id": "markdown.link",
+      "section": "9.4",
+      "profile": "markdown",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Label",
+          "text": "**Safe** {p}",
+          "options": {
+            "markup": "markdown",
+            "interpolate": true,
+            "textParams": {
+              "p": "{data.input}",
+              "other": "secret"
+            }
+          }
+        },
+        "data": {
+          "input": "[x](https://example.org)"
+        },
+        "config": {
+          "jsonformsExtended": {
+            "dynamicValues": {
+              "enabled": true,
+              "namespaces": {
+                "data": true
+              }
+            },
+            "markup": {
+              "markdown": {
+                "enabled": true,
+                "profile": "basic"
+              }
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "assert": "richText",
+          "expected": [
+            {
+              "strong": "Safe"
+            },
+            " [x](https://example.org)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "markdown.lines",
+      "section": "9.4",
+      "profile": "markdown",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Label",
+          "text": "**Safe** {p}",
+          "options": {
+            "markup": "markdown",
+            "interpolate": true,
+            "textParams": {
+              "p": "{data.input}",
+              "other": "secret"
+            }
+          }
+        },
+        "data": {
+          "input": "- one\n- two"
+        },
+        "config": {
+          "jsonformsExtended": {
+            "dynamicValues": {
+              "enabled": true,
+              "namespaces": {
+                "data": true
+              }
+            },
+            "markup": {
+              "markdown": {
+                "enabled": true,
+                "profile": "basic"
+              }
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "assert": "richText",
+          "expected": [
+            {
+              "strong": "Safe"
+            },
+            " - one\n- two"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "markdown.entity",
+      "section": "9.4",
+      "profile": "markdown",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Label",
+          "text": "**Safe** {p}",
+          "options": {
+            "markup": "markdown",
+            "interpolate": true,
+            "textParams": {
+              "p": "{data.input}",
+              "other": "secret"
+            }
+          }
+        },
+        "data": {
+          "input": "&copy;"
+        },
+        "config": {
+          "jsonformsExtended": {
+            "dynamicValues": {
+              "enabled": true,
+              "namespaces": {
+                "data": true
+              }
+            },
+            "markup": {
+              "markdown": {
+                "enabled": true,
+                "profile": "basic"
+              }
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "assert": "richText",
+          "expected": [
+            {
+              "strong": "Safe"
+            },
+            " &copy;"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "markdown.code",
+      "section": "9.4",
+      "profile": "markdown",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Label",
+          "text": "**Safe** {p}",
+          "options": {
+            "markup": "markdown",
+            "interpolate": true,
+            "textParams": {
+              "p": "{data.input}",
+              "other": "secret"
+            }
+          }
+        },
+        "data": {
+          "input": "`test`"
+        },
+        "config": {
+          "jsonformsExtended": {
+            "dynamicValues": {
+              "enabled": true,
+              "namespaces": {
+                "data": true
+              }
+            },
+            "markup": {
+              "markdown": {
+                "enabled": true,
+                "profile": "basic"
+              }
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "assert": "richText",
+          "expected": [
+            {
+              "strong": "Safe"
+            },
+            " `test`"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "markdown.recursive",
+      "section": "9.4",
+      "profile": "markdown",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Label",
+          "text": "**Safe** {p}",
+          "options": {
+            "markup": "markdown",
+            "interpolate": true,
+            "textParams": {
+              "p": "{data.input}",
+              "other": "secret"
+            }
+          }
+        },
+        "data": {
+          "input": "{other}"
+        },
+        "config": {
+          "jsonformsExtended": {
+            "dynamicValues": {
+              "enabled": true,
+              "namespaces": {
+                "data": true
+              }
+            },
+            "markup": {
+              "markdown": {
+                "enabled": true,
+                "profile": "basic"
+              }
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "assert": "richText",
+          "expected": [
+            {
+              "strong": "Safe"
+            },
+            " {other}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "markdown.refused",
+      "section": "10",
+      "profile": "markdown",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {}
+        },
+        "uischema": {
+          "type": "Label",
+          "text": "[text](javascript:alert)",
+          "options": {
+            "markup": "markdown"
+          }
+        },
+        "data": {},
+        "config": {
+          "jsonformsExtended": {
+            "markup": {
+              "markdown": {
+                "enabled": true,
+                "profile": "basic"
+              }
+            }
+          }
+        }
+      },
+      "steps": [
+        {
+          "assert": "richText",
+          "expected": [
+            "text"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "editor.multiline",
+      "section": "20",
+      "profile": "editor",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/title",
+          "options": {
+            "customFlag": false
+          }
+        },
+        "data": {}
+      },
+      "steps": [
+        {
+          "action": "setOption",
+          "target": {
+            "pointer": "/title"
+          },
+          "key": "multi",
+          "value": true
+        },
+        {
+          "assert": "uischema",
+          "expected": {
+            "type": "Control",
+            "scope": "#/properties/title",
+            "options": {
+              "customFlag": false,
+              "multi": true
+            }
+          }
+        },
+        {
+          "assert": "multiline",
+          "expected": true,
+          "target": {
+            "pointer": "/title"
+          }
+        },
+        {
+          "action": "undo"
+        },
+        {
+          "assert": "uischema",
+          "expected": {
+            "type": "Control",
+            "scope": "#/properties/title",
+            "options": {
+              "customFlag": false
+            }
+          }
+        },
+        {
+          "assert": "multiline",
+          "expected": false,
+          "target": {
+            "pointer": "/title"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource.load",
+      "section": "32",
+      "profile": "resources",
+      "fixture": {
+        "example": "resource-reviewer",
+        "authorized": true
+      },
+      "steps": [
+        {
+          "assert": "requests",
+          "expected": 1
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u0"
+          }
+        },
+        {
+          "action": "resolveMock",
+          "value": [
+            {
+              "label": "Alex",
+              "value": "u1"
+            }
+          ]
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u0"
+          }
+        },
+        {
+          "action": "select",
+          "target": {
+            "pointer": "/reviewer"
+          },
+          "value": "u1"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u1"
+          }
+        },
+        {
+          "action": "revoke"
+        },
+        {
+          "assert": "choices",
+          "expected": [],
+          "target": {
+            "pointer": "/reviewer"
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u1"
+          }
+        },
+        {
+          "assert": "requests",
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "id": "resource.deny",
+      "section": "32",
+      "profile": "resources",
+      "fixture": {
+        "example": "resource-reviewer",
+        "authorized": false
+      },
+      "steps": [
+        {
+          "assert": "requests",
+          "expected": 0
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "composed.paging",
+      "section": "31",
+      "profile": "composition",
+      "fixture": {
+        "example": "composed-array"
+      },
+      "steps": [
+        {
+          "assert": "visibleItems",
+          "expected": [
+            "/customers/0",
+            "/customers/1"
+          ]
+        },
+        {
+          "action": "activate",
+          "target": {
+            "action": "jsonformsExtended.pagination.next"
+          }
+        },
+        {
+          "assert": "visibleItems",
+          "expected": [
+            "/customers/2"
+          ]
+        },
+        {
+          "action": "edit",
+          "target": {
+            "pointer": "/customers/2/name"
+          },
+          "value": "C"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "customers": [
+              {
+                "name": "Alex"
+              },
+              {
+                "name": "Bea"
+              },
+              {
+                "name": "C"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource.stale",
+      "section": "32",
+      "profile": "resources",
+      "fixture": {
+        "example": "resource-reviewer",
+        "authorized": true
+      },
+      "steps": [
+        {
+          "assert": "requests",
+          "expected": 1
+        },
+        {
+          "action": "revoke"
+        },
+        {
+          "action": "resolveMock",
+          "value": [
+            {
+              "label": "Alex",
+              "value": "u1"
+            }
+          ]
+        },
+        {
+          "assert": "choices",
+          "expected": [],
+          "target": {
+            "pointer": "/reviewer"
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "composed.geometry",
+      "section": "31",
+      "profile": "composition-layout",
+      "fixture": {
+        "example": "composed-array"
+      },
+      "steps": [
+        {
+          "action": "resize",
+          "value": 1024
+        },
+        {
+          "assert": "twoColumns",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "file.restricted",
+      "section": "18.18.4",
+      "profile": "file-array",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "byte"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/file",
+          "options": {
+            "clearable": true,
+            "restrict": true
+          }
+        },
+        "data": {
+          "file": [
+            "aGVsbG8="
+          ]
+        }
+      },
+      "steps": [
+        {
+          "assert": "canClearAll",
+          "expected": false,
+          "target": {
+            "pointer": "/file"
+          }
+        }
+      ]
+    },
+    {
+      "id": "file.clear",
+      "section": "18.18.4",
+      "profile": "file-array",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "byte"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/file",
+          "options": {
+            "clearable": true,
+            "restrict": false
+          }
+        },
+        "data": {
+          "file": [
+            "aGVsbG8="
+          ]
+        }
+      },
+      "steps": [
+        {
+          "assert": "canClearAll",
+          "expected": true,
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "action": "clearAll",
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "file": []
+          }
+        },
+        {
+          "assert": "valid",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "signature.cancel",
+      "section": "18.18.8",
+      "profile": "signature",
+      "fixture": {
+        "example": "signature-capture"
+      },
+      "steps": [
+        {
+          "action": "beginSignature",
+          "target": {
+            "pointer": "/savedSignature"
+          }
+        },
+        {
+          "assert": "canAccept",
+          "expected": false,
+          "target": {
+            "pointer": "/savedSignature"
+          }
+        },
+        {
+          "action": "stroke",
+          "target": {
+            "pointer": "/savedSignature"
+          }
+        },
+        {
+          "assert": "canAccept",
+          "expected": true,
+          "target": {
+            "pointer": "/savedSignature"
+          }
+        },
+        {
+          "action": "clearDrawing",
+          "target": {
+            "pointer": "/savedSignature"
+          }
+        },
+        {
+          "assert": "canAccept",
+          "expected": false,
+          "target": {
+            "pointer": "/savedSignature"
+          }
+        },
+        {
+          "assert": "originalData",
+          "expected": true
+        },
+        {
+          "action": "stroke",
+          "target": {
+            "pointer": "/savedSignature"
+          }
+        },
+        {
+          "action": "cancelSignature",
+          "target": {
+            "pointer": "/savedSignature"
+          }
+        },
+        {
+          "assert": "originalData",
+          "expected": true
+        },
+        {
+          "action": "beginSignature",
+          "target": {
+            "pointer": "/savedSignature"
+          }
+        },
+        {
+          "assert": "canAccept",
+          "expected": false,
+          "target": {
+            "pointer": "/savedSignature"
+          }
+        }
+      ]
+    },
+    {
+      "id": "signature.accept",
+      "section": "18.18.8",
+      "profile": "signature",
+      "fixture": {
+        "example": "signature-capture"
+      },
+      "steps": [
+        {
+          "action": "beginSignature",
+          "target": {
+            "pointer": "/newSignature"
+          }
+        },
+        {
+          "action": "stroke",
+          "target": {
+            "pointer": "/newSignature"
+          }
+        },
+        {
+          "assert": "originalData",
+          "expected": true
+        },
+        {
+          "action": "acceptSignature",
+          "target": {
+            "pointer": "/newSignature"
+          }
+        },
+        {
+          "assert": "committedPng",
+          "expected": true,
+          "target": {
+            "pointer": "/newSignature"
+          }
+        },
+        {
+          "action": "beginSignature",
+          "target": {
+            "pointer": "/newSignature"
+          }
+        },
+        {
+          "assert": "canAccept",
+          "expected": false,
+          "target": {
+            "pointer": "/newSignature"
+          }
+        }
+      ]
+    },
+    {
+      "id": "file.reject",
+      "section": "18.18.4",
+      "profile": "file-feedback",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "format": "byte"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/file",
+          "options": {
+            "formatMaximum": 4,
+            "restrict": true
+          }
+        },
+        "data": {
+          "file": "YQ=="
+        }
+      },
+      "steps": [
+        {
+          "action": "chooseFile",
+          "target": {
+            "pointer": "/file"
+          },
+          "value": {
+            "name": "hello.txt",
+            "mediaType": "text/plain",
+            "base64": "aGVsbG8="
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "file": "YQ=="
+          }
+        },
+        {
+          "assert": "localFeedback",
+          "expected": "warning",
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": []
+        },
+        {
+          "assert": "submittable",
+          "expected": true
+        },
+        {
+          "action": "chooseFile",
+          "target": {
+            "pointer": "/file"
+          },
+          "value": {
+            "name": "b.txt",
+            "mediaType": "text/plain",
+            "base64": "Yg=="
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "file": "Yg=="
+          }
+        },
+        {
+          "assert": "localFeedback",
+          "expected": "none",
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": []
+        },
+        {
+          "assert": "submittable",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "file.accept",
+      "section": "18.18.4",
+      "profile": "file-feedback",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "format": "byte"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/file",
+          "options": {
+            "formatMaximum": 4,
+            "restrict": false
+          }
+        },
+        "data": {
+          "file": "YQ=="
+        }
+      },
+      "steps": [
+        {
+          "action": "chooseFile",
+          "target": {
+            "pointer": "/file"
+          },
+          "value": {
+            "name": "hello.txt",
+            "mediaType": "text/plain",
+            "base64": "aGVsbG8="
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "file": "aGVsbG8="
+          }
+        },
+        {
+          "assert": "localFeedback",
+          "expected": "none",
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": [
+            "/file"
+          ]
+        },
+        {
+          "assert": "submittable",
+          "expected": false
+        },
+        {
+          "action": "chooseFile",
+          "target": {
+            "pointer": "/file"
+          },
+          "value": {
+            "name": "b.txt",
+            "mediaType": "text/plain",
+            "base64": "Yg=="
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "file": "Yg=="
+          }
+        },
+        {
+          "assert": "localFeedback",
+          "expected": "none",
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": []
+        },
+        {
+          "assert": "submittable",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "file.read-error",
+      "section": "18.18.4",
+      "profile": "file-feedback",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "format": "byte"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/file",
+          "options": {
+            "formatMaximum": 10,
+            "restrict": false
+          }
+        },
+        "data": {
+          "file": "YQ=="
+        }
+      },
+      "steps": [
+        {
+          "action": "failFileRead",
+          "target": {
+            "pointer": "/file"
+          },
+          "value": {
+            "name": "hello.txt",
+            "mediaType": "text/plain",
+            "base64": "aGVsbG8="
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "file": "YQ=="
+          }
+        },
+        {
+          "assert": "localFeedback",
+          "expected": "error",
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": []
+        },
+        {
+          "assert": "submittable",
+          "expected": true
+        },
+        {
+          "action": "chooseFile",
+          "target": {
+            "pointer": "/file"
+          },
+          "value": {
+            "name": "b.txt",
+            "mediaType": "text/plain",
+            "base64": "Yg=="
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "file": "Yg=="
+          }
+        },
+        {
+          "assert": "localFeedback",
+          "expected": "none",
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": []
+        },
+        {
+          "assert": "submittable",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "draft.json",
+      "section": "Appendix B",
+      "profile": "mixed-code",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": [
+                "number",
+                "object"
+              ]
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/amount",
+          "options": {
+            "structuredLayout": "code"
+          }
+        },
+        "data": {
+          "amount": 5
+        }
+      },
+      "steps": [
+        {
+          "action": "inputText",
+          "target": {
+            "pointer": "/amount"
+          },
+          "value": "{\"x\":"
+        },
+        {
+          "assert": "editorText",
+          "expected": "{\"x\":",
+          "target": {
+            "pointer": "/amount"
+          }
+        },
+        {
+          "assert": "originalData",
+          "expected": true
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": [
+            "/amount"
+          ]
+        },
+        {
+          "assert": "submittable",
+          "expected": false
+        },
+        {
+          "action": "inputText",
+          "target": {
+            "pointer": "/amount"
+          },
+          "value": "{\"x\":0}"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "amount": {
+              "x": 0
+            }
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": []
+        },
+        {
+          "assert": "submittable",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "conditional.VerticalLayout",
+      "section": "Appendix B",
+      "profile": "conditional",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "show": {
+              "type": "boolean"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "if": {
+            "properties": {
+              "show": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "extra": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "uischema": {
+          "type": "VerticalLayout",
+          "options": {
+            "conditionalFields": true
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/extra",
+              "options": {}
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/name",
+              "options": {}
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/show",
+              "options": {}
+            }
+          ]
+        },
+        "data": {
+          "show": true,
+          "extra": "preserved",
+          "name": "Ada"
+        }
+      },
+      "steps": [
+        {
+          "assert": "visible",
+          "expected": true,
+          "target": {
+            "pointer": "/extra"
+          }
+        },
+        {
+          "assert": "required",
+          "expected": true,
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "action": "focus",
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "action": "patchData",
+          "target": {
+            "pointer": "/show"
+          },
+          "value": false
+        },
+        {
+          "assert": "visible",
+          "expected": false,
+          "target": {
+            "pointer": "/extra"
+          }
+        },
+        {
+          "assert": "required",
+          "expected": false,
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "assert": "focused",
+          "expected": true,
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "action": "inputText",
+          "target": {
+            "pointer": "/name"
+          },
+          "value": "Bea"
+        },
+        {
+          "action": "blur",
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "show": false,
+            "extra": "preserved",
+            "name": "Bea"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conditional.Group",
+      "section": "Appendix B",
+      "profile": "conditional",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "show": {
+              "type": "boolean"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "if": {
+            "properties": {
+              "show": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "extra": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "uischema": {
+          "type": "Group",
+          "options": {
+            "conditionalFields": true
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/extra",
+              "options": {}
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/name",
+              "options": {}
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/show",
+              "options": {}
+            }
+          ]
+        },
+        "data": {
+          "show": true,
+          "extra": "preserved",
+          "name": "Ada"
+        }
+      },
+      "steps": [
+        {
+          "assert": "visible",
+          "expected": true,
+          "target": {
+            "pointer": "/extra"
+          }
+        },
+        {
+          "assert": "required",
+          "expected": true,
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "action": "focus",
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "action": "patchData",
+          "target": {
+            "pointer": "/show"
+          },
+          "value": false
+        },
+        {
+          "assert": "visible",
+          "expected": false,
+          "target": {
+            "pointer": "/extra"
+          }
+        },
+        {
+          "assert": "required",
+          "expected": false,
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "assert": "focused",
+          "expected": true,
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "action": "inputText",
+          "target": {
+            "pointer": "/name"
+          },
+          "value": "Bea"
+        },
+        {
+          "action": "blur",
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "show": false,
+            "extra": "preserved",
+            "name": "Bea"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conditional.HorizontalLayout",
+      "section": "Appendix B",
+      "profile": "conditional",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "show": {
+              "type": "boolean"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "if": {
+            "properties": {
+              "show": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "extra": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "uischema": {
+          "type": "HorizontalLayout",
+          "options": {
+            "conditionalFields": true,
+            "variant": "splitter"
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/extra",
+              "options": {}
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/name",
+              "options": {}
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/show",
+              "options": {}
+            }
+          ]
+        },
+        "data": {
+          "show": true,
+          "extra": "preserved",
+          "name": "Ada"
+        }
+      },
+      "steps": [
+        {
+          "assert": "visible",
+          "expected": true,
+          "target": {
+            "pointer": "/extra"
+          }
+        },
+        {
+          "assert": "required",
+          "expected": true,
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "action": "focus",
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "action": "patchData",
+          "target": {
+            "pointer": "/show"
+          },
+          "value": false
+        },
+        {
+          "assert": "visible",
+          "expected": false,
+          "target": {
+            "pointer": "/extra"
+          }
+        },
+        {
+          "assert": "required",
+          "expected": false,
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "assert": "focused",
+          "expected": true,
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "action": "inputText",
+          "target": {
+            "pointer": "/name"
+          },
+          "value": "Bea"
+        },
+        {
+          "action": "blur",
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "show": false,
+            "extra": "preserved",
+            "name": "Bea"
+          }
+        }
+      ]
+    },
+    {
+      "id": "confirmation.stale",
+      "section": "14.3",
+      "profile": "composition",
+      "fixture": {
+        "example": "composed-array"
+      },
+      "steps": [
+        {
+          "action": "removeItem",
+          "target": {
+            "pointer": "/customers/1"
+          }
+        },
+        {
+          "assert": "confirmation",
+          "expected": true
+        },
+        {
+          "assert": "originalData",
+          "expected": true
+        },
+        {
+          "action": "updateData",
+          "value": {
+            "customers": [
+              {
+                "name": "Other"
+              },
+              {
+                "name": "New"
+              }
+            ]
+          }
+        },
+        {
+          "action": "confirmIfOpen"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "customers": [
+              {
+                "name": "Other"
+              },
+              {
+                "name": "New"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "confirmation.always",
+      "section": "14.3",
+      "profile": "properties",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#",
+          "options": {
+            "confirmation": {
+              "delete": "always"
+            }
+          }
+        },
+        "data": {
+          "entry": false
+        }
+      },
+      "steps": [
+        {
+          "action": "deleteProperty",
+          "target": {
+            "pointer": "/entry"
+          }
+        },
+        {
+          "assert": "confirmation",
+          "expected": true
+        },
+        {
+          "action": "cancelConfirmation"
+        },
+        {
+          "assert": "originalData",
+          "expected": true
+        },
+        {
+          "action": "deleteProperty",
+          "target": {
+            "pointer": "/entry"
+          }
+        },
+        {
+          "action": "confirm"
+        },
+        {
+          "assert": "data",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "confirmation.complex.empty",
+      "section": "14.3",
+      "profile": "properties",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#",
+          "options": {
+            "confirmation": {
+              "delete": "complex"
+            }
+          }
+        },
+        "data": {
+          "entry": {}
+        }
+      },
+      "steps": [
+        {
+          "action": "deleteProperty",
+          "target": {
+            "pointer": "/entry"
+          }
+        },
+        {
+          "assert": "confirmation",
+          "expected": false
+        },
+        {
+          "assert": "data",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "confirmation.complex",
+      "section": "14.3",
+      "profile": "properties",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#",
+          "options": {
+            "confirmation": {
+              "delete": "complex"
+            }
+          }
+        },
+        "data": {
+          "entry": {
+            "n": 0
+          }
+        }
+      },
+      "steps": [
+        {
+          "action": "deleteProperty",
+          "target": {
+            "pointer": "/entry"
+          }
+        },
+        {
+          "assert": "confirmation",
+          "expected": true
+        },
+        {
+          "action": "cancelConfirmation"
+        },
+        {
+          "assert": "originalData",
+          "expected": true
+        },
+        {
+          "action": "deleteProperty",
+          "target": {
+            "pointer": "/entry"
+          }
+        },
+        {
+          "action": "confirm"
+        },
+        {
+          "assert": "data",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "confirmation.never",
+      "section": "14.3",
+      "profile": "properties",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#",
+          "options": {
+            "confirmation": {
+              "delete": "never"
+            }
+          }
+        },
+        "data": {
+          "entry": {
+            "n": 1
+          }
+        }
+      },
+      "steps": [
+        {
+          "action": "deleteProperty",
+          "target": {
+            "pointer": "/entry"
+          }
+        },
+        {
+          "assert": "confirmation",
+          "expected": false
+        },
+        {
+          "assert": "data",
+          "expected": {}
+        }
+      ]
+    },
+    {
+      "id": "validation.table",
+      "section": "18.9",
+      "profile": "table-errors",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "active": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/rows",
+          "options": {}
+        },
+        "data": {
+          "rows": [
+            {
+              "active": false
+            },
+            {
+              "active": true
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "action": "updateData",
+          "value": {
+            "rows": [
+              {
+                "active": false
+              },
+              {
+                "active": "false"
+              }
+            ]
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "rows": [
+              {
+                "active": false
+              },
+              {
+                "active": "false"
+              }
+            ]
+          }
+        },
+        {
+          "assert": "cellError",
+          "expected": false,
+          "target": {
+            "pointer": "/rows/0/active"
+          }
+        },
+        {
+          "assert": "cellError",
+          "expected": true,
+          "target": {
+            "pointer": "/rows/1/active"
+          }
+        },
+        {
+          "assert": "descendantNotice",
+          "expected": true,
+          "target": {
+            "pointer": "/rows"
+          }
+        },
+        {
+          "action": "updateData",
+          "value": {
+            "rows": [
+              {
+                "active": false
+              },
+              {
+                "active": true
+              }
+            ]
+          }
+        },
+        {
+          "assert": "cellError",
+          "expected": false,
+          "target": {
+            "pointer": "/rows/1/active"
+          }
+        },
+        {
+          "assert": "descendantNotice",
+          "expected": false,
+          "target": {
+            "pointer": "/rows"
+          }
+        }
+      ]
+    },
+    {
+      "id": "validation.field",
+      "section": "15.3",
+      "profile": "validation",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/name",
+          "options": {}
+        },
+        "data": {
+          "name": "Ada"
+        }
+      },
+      "steps": [
+        {
+          "action": "edit",
+          "target": {
+            "pointer": "/name"
+          },
+          "value": "A"
+        },
+        {
+          "assert": "fieldError",
+          "expected": true,
+          "target": {
+            "pointer": "/name"
+          }
+        },
+        {
+          "action": "edit",
+          "target": {
+            "pointer": "/name"
+          },
+          "value": "Amy"
+        },
+        {
+          "assert": "fieldError",
+          "expected": false,
+          "target": {
+            "pointer": "/name"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conditional.retained-draft",
+      "section": "Appendix B",
+      "profile": "conditional-code",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "show": {
+              "type": "boolean"
+            },
+            "amount": {
+              "type": [
+                "number",
+                "object"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "show": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "extra": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "uischema": {
+          "type": "VerticalLayout",
+          "options": {
+            "conditionalFields": true
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/extra",
+              "options": {}
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/amount",
+              "options": {
+                "structuredLayout": "code"
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/show",
+              "options": {}
+            }
+          ]
+        },
+        "data": {
+          "show": true,
+          "extra": "stored",
+          "amount": 5
+        }
+      },
+      "steps": [
+        {
+          "action": "inputText",
+          "target": {
+            "pointer": "/amount"
+          },
+          "value": "{\"x\":"
+        },
+        {
+          "action": "patchData",
+          "target": {
+            "pointer": "/show"
+          },
+          "value": false
+        },
+        {
+          "assert": "visible",
+          "expected": false,
+          "target": {
+            "pointer": "/extra"
+          }
+        },
+        {
+          "assert": "focused",
+          "expected": true,
+          "target": {
+            "pointer": "/amount"
+          }
+        },
+        {
+          "assert": "editorText",
+          "expected": "{\"x\":",
+          "target": {
+            "pointer": "/amount"
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": [
+            "/amount"
+          ]
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "show": false,
+            "extra": "stored",
+            "amount": 5
+          }
+        },
+        {
+          "action": "inputText",
+          "target": {
+            "pointer": "/amount"
+          },
+          "value": "{\"x\":0}"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "show": false,
+            "extra": "stored",
+            "amount": {
+              "x": 0
+            }
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "resource.resources-off",
+      "profile": "resource-policy",
+      "section": "32",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "reviewer": {
+              "type": "string",
+              "title": "Reviewer"
+            }
+          },
+          "required": [
+            "reviewer"
+          ]
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/reviewer",
+          "i18n": "reviewer",
+          "options": {
+            "items": [],
+            "loading": false,
+            "error": null
+          },
+          "$resources": {
+            "users": {
+              "source": "workflow.assignees"
+            }
+          },
+          "$dynamic": [
+            {
+              "overlay": {
+                "options": {
+                  "loading": {
+                    "bind": "resources.users.isFetching"
+                  },
+                  "error": {
+                    "bind": "resources.users.error"
+                  }
+                }
+              }
+            },
+            {
+              "when": {
+                "expression": "resources.users.hasData"
+              },
+              "overlay": {
+                "options": {
+                  "items": {
+                    "bind": "resources.users.data"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "config": {
+          "jsonformsExtended": {
+            "resources": {
+              "enabled": false
+            },
+            "dynamic": {
+              "enabled": true
+            }
+          }
+        },
+        "data": {
+          "reviewer": "u0"
+        },
+        "authorized": true
+      },
+      "steps": [
+        {
+          "assert": "requests",
+          "expected": 0
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource.dynamic-off",
+      "profile": "resource-policy",
+      "section": "32",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "reviewer": {
+              "type": "string",
+              "title": "Reviewer"
+            }
+          },
+          "required": [
+            "reviewer"
+          ]
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/reviewer",
+          "i18n": "reviewer",
+          "options": {
+            "items": [],
+            "loading": false,
+            "error": null
+          },
+          "$resources": {
+            "users": {
+              "source": "workflow.assignees"
+            }
+          },
+          "$dynamic": [
+            {
+              "overlay": {
+                "options": {
+                  "loading": {
+                    "bind": "resources.users.isFetching"
+                  },
+                  "error": {
+                    "bind": "resources.users.error"
+                  }
+                }
+              }
+            },
+            {
+              "when": {
+                "expression": "resources.users.hasData"
+              },
+              "overlay": {
+                "options": {
+                  "items": {
+                    "bind": "resources.users.data"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "config": {
+          "jsonformsExtended": {
+            "resources": {
+              "enabled": true
+            },
+            "dynamic": {
+              "enabled": false
+            }
+          }
+        },
+        "data": {
+          "reviewer": "u0"
+        },
+        "authorized": true
+      },
+      "steps": [
+        {
+          "assert": "requests",
+          "expected": 0
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource.invalid-parameters",
+      "profile": "resource-policy",
+      "section": "32",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "reviewer": {
+              "type": "string",
+              "title": "Reviewer"
+            }
+          },
+          "required": [
+            "reviewer"
+          ]
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/reviewer",
+          "i18n": "reviewer",
+          "options": {
+            "items": [],
+            "loading": false,
+            "error": null
+          },
+          "$resources": {
+            "users": {
+              "source": "workflow.assignees",
+              "params": {
+                "unexpected": "deny"
+              }
+            }
+          },
+          "$dynamic": [
+            {
+              "overlay": {
+                "options": {
+                  "loading": {
+                    "bind": "resources.users.isFetching"
+                  },
+                  "error": {
+                    "bind": "resources.users.error"
+                  }
+                }
+              }
+            },
+            {
+              "when": {
+                "expression": "resources.users.hasData"
+              },
+              "overlay": {
+                "options": {
+                  "items": {
+                    "bind": "resources.users.data"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "config": {
+          "jsonformsExtended": {
+            "resources": {
+              "enabled": true
+            },
+            "dynamic": {
+              "enabled": true
+            }
+          }
+        },
+        "data": {
+          "reviewer": "u0"
+        },
+        "authorized": true
+      },
+      "steps": [
+        {
+          "assert": "requests",
+          "expected": 0
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource.null",
+      "profile": "resource-policy",
+      "section": "32",
+      "fixture": {
+        "example": "resource-reviewer",
+        "authorized": true
+      },
+      "steps": [
+        {
+          "assert": "requests",
+          "expected": 1
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "pending",
+            "hasData": false,
+            "isFetching": true,
+            "data": null,
+            "error": null
+          }
+        },
+        {
+          "action": "resolveMock",
+          "value": null
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "success",
+            "hasData": true,
+            "isFetching": false,
+            "data": null,
+            "error": null
+          }
+        },
+        {
+          "assert": "bindingRejected",
+          "expected": true
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource.empty",
+      "profile": "resource-policy",
+      "section": "32",
+      "fixture": {
+        "example": "resource-reviewer",
+        "authorized": true
+      },
+      "steps": [
+        {
+          "assert": "requests",
+          "expected": 1
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "pending",
+            "hasData": false,
+            "isFetching": true,
+            "data": null,
+            "error": null
+          }
+        },
+        {
+          "action": "resolveMock",
+          "value": []
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "success",
+            "hasData": true,
+            "isFetching": false,
+            "data": [],
+            "error": null
+          }
+        },
+        {
+          "assert": "bindingRejected",
+          "expected": false
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource.indirect-selection",
+      "profile": "resource-policy",
+      "section": "32",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "reviewer": {
+              "type": "string",
+              "title": "Reviewer"
+            }
+          },
+          "required": [
+            "reviewer"
+          ]
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/reviewer",
+          "i18n": "reviewer",
+          "options": {
+            "items": [],
+            "loading": false,
+            "error": null
+          },
+          "$resources": {
+            "users": {
+              "source": "workflow.assignees"
+            }
+          },
+          "$dynamic": [
+            {
+              "overlay": {
+                "options": {
+                  "loading": {
+                    "bind": "resources.users.isFetching"
+                  },
+                  "error": {
+                    "bind": "resources.users.error"
+                  }
+                }
+              }
+            },
+            {
+              "when": {
+                "expression": "resources.users.hasData"
+              },
+              "overlay": {
+                "options": {
+                  "items": {
+                    "bind": "resources.users.data"
+                  }
+                }
+              }
+            },
+            {
+              "when": {
+                "expression": "resources.users.hasData"
+              },
+              "overlay": {
+                "scope": {
+                  "literal": "#"
+                }
+              }
+            }
+          ]
+        },
+        "config": {
+          "jsonformsExtended": {
+            "resources": {
+              "enabled": true
+            },
+            "dynamic": {
+              "enabled": true
+            }
+          }
+        },
+        "data": {
+          "reviewer": "u0"
+        },
+        "authorized": true
+      },
+      "steps": [
+        {
+          "assert": "requests",
+          "expected": 1
+        },
+        {
+          "action": "resolveMock",
+          "value": [
+            {
+              "value": "u1",
+              "label": "Alex"
+            }
+          ]
+        },
+        {
+          "assert": "bindingRejected",
+          "expected": true
+        },
+        {
+          "assert": "boundScope",
+          "expected": "#/properties/reviewer"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource.refresh-failure",
+      "profile": "resource-policy",
+      "section": "32",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "reviewer": {
+              "type": "string",
+              "title": "Reviewer"
+            }
+          },
+          "required": [
+            "reviewer"
+          ]
+        },
+        "uischema": {
+          "type": "VerticalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/reviewer",
+              "i18n": "reviewer",
+              "options": {
+                "items": [],
+                "loading": false,
+                "error": null
+              },
+              "$dynamic": [
+                {
+                  "overlay": {
+                    "options": {
+                      "loading": {
+                        "bind": "resources.users.isFetching"
+                      },
+                      "error": {
+                        "bind": "resources.users.error"
+                      }
+                    }
+                  }
+                },
+                {
+                  "when": {
+                    "expression": "resources.users.hasData"
+                  },
+                  "overlay": {
+                    "options": {
+                      "items": {
+                        "bind": "resources.users.data"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "Button",
+              "label": "Refresh",
+              "action": "jsonformsExtended.resource.refresh",
+              "params": {
+                "resource": "users"
+              }
+            }
+          ],
+          "$resources": {
+            "users": {
+              "source": "workflow.assignees"
+            }
+          }
+        },
+        "config": {
+          "jsonformsExtended": {
+            "resources": {
+              "enabled": true
+            },
+            "dynamic": {
+              "enabled": true
+            }
+          }
+        },
+        "data": {
+          "reviewer": "u0"
+        },
+        "authorized": true
+      },
+      "steps": [
+        {
+          "assert": "requests",
+          "expected": 1
+        },
+        {
+          "action": "resolveMock",
+          "value": [
+            {
+              "value": "u1",
+              "label": "Alex"
+            }
+          ]
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "success",
+            "hasData": true,
+            "isFetching": false,
+            "data": [
+              {
+                "value": "u1",
+                "label": "Alex"
+              }
+            ],
+            "error": null
+          }
+        },
+        {
+          "action": "activate",
+          "target": {
+            "action": "jsonformsExtended.resource.refresh"
+          }
+        },
+        {
+          "assert": "requests",
+          "expected": 2
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "success",
+            "hasData": true,
+            "isFetching": true,
+            "data": [
+              {
+                "value": "u1",
+                "label": "Alex"
+              }
+            ],
+            "error": null
+          }
+        },
+        {
+          "action": "failMock",
+          "value": {
+            "message": "Unavailable"
+          }
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "success",
+            "hasData": true,
+            "isFetching": false,
+            "data": [
+              {
+                "value": "u1",
+                "label": "Alex"
+              }
+            ],
+            "error": {
+              "message": "Unavailable"
+            }
+          }
+        },
+        {
+          "assert": "choices",
+          "expected": [
+            "u1"
+          ],
+          "target": {
+            "pointer": "/reviewer"
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "reviewer": "u0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "accordion.reopen",
+      "section": "8.8",
+      "profile": "accordion-settings",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "Alpha": {
+              "type": "string"
+            },
+            "Beta": {
+              "type": "string"
+            },
+            "Gamma": {
+              "type": "string"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Categorization",
+          "options": {
+            "variant": "accordion",
+            "initial": "Beta"
+          },
+          "elements": [
+            {
+              "type": "Category",
+              "name": "Alpha",
+              "label": "Alpha",
+              "elements": [
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Alpha",
+                  "options": {}
+                }
+              ]
+            },
+            {
+              "type": "Category",
+              "name": "Beta",
+              "label": "Beta",
+              "elements": [
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Beta",
+                  "options": {}
+                }
+              ]
+            },
+            {
+              "type": "Category",
+              "name": "Gamma",
+              "label": "Gamma",
+              "elements": [
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Gamma"
+                }
+              ]
+            }
+          ]
+        },
+        "data": {}
+      },
+      "steps": [
+        {
+          "assert": "expanded",
+          "expected": [
+            "Beta"
+          ]
+        },
+        {
+          "action": "activate",
+          "target": {
+            "name": "Gamma"
+          }
+        },
+        {
+          "assert": "expanded",
+          "expected": [
+            "Gamma"
+          ]
+        },
+        {
+          "action": "updateConfig",
+          "value": {
+            "jsonformsExtended": {
+              "accordion": {
+                "collapsed": true
+              }
+            }
+          }
+        },
+        {
+          "assert": "expanded",
+          "expected": []
+        },
+        {
+          "action": "updateConfig",
+          "value": {
+            "jsonformsExtended": {
+              "accordion": {
+                "collapsed": false
+              }
+            }
+          }
+        },
+        {
+          "assert": "expanded",
+          "expected": [
+            "Gamma"
+          ]
+        },
+        {
+          "assert": "data",
+          "expected": {}
+        }
+      ]
+    }
+  ]
+}

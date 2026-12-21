@@ -101,12 +101,22 @@ and demo tests are evidence only for the scenarios they execute.
 - API versioning and the evidence required before promotion into portable
   conformance or the published common/extended static schemas.
 
-Remote choice providers remain a separate design; overlays do not introduce
-network acquisition, refresh or cancellation vocabulary for choices.
+Resource acquisition, refresh and cancellation belong to [§32](spec.md#32-external-resources). Reading an overlay is pure.
 
 **Existing feature to preserve:** Label interpolation uses
-`jsonformsExtended.dynamicValues.enabled` and its namespace gates. It is separate
+`jsonformsExtended.dynamicValues.enabled` and the host projection. It is separate
 from the overlay resolver and does not grant CEL or trusted-function activation.
+
+## Optional profiles awaiting adapter verification
+
+- Run [composed arrays](spec.md#31-scoped-renderer-composition) through actual
+  registries with nested owners, named templates, shared pagers and replacement
+  during confirmation. Object and tuple placements require separate evidence.
+- Run [resource binding](spec.md#32-external-resources) with an authorized
+  mock first. Verify denial, cancellation, revocation and guarded selection
+  before using a directory integration.
+- Verify [authoring](renderer-metadata.md) against live registrations and
+  record editor undo, source round-trip and offline fallback separately.
 
 ## FUTURE — other designs
 
@@ -114,7 +124,6 @@ from the overlay resolver and does not grant CEL or trusted-function activation.
 | --- | --- | --- |
 | Timezone conversion and selectors | Settle source/display/save zone semantics, daylight-saving ambiguity, time-only reference dates and draft lifecycle, then implement. | No `timezone`, `saveTimezone`, `showTimezoneSelector` or `timezoneChangeMode` definitions. |
 | Layout `start` and `responsive` hints | Define placement, breakpoints, precedence and interaction with span/wrap/splitters, then implement. | Removed reserved definitions from child sizing. |
-| Remote choice providers | Define acquisition, cancellation, refresh, typed values and permissions separately from overlays; see the [external resources design](external-resources-proposal.md). | No provider vocabulary. |
 | Markdown images and raw HTML | Decide whether these capabilities are wanted and define separate security profiles before implementation. | No enabling options; both supported Markdown profiles exclude these features. |
 
 ## Proposed authoring features awaiting design or implementation

@@ -15,7 +15,7 @@
       "pattern": "^[0-9 +()-]{7,}$"
     },
     "officeCity": { "type": "string", "title": "Office city" },
-    "dropoffCity": { "type": "string", "title": "Drop-off city" },
+    "campusCity": { "type": "string", "title": "Campus city" },
     "itemCount": {
       "type": "integer",
       "title": "Items",

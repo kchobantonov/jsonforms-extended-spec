@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "reviewer": {
+      "type": "string",
+      "title": "Reviewer"
+    }
+  },
+  "required": [
+    "reviewer"
+  ]
+}

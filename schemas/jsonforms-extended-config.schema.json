@@ -212,6 +212,14 @@
           ],
           "description": "Controls access to form data and context during Label text interpolation."
         },
+        "resources": {
+          "type": "object",
+          "description": "Optional scoped resource activation. Host authorization is independently required.",
+          "properties": {
+            "enabled": { "type": "boolean", "default": false }
+          },
+          "additionalProperties": false
+        },
         "dynamic": {
           "$ref": "#/$defs/dynamic"
         }

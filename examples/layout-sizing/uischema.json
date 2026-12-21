@@ -64,7 +64,7 @@
               "elements": [
                 {
                   "type": "Control",
-                  "scope": "#/properties/origin",
+                  "scope": "#/properties/author",
                   "options": {
                     "layout": {
                       "weight": 2
@@ -73,7 +73,7 @@
                 },
                 {
                   "type": "Control",
-                  "scope": "#/properties/destination",
+                  "scope": "#/properties/reviewer",
                   "options": {
                     "layout": {
                       "weight": 2
@@ -179,7 +179,7 @@
               "elements": [
                 {
                   "type": "Control",
-                  "scope": "#/properties/origin",
+                  "scope": "#/properties/author",
                   "options": {
                     "layout": {
                       "span": 5
@@ -192,7 +192,7 @@
                 },
                 {
                   "type": "Control",
-                  "scope": "#/properties/destination",
+                  "scope": "#/properties/reviewer",
                   "options": {
                     "layout": {
                       "span": 5
@@ -230,11 +230,11 @@
                 },
                 {
                   "type": "Control",
-                  "scope": "#/properties/origin"
+                  "scope": "#/properties/author"
                 },
                 {
                   "type": "Control",
-                  "scope": "#/properties/destination"
+                  "scope": "#/properties/reviewer"
                 }
               ]
             }

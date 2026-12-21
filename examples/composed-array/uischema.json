@@ -1,0 +1,67 @@
+{
+  "type": "Control",
+  "scope": "#/properties/customers",
+  "options": {
+    "variant": "composed",
+    "pagination": {
+      "pageSize": 2,
+      "pageSizeOptions": [
+        2,
+        4
+      ]
+    },
+    "detail": {
+      "type": "Group",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/name",
+          "i18n": "customers.name"
+        },
+        {
+          "type": "Button",
+          "action": "jsonformsExtended.array.remove",
+          "label": "Remove customer",
+          "i18n": "customers.remove"
+        }
+      ]
+    },
+    "layoutTemplate": {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "HorizontalLayout",
+          "options": {
+            "gridColumns": 12,
+            "wrap": true
+          },
+          "elements": [
+            {
+              "type": "Slot",
+              "name": "jsonformsExtended.array.items",
+              "options": {
+                "layout": {
+                  "span": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "Slot",
+          "name": "jsonformsExtended.array.empty"
+        },
+        {
+          "type": "Slot",
+          "name": "jsonformsExtended.pagination.controls"
+        },
+        {
+          "type": "Button",
+          "action": "jsonformsExtended.array.add",
+          "label": "Add customer",
+          "i18n": "customers.add"
+        }
+      ]
+    }
+  }
+}

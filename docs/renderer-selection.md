@@ -6,6 +6,13 @@ a role existing in the specification does not claim support in every package.
 
 ## Selection procedure
 
+These priorities apply to the declared extended capabilities. For an
+unmodified upstream or custom registry, an editor uses the actual target
+testers when available and reports only candidates offline. A single
+component can implement several presentations. Never require a change of
+component identity to recognize a presentation change. See the
+[generic editor path](renderer-metadata.md#editing-without-a-manifest).
+
 1. Resolve the control scope and references against the root schema.
 2. Check applicable explicit presentation options using the tester-input rules
    in §5.3. Reject incompatible schemas rather than matching an option alone.
@@ -36,6 +43,7 @@ document that tie and its ordering in the implementation.
 | Object editor; additional-property editor | Object fields and dynamic keys | §18.16 |
 | Mixed-value editor | Genuinely unconstrained or multi-type values | §18.20 |
 | Array table | Primitive and flat object arrays | §18.7–18.14, §5.3a |
+| Composed array | Optional author-placed item details and actions | §31 |
 | Expandable array; list with detail | Nested items / explicit detail selection | §18.21 |
 | Tuple editor | Positional item schemas | §18.11, §18.23 |
 | Enum array / checkbox group | Unique finite item choices | §18.29 |
@@ -66,6 +74,7 @@ required numeric constants for any framework.
 | Basic enum / scalar / object | 2 | Generic text where applicable |
 | Automatic array table | 3 | Generic array fallback |
 | Nested expandable array / list with detail | 4 | Automatic table |
+| Optional composed array | Explicit applicable variant | Automatic table and expandable detail (§31), with conflicting explicit modes diagnosed |
 | Explicit table | 5 | Nested expandable array |
 | Finite array checkbox choices | 5 | Automatic table |
 | Explicit chips / multi-select | 6 | Automatic finite-array choices |

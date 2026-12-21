@@ -26,10 +26,10 @@
       "title": "Choice — End only",
       "enum": [
         "standard",
-        "express"
+        "premium"
       ]
     },
-    "deliveryDate": {
+    "dueDate": {
       "type": "string",
       "format": "date",
       "title": "Date — Start only"
@@ -105,7 +105,7 @@
       "title": "Choice — Start only",
       "enum": [
         "standard",
-        "express"
+        "premium"
       ]
     },
     "choiceBoth": {
@@ -113,7 +113,7 @@
       "title": "Choice — Both",
       "enum": [
         "standard",
-        "express"
+        "premium"
       ]
     },
     "passwordStart": {

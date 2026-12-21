@@ -1,0 +1,74 @@
+[
+  {
+    "id": "generic.upstream-multiline",
+    "input": {
+      "schema": { "type": "object", "properties": { "notes": { "type": "string" } } },
+      "uischema": {
+        "type": "Control",
+        "scope": "#/properties/notes",
+        "options": { "vendor": { "dense": false } }
+      }
+    },
+    "patch": [{ "op": "add", "path": "/uischema/options/multi", "value": true }],
+    "expected": {
+      "schema": { "type": "object", "properties": { "notes": { "type": "string" } } },
+      "uischema": {
+        "type": "Control",
+        "scope": "#/properties/notes",
+        "options": { "vendor": { "dense": false }, "multi": true }
+      }
+    },
+    "coreMultiline": true,
+    "query": "/options/multi",
+    "claim": "unknown"
+  },
+  {
+    "id": "generic.custom-structure",
+    "input": {
+      "uischema": {
+        "type": "Map",
+        "latitudeScope": "#/properties/lat",
+        "layers": [{ "type": "markers", "ids": [0, null, false] }],
+        "options": { "a.b/~": 0, "__proto__": { "hidden": true }, "zoom": 3 }
+      }
+    },
+    "patch": [
+      { "op": "replace", "path": "/uischema/options/a.b~1~0", "value": "" },
+      { "op": "replace", "path": "/uischema/latitudeScope", "value": "#/properties/latitude" },
+      { "op": "remove", "path": "/uischema/options/zoom" }
+    ],
+    "expected": {
+      "uischema": {
+        "type": "Map",
+        "latitudeScope": "#/properties/latitude",
+        "layers": [{ "type": "markers", "ids": [0, null, false] }],
+        "options": { "a.b/~": "", "__proto__": { "hidden": true } }
+      }
+    },
+    "coreMultiline": false,
+    "query": "/options/zoom",
+    "claim": "unknown"
+  },
+  {
+    "id": "generic.reset-with-sidecar",
+    "registration": "string",
+    "input": {
+      "uischema": { "type": "Control", "scope": "#", "options": { "multi": false, "legacy": null } }
+    },
+    "patch": [{ "op": "remove", "path": "/uischema/options/multi" }],
+    "expected": { "uischema": { "type": "Control", "scope": "#", "options": { "legacy": null } } },
+    "coreMultiline": false,
+    "query": "/options/multi",
+    "claim": "supported"
+  },
+  {
+    "id": "generic.unclaimed-option",
+    "registration": "map",
+    "input": { "uischema": { "type": "Map", "options": {} } },
+    "patch": [{ "op": "add", "path": "/uischema/options/zoom", "value": 0 }],
+    "expected": { "uischema": { "type": "Map", "options": { "zoom": 0 } } },
+    "coreMultiline": false,
+    "query": "/options/zoom",
+    "claim": "unknown"
+  }
+]

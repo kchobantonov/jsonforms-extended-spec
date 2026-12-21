@@ -15,14 +15,14 @@
   ],
   "milestones": [
     {
-      "name": "Portland",
+      "name": "Design",
       "window": {
         "from": "08:00",
         "to": "10:00"
       }
     },
     {
-      "name": "Salem",
+      "name": "Review",
       "window": {
         "from": "11:30",
         "to": "12:15"
@@ -56,8 +56,8 @@
   "payload": {
     "supplier": "Cascade Supplies",
     "assignment": {
-      "origin": "Portland",
-      "destination": "Salem"
+      "project": "Exhibit",
+      "reviewer": "Emil"
     },
     "phases": [
       "PLAN-REVIEW",

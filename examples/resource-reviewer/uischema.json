@@ -1,0 +1,41 @@
+{
+  "type": "Control",
+  "scope": "#/properties/reviewer",
+  "i18n": "reviewer",
+  "options": {
+    "items": [],
+    "loading": false,
+    "error": null
+  },
+  "$resources": {
+    "users": {
+      "source": "workflow.assignees"
+    }
+  },
+  "$dynamic": [
+    {
+      "overlay": {
+        "options": {
+          "loading": {
+            "bind": "resources.users.isFetching"
+          },
+          "error": {
+            "bind": "resources.users.error"
+          }
+        }
+      }
+    },
+    {
+      "when": {
+        "expression": "resources.users.hasData"
+      },
+      "overlay": {
+        "options": {
+          "items": {
+            "bind": "resources.users.data"
+          }
+        }
+      }
+    }
+  ]
+}

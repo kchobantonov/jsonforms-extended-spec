@@ -281,7 +281,7 @@
                         "i18n": "cards.contact1",
                         "content": {
                           "type": "Label",
-                          "text": "Deliver to a street address",
+                          "text": "Letter by post",
                           "i18n": "cards.contactBody1"
                         },
                         "branch": 1
@@ -406,7 +406,7 @@
                         "i18n": "cards.contact1",
                         "content": {
                           "type": "Label",
-                          "text": "Deliver to a street address",
+                          "text": "Letter by post",
                           "i18n": "cards.contactBody1"
                         },
                         "branch": 1
@@ -505,7 +505,7 @@
                         "i18n": "cards.contact1",
                         "content": {
                           "type": "Label",
-                          "text": "Deliver to a street address",
+                          "text": "Letter by post",
                           "i18n": "cards.contactBody1"
                         },
                         "branch": 1

@@ -69,8 +69,10 @@
     "overlay": {
       "type": "object",
       "not": {
-        "required": [
-          "$dynamic"
+        "anyOf": [
+          { "required": ["$dynamic"] },
+          { "required": ["$resources"] },
+          { "required": ["$resourceActions"] }
         ]
       },
       "additionalProperties": {

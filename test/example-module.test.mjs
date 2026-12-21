@@ -36,3 +36,44 @@ test('a new catalog entry needs no consumer registration and preserves literal k
     assert.equal(Object.hasOwn(module.examples[0].data, '__proto__'), true);
   } finally { await rm(root, { recursive: true, force: true }); }
 });
+
+test('the index and packaged catalog cover every example and JSON asset', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const base = new URL('../examples/', import.meta.url);
+  const index = await readFile(new URL('README.md', base), 'utf8');
+  const entries = JSON.parse(await readFile(new URL('catalog.json', base), 'utf8'));
+  for (const entry of entries) {
+    const files = await readdir(new URL(entry.id + '/', base));
+    assert.deepEqual(entry.files.toSorted(), files.filter(f => f.endsWith('.json')).sort(), entry.id);
+    assert.ok(index.includes('](' + entry.id + '/README.md)'), entry.id);
+    assert.deepEqual(examples.find(e => e.id === entry.id).profiles, entry.profiles);
+  }
+});
+
+test('portable testers compare exact JSON and address only own pointer members', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'registry-'));
+  t.after(() => rm(root, { recursive:true, force:true }));
+  await mkdir(join(root, 'examples/sample'), { recursive:true });
+  const entries = [
+    ['/constructor', {exists:true}], ['/nested/a~1b~0', {equals:{b:[false,0],a:null}}],
+    ['/names/length', {exists:true}], ['/names/0', {equals:null}],
+    ['/name/0', {exists:true}], ['', {equals:false}], ['/', {exists:true}]
+  ].map(([schemaPointer, predicate]) => ({
+    match: { rank:4, schemaPointer, ...predicate }, uischema:{type:'Control',scope:'#'},
+  }));
+  await writeFile(join(root,'examples/catalog.json'), JSON.stringify([{id:'sample',files:['uischemas.json']}]));
+  await writeFile(join(root,'examples/sample/uischemas.json'), JSON.stringify(entries));
+  const generated = await exampleModule(root);
+  const module = await import('data:text/javascript;base64,' + Buffer.from(generated).toString('base64'));
+  const rank = (i, candidate) => module.examples[0].uischemas[i].tester(candidate);
+  assert.equal(rank(0, {}), -1);
+  assert.equal(rank(0, {constructor:false}), 4);
+  assert.equal(rank(1, {nested:{'a/b~':{a:null,b:[false,0]}}}), 4);
+  assert.equal(rank(1, {nested:{'a/b~':{a:null,b:[0,false]}}}), -1);
+  assert.equal(rank(2, {names:[]}), -1);
+  assert.equal(rank(3, {names:[]}), -1);
+  assert.equal(rank(3, {names:[null]}), 4);
+  assert.equal(rank(4, {name:'Alex'}), -1);
+  assert.equal(rank(5, false), 4);
+  assert.equal(rank(6, {'':null}), 4);
+});

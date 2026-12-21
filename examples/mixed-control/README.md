@@ -41,7 +41,7 @@ Product listing attributes
   Payload      [object, array, string, null]       -> object      (structure workspace)
   Anything     {} (unconstrained)                  -> object      (every type offered)
   ---
-  Project phases   tuple, open tail                    -> ["Portland", 2, true]
+  Project phases   tuple, open tail                    -> ["Research", 2, true]
 ```
 
 ## Validation state

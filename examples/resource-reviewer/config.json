@@ -1,0 +1,10 @@
+{
+  "jsonformsExtended": {
+    "resources": {
+      "enabled": true
+    },
+    "dynamic": {
+      "enabled": true
+    }
+  }
+}

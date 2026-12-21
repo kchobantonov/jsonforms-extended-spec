@@ -57,15 +57,13 @@ trailing edge. The marker's tooltip uses its localized accessible name. Use
 the UI framework's standard collapsible component and the application's theme;
 see [§8.1 presentation recommendations](../../docs/spec.md#81-group).
 
-### `collapsed` initializes, and only when collapsible
+### Collapsible Groups synchronize on setting changes
 
 **Insurance** starts closed. **Audit** asks for `collapsed: true` but never
 asks for `collapsible`, so the option is ignored and the group stays an
 ordinary open section — "ignored unless collapsible is true".
 
-Note that a closed group's children are still in the document; the disclosure
-hides them. Validation and data are unaffected by expansion, which is the point
-of "collapsing must not clear data or suppress validation".
+A change in the effective boolean synchronizes expansion. Unrelated updates preserve manual toggles. Closed sections retain their data and validation.
 
 ### `showDataIndicator` marks the groups holding something
 
@@ -90,7 +88,7 @@ the inner.
 | No options | A labelled section, always open, with no disclosure control. |
 | `collapsible: true`, no `collapsed` | Collapsible, open. |
 | `collapsed: true` without `collapsible` | Ignored. |
-| `collapsed` set to a non-boolean | Ignored; the static fallback applies. |
+| `collapsed` set to a non-boolean | Diagnose the invalid value and use the applicable fallback without coercion. |
 | `showDataIndicator: true`, no descendant holds data | No marker. |
 | A collapsed group | Children remain in the document, validated as normal. |
 

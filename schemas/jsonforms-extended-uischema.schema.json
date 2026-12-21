@@ -552,7 +552,8 @@
             "tuple",
             "chips",
             "multi-select",
-            "ag-grid"
+            "ag-grid",
+            "composed"
           ]
         },
         "focus": {

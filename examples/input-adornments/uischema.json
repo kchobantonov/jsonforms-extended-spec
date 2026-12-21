@@ -177,7 +177,7 @@
                     "kind": "icon",
                     "icon": "information",
                     "label": "About weight",
-                    "tooltip": "Enter unpackaged weight.",
+                    "tooltip": "Enter sample weight.",
                     "i18n": "adornments.weight.help"
                   }
                 ]
@@ -198,7 +198,7 @@
                     "kind": "icon",
                     "icon": "information",
                     "label": "About weight",
-                    "tooltip": "Enter unpackaged weight.",
+                    "tooltip": "Enter sample weight.",
                     "i18n": "adornments.weight.help"
                   }
                 ]
@@ -281,7 +281,7 @@
                   "kind": "icon",
                   "icon": "information",
                   "label": "About category",
-                  "tooltip": "Choose the shipping category.",
+                  "tooltip": "Choose the project category.",
                   "i18n": "adornments.category.help"
                 }
               }
@@ -299,7 +299,7 @@
                   "kind": "icon",
                   "icon": "information",
                   "label": "About category",
-                  "tooltip": "Choose the shipping category.",
+                  "tooltip": "Choose the project category.",
                   "i18n": "adornments.category.help"
                 }
               }
@@ -374,12 +374,12 @@
           "elements": [
             {
               "type": "Control",
-              "scope": "#/properties/deliveryDate",
+              "scope": "#/properties/dueDate",
               "options": {
                 "startAdornment": {
                   "kind": "text",
                   "text": "Due",
-                  "i18n": "adornments.deliveryDate.start"
+                  "i18n": "adornments.dueDate.start"
                 }
               }
             },
@@ -403,7 +403,7 @@
                 "startAdornment": {
                   "kind": "text",
                   "text": "Due",
-                  "i18n": "adornments.deliveryDate.start"
+                  "i18n": "adornments.dueDate.start"
                 },
                 "endAdornment": {
                   "kind": "icon",

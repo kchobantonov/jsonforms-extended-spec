@@ -1570,6 +1570,28 @@
       "finding": "Accepted host default, overridden by a Label's options.textParamSpans in either direction; renderer consumption and per-platform support have not been verified in this repository. Non-HTML renderers may document a no-op.",
       "declaredBefore": false,
       "declaredAfter": true
+    },
+    {
+      "path": "config.jsonformsExtended.resources",
+      "status": "pending-implementation",
+      "declaredBefore": false,
+      "declaredAfter": true,
+      "evidence": [
+        "docs/spec.md#32-external-resources",
+        "examples/resource-reviewer/config.json"
+      ],
+      "finding": "Optional resource activation. Host authorization remains mandatory. No adapter consumption verified."
+    },
+    {
+      "path": "config.jsonformsExtended.resources.enabled",
+      "status": "pending-implementation",
+      "declaredBefore": false,
+      "declaredAfter": true,
+      "evidence": [
+        "docs/spec.md#32-external-resources",
+        "examples/resource-reviewer/config.json"
+      ],
+      "finding": "Optional resource activation. Host authorization remains mandatory. No adapter consumption verified."
     }
   ]
 }

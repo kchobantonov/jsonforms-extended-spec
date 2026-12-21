@@ -26,6 +26,12 @@
         "pattern": "^[a-z][a-z0-9-]*\\.json$"
       }
     },
+    "profiles": {
+      "description": "Additional authoring profiles to validate for this example.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["scoped"] }
+    },
     "hostRequirements": {
       "type": "array",
       "items": {

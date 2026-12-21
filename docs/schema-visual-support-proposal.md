@@ -75,3 +75,30 @@ For graphical schema authoring, preserve the declared dialect and round-trip
 unsupported keywords and reference targets. Cover both authoring and runtime
 cases before describing a feature as supported. Record platform-specific
 alternatives and missing language-service capabilities per adapter.
+
+## 2020-12 review and priorities
+
+The [published specification](https://json-schema.org/specification) still
+identifies 2020-12 as current. Keep the UI authoring schema dialect separate
+from the data dialect. Apply the [release notes](https://json-schema.org/draft/2020-12/release-notes)
+when moving tuple, reference or contains examples between dialects. These are
+proposals for visual support unless a linked section already requires them.
+
+| Candidate | User need and acceptance boundary |
+| --- | --- |
+| `deprecated` | First candidate for promotion. A person correcting a legacy form needs to recognize retired fields. Use an accessible localized notice at the applicable location. Multiple applicable true annotations coalesce. Never use this alone to hide, disable or delete. |
+| `writeOnly` | Review possible disclosure in table summaries, search, exports, logs, reviewer previews and editor examples. A password widget alone does not control these surfaces. Define explicit host redaction policy and replacement semantics first. The annotation alone supplies no authorization. |
+| `examples` and `default` | Offer typed sample insertion in the editor after an explicit choice, including null, false and zero. Avoid automatic enum conversion or changes on load. Check against the selected dialect and preserve existing initialization rules. |
+| `$ref` siblings, embedded `$id`, anchors and vocabulary | Preserve resource scope. In 2020-12 apply siblings alongside the reference, including a local description or tighter bound. Do not silently apply these rules to Draft-07. Keep unknown keywords editable in source. Warn on unsupported required vocabularies. |
+| `format` annotation versus assertion | Choose an applicable existing widget independently of validation policy. A validator without format assertion provides no evidence that the value is acceptable to a backend. |
+| `$comment`, `$defs`, `$vocabulary`, `not` | Keep author documentation and schema organization in tooling. Do not display comments to form users, instantiate definitions as fields or try to synthesize an inverse editor. |
+
+The [Validation vocabulary](https://json-schema.org/draft/2020-12/json-schema-validation)
+defines metadata separately from assertions. Start with annotations already
+available during dispatch. Cache schema discovery by dialect, resource and
+reference context. Recompute applicable annotations only for affected bindings.
+Measure cold mount, one keystroke and branch changes with large nested arrays.
+Record resolver visits and validator compilations alongside latency. Avoid
+walking every possible branch on every edit. Require a supported evaluated
+location API and measured benefit before investing in richer unevaluated UI.
+See the [dialect cases](../conformance/dialects.json).

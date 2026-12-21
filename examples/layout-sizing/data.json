@@ -1,9 +1,9 @@
 {
   "reference": "CN-88213",
   "supplier": "Cascade Supplies",
-  "weightKg": 1240,
-  "origin": "Portland",
-  "destination": "Salem",
+  "weightKg": 1.24,
+  "author": "Amira",
+  "reviewer": "Emil",
   "priority": "Standard",
   "notes": "Check in at reception.",
   "needsApproval": false,

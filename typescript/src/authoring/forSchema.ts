@@ -1,7 +1,7 @@
 import type { JsonSchema, UISchemaElement } from '@jsonforms/core';
 import type { CssLength } from './cssLength';
 import type { DataPath, Scope, SchemaAtPath } from './schemaTypes';
-import type { DynamicSpec, DynamicTarget } from './dynamic';
+import type { DynamicSpec, DynamicTarget, ResourceFields } from './dynamic';
 
 /**
  * Authoring a UI schema against the JSON Schema it is bound to.
@@ -159,7 +159,9 @@ export type OptionsFor<Sub> = CommonControlOptions &
         pagination?: PaginationOptions;
         additionalItems?: { pagination?: PaginationOptions };
         rowDetail?: RowDetailOptions;
-        variant?: 'ag-grid' | 'tuple' | 'chips' | 'multi-select';
+        variant?: 'ag-grid' | 'tuple' | 'chips' | 'multi-select' | 'composed';
+        layoutTemplate?: RawElement;
+        emptyDetail?: RawElement;
         showSortButtons?: boolean;
         restrict?: boolean;
         detail?: ArrayDetail;
@@ -201,7 +203,7 @@ export type TypedLabelDescriptor = { text?: string; show?: boolean };
 /** Every path a control may bind to, including `''` for the root. */
 export type ControlPath<S> = (DataPath<S> & string) | '';
 
-export interface TypedControl<S, P extends ControlPath<S> = ControlPath<S>> {
+export interface TypedControl<S, P extends ControlPath<S> = ControlPath<S>> extends ResourceFields {
   type: 'Control';
   /** Placement in the immediate parent; Group supports cover, header and footer. */
   slot?: string;
@@ -215,7 +217,7 @@ export interface TypedControl<S, P extends ControlPath<S> = ControlPath<S>> {
 }
 
 /** An unbound label element. */
-export interface TypedLabelElement<S> {
+export interface TypedLabelElement<S> extends ResourceFields {
   type: 'Label';
   /** Placement in the immediate parent; Group supports cover, header and footer. */
   slot?: string;
@@ -230,7 +232,7 @@ export interface TypedLabelElement<S> {
 }
 
 /** One tab or step of a `Categorization`. */
-export interface TypedCategory<S> {
+export interface TypedCategory<S> extends ResourceFields {
   type: 'Category';
   /** Placement in the immediate parent; Group supports cover, header and footer. */
   slot?: string;
@@ -242,7 +244,7 @@ export interface TypedCategory<S> {
   $dynamic?: DynamicSpec<DynamicTarget<TypedCategory<S>>>;
 }
 
-export interface TypedLayout<S> {
+export interface TypedLayout<S> extends ResourceFields {
   type: 'VerticalLayout' | 'HorizontalLayout' | 'Group' | 'Categorization';
   /** Placement in the immediate parent; Group supports cover, header and footer. */
   slot?: string;

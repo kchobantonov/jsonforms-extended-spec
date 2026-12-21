@@ -1,13 +1,12 @@
 # Specification examples
 
-The catalog examples share the portable [specification](../docs/spec.md). Each
-contains authored JSON, English/Bulgarian translations and a walkthrough.
+The catalog examples share the portable [specification](../docs/spec.md). Each includes a walkthrough and portable JSON assets. Localized fixtures include English and Bulgarian catalogs.
 The [catalog](catalog.json) lists files and required host capabilities.
 
 | Example | Primary spec section |
 | --- | --- |
 | [Additional errors: server and editor](additional-errors/README.md) | [15.6](../docs/spec.md#156-renderer-published-additional-errors) |
-| [Additional items pagination: shipping](additional-items-pagination/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |
+| [Additional items pagination for courses](additional-items-pagination/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |
 | [Additional properties](additional-properties/README.md) | [18.16](../docs/spec.md#1816-object-controls-and-dynamic-properties) |
 | [AG Grid: portable options and native overrides](ag-grid/README.md) | [18.18.1](../docs/spec.md#18181-data-grid-array-control) |
 | [Array choices and tokens](array-choices/README.md) | [18.29](../docs/spec.md#1829-array-choices-and-tokens) |
@@ -21,7 +20,9 @@ The [catalog](catalog.json) lists files and required host capabilities.
 | [Collection pagination: recruitment](collection-pagination/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |
 | [Color control](color-control/README.md) | [18.27](../docs/spec.md#1827-file-and-color-profile-details) |
 | [Combinators and schema conditions](combinators/README.md) | [18.15](../docs/spec.md#1815-combinator-controls) |
-| [Conditional fields: generated and authored layouts](conditional-fields/README.md) | [Appendix A](../docs/spec.md#conditional-fields) |
+| [Composed customer cards](composed-array/README.md) | [31](../docs/spec.md#31-scoped-renderer-composition) |
+| [Conditional fields: generated and authored layouts](conditional-fields/README.md) | [Appendix B](../docs/spec.md#conditional-fields) |
+| [Conditional template slots](conditional-template-slots/README.md) | [Appendix B](../docs/spec.md#conditional-fields) |
 | [Container validation indicator](container-validation-indicator/README.md) | [8.3](../docs/spec.md#83-the-container-validation-indicator) |
 | [Cron control](cron-control/README.md) | [18.25](../docs/spec.md#1825-cron-control) |
 | [Destructive-change confirmation](destructive-confirmation/README.md) | [14.3](../docs/spec.md#143-shared-destructive-change-confirmation) |
@@ -31,6 +32,7 @@ The [catalog](catalog.json) lists files and required host capabilities.
 | [File control](file-control/README.md) | [18.18.4](../docs/spec.md#18184-file-control) |
 | [Group layout](group-layout/README.md) | [8.1](../docs/spec.md#81-group) |
 | [Input adornments](input-adornments/README.md) | [18.3a](../docs/spec.md#183a-input-adornments) |
+| [Job application](job-application/README.md) | [24](../docs/spec.md#24-examples-requirement) |
 | [JSON editor: any JSON type](json-editor/README.md) | [18.20](../docs/spec.md#1820-mixed-value-controls-and-navigation) |
 | [JSON inference: paste data without a schema](json-inference/README.md) | [18.20](../docs/spec.md#1820-mixed-value-controls-and-navigation) |
 | [Kitchen sink: job application](kitchen-sink/README.md) | [24](../docs/spec.md#24-examples-requirement) |
@@ -45,7 +47,8 @@ The [catalog](catalog.json) lists files and required host capabilities.
 | [Pre-touch error filtering](pre-touch-errors/README.md) | [15.7](../docs/spec.md#157-pre-touch-error-filtering) |
 | [Presentation elements](presentation/README.md) | [13](../docs/spec.md#13-imageview-separator-link-and-templates) |
 | [Property pagination: booking](property-pagination/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |
-| [Recursive tree: files and folders](recursive-tree/README.md) | [Appendix A](../docs/spec.md#recursive-node-tree-presentation) |
+| [Invoice reviewer from a directory](resource-reviewer/README.md) | [32](../docs/spec.md#32-external-resources) |
+| [Recursive tree: files and folders](recursive-tree/README.md) | [Appendix B](../docs/spec.md#recursive-node-tree-presentation) |
 | [Signature capture](signature-capture/README.md) | [18.18.8](../docs/spec.md#18188-signature-capture) |
 | [Split layout](split-layout/README.md) | [7.3](../docs/spec.md#73-splitter) |
 | [String controls](string-controls/README.md) | [18.18.6](../docs/spec.md#18186-masked-string-control) |
@@ -53,7 +56,7 @@ The [catalog](catalog.json) lists files and required host capabilities.
 | [Template layout: string and native profiles](template-layout/README.md) | [13.5](../docs/spec.md#135-templatelayout) |
 | [Templates and slots: named UI schema reuse](template-slots/README.md) | [13.4](../docs/spec.md#134-template-and-slot) |
 | [Temporal controls](temporal-controls/README.md) | [18.19](../docs/spec.md#1819-scalar-controls-and-temporal-editing) |
-| [Tree: maximum five levels](tree-max-depth/README.md) | [Appendix A](../docs/spec.md#finite-tree-depth) |
+| [Tree: maximum five levels](tree-max-depth/README.md) | [Appendix B](../docs/spec.md#finite-tree-depth) |
 | [Tuple control](tuple-control/README.md) | [18.11](../docs/spec.md#1811-tuple-control-positional-array-fields) |
 | [Validator profile (Ajv)](validator-profile/README.md) | [15.9](../docs/spec.md#159-data-schemas-rules-and-validator-profile) |
 
@@ -66,8 +69,7 @@ with their typography APIs.
 
 ## Dynamic playground
 
-The [two-form dynamic playground](dynamic-playground/README.md) is the single
-catalog example for `$dynamic`. It combines basic presentation settings with
+The [two-form dynamic playground](dynamic-playground/README.md) demonstrates `$dynamic` independently of external resources. The [reviewer](resource-reviewer/README.md) uses ordered overlays in the scoped profile. It combines basic presentation settings with
 advanced context, structural and renderer-selection cases. Its External editor
 and configuration form share host state independently of business data.
 The static UI schema and host helper remain a basic fallback for hosts without
@@ -75,17 +77,22 @@ the experimental resolver; they do not implement the advanced cases.
 
 ## Loading and validation
 
-Pass `schema.json`, `uischema.json` and `data.json` to the form host. Apply
+Pass the supplied `schema.json`, `uischema.json` and `data.json` to the form host. Preserve absent documents. An example marked `profiles: ["scoped"]` uses the optional scoped authoring schema. Apply
 `config.json` and `translations.json` where present. Create a translator for the
 active locale and rebuild it when that locale changes.
 
-Registered UI schemas live in portable `uischemas.json`. Each entry has a
+Registered UI schemas live in portable `uischemas.json` ([registry schema](../schemas/example-registry.schema.json)). Each entry has a
 `uischema` and an optional declarative `match`. A named template omits `match`
 and is looked up by `uischema.name`. A ranked detail entry uses these fields:
 
 - `rank`: score returned when all conditions match (otherwise -1).
-- `schemaPointer`: JSON Pointer into the candidate data schema.
-- `equals` or `exists: true`: compare the pointer value or require it to exist.
+- `schemaPointer`: RFC 6901 JSON Pointer into the candidate data schema.
+  The empty string selects the root. Decode each segment once. Read only own
+  object keys and existing canonical array indices. Missing differs from null.
+  A string has no addressable child keys.
+- `equals` or `exists: true`: compare the pointer value by JSON content or
+  require it to exist. Object order is immaterial, array order matters and
+  scalar types stay distinct. If both checks are present require both.
 - `schemaPath` and `notSchemaPath`: optional exact path filters.
 
 The generated JavaScript examples export converts these JSON match objects to
@@ -126,7 +133,7 @@ Catalog assets are optional. Preserve omitted schema/data rather than replacing 
 
 See [conditional field presentation and graphical authoring](../docs/conditional-fields.md).
 Use `options.conditionalFields: true` on an object Control or an object-context
-layout entry (VerticalLayout, HorizontalLayout, Group or Categorization), or use
+layout entry (VerticalLayout, HorizontalLayout, Group, Categorization, TemplateLayout, Template or Slot), or use
 `config.jsonformsExtended.conditionalFields` as the default. Local false opts out.
 The entry owns the projection for descendant layouts and Categories at that
 object boundary. Nested object and array-item boundaries resolve independently.

@@ -54,7 +54,7 @@
                     },
                     {
                       "type": "Control",
-                      "scope": "#/properties/dropoffCity"
+                      "scope": "#/properties/campusCity"
                     },
                     {
                       "type": "Control",
@@ -145,7 +145,7 @@
                     },
                     {
                       "type": "Control",
-                      "scope": "#/properties/dropoffCity"
+                      "scope": "#/properties/campusCity"
                     },
                     {
                       "type": "Control",
@@ -236,7 +236,7 @@
                     },
                     {
                       "type": "Control",
-                      "scope": "#/properties/dropoffCity"
+                      "scope": "#/properties/campusCity"
                     },
                     {
                       "type": "Control",

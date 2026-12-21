@@ -1,5 +1,22 @@
 [
   {
+    "id": "spacer-parent-default",
+    "section": "7.4",
+    "input": {
+      "gap": 0,
+      "children": [
+        { "type": "Spacer" },
+        { "type": "Spacer", "size": 0 },
+        { "type": "Spacer", "size": 0, "options": { "layout": { "weight": 1 } } }
+      ],
+      "availableMainAxis": 120
+    },
+    "expected": {
+      "horizontalWidths": [32, 0, 88],
+      "verticalHeights": [32, 0, 88]
+    }
+  },
+  {
     "id": "span-gap",
     "section": "6.3",
     "input": {

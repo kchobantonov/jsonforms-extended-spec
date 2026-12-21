@@ -3,7 +3,7 @@
   "properties": {
     "coordinates": {
       "type": "array",
-      "title": "Drop-off coordinates",
+      "title": "Research site coordinates",
       "items": [
         {
           "type": "number",

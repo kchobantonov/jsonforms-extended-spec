@@ -80,7 +80,7 @@
       "items": [
         {
           "type": "string",
-          "title": "Origin"
+          "title": "Phase"
         }
       ],
       "additionalItems": true

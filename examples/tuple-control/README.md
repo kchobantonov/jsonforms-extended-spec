@@ -45,7 +45,7 @@ than crashing on one.
 
 ```text
 Project record
-  Drop-off coordinates   positional, showBorder: false   -> [45.52, -122.68]
+  Research site coordinates   positional, showBorder: false   -> [45.52, -122.68]
   Crate dimensions       uniform + variant, vertical     -> [120, 80, -5]   (invalid)
   Survey point           positional, options.detail      -> Group, Longitude before Latitude
   ---
@@ -84,7 +84,7 @@ data becomes `["", 4]` in a single update — not `[undefined, 4]`, not a sparse
 array, and not two separate writes. This is the shared Array Add-item
 initialization contract, and the renderer contract gives this exact case as its example.
 
-**Drop-off coordinates does the same with numbers.** Clear both, then type the
+**Research site coordinates does the same with numbers.** Clear both, then type the
 second one: the first becomes `0`, because a number's initial value is zero.
 Zero is a real value here, not a placeholder.
 

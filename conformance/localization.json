@@ -1,0 +1,112 @@
+{
+  "description": "Adapter inputs only. Missing is absence of a translation result. Proposed cases do not affect current v1 conformance.",
+  "current": [
+    {
+      "id": "locale.literal-first",
+      "section": "9.8",
+      "input": { "catalog": { "action.save": "Save", "action": { "save": "Store", "cancel": "Cancel" } }, "keys": ["action.save", "action.cancel"] },
+      "expected": ["Save", "Cancel"]
+    },
+    {
+      "id": "locale.renderer-default",
+      "section": "9.9",
+      "input": {
+        "locale": "bg-BG",
+        "key": "action.save",
+        "documentedDefault": "Save",
+        "bundles": { "bg": { "action.save": "Запази" } },
+        "formCatalogsInOrder": [{}, { "action.save": "Съхрани" }]
+      },
+      "expected": { "translatorDefault": "Запази", "results": ["Запази", "Съхрани"] }
+    },
+    {
+      "id": "locale.validation-fallback",
+      "section": "Error-message customization and translation",
+      "input": {
+        "prefix": "name",
+        "keyword": "minLength",
+        "validatorMessage": "Too short",
+        "catalogsInOrder": [{ "error.minLength": "Longer" }, { "name.error.minLength": "Use more letters", "error.minLength": "Longer" }, { "name.error.custom": "" }, {}]
+      },
+      "expected": { "messages": ["Longer", "Use more letters", "", "Too short"], "invalidThroughout": true }
+    },
+    {
+      "id": "locale.label-pass",
+      "section": "9.1",
+      "input": {
+        "interpolate": true,
+        "dynamicValues": { "enabled": true },
+        "data": { "name": "{count}", "count": 2 },
+        "textParams": { "name": "{data.name}", "count": "{data.count}" },
+        "messagesInOrder": ["{name} / {count}", "{count} / {name} / {name}", "{name}"]
+      },
+      "expected": { "results": ["{count} / 2", "2 / {count} / {count}", "{count}"], "writes": 0 }
+    },
+    {
+      "id": "locale.script-fallback",
+      "input": { "locale": "zh-Hant-TW", "key": "save", "bundles": { "zh-Hant": { "save": "儲存" }, "zh": { "save": "保存" } } },
+      "expected": { "matched": "zh-Hant", "message": "儲存" }
+    },
+    {
+      "id": "locale.partial-bundle",
+      "input": { "locale": "fr-CA", "key": "save", "bundles": { "fr-CA": { "cancel": "Annuler" }, "fr": { "save": "Enregistrer" } }, "documentedDefault": "Save" },
+      "expected": { "matched": "fr", "message": "Enregistrer" }
+    },
+    {
+      "id": "locale.source-order",
+      "section": "9.9",
+      "input": {
+        "locale": "fr-CA",
+        "keys": ["remove", "clear", "save", "cancel", "retry", "open", "close"],
+        "forms": {
+          "fr-CA": { "remove": "Retirer" },
+          "fr": { "clear": "Tout supprimer", "save": "Sauvegarder" },
+          "en": { "cancel": "Cancel", "retry": "Try again" }
+        },
+        "bundles": {
+          "fr-CA": { "remove": "Supprimer", "clear": "Tout effacer" },
+          "fr": { "save": "Enregistrer", "cancel": "Annuler" },
+          "en": { "retry": "Retry", "open": "Open" }
+        },
+        "defaults": { "close": "Close" }
+      },
+      "expected": {
+        "messages": ["Retirer", "Tout effacer", "Sauvegarder", "Annuler", "Try again", "Open", "Close"],
+        "sources": ["form/fr-CA", "renderer/fr-CA", "form/fr", "renderer/fr", "form/en", "renderer/en", "default"],
+        "formattingLocale": "fr-CA"
+      }
+    },
+    {
+      "id": "locale.configured-fallback",
+      "section": "9.9",
+      "input": {
+        "locale": "fr-CA", "fallback": "de-AT", "keys": ["save"],
+        "forms": { "en": { "save": "Save" } },
+        "bundles": { "de": { "save": "Speichern" }, "fr-FR": { "save": "Enregistrer" } }
+      },
+      "expected": { "messages": ["Speichern"], "sources": ["renderer/de"], "formattingLocale": "fr-CA" }
+    }
+  ],
+  "proposed": [
+    {
+      "id": "locale.cardinal-ar",
+      "input": { "locale": "ar", "type": "cardinal", "numbers": [0, 1, 2, 3, 11, 100] },
+      "expected": ["zero", "one", "two", "few", "many", "other"]
+    },
+    {
+      "id": "locale.cardinal-fr",
+      "input": { "locale": "fr", "type": "cardinal", "numbers": [0, 1, 2] },
+      "expected": ["one", "one", "other"]
+    },
+    {
+      "id": "locale.ordinal-en",
+      "input": { "locale": "en", "type": "ordinal", "numbers": [1, 2, 3, 11] },
+      "expected": ["one", "two", "few", "other"]
+    },
+    {
+      "id": "locale.precision-en",
+      "input": { "locale": "en", "type": "cardinal", "numbers": [1, 1], "fixedFractionDigits": [0, 1] },
+      "expected": ["one", "other"]
+    }
+  ]
+}

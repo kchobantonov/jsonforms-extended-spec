@@ -86,3 +86,25 @@ it('allows literal-named data beside unknown extension keys', () => {
   const trusted: TrustedDynamicSpec<Target> = { options: { literal: 'data', theme: 'x' } };
   expect([first, second, trusted]).toHaveLength(3);
 });
+
+it('keeps scoped declarations separate from overlays and item detail', () => {
+  const picker = form.control('plan', {
+    $resources: { plans: { source: 'catalog.plans', params: { region: { bind: 'external.region' } } } },
+    $resourceActions: { endReached: { resource: 'plans', command: 'loadMore' } },
+    $dynamic: { options: { items: { bind: 'resources.plans.data' } } },
+  });
+  expect(picker.$resources?.plans.source).toBe('catalog.plans');
+  // @ts-expect-error resource declarations cannot be replaced by overlays
+  form.control('plan', { $dynamic: { $resources: {} } });
+  // @ts-expect-error command is outside the optional read profile
+  form.control('plan', { $resourceActions: { click: { resource: 'plans', command: 'delete' } } });
+  const list = forSchema({ type: 'object', properties: { rows: { type: 'array' } } } as const);
+  const control = list.control('rows', {
+    options: {
+      variant: 'composed',
+      layoutTemplate: { type: 'VerticalLayout', elements: [{ type: 'Slot', name: 'jsonformsExtended.array.items' }] },
+      emptyDetail: { type: 'Label', text: 'No entries' },
+    },
+  });
+  expect(control.options?.variant).toBe('composed');
+});

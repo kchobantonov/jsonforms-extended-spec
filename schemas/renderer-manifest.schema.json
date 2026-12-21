@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kchobantonov.github.io/jsonforms-extended-spec/schemas/renderer-manifest.schema.json",
+  "title": "Renderer authoring manifest v1",
+  "type": "object",
+  "required": ["manifestVersion", "rendererSet", "rendererVersion", "specRevision", "renderers"],
+  "additionalProperties": false,
+  "properties": {
+    "manifestVersion": { "const": 1 },
+    "rendererSet": { "$ref": "#/$defs/name" },
+    "rendererVersion": { "$ref": "#/$defs/name" },
+    "specRevision": { "$ref": "#/$defs/name" },
+    "renderers": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": { "$ref": "#/$defs/registration" }
+    }
+  },
+  "$defs": {
+    "name": { "type": "string", "pattern": "\\S" },
+    "pointer": { "type": "string", "pattern": "^(/([^~/]|~[01])*)+$" },
+    "targets": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/pointer" }
+    },
+    "schema": { "$ref": "http://json-schema.org/draft-07/schema#" },
+    "registration": {
+      "type": "object",
+      "required": ["title", "elementType"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "$ref": "#/$defs/name" },
+        "elementType": { "$ref": "#/$defs/name" },
+        "description": { "type": "string" },
+        "elementSchema": { "$ref": "#/$defs/schema" },
+        "optionsSchema": { "$ref": "#/$defs/schema" },
+        "inspector": { "$ref": "#/$defs/inspector" },
+        "support": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/pointer" },
+          "additionalProperties": {
+            "oneOf": [
+              { "enum": ["supported", "unsupported"] },
+              {
+                "type": "object",
+                "required": ["condition"],
+                "additionalProperties": false,
+                "properties": { "condition": { "$ref": "#/$defs/name" } }
+              }
+            ]
+          }
+        },
+        "dynamicTargets": { "$ref": "#/$defs/targets" },
+        "resourceBindingTargets": { "$ref": "#/$defs/targets" },
+        "presets": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/name" },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["title", "uischema"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "$ref": "#/$defs/name" },
+              "schema": { "$ref": "#/$defs/schema" },
+              "uischema": { "$ref": "jsonforms-extended-uischema.schema.json" }
+            }
+          }
+        }
+      },
+      "dependencies": { "inspector": ["optionsSchema"] }
+    },
+    "inspector": {
+      "description": "Safe options inspector subset. Scope resolution and underlying option constraints require additional checks.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["Control", "Group", "VerticalLayout", "HorizontalLayout"] },
+        "scope": { "type": "string", "pattern": "^#/properties/" },
+        "label": { "type": "string" },
+        "elements": { "type": "array", "items": { "$ref": "#/$defs/inspector" } }
+      },
+      "if": { "properties": { "type": { "const": "Control" } } },
+      "then": { "required": ["scope"], "not": { "required": ["elements"] } },
+      "else": { "required": ["elements"], "not": { "required": ["scope"] } }
+    }
+  }
+}

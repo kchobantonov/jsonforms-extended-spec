@@ -1,0 +1,26 @@
+[
+  {
+    "id":"dialect.contains-tail",
+    "status":"validator",
+    "schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"array","prefixItems":[{"type":"number"}],"contains":{"type":"string"},"unevaluatedItems":false},
+    "samples":[{"data":[1,"label"],"valid":true},{"data":[1,"label",2],"valid":false}]
+  },
+  {
+    "id":"dialect.sibling",
+    "status":"validator",
+    "schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","$defs":{"name":{"type":"string"}},"$ref":"#/$defs/name","minLength":2},
+    "samples":[{"data":"a","valid":false},{"data":"ab","valid":true}]
+  },
+  {
+    "id":"dialect.retired",
+    "status":"proposed",
+    "schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"legacy":{"type":"boolean","deprecated":true}}},
+    "samples":[{"data":{"legacy":false},"valid":true,"notice":["/legacy"],"editable":["/legacy"],"writes":0}]
+  },
+  {
+    "id":"dialect.samples",
+    "status":"proposed",
+    "schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","properties":{"limit":{"type":["integer","null"],"examples":[0,null],"default":0}}},
+    "samples":[{"data":{},"valid":true,"writes":0,"closedChoice":false}]
+  }
+]

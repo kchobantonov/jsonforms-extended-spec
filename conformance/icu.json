@@ -1,0 +1,49 @@
+{
+  "profile": "icu-messageformat-1",
+  "cases": [
+    {
+      "id": "icu.review",
+      "locale": "en",
+      "pattern": "{count, plural, =0 {No reviewers found} one {# reviewer found} other {# reviewers found}}",
+      "inputs": [{"count":0},{"count":1},{"count":2}],
+      "expected": ["No reviewers found","1 reviewer found","2 reviewers found"]
+    },
+    {
+      "id": "icu.closed-group",
+      "locale": "fr",
+      "pattern": "{count, plural, one {# erreur} other {# erreurs}}",
+      "inputs": [{"count":0},{"count":1},{"count":3}],
+      "expected": ["0 erreur","1 erreur","3 erreurs"]
+    },
+    {
+      "id": "icu.nested",
+      "locale": "en",
+      "pattern": "{kind, select, open {{count, plural, one {# open item} other {# open items}}} other {All items}}",
+      "inputs": [{"kind":"open","count":2},{"kind":"closed","count":2}],
+      "expected": ["2 open items","All items"]
+    },
+    {
+      "id": "icu.literal",
+      "locale": "en",
+      "pattern": "Name: {name}",
+      "inputs": [{"name":"{data.secret} <b>**text**</b>"}],
+      "expected": ["Name: {data.secret} <b>**text**</b>"]
+    },
+    {
+      "id": "icu.fallback-grammar",
+      "locale": "en",
+      "requestedLocale": "fr-CA",
+      "pattern": "{count, plural, one {# error} other {# errors}}",
+      "inputs": [{"count":0}],
+      "expected": ["0 errors"]
+    }
+  ],
+  "reject": [
+    {"id":"icu.missing-other","pattern":"{count, plural, one {One}}","args":{"count":1}},
+    {"id":"icu.string-count","pattern":"{count, plural, other {#}}","args":{"count":"2"}},
+    {"id":"icu.missing-name","pattern":"{name}","args":{}},
+    {"id":"icu.path","pattern":"{data.secret}","args":{}},
+    {"id":"icu.duplicate","pattern":"{kind, select, other {A} other {B}}","args":{"kind":"x"}}
+  ],
+  "onRejection": {"diagnostic":true,"continueLocaleLookup":true,"evaluateAsCEL":false,"writes":0}
+}

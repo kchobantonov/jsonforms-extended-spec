@@ -5,6 +5,7 @@ export interface SpecExample {
   schema?: JsonSchema;
   uischema?: UISchemaElement;
   data?: unknown;
+  'invalid-data'?: unknown;
   config?: Record<string, unknown>;
   translations?: Record<string, Record<string, string>>;
   uischemas?: JsonFormsUISchemaRegistryEntry[];
@@ -12,6 +13,7 @@ export interface SpecExample {
   configuration?: { schema: JsonSchema; data: unknown; uischema: UISchemaElement };
   /** Optional $dynamic preview UI schema for adapters supporting dynamic overlays. */
   'dynamic-uischema'?: UISchemaElement;
+  profiles?: 'scoped'[];
   hostRequirements: string[];
 }
 export declare const examples: SpecExample[];

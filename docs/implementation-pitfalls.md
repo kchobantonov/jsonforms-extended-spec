@@ -2,6 +2,23 @@
 
 Companion to the [implementation guide](implementation-guide.md). These entries describe portable behavior and acceptance checks, not instructions to reproduce a particular codebase. Consult [spec.md](spec.md) for option definitions and [renderer-and-demo.md](renderer-and-demo.md) for detailed presentation requirements.
 
+## Running the regression cases
+
+Use [the portable protocol](conformance.md) with the real registry. Filter
+[scenarios](../conformance/scenarios.json) by profile for a focused run.
+
+| Earlier correction | Cases |
+| --- | --- |
+| File storage, removal and feedback (P20) | `file.uri`, `file.raw`, `file.ordinary-uri`, `file.restricted`, `file.clear`, `file.reject`, `file.accept`, `file.read-error` |
+| Invalid drafts and stable editor identity | `draft.json`, `conditional.retained-draft`, `conditional.VerticalLayout`, `conditional.Group`, `conditional.HorizontalLayout` |
+| Discard policy and identity after replacement | `confirmation.always`, `confirmation.complex.empty`, `confirmation.complex`, `confirmation.never`, `confirmation.stale` |
+| Local field versus cell feedback | `validation.field`, `validation.table` |
+| Signature capture versus saved image | `signature.cancel`, `signature.accept` |
+| Literal Markdown and link policy | `markdown.link`, `markdown.lines`, `markdown.code`, `markdown.entity`, `markdown.recursive`, `markdown.refused` |
+
+The [behavior inventory](../conformance/behavior.json) also contains cases
+awaiting conversion to ordered driver steps. A written case has no pass status.
+
 ## P01 — Values are compared by JSON content
 
 **Trap:** Compare enum/const object or array choices by runtime reference identity, or serialize every choice into the stored value.
@@ -1564,3 +1581,98 @@ URI editing without the file option, and normal-table/AG Grid file cells. Check
 that cell options reach upload mode and filename filtering. A global schema audit
 finds conflicting declarations; renderer interaction tests establish behavior.
 See the [kitchen-sink file walkthrough](../examples/kitchen-sink/README.md#file-presentation-and-encoding).
+
+## P25 — A visible position has no authority over a binding
+
+A hidden first Group header retains its assignment. A second header remains
+in the body. A manually closed accordion stays closed after unrelated edits.
+When the host closes open panels via configuration, remember the active
+category per instance. Restore Gamma after reordering, fall back to the
+first visible category if Gamma is unavailable, and start a new instance
+from its own initial setting. Never share that memory across array rows.
+Compute placement before visibility, use surviving occurrence identity for
+selection and apply component collapse defaults before the shared default.
+Use exact segments for validator indices. The error at `/a.b` must never mark
+`/a/b`. Exercise `group.first-owner`, `accordion.closure`, `accordion.reopen`, `path.siblings`
+and the [review cases](../conformance/review.json).
+
+The same distinction affects actions. On page two the first visible customer
+can have source index two. Open Remove, replace the array, then confirm. The
+old token cannot authorize a write to any replacement. An inner disabled
+pager cannot move an outer collection. Verify dispatch, including named
+Button fallback, through the real registry.
+
+## P26 — Authorization can expire while the selection survives
+
+Caching by URL or alias can expose an earlier user's choices. Scope a binding
+to the declaring occurrence, partition queries by authorization and reject
+late generations even on a return to identical parameters. A denied local
+alias must block its outer namesake. Check pending, successful null, empty
+list, refresh failure and revocation against [§32](spec.md#32-external-resources).
+Only the current authorized query can retain results. Keep the stored ID.
+Verify denied actions by counting transport calls and checking exposed results.
+
+## P27 — An effective value is not a document edit
+
+A generated inspector can accidentally save inherited defaults, delete
+unsupported options or overwrite repeated instances. Patch the authored
+source only. Run `editor.multiline`, reset a local false over inherited true
+and undo. Verify the original key set and selected renderer. No metadata
+lookup, preset inspection or fixture preview may initiate a live request.
+
+## P28 — Verify literal text after parsing
+
+General escaping can leave `&copy;` as an entity and `<https://x>` as a
+clickable link. Verify the semantic nodes after parsing, sanitization and
+optional span insertion. Run the Markdown profile in the [portable suite](conformance.md).
+Keep the scope of translated parameters separate from host data. An open
+config bag does not enforce an invented namespace switch. Project only allowed
+values and check that a denied value stays absent under all aliases.
+
+## P29 — Editor defaults and renderer support are separate
+
+An offline editor can offer a Group, field binding and standard multiline
+editing to a target that publishes no metadata. Keep the target's support
+unknown until verified. Changing a single-line editor to multiline can change
+its props without changing its registration. Assert the actual editing surface.
+
+A synthetic empty schema may be useful for an inspector, but persisting it
+changes a UI-only import. Track document presence across import, edit, undo
+and export. Preserve unknown element children as opaque values until a
+trusted adapter identifies editable structure. Use the
+[generic cases](../conformance/metadata/generic.json) and check full saved
+documents, including missing properties, empty keys and literal extension names.
+
+## P30 — Spacer defaults in a directional parent
+
+A standalone Spacer can have the correct intrinsic size while the parent
+allocates a flexible share to its wrapper. Check the parent allocation with
+no explicit size, zero, and an explicit weight. In a row the default width
+is 32 and in a column the default height is 32. Keep surrounding gaps
+separate. See §7.4 and `spacer-parent-default` in the behavior vectors.
+
+## P31 — A fallback inside a translator can hide a better match
+
+An English form entry can mask a French renderer default even when the
+component passes the right localized string. A generic French form override
+can also mask a Canadian French renderer entry. Test the combined path with
+[locale.source-order](../conformance/localization.json) through a real control
+and its accessible name. Remove one key at a time. Check the matched locale
+and source in the test harness. Switch locale with a draft open and verify
+formatting still uses the requested region. See §9.9.
+
+## P32 — A formatted message is final text
+
+When an explicitly marked ICU entry wins, keep numeric counts typed and
+choose grammar from the matched catalog. For example, an English fallback
+for a French Canadian request uses English grammar for zero. A name that
+contains braces or markup remains literal. Verify the [ICU cases](../conformance/icu.json)
+through the host translator, mounted accessible text and editor preview.
+An unsupported or malformed entry must never fall through to CEL parsing.
+
+## P33 — Filtering an inspector must preserve edits
+
+A target switch can hide the only widget for an imported value. Keep the
+value selectable in source and preserve drafts and history. An unknown
+target cannot establish shared support. Run the [perspective cases](../conformance/metadata/perspectives.json)
+with redo available and compare document events as well as the final export.

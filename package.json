@@ -53,7 +53,7 @@
     "changeset:version": "changeset version",
     "changeset:publish": "pnpm run check && changeset publish",
     "build:typescript": "tsc -p typescript/tsconfig.json",
-    "test:typescript": "tsc -p typescript/test/tsconfig.json && vitest run typescript/test",
+    "test:typescript": "tsc -p typescript/test/tsconfig.json && vitest run typescript/test --exclude 'site/**'",
     "prepack": "pnpm run generate:examples && pnpm run build:typescript",
     "generate:examples": "node scripts/generate-examples.mjs"
   },

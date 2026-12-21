@@ -1,0 +1,87 @@
+# Maintainer review
+
+**R1–R12 are resolved.** The remaining [human reviews](#human-review-when-evidence-is-available)
+and [release decisions](#release-decisions) are open. Ask one question at a time,
+mark the recommended answer and explain why. Wait for an explicit decision.
+Record the answer, date and affected files below. Keep IDs stable.
+
+Recommendations describe a direction for review. They do not authorize a
+release, a live integration or changes to another repository. This file is
+a workspace checklist outside the published specification.
+
+## Resolved design decisions
+
+| ID | Question and consequence | Option A | Option B | Status |
+| --- | --- | --- | --- | --- |
+| R1 | Beta was initially open. The user chose Gamma. All headers stay visible as the host changes collapsed from false to true to false. Which panel reopens? | Alpha, the first visible panel. Keep §8.8 and the portable case. This matches the Svelte, Vue and Kotlin source review. | **Recommended.** Restore Gamma within the same form if still visible, otherwise the first visible panel. This preserves the user’s place and requires per-instance state. C replays Beta as React Ant Design did. D keeps all panels closed. | Selected B |
+| R2 | Which consumers should pilot the shared TypeScript helpers first? | React and Svelte common packages, with an editor preview and undo check before adoption. They already share the most code. | Svelte and the editor first, then verify an independent renderer family before publishing. | Selected A |
+| R3 | Which translation wins across locales? | Locale first. Within each locale the form overrides the renderer. Try the requested hierarchy, configured fallback (default English), then the documented default. | Exhaust all form translations before using renderer messages. | Selected A |
+| R4 | How should catalogs support plurals? | Host-managed pilot | Mandatory ICU in every port | Selected C. Optional standardized ICU profile with CEL and host compatibility. |
+| R5 | Which feature should be the first end-to-end optional profile pilot after shared layout work? | The Svelte reviewer dropdown with a mock directory. Preserve the saved ID through failed refreshes. Integrate the existing Camunda form only after authorization checks pass. | Composed arrays first, exercising editor placement, pagination and removal after a row changes. | Selected A |
+
+R1 was resolved in favor of B. Reopening after a host setting changes is distinct from
+hiding the entire accordion. The [W3C pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
+describes header interaction and accessibility. It leaves this choice open.
+[GOV.UK](https://design-system.service.gov.uk/components/accordion/) provides
+a precedent for remembering open sections. The selected memory lasts only
+for the mounted instance.
+
+### Resolved implementation decisions
+
+Ask one at a time. Track answers in the log. The [plans](../implementations/README.md)
+can proceed with evidence collection independently.
+
+| ID | Topic | Decision |
+| --- | --- | --- |
+| R6 | Coverage | Decided. 100% of applicable spec tests must run and pass. Hybrid. Each available production coverage metric must independently reach 85% per set. Document genuine platform gaps. |
+| R7 | Profile scope | Selected A. All applicable accepted features for every extended set, with verified equivalents or documented platform limits. Track experiments separately. |
+| R8 | Certification | Selected A. Run the full applicable suite independently through each actual registry and measure its production coverage separately. |
+| R9 | Presentation | Selected A. Prefer native styling and components. Require equivalent interactions and accessibility, with targeted adaptations where needed. |
+| R10 | Core scope | Selected B. Extract proven framework-independent behavior one feature at a time after comparison in two consumers. |
+| R11 | Editor | Selected A. One editor with generic offline editing, optional metadata and connected previews. Portable, Target-specific and Advanced filter the same document. |
+| R12 | Progress | Selected A. Central plans and status here, with detailed evidence in the implementation repository or its CI artifacts. |
+
+### Evidence for the decisions
+
+- **R1** — [Cross-port findings](../docs/adapter-cross-check.md), [§8.8](../docs/spec.md) and `accordion.reopen` in [portable cases](../conformance/scenarios.json). The local React Ant Design run had seven passes and one failure. The other ports were inspected in source only.
+- **R2** — [Reuse and migration plan](../docs/typescript-reuse.md). In a sibling checkout see [core instructions](../../jsonforms-extended-core/README.md) and [the initial changeset](../../jsonforms-extended-core/.changeset/shared-layout.md). The packed consumer and source comparisons do not establish mounted renderer parity.
+- **R3–R4** — [Localization review](../docs/localization-review.md) and [current and proposed cases](../conformance/localization.json). Look for partial regional bundles, an intentionally empty translation and an accessible count after a locale switch.
+- **R5** — Compare the [reviewer walkthrough](../examples/resource-reviewer/README.md) with the [composed array](../examples/composed-array/README.md). Both profiles are optional.
+
+## Human review when evidence is available
+
+- [ ] **V1 · File interaction.** Review compact and narrow layouts against the [drawings](../docs/visual-references.md). Check whether individual removal, Clear all, long names, errors and keyboard focus are easy to find. Request screenshots or a live walkthrough from a real renderer first.
+- [ ] **V2 · Editor experience.** Review a form using upstream renderers without metadata. Confirm that a user can distinguish unknown support from unsupported options, identify the preview renderer and edit standard fields. Use the [editor checklist](../docs/renderer-metadata.md). Preserve the baseline ability to author offline.
+- [ ] **V3 · Translation preview.** Compare before and after screenshots and the source of each fallback for R3. Review plural sentences with a speaker of the target language before promoting the pilot.
+
+## Release decisions
+
+- [ ] **S1 · Specification.** Review [the pending minor changeset](../.changeset/scoped-renderer-profiles.md), [compatibility findings](../docs/review.md) and [backlog](../docs/todo.md). Check renamed fixture fields and changed behavior against current consumers. Decide whether to retain the minor bump or split incompatible changes into a major release.
+- [ ] **S2 · Shared core.** Review the proposed package name `@chobantonov/jsonforms-extended-core`, public exports and the planned 0.1.0 release after two consumer pilots. Confirm the GitHub destination, public npm scope and release workflow separately before publication. Keep credentials outside this file.
+
+## Engineering follow-up
+
+These checks need execution before asking for sign-off. Record the build and results with each review request.
+
+- R1 rerun confirmed React Ant Design replays Beta. Verify Gamma after implementation and rerun across sets.
+- Check default Spacer allocation in both axes in mounted renderers. Verify focus, occurrence identity, drag and drop, undo and preview across the selected core pilots.
+- Run the [generic editor cases](../conformance/metadata/generic.json) through full import, edit, undo and export. Initialization synthesized an empty schema for a UI-only import. Confirm whether export leaks it. The upstream MUI smoke check covered a command and rendered control only.
+- Verify denied, revoked and stale resource responses with an authorized mock. Test pending confirmations against replacement occurrences. Track individual port coverage in the [conformance workflow](../docs/conformance.md).
+- Before promotion revisit the [design backlog](../docs/todo.md), including newer JSON Schema behavior, timezone handling, reserved layout hints and content policies. Leave deferred work optional until a concrete use case warrants a decision.
+
+## Decision log
+
+| ID | Date | Answer and reason | Follow-up and verification |
+| --- | --- | --- | --- |
+| R1 | 2026-12-21 | B. Restore the previous visible category to preserve the user’s place. | Updated §8.8, P25, categorization example, review vectors, portable scenario and port plans. Verify per renderer. |
+| R2 | 2026-12-21 | A. Pilot React and Svelte first to compare independent frameworks. | Updated the reuse guide and implementation plans. Check editor preview and undo before adoption. |
+| R3 | 2026-12-21 | A. Keep the UI in the requested locale where possible. | Updated §§9.8–9.9, locale cases and implementation checks. Compare partial catalogs in each port. |
+| R4 | 2026-12-21 | C. Offer an optional ICU profile while retaining existing catalogs. | §9.10, portable ICU cases, editor and adapter checks. Verify interoperability before claiming support. |
+| R5 | 2026-12-21 | A. Pilot the Svelte reviewer dropdown with a mock directory before customized arrays. | Updated shared sequence and Svelte plan. Live Camunda integration remains separate. |
+| R6 | 2026-12-21 | Hybrid. Require 100% of applicable spec tests to run and pass, plus at least 85% for every available production coverage metric per renderer set. | Updated all plans, verification, coverage and report templates. Require evidence for unavailable metrics. |
+| R7 | 2026-12-21 | A. Target all applicable accepted features for portability across our extended sets. | Updated implementation scope, target plans and reporting. Verify native equivalents and disclose any gaps. |
+| R8 | 2026-12-21 | A. Verify each renderer set independently. | Added a per-set tracker and registry evidence requirements. Shared test definitions can be reused. |
+| R9 | 2026-12-21 | A. Preserve native styling and require equivalent usability and accessibility. | Added per-set visual checks and evidence fields. V1–V3 still need actual captures and review. |
+| R10 | 2026-12-21 | B. Progressively share proven TypeScript behavior. | Updated the core plan and reuse guide. Verify each extraction through two consumers and preserve rollback. |
+| R11 | 2026-12-21 | A. Universal editor with three authoring perspectives. | Updated §20, renderer metadata, editor plan and portable cases. Verify history, selection and export through actual editor interaction. |
+| R12 | 2026-12-21 | A. Keep a central status view and build-specific evidence alongside each implementation. | Updated progress, reporting and handoff instructions. |

@@ -1344,9 +1344,9 @@ example module, without a second per-example registry in each renderer project.
 Use `spec-<id>` for stable links and `Spec: <title>` for display labels. Keep official
 JSON Forms examples in their own `jsonforms-` namespace. New catalog entries
 appear after rebuilding/updating the spec package; no renderer registration edit
-is required. Framework-native enhancements are optional and cannot gate discovery.
+is required. Framework-native enhancements are optional and cannot gate discovery. List examples with unmet capabilities and explain the limitation. Discovery never enables script execution or live resource calls.
 
-Demo and Demo and Data tabs SHOULD use one shared validation-summary icon across
+Demo and Data tabs SHOULD use one shared validation-summary icon across
 renderer families, with an error count and the actual errors available on hover
 and keyboard focus. The icon has an accessible name. Additional errors remain
 visible alongside schema validation errors, with useful paths and source labels

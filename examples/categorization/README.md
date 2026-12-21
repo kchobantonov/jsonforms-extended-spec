@@ -110,9 +110,10 @@ be consulted.
 | No `variant` | Tabs. |
 | `variant` the renderer set does not know | Tabs, at rank 1. An unknown variant is not an error. |
 | `initial` naming no visible category | First visible category, plus a console warning. Nothing is rendered about it — it is an authoring mistake, not something the person filling in the form can act on. |
-| A category with no `name` | Selection follows its position; there is no identity to preserve across a reorder. |
+| A category with no `name` | Preserve a surviving accordion occurrence across reordering. If replacement is ambiguous, use the first visible category. |
 | Every category hidden | No open panel and no active step, rather than a stale one. |
-| Accordion closed by the reader | Stays closed until they open something, through visibility changes and data edits. |
+| Accordion closed by the reader | Stays closed across unrelated updates. A manual close clears the remembered choice. |
+| Host closes and reopens the panels | Restore the previously open category by identity if available, otherwise the first visible one. A new instance uses its own initial selection. |
 | `showNavButtons` or `vertical` on the accordion | Ignored. §8: they "do not alter this presentation". |
 
 ## Conformance scope

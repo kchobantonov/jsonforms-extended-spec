@@ -1,6 +1,6 @@
 {
   "type": "object",
-  "title": "Order intake",
+  "title": "Sample review",
   "properties": {
     "reference": {
       "type": "string",
@@ -14,13 +14,13 @@
       "type": "number",
       "title": "Weight (kg)"
     },
-    "origin": {
+    "author": {
       "type": "string",
-      "title": "Origin"
+      "title": "Author"
     },
-    "destination": {
+    "reviewer": {
       "type": "string",
-      "title": "Destination"
+      "title": "Reviewer"
     },
     "priority": {
       "type": "string",

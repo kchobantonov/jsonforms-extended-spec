@@ -3,9 +3,21 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const runtime = `const atPointer = (value, pointer) => {
-  if (!pointer) return value;
-  return pointer.split('/').slice(1).reduce((current, segment) =>
-    current?.[segment.replaceAll('~1', '/').replaceAll('~0', '~')], value);
+  for (const segment of pointer.split('/').slice(1)) {
+    const key = segment.replaceAll('~1', '/').replaceAll('~0', '~');
+    if (value === null || typeof value !== 'object' || !Object.hasOwn(value, key)) return undefined;
+    if (Array.isArray(value) && !/^(0|[1-9][0-9]*)$/.test(key)) return undefined;
+    value = value[key];
+  }
+  return value;
+};
+const sameJson = (left, right) => {
+  if (left === right) return true;
+  if (!left || !right || typeof left !== 'object' || typeof right !== 'object') return false;
+  if (Array.isArray(left) !== Array.isArray(right)) return false;
+  const keys = Object.keys(left);
+  return keys.length === Object.keys(right).length &&
+    keys.every(key => Object.hasOwn(right, key) && sameJson(left[key], right[key]));
 };
 const testerForMatch = (match) => {
   if (!match) return () => -1;
@@ -14,7 +26,7 @@ const testerForMatch = (match) => {
     if (match.notSchemaPath !== undefined && schemaPath === match.notSchemaPath) return -1;
     const value = atPointer(schema, match.schemaPointer);
     if (match.exists === true && value === undefined) return -1;
-    if (Object.hasOwn(match, 'equals') && value !== match.equals) return -1;
+    if (Object.hasOwn(match, 'equals') && !sameJson(value, match.equals)) return -1;
     return match.rank;
   };
 };`;
@@ -24,6 +36,7 @@ export async function exampleModule(root) {
   const entries = [];
   for (const entry of catalog) {
     const fixture = { id: entry.id, title: entry.title, hostRequirements: entry.hostRequirements ?? [] };
+    if (entry.profiles) fixture.profiles = entry.profiles;
     for (const file of entry.files.filter((file) => file.endsWith('.json'))) {
       fixture[file.slice(0, -5)] = JSON.parse(await readFile(join(root, 'examples', entry.id, file), 'utf8'));
     }

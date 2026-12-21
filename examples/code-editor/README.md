@@ -65,7 +65,7 @@ editor metadata.
   an edit that fails in only one. Change or unmount that copy and verify that
   the other retains its association and diagnostics.
 
-See [Additional errors](../additional-errors) for dynamic `:language`,
+See [Additional errors](../additional-errors/README.md) for dynamic `:language`,
 `propagateErrors`, editor diagnostics and coexistence with server errors.
 Those cases stay together because they demonstrate error ownership.
 

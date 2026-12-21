@@ -62,28 +62,23 @@ export async function validateProject(root) {
             replacePointer(data, item.pointer, item.replacement);
           }
         }
+        if (file === 'uischema.json' && entry.profiles?.includes('scoped')) {
+          const scoped = checks['jsonforms-scoped-uischema.schema.json'];
+          if (!scoped(data)) failures.push(`${entry.id}: ${JSON.stringify(scoped.errors)}`);
+        }
         if (!validate(data)) failures.push(`${entry.id}/${file}: ${JSON.stringify(validate.errors)}`);
         checked++;
       }
       if (file === 'uischemas.json') {
-        for (const item of data) {
-          if (!checks['jsonforms-extended-uischema.schema.json'](item.uischema)) failures.push(`${entry.id}/${file}: invalid registered UI schema`);
-          if (item.match !== undefined) {
-            const match = item.match;
-            const allowed = new Set(['rank', 'schemaPath', 'notSchemaPath', 'schemaPointer', 'exists', 'equals']);
-            if (!match || typeof match !== 'object' || Array.isArray(match) ||
-              Object.keys(match).some(key => !allowed.has(key)) ||
-              !Number.isFinite(match.rank) || match.rank < 0 ||
-              typeof match.schemaPointer !== 'string' || !match.schemaPointer.startsWith('/') ||
-              (match.schemaPath !== undefined && typeof match.schemaPath !== 'string') ||
-              (match.notSchemaPath !== undefined && typeof match.notSchemaPath !== 'string') ||
-              (match.exists !== undefined && match.exists !== true) ||
-              (!Object.hasOwn(match, 'equals') && match.exists !== true)) {
-              failures.push(`${entry.id}/${file}: invalid portable registry match`);
-            }
+        const registry = checks['example-registry.schema.json'];
+        if (!registry(data)) failures.push(`${entry.id}/${file}: ${JSON.stringify(registry.errors)}`);
+        if (entry.profiles?.includes('scoped') && Array.isArray(data)) {
+          const scoped = checks['jsonforms-scoped-uischema.schema.json'];
+          for (const item of data) {
+            if (!scoped(item?.uischema)) failures.push(`${entry.id}/${file}: ${JSON.stringify(scoped.errors)}`);
           }
-          checked++;
         }
+        checked++;
       }
       if (file === 'translations.json') {
         if (!data.en || !data.bg || JSON.stringify(Object.keys(data.en).sort()) !== JSON.stringify(Object.keys(data.bg).sort())) failures.push(`${entry.id}: English/Bulgarian translation keys differ`);
