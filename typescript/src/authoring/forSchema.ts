@@ -274,6 +274,7 @@ export interface TypedLayout<S> extends ResourceFields {
     collapsed?: boolean;
     showDataIndicator?: boolean;
     showValidationIndicator?: boolean;
+    showValidationDetails?: boolean;
   };
   rule?: TypedRule<S>;
   $dynamic?: DynamicSpec<DynamicTarget<TypedLayout<S>>>;

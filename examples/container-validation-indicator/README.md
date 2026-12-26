@@ -36,7 +36,7 @@ Categorization (stepper)
       Contact name                     <- valid
       Relationship                     <- valid
       Phone number                     <- minLength 7 fails on "112"
-  Compliance                           <- indicator suppressed
+  Compliance                           <- indicator: 5 descendant errors
     Certifications (array)             <- indicator suppressed by the element
       1. First aid certificate              <- valid
       2. (unnamed)                     <- required "name" fails
@@ -97,8 +97,8 @@ With `config.jsonformsExtended.showValidationIndicator` set to `true`:
    field message as well.
 2. **The "Personal details" category header shows an indicator.** The error is
    a descendant of that category, so it aggregates upward. The "Compliance"
-   header also aggregates, because §3 propagation is unconditional — see open
-   question 4 in the spec, which asks whether it should be.
+   header also aggregates its certification errors, including while the step
+   is inactive.
 3. **The certifications array shows no indicator**, because the element sets
    `options.showValidationIndicator: false`. Its array-level presentation is
    unaffected: `minItems: 1` is satisfied here, but were the array emptied, the
@@ -160,11 +160,19 @@ required by this package.
 
 ## Combined error summary
 
-The certification rows deliberately contain more than three errors. Open the array
-indicator to see separate messages with row context, then expand and collapse the
-list. The certificate-name schema uses `errorMessage` with English and Bulgarian
-translations to demonstrate actionable business wording. Validation counts remain
-unchanged when the summary is collapsed.
+In this example, **Personal details** shows a brief localized notice. The
+**Emergency contact** group in that step shows the detailed error summary,
+including while its fields are collapsed. Under **Config**, set
+`jsonformsExtended.showValidationDetails` to `false` to make inherited markers
+show the brief notice. Emergency contact keeps its local `true` override.
+Change `showValidationIndicatorCount` independently to include the count in
+the brief notice. The form's validation and individual field errors stay active.
+
+The certification rows deliberately contain more than three errors. Hover over the **Compliance** step's error icon or activate the
+icon using the keyboard to see separate messages with row context. Use
+**Show 2 more** to expand the list. The certificate-name schema uses
+`errorMessage` with English and Bulgarian translations. Validation counts
+remain unchanged when the summary is collapsed.
 
 ## Combinator cells
 

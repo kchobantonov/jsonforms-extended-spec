@@ -1,0 +1,30 @@
+{
+  "en": {
+    "team.label": "Team",
+    "team.research": "Research",
+    "team.design": "Design",
+    "searchCategory.label": "Search and load more",
+    "pageCategory.label": "Numbered directory pages",
+    "reviewer.label": "Reviewer",
+    "pageReviewer.label": "Page reviewer",
+    "refresh.label": "Refresh",
+    "retry.label": "Retry",
+    "loadMore.label": "Load more",
+    "previous.label": "Previous page",
+    "next.label": "Next page"
+  },
+  "bg": {
+    "team.label": "Екип",
+    "team.research": "Изследвания",
+    "team.design": "Дизайн",
+    "searchCategory.label": "Търсене и зареждане на още",
+    "pageCategory.label": "Страници на директорията",
+    "reviewer.label": "Проверяващ",
+    "pageReviewer.label": "Проверяващ от страницата",
+    "refresh.label": "Обновяване",
+    "retry.label": "Повторен опит",
+    "loadMore.label": "Зареждане на още",
+    "previous.label": "Предишна страница",
+    "next.label": "Следваща страница"
+  }
+}

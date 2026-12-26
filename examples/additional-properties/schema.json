@@ -4,7 +4,7 @@
     "labels": {
       "type": "object",
       "title": "Inventory labels",
-      "description": "Free-form key/value labels attached to the inventory.",
+      "description": "Free-form key/value labels attached to the art collection inventory.",
       "additionalProperties": {
         "type": "string"
       },

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
+import { groupExampleEntries } from '../examples/index.js';
 const read = async name => JSON.parse(await readFile(new URL(`../examples/kitchen-sink/${name}.json`, import.meta.url), 'utf8'));
 test('kitchen sink starts valid and exercises declared invalid paths', async () => {
   const ajv = new Ajv({ allErrors: true, strict: false });
@@ -14,7 +15,7 @@ test('kitchen sink starts valid and exercises declared invalid paths', async () 
   assert.equal(validate(await read('invalid-data')), false);
   assert.deepEqual(new Set(validate.errors.map(error => error.instancePath)), new Set([
     '/email', '/phone', '/otp', '/age', '/budget', '/startDate', '/address/city',
-    '/team/4/email', '/gridTeam/4/phone', '/experience/0/company'
+    '/team/4/email', '/gridTeam/4/phone', '/experience/0/company', '/reviewChannel'
   ]));
 });
 test('kitchen sink catalogs cover authored labels in both languages', async () => {
@@ -95,4 +96,72 @@ test('identity fields are strings and contact branches describe their own editor
       assert.equal(branch.type, 'object');
       assert.ok(Object.keys(branch.properties).length > 0);
     }
+});
+
+test('kitchen sink showcase groups every focused example exactly once', async () => {
+  const catalog = JSON.parse(await readFile(new URL('../examples/catalog.json', import.meta.url), 'utf8'));
+  const {groups} = await read('showcase');
+  const ids = groups.flatMap(group => {
+    assert.ok(group.title && group.examples.length);
+    return group.examples;
+  });
+  assert.equal(new Set(groups.map(group => group.title)).size, groups.length);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(ids.sort(), catalog.filter(entry => entry.id !== 'kitchen-sink').map(entry => entry.id).sort());
+});
+
+test('navigation groups filtered entries in showcase order and retains host examples', () => {
+  const entries = ['numeric-controls', 'custom', 'kitchen-sink', 'boolean-controls'].map(id => ({id}));
+  const groups = groupExampleEntries(entries, entry => entry.id);
+  assert.deepEqual(groups.map(group => [group.title, group.entries.map(entry => entry.id)]), [
+    ['Kitchen sink', ['kitchen-sink']],
+    ['Field editors', ['boolean-controls', 'numeric-controls']],
+    ['Other examples', ['custom']]
+  ]);
+  assert.equal(groups[0].entries[0], entries[2]);
+  assert.deepEqual(groupExampleEntries([], entry => entry.id), []);
+});
+
+test('kitchen sink demonstrates clear-action defaults and explicit overrides', async () => {
+  const ui = await read('uischema');
+  const controls = [];
+  const visit = element => {
+    if (element.type === 'Control') controls.push(element);
+    for (const child of element.elements ?? []) visit(child);
+  };
+  visit(ui);
+  const hasControl = (field, predicate) => controls.some(control =>
+    control.scope === `#/properties/${field}` && predicate(control.options ?? {}));
+  assert.ok(hasControl('employmentType', options => options.format === 'cards' && options.clearable === true));
+  assert.ok(hasControl('learningTopics', options => options.clearable === true));
+  assert.ok(hasControl('notifyReviewer', options => options.toggle === true && options.clearable === undefined));
+  assert.ok(hasControl('allowFollowUp', options => options.toggle === true && options.clearable === true));
+  assert.ok(hasControl('reviewChannel', options => options.clearable === false));
+});
+
+test('kitchen sink ICU catalogs retain the same count key as the ordinary translations', async () => {
+  const catalogs = await read('icu-catalog');
+  const ordinary = await read('translations');
+  assert.deepEqual(catalogs.map(entry => entry.locale).sort(), Object.keys(ordinary).sort());
+  for (const entry of catalogs) {
+    assert.equal(entry.profile, 'icu-messageformat-1');
+    assert.ok(entry.messages['referenceCount.text'].includes('other {'));
+    assert.ok(ordinary[entry.locale]['referenceCount.text']);
+  }
+});
+
+test('kitchen sink demonstrates the composed item actions and collection empty detail', async () => {
+  const ui = await read('uischema');
+  const find = element => element.scope === '#/properties/referenceContacts'
+    ? element
+    : (element.elements ?? []).map(find).find(Boolean);
+  const reference = find(ui);
+  assert.equal(reference.options.variant, 'composed');
+  assert.equal(reference.options.showSortButtons, true);
+  assert.ok(reference.options.detail.elements.some(element =>
+    element.type === 'Slot' && element.name === 'jsonformsExtended.array.itemActions'));
+  assert.equal(reference.options.emptyDetail.type, 'Label');
+  const catalogs = await read('translations');
+  assert.ok(catalogs.en['referenceContacts.empty.text']);
+  assert.ok(catalogs.bg['referenceContacts.empty.text']);
 });

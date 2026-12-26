@@ -21,7 +21,7 @@
     "featureNavigation.section3.label": "Option overrides",
     "featureNavigation.staticAndDynamic.label": "Static and dynamic properties",
     "detailExample.labels.label": "Inventory labels",
-    "detailExample.labels.description": "Free-form key/value labels attached to the inventory.",
+    "detailExample.labels.description": "Free-form key/value labels attached to the art collection inventory.",
     "detailExample.telemetry.label": "Telemetry readings",
     "detailExample.telemetry.description": "Sensor identifiers are constrained by propertyNames.",
     "detailExample.headers.label": "Supplier headers",
@@ -36,7 +36,7 @@
     "Dynamic properties: what a key may be called, and how each one is edited.": "Dynamic properties: what a key may be called, and how each one is edited.",
     "Keys that arrived from elsewhere": "Keys that arrived from elsewhere",
     "An element option overriding the global default": "An element option overriding the global default",
-    "Reference and quantity are defined in the schema. Warehouse and handling are additional properties that can be renamed or removed.": "Reference and quantity are defined in the schema. Warehouse and handling are additional properties that can be renamed or removed."
+    "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed.": "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed."
   },
   "bg": {
     "additionalProperties.title": "Допълнителни свойства",
@@ -75,6 +75,6 @@
     "Dynamic properties: what a key may be called, and how each one is edited.": "Динамични свойства: допустими имена и редактиране на стойностите.",
     "Keys that arrived from elsewhere": "Имена, получени от външна система",
     "An element option overriding the global default": "Настройка на елемента, която заменя общата стойност по подразбиране",
-    "Reference and quantity are defined in the schema. Warehouse and handling are additional properties that can be renamed or removed.": "Референцията и количеството са зададени в схемата. Складът и обработката са допълнителни свойства, които могат да бъдат преименувани или изтрити."
+    "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed.": "Референцията и количеството са зададени в схемата. Галерията и техниката са допълнителни свойства, които могат да бъдат преименувани или изтрити."
   }
 }

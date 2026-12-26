@@ -3,3 +3,6 @@ site/
 *.tgz
 .DS_Store
 typescript/lib/
+/.fallow/
+/review/local/
+/review/validator-pilot/*-results.json

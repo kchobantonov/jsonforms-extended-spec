@@ -1,0 +1,85 @@
+{
+  "groups": [
+    {
+      "title": "Field editors",
+      "examples": [
+        "boolean-controls",
+        "string-controls",
+        "numeric-controls",
+        "password-control",
+        "color-control",
+        "temporal-controls",
+        "cron-control",
+        "null-control",
+        "file-control",
+        "signature-capture",
+        "code-editor",
+        "json-editor",
+        "input-adornments",
+        "choice-controls",
+        "array-choices",
+        "presentation"
+      ]
+    },
+    {
+      "title": "Layouts and navigation",
+      "examples": [
+        "categorization",
+        "group-layout",
+        "layout-sizing",
+        "split-layout",
+        "container-validation-indicator",
+        "pre-touch-errors",
+        "destructive-confirmation"
+      ]
+    },
+    {
+      "title": "Collections and schema structure",
+      "examples": [
+        "additional-items-pagination",
+        "additional-properties",
+        "ag-grid",
+        "array-controls",
+        "array-detail-modes",
+        "collection-pagination",
+        "property-pagination",
+        "table-row-details",
+        "tuple-control",
+        "combinators",
+        "conditional-fields",
+        "object-control",
+        "mixed-control",
+        "recursive-tree",
+        "tree-max-depth",
+        "json-inference",
+        "editor-details",
+        "draft-07-metaschema"
+      ]
+    },
+    {
+      "title": "Composition, templates and resources",
+      "examples": [
+        "composed-array",
+        "composed-regions",
+        "conditional-template-slots",
+        "template-layout",
+        "template-slots",
+        "resource-reviewer",
+        "resource-interactions",
+        "dynamic-playground"
+      ]
+    },
+    {
+      "title": "Text, host and validation",
+      "examples": [
+        "label-interpolation",
+        "markup-label",
+        "button-actions",
+        "additional-errors",
+        "validator-profile",
+        "web-component-fonts",
+        "job-application"
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@
   "inspection": [
     "Marta Oliveira",
     false,
-    "Call the yard before arrival"
+    "Call reception before the visit"
   ],
   "flexible": [
     "Cascade Supplies",
@@ -38,11 +38,11 @@
     },
     {
       "name": "M. Todorova",
-      "desk": "Yard"
+      "desk": "Gallery"
     },
     {
       "name": "R. Okafor",
-      "desk": "Gate"
+      "desk": "Reception"
     },
     {
       "name": "S. Lindqvist",

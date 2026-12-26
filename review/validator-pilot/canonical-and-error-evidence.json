@@ -1,0 +1,215 @@
+{
+  "versions": {
+    "corvus": "0.1.2",
+    "ajv": "8.20.0"
+  },
+  "canonical": [
+    {
+      "vector": "dialect.contains-tail",
+      "expected": true,
+      "corvus": true,
+      "ajv": true,
+      "details": []
+    },
+    {
+      "vector": "dialect.contains-tail",
+      "expected": false,
+      "corvus": false,
+      "ajv": true,
+      "details": [
+        {
+          "isMatch": false,
+          "message": "The value was expected to match the subschema.",
+          "evaluationLocation": "/unevaluatedItems",
+          "schemaEvaluationLocation": "/unevaluatedItems",
+          "documentEvaluationLocation": "/2"
+        },
+        {
+          "isMatch": false,
+          "message": "",
+          "evaluationLocation": "/unevaluatedItems",
+          "schemaEvaluationLocation": "/unevaluatedItems",
+          "documentEvaluationLocation": "/2"
+        },
+        {
+          "isMatch": false,
+          "message": "The value was expected to match the subschema.",
+          "evaluationLocation": "",
+          "schemaEvaluationLocation": "",
+          "documentEvaluationLocation": ""
+        },
+        {
+          "isMatch": false,
+          "message": "",
+          "evaluationLocation": "/unevaluatedItems",
+          "schemaEvaluationLocation": "/unevaluatedItems",
+          "documentEvaluationLocation": ""
+        }
+      ]
+    },
+    {
+      "vector": "dialect.sibling",
+      "expected": false,
+      "corvus": false,
+      "ajv": false,
+      "details": [
+        {
+          "isMatch": false,
+          "message": "The value was expected to match the subschema.",
+          "evaluationLocation": "",
+          "schemaEvaluationLocation": "",
+          "documentEvaluationLocation": ""
+        },
+        {
+          "isMatch": false,
+          "message": "Expected the length of the value to be greater than or equal to '2'",
+          "evaluationLocation": "/minLength",
+          "schemaEvaluationLocation": "/minLength",
+          "documentEvaluationLocation": ""
+        }
+      ]
+    },
+    {
+      "vector": "dialect.sibling",
+      "expected": true,
+      "corvus": true,
+      "ajv": true,
+      "details": []
+    }
+  ],
+  "errorRows": {
+    "valid": false,
+    "rows": [
+      {
+        "isMatch": false,
+        "message": "The value was expected to match the subschema.",
+        "evaluationLocation": "/properties/count",
+        "schemaEvaluationLocation": "/properties/count",
+        "documentEvaluationLocation": "/count"
+      },
+      {
+        "isMatch": false,
+        "message": "The value was expected to be greater than or equal to '1'",
+        "evaluationLocation": "/properties/count/minimum",
+        "schemaEvaluationLocation": "/properties/count/minimum",
+        "documentEvaluationLocation": "/count"
+      },
+      {
+        "isMatch": false,
+        "message": "The value was expected to match the subschema.",
+        "evaluationLocation": "/properties/address/properties/a~1b~0c",
+        "schemaEvaluationLocation": "/properties/address/properties/a~1b~0c",
+        "documentEvaluationLocation": "/address/a~1b~0c"
+      },
+      {
+        "isMatch": false,
+        "message": "Expected the length of the value to be greater than or equal to '2'",
+        "evaluationLocation": "/properties/address/properties/a~1b~0c/minLength",
+        "schemaEvaluationLocation": "/properties/address/properties/a~1b~0c/minLength",
+        "documentEvaluationLocation": "/address/a~1b~0c"
+      },
+      {
+        "isMatch": false,
+        "message": "The value was expected to match the subschema.",
+        "evaluationLocation": "/properties/address",
+        "schemaEvaluationLocation": "/properties/address",
+        "documentEvaluationLocation": "/address"
+      },
+      {
+        "isMatch": false,
+        "message": "The value was expected to match the subschema.",
+        "evaluationLocation": "/additionalProperties",
+        "schemaEvaluationLocation": "/additionalProperties",
+        "documentEvaluationLocation": "/extra"
+      },
+      {
+        "isMatch": false,
+        "message": "",
+        "evaluationLocation": "/additionalProperties",
+        "schemaEvaluationLocation": "/additionalProperties",
+        "documentEvaluationLocation": "/extra"
+      },
+      {
+        "isMatch": false,
+        "message": "The value was expected to match the subschema.",
+        "evaluationLocation": "",
+        "schemaEvaluationLocation": "",
+        "documentEvaluationLocation": ""
+      },
+      {
+        "isMatch": false,
+        "message": "Required property not present 'name'",
+        "evaluationLocation": "/required",
+        "schemaEvaluationLocation": "/required",
+        "documentEvaluationLocation": "/name"
+      }
+    ]
+  },
+  "ajvErrors": [
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "name"
+      },
+      "message": "must have required property 'name'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/additionalProperties",
+      "keyword": "additionalProperties",
+      "params": {
+        "additionalProperty": "extra"
+      },
+      "message": "must NOT have additional properties"
+    },
+    {
+      "instancePath": "/count",
+      "schemaPath": "#/properties/count/minimum",
+      "keyword": "minimum",
+      "params": {
+        "comparison": ">=",
+        "limit": 1
+      },
+      "message": "must be >= 1"
+    },
+    {
+      "instancePath": "/address/a~1b~0c",
+      "schemaPath": "#/properties/address/properties/a~1b~0c/minLength",
+      "keyword": "minLength",
+      "params": {
+        "limit": 2
+      },
+      "message": "must NOT have fewer than 2 characters"
+    }
+  ],
+  "benchmark": {
+    "unit": "ms per operation, single preliminary run alongside active test processes",
+    "validationSettings": "Draft 7 with format assertions and content assertions disabled; no renderer-specific keywords",
+    "sampleValidity": [
+      {
+        "corvus": true,
+        "ajv": true
+      },
+      {
+        "corvus": false,
+        "ajv": false
+      }
+    ],
+    "compileNew": {
+      "corvus": 1.4491874999999994,
+      "ajv": 13.433700000000005
+    },
+    "warmValidity": {
+      "corvus": 0.002214374999999961,
+      "ajv": 0.01137258399999996
+    },
+    "warmDetailed": {
+      "corvus": 0.12473166600000002,
+      "ajv": 0.004295415999999932
+    },
+    "invalidCorvusRows": 22,
+    "invalidAjvErrors": 8
+  }
+}

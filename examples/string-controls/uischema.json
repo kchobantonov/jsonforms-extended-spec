@@ -52,7 +52,7 @@
             },
             {
               "type": "Control",
-              "scope": "#/properties/bookingReference",
+              "scope": "#/properties/registrationReference",
               "options": {
                 "mask": "###-###"
               }
@@ -89,7 +89,7 @@
             },
             {
               "type": "Control",
-              "scope": "#/properties/deckPosition",
+              "scope": "#/properties/shelfPosition",
               "options": {
                 "mask": "D-##",
                 "tokens": {
@@ -99,7 +99,7 @@
             },
             {
               "type": "Control",
-              "scope": "#/properties/bayLabel",
+              "scope": "#/properties/sectionLabel",
               "options": {
                 "mask": "AAAA",
                 "tokens": {
@@ -109,7 +109,7 @@
             },
             {
               "type": "Control",
-              "scope": "#/properties/gateCode",
+              "scope": "#/properties/entryCode",
               "options": {
                 "mask": "##-##",
                 "eager": true

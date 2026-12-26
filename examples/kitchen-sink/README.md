@@ -24,13 +24,21 @@ Use the demo language selector to switch locale.
 - Category validation markers, localized validation messages and translated field labels.
 - Interpolated application summaries, named text substitutions and layout styling hooks.
 - Salary units, account-security and duration-help input adornments.
+- Review tools: composed contact cards, scoped addition/removal, shared pagination,
+  a mock reviewer directory, invalid imported dropdown data, and clear-action defaults.
+- Optional ICU count message alongside the existing CEL catalog.
+
+Employment choice cards and development-interest checkboxes opt into the clear
+action. Focus or hover over either control to reveal it. The review tools also
+show the default-off and explicit opt-in toggle presentations.
+**Job → Job preferences → Work mode** opts in to the same action for radios.
 
 ## Validation walkthrough
 
 `data.json` starts valid. Replace the demo data with `invalid-data.json` to show
-10 deliberately invalid paths, including errors on page two in each table.
+11 deliberately invalid paths, including errors on page two in each table.
 Correct email addresses, international phone syntax, OTP length, numeric bounds,
-date syntax, an empty city and an empty company name. Row, cell and category
+date syntax, an empty city, an empty company name and the retired review-channel value. Row, cell and category
 indicators should clear as their corresponding errors are fixed.
 
 Phone numbers must match `^\+[1-9][0-9]{7,14}$`: a leading plus and 8–15 digits.
@@ -49,8 +57,7 @@ syntax feedback requires Monaco's language service and is distinct from schema v
 
 This example requests portable capabilities from the registered renderer family.
 Support must be verified per adapter; the fixture does not certify it.
-It does not require remote services, submit handlers, $dynamic overlays or timezone
-conversion. Values and free-form user data are not translated. Native library
+The reviewer field uses a deterministic mock resource provider and guarded overlays. No remote service is needed. Other sections remain usable with the provider disabled. Timezone conversion remains outside the accepted baseline. Values and free-form user data are not translated. Native library
 strings require the host's component-library locale as well as the fixture catalog.
 
 Combinator branches declare their own object type and editable properties.
@@ -84,7 +91,7 @@ The example config enables dragging, resizing and maximizing for row and complex
 
 ### Navigation
 
-Four steps (Profile, Job, References, Finish) use the existing stepper with localized
+Five steps (Profile, Job, References, Review tools, Finish) use the existing stepper with localized
 Next/Previous actions and direct step selection. All eleven original sections
 remain available; Finish also includes a Demo guide tab naming the features and
 where to try them. Short business-facing prompts introduce the other sections.
@@ -119,7 +126,7 @@ The following are adapter acceptance instructions, not executed renderer tests.
 | References → table / AG Grid | Pagination, complex cells and row dialogs | Browse past page one. Edit address/skills in a cell detail and the contact in a row detail. Resize/maximize the dialog; these are separate sample collections. |
 | Job → Experience and skills | Dynamic properties and tuple editing | Add/rename/delete an additional detail, then change latitude/longitude without changing tuple positions. |
 | Finish → Integration metadata / Technical work sample | Mixed tree and code editor | Select and edit a nested integration value. The work sample is JSON text with language feedback, not a parsed object or a connected service. |
-| Profile / Job; all steps | Responsive sizing, validation and readonly | Narrow the form to inspect wrapping. Clear a required field and locate its category indicator. Load invalid-data.json for the ten documented invalid paths; readonly preserves navigation while blocking mutations. |
+| Profile / Job; all steps | Responsive sizing, validation and readonly | Narrow the form to inspect wrapping. Clear a required field and locate its category indicator. Load invalid-data.json for the eleven documented invalid paths; readonly preserves navigation while blocking mutations. |
 
 ### Conditional presentation boundary
 
@@ -163,8 +170,12 @@ links and stored data. See the focused
 
 ### Focused companion examples
 
-The kitchen sink is an integration scenario, not exhaustive coverage of every
-option or validator keyword. These capabilities have separate fixtures:
+The main application exercises integrated behavior. The complete grouped
+[showcase](showcase.json) lists every focused companion example. The host
+presents these in categorized previews, each with independent schema, data,
+configuration and registry. This preserves the original reference roots and
+lets users inspect related variants without expanding the application form.
+The following are particularly useful companions:
 
 | Capability | Focused example |
 | --- | --- |
@@ -203,3 +214,30 @@ See the [encoding conflict](../../docs/implementation-pitfalls.md#file-picker-se
 and [adapter-boundary](../../docs/implementation-pitfalls.md#file-presentation-options-must-reach-every-adapter-boundary)
 pitfalls. Example-schema validation alone does not prove upload representation
 compatibility with an asserting backend validator.
+
+## Review tools walkthrough
+
+The reference cards tab demonstrates scoped Add, the author-placed item actions
+Slot (Remove and source-order moves), a custom empty detail and a shared pager.
+Change the page size, move a reference and remove a reference from page two. The count updates
+from the stored collection. The optional `icu-catalog.json` declares the
+classic ICU profile for the count, while ordinary catalogs retain CEL.
+
+The reviewer tab uses the same provider contract and saved ID as the
+[reviewer example](../resource-reviewer/README.md). Register a mock directory
+in the host and bind the reviewer field to the native choice control.
+Exercise pending, empty, failed and revoked results. Preserve the saved ID
+until explicitly edited. The preferred review channel shows a retired
+selection with validation feedback in the invalid data fixture. The two
+switches contrast the default clear policy with an explicit local override.
+
+The Layout tools tab shows accordion selection, a resizable splitter and a
+host-registered Preview review action. Use a mock action handler that presents
+the current draft without sending it externally.
+
+The companion showcase is a host integration contract. Use its groups to
+navigate independent example previews, keep one preview active at a time and
+show each fixture's host requirements and unsupported capabilities. Retain
+the application draft when navigating to a companion and back. The spec
+catalog validates group membership, while each renderer demo must implement
+the navigation and exercise the actual previews.

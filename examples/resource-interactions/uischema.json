@@ -1,0 +1,203 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "scope": "#/properties/team",
+      "i18n": "team"
+    },
+    {
+      "type": "Categorization",
+      "elements": [
+        {
+          "type": "Category",
+          "label": "Search and load more",
+          "i18n": "searchCategory",
+          "$resources": {
+            "users": {
+              "source": "directory.search",
+              "params": {
+                "team": {
+                  "bind": "data.team"
+                }
+              }
+            }
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/reviewer",
+              "i18n": "reviewer",
+              "options": {
+                "items": [],
+                "loading": false,
+                "error": null,
+                "hasMore": false,
+                "isLoadingMore": false
+              },
+              "$dynamic": [
+                {
+                  "overlay": {
+                    "options": {
+                      "loading": {
+                        "bind": "resources.users.isFetching"
+                      },
+                      "error": {
+                        "bind": "resources.users.error"
+                      }
+                    }
+                  }
+                },
+                {
+                  "when": {
+                    "expression": "resources.users.hasData"
+                  },
+                  "overlay": {
+                    "options": {
+                      "items": {
+                        "bind": "resources.users.data"
+                      },
+                      "hasMore": {
+                        "bind": "resources.users.hasMore"
+                      },
+                      "isLoadingMore": {
+                        "bind": "resources.users.isLoadingMore"
+                      }
+                    }
+                  }
+                }
+              ],
+              "$resourceActions": {
+                "searchChange": {
+                  "resource": "users",
+                  "command": "setParams",
+                  "args": {
+                    "query": {
+                      "bind": "event.query"
+                    }
+                  }
+                },
+                "endReached": {
+                  "resource": "users",
+                  "command": "loadMore"
+                }
+              }
+            },
+            {
+              "type": "HorizontalLayout",
+              "elements": [
+                {
+                  "type": "Button",
+                  "label": "Refresh",
+                  "i18n": "refresh",
+                  "action": "jsonformsExtended.resource.refresh",
+                  "params": {
+                    "resource": "users"
+                  }
+                },
+                {
+                  "type": "Button",
+                  "label": "Retry",
+                  "i18n": "retry",
+                  "action": "jsonformsExtended.resource.retry",
+                  "params": {
+                    "resource": "users"
+                  }
+                },
+                {
+                  "type": "Button",
+                  "label": "Load more",
+                  "i18n": "loadMore",
+                  "action": "jsonformsExtended.resource.loadMore",
+                  "params": {
+                    "resource": "users"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Category",
+          "label": "Numbered directory pages",
+          "i18n": "pageCategory",
+          "$resources": {
+            "pageUsers": {
+              "source": "directory.pages",
+              "params": {
+                "team": {
+                  "bind": "data.team"
+                }
+              }
+            }
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/pageReviewer",
+              "i18n": "pageReviewer",
+              "options": {
+                "items": [],
+                "loading": false,
+                "error": null,
+                "total": null
+              },
+              "$dynamic": [
+                {
+                  "overlay": {
+                    "options": {
+                      "loading": {
+                        "bind": "resources.pageUsers.isFetching"
+                      },
+                      "error": {
+                        "bind": "resources.pageUsers.error"
+                      }
+                    }
+                  }
+                },
+                {
+                  "when": {
+                    "expression": "resources.pageUsers.hasData"
+                  },
+                  "overlay": {
+                    "options": {
+                      "items": {
+                        "bind": "resources.pageUsers.data"
+                      },
+                      "total": {
+                        "bind": "resources.pageUsers.total"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "HorizontalLayout",
+              "elements": [
+                {
+                  "type": "Button",
+                  "label": "Previous page",
+                  "i18n": "previous",
+                  "action": "jsonformsExtended.pagination.previous",
+                  "params": {
+                    "resource": "pageUsers"
+                  }
+                },
+                {
+                  "type": "Button",
+                  "label": "Next page",
+                  "i18n": "next",
+                  "action": "jsonformsExtended.pagination.next",
+                  "params": {
+                    "resource": "pageUsers"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -347,7 +347,7 @@
             },
             {
               "type": "Control",
-              "scope": "#/properties/a/b~",
+              "scope": "#/properties/a~1b~0",
               "options": {}
             }
           ]
@@ -428,10 +428,7 @@
         "config": {
           "jsonformsExtended": {
             "dynamicValues": {
-              "enabled": true,
-              "namespaces": {
-                "data": true
-              }
+              "enabled": true
             },
             "markup": {
               "markdown": {
@@ -485,10 +482,7 @@
         "config": {
           "jsonformsExtended": {
             "dynamicValues": {
-              "enabled": true,
-              "namespaces": {
-                "data": true
-              }
+              "enabled": true
             },
             "markup": {
               "markdown": {
@@ -542,10 +536,7 @@
         "config": {
           "jsonformsExtended": {
             "dynamicValues": {
-              "enabled": true,
-              "namespaces": {
-                "data": true
-              }
+              "enabled": true
             },
             "markup": {
               "markdown": {
@@ -599,10 +590,7 @@
         "config": {
           "jsonformsExtended": {
             "dynamicValues": {
-              "enabled": true,
-              "namespaces": {
-                "data": true
-              }
+              "enabled": true
             },
             "markup": {
               "markdown": {
@@ -656,10 +644,7 @@
         "config": {
           "jsonformsExtended": {
             "dynamicValues": {
-              "enabled": true,
-              "namespaces": {
-                "data": true
-              }
+              "enabled": true
             },
             "markup": {
               "markdown": {
@@ -927,6 +912,353 @@
               {
                 "name": "C"
               }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "composed.add-reveal",
+      "section": "31.2",
+      "profile": "composition",
+      "fixture": {
+        "example": "composed-array"
+      },
+      "steps": [
+        {
+          "action": "activate",
+          "target": {
+            "action": "jsonformsExtended.array.add"
+          }
+        },
+        {
+          "assert": "visibleItems",
+          "expected": [
+            "/customers/2",
+            "/customers/3"
+          ]
+        },
+        {
+          "action": "edit",
+          "target": {
+            "pointer": "/customers/3/name"
+          },
+          "value": "D"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "customers": [
+              {
+                "name": "Alex"
+              },
+              {
+                "name": "Bea"
+              },
+              {
+                "name": "Chen"
+              },
+              {
+                "name": "D"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "composed.host-denial",
+      "section": "31.1",
+      "profile": "composition",
+      "fixture": {
+        "example": "composed-array",
+        "authorized": false
+      },
+      "steps": [
+        {
+          "assert": "actionEnabled",
+          "target": {
+            "action": "jsonformsExtended.array.add"
+          },
+          "expected": false
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "customers": [
+              {
+                "name": "Alex"
+              },
+              {
+                "name": "Bea"
+              },
+              {
+                "name": "Chen"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "composition.object-regions",
+      "section": "31.4",
+      "profile": "composition-object-regions",
+      "fixture": {
+        "example": "composed-regions"
+      },
+      "steps": [
+        {
+          "assert": "regionPlacement",
+          "expected": {
+            "sectionCount": 1,
+            "separatePager": true,
+            "fixedFieldsVisible": true,
+            "sectionBeforeFixed": true
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": [
+            "/profile/ref_secondary",
+            "/profile/ref_training"
+          ]
+        },
+        {
+          "action": "activate",
+          "target": {
+            "action": "jsonformsExtended.pagination.next"
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": [
+            "/profile/notes"
+          ]
+        },
+        {
+          "action": "edit",
+          "target": {
+            "pointer": "/profile/notes"
+          },
+          "value": "Checked"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "profile": {
+              "name": "Alex Morgan",
+              "ref_primary": "HR-123",
+              "ref_secondary": "HR-456",
+              "ref_training": "HR-789",
+              "notes": "Checked"
+            },
+            "course": [
+              "ART-101",
+              "Drawing",
+              "Color theory",
+              "Composition"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "composition.object-property-actions",
+      "section": "31.4",
+      "profile": "composition-object-regions",
+      "fixture": {
+        "example": "composed-regions"
+      },
+      "steps": [
+        {
+          "action": "enterPropertyName",
+          "target": {
+            "pointer": "/profile"
+          },
+          "value": "reference.with.dot"
+        },
+        {
+          "assert": "actionEnabled",
+          "target": {
+            "action": "jsonformsExtended.object.addProperty"
+          },
+          "expected": true
+        },
+        {
+          "action": "activate",
+          "target": {
+            "action": "jsonformsExtended.object.addProperty"
+          }
+        },
+        {
+          "action": "edit",
+          "target": {
+            "pointer": "/profile/reference.with.dot"
+          },
+          "value": "Verified reference"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "profile": {
+              "name": "Alex Morgan",
+              "ref_primary": "HR-123",
+              "ref_secondary": "HR-456",
+              "ref_training": "HR-789",
+              "notes": "Verified",
+              "reference.with.dot": "Verified reference"
+            },
+            "course": [
+              "ART-101",
+              "Drawing",
+              "Color theory",
+              "Composition"
+            ]
+          }
+        },
+        {
+          "action": "renameProperty",
+          "target": {
+            "pointer": "/profile/reference.with.dot"
+          },
+          "value": "ref_primary"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "profile": {
+              "name": "Alex Morgan",
+              "ref_primary": "HR-123",
+              "ref_secondary": "HR-456",
+              "ref_training": "HR-789",
+              "notes": "Verified",
+              "reference.with.dot": "Verified reference"
+            },
+            "course": [
+              "ART-101",
+              "Drawing",
+              "Color theory",
+              "Composition"
+            ]
+          }
+        },
+        {
+          "action": "renameProperty",
+          "target": {
+            "pointer": "/profile/reference.with.dot"
+          },
+          "value": "ref_new"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "profile": {
+              "name": "Alex Morgan",
+              "ref_primary": "HR-123",
+              "ref_secondary": "HR-456",
+              "ref_training": "HR-789",
+              "notes": "Verified",
+              "ref_new": "Verified reference"
+            },
+            "course": [
+              "ART-101",
+              "Drawing",
+              "Color theory",
+              "Composition"
+            ]
+          }
+        },
+        {
+          "action": "deleteProperty",
+          "target": {
+            "pointer": "/profile/ref_new"
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "profile": {
+              "name": "Alex Morgan",
+              "ref_primary": "HR-123",
+              "ref_secondary": "HR-456",
+              "ref_training": "HR-789",
+              "notes": "Verified"
+            },
+            "course": [
+              "ART-101",
+              "Drawing",
+              "Color theory",
+              "Composition"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "composition.tuple-regions",
+      "section": "31.4",
+      "profile": "composition-tuple-regions",
+      "fixture": {
+        "example": "composed-regions"
+      },
+      "steps": [
+        {
+          "action": "activate",
+          "target": {
+            "name": "Course lessons"
+          }
+        },
+        {
+          "assert": "regionPlacement",
+          "expected": {
+            "sectionCount": 1,
+            "separatePager": true,
+            "fixedFieldsVisible": true,
+            "sectionBeforeFixed": true
+          }
+        },
+        {
+          "assert": "visibleItems",
+          "expected": [
+            "/course/1",
+            "/course/2"
+          ]
+        },
+        {
+          "action": "activate",
+          "target": {
+            "action": "jsonformsExtended.pagination.next"
+          }
+        },
+        {
+          "assert": "visibleItems",
+          "expected": [
+            "/course/3"
+          ]
+        },
+        {
+          "action": "edit",
+          "target": {
+            "pointer": "/course/3"
+          },
+          "value": "Revised lesson"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "profile": {
+              "name": "Alex Morgan",
+              "ref_primary": "HR-123",
+              "ref_secondary": "HR-456",
+              "ref_training": "HR-789",
+              "notes": "Verified"
+            },
+            "course": [
+              "ART-101",
+              "Drawing",
+              "Color theory",
+              "Revised lesson"
             ]
           }
         }
@@ -2036,6 +2368,65 @@
               },
               {
                 "name": "New"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "confirmation.stale-equal",
+      "section": "14.3",
+      "profile": "composition",
+      "fixture": {
+        "example": "composed-array"
+      },
+      "steps": [
+        {
+          "action": "removeItem",
+          "target": {
+            "pointer": "/customers/1"
+          }
+        },
+        {
+          "assert": "confirmation",
+          "expected": true
+        },
+        {
+          "action": "updateData",
+          "value": {
+            "customers": [
+              {
+                "name": "Alex"
+              },
+              {
+                "name": "Bea"
+              },
+              {
+                "name": "Chen"
+              }
+            ]
+          }
+        },
+        {
+          "assert": "confirmation",
+          "expected": false
+        },
+        {
+          "action": "confirmIfOpen"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "customers": [
+              {
+                "name": "Alex"
+              },
+              {
+                "name": "Bea"
+              },
+              {
+                "name": "Chen"
               }
             ]
           }
@@ -3199,6 +3590,296 @@
           "assert": "data",
           "expected": {
             "reviewer": "u0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource.search-accumulate",
+      "section": "32.4",
+      "profile": "resource-interactions",
+      "fixture": {
+        "example": "resource-interactions"
+      },
+      "steps": [
+        {
+          "assert": "requests",
+          "expected": 1
+        },
+        {
+          "action": "search",
+          "target": {
+            "pointer": "/reviewer"
+          },
+          "value": "Alex"
+        },
+        {
+          "assert": "requests",
+          "expected": 2
+        },
+        {
+          "action": "resolveObsoleteMock",
+          "value": {
+            "data": [
+              {
+                "value": "obsolete",
+                "label": "Obsolete result"
+              }
+            ],
+            "hasMore": true
+          }
+        },
+        {
+          "action": "resolveMock",
+          "value": {
+            "data": [
+              {
+                "value": "u1",
+                "label": "Alex"
+              }
+            ],
+            "hasMore": true,
+            "total": null
+          }
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "success",
+            "data": [
+              {
+                "value": "u1",
+                "label": "Alex"
+              }
+            ],
+            "hasData": true,
+            "isFetching": false,
+            "error": null,
+            "hasMore": true,
+            "total": null,
+            "isLoadingMore": false
+          }
+        },
+        {
+          "action": "loadMore",
+          "target": {
+            "pointer": "/reviewer"
+          }
+        },
+        {
+          "assert": "requests",
+          "expected": 3
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "success",
+            "data": [
+              {
+                "value": "u1",
+                "label": "Alex"
+              }
+            ],
+            "hasData": true,
+            "isFetching": true,
+            "error": null,
+            "hasMore": true,
+            "total": null,
+            "isLoadingMore": true
+          }
+        },
+        {
+          "action": "resolveMock",
+          "value": {
+            "data": [
+              {
+                "value": "u1",
+                "label": "Alex"
+              },
+              {
+                "value": "u2",
+                "label": "Alexandra"
+              }
+            ],
+            "hasMore": false,
+            "total": 2
+          }
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "success",
+            "data": [
+              {
+                "value": "u1",
+                "label": "Alex"
+              },
+              {
+                "value": "u2",
+                "label": "Alexandra"
+              }
+            ],
+            "hasData": true,
+            "isFetching": false,
+            "error": null,
+            "hasMore": false,
+            "total": 2,
+            "isLoadingMore": false
+          }
+        },
+        {
+          "action": "select",
+          "target": {
+            "pointer": "/reviewer"
+          },
+          "value": "u2"
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "team": "research",
+            "reviewer": "u2",
+            "pageReviewer": "u0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resource.numbered-pages",
+      "section": "32.4",
+      "profile": "resource-interactions",
+      "fixture": {
+        "example": "resource-interactions"
+      },
+      "steps": [
+        {
+          "assert": "requests",
+          "expected": 1
+        },
+        {
+          "action": "activate",
+          "target": {
+            "name": "Numbered directory pages"
+          }
+        },
+        {
+          "assert": "requests",
+          "expected": 2
+        },
+        {
+          "action": "resolveMock",
+          "value": {
+            "data": [
+              {
+                "value": "u1",
+                "label": "Alex"
+              }
+            ],
+            "hasMore": true,
+            "total": null
+          }
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "success",
+            "data": [
+              {
+                "value": "u1",
+                "label": "Alex"
+              }
+            ],
+            "hasData": true,
+            "isFetching": false,
+            "error": null,
+            "hasMore": true,
+            "total": null
+          }
+        },
+        {
+          "assert": "actionEnabled",
+          "target": {
+            "action": "jsonformsExtended.pagination.previous"
+          },
+          "expected": false
+        },
+        {
+          "assert": "actionEnabled",
+          "target": {
+            "action": "jsonformsExtended.pagination.next"
+          },
+          "expected": true
+        },
+        {
+          "action": "activate",
+          "target": {
+            "action": "jsonformsExtended.pagination.next"
+          }
+        },
+        {
+          "assert": "requests",
+          "expected": 3
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "pending",
+            "data": null,
+            "hasData": false,
+            "isFetching": true,
+            "error": null
+          }
+        },
+        {
+          "action": "resolveMock",
+          "value": {
+            "data": [
+              {
+                "value": "u3",
+                "label": "Chen"
+              }
+            ],
+            "hasMore": false,
+            "total": null
+          }
+        },
+        {
+          "assert": "snapshot",
+          "expected": {
+            "status": "success",
+            "data": [
+              {
+                "value": "u3",
+                "label": "Chen"
+              }
+            ],
+            "hasData": true,
+            "isFetching": false,
+            "error": null,
+            "hasMore": false,
+            "total": null
+          }
+        },
+        {
+          "assert": "actionEnabled",
+          "target": {
+            "action": "jsonformsExtended.pagination.next"
+          },
+          "expected": false
+        },
+        {
+          "assert": "actionEnabled",
+          "target": {
+            "action": "jsonformsExtended.pagination.previous"
+          },
+          "expected": true
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "team": "research",
+            "reviewer": "u0",
+            "pageReviewer": "u0"
           }
         }
       ]

@@ -5,7 +5,7 @@
   "references": [
     {"anchor":"file-collection","cases":["file.clear","file.restricted","file.reject"],"states":["empty","populated","focus","disabled","rejected","narrow"]},
     {"anchor":"validation-at-three-boundaries","cases":["validation.field","validation.table","accordion.closure"],"states":["invalid","collapsed","corrected"]},
-    {"anchor":"composed-collection","cases":["composed.geometry","composed.paging"],"states":["first-page","last-page","empty"]},
+    {"anchor":"composed-collection","cases":["composed.geometry","composed.paging"],"states":["first-page","last-page","empty","narrow"]},
     {"anchor":"directory-picker","cases":["resource.load","resource.stale","resource.deny"],"states":["pending","selected","refresh-error","revoked"]},
     {"anchor":"inspector-and-preview","cases":["editor.multiline"],"states":["initial","edited","undo","advanced"]}
   ]

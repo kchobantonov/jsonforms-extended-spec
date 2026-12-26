@@ -2,7 +2,7 @@
 
 **Example ID:** `additional-properties`\
 **Demo entry:** **Spec: Additional properties** (`#/examples/spec-additional-properties`)\
-**Domain:** inventory metadata\
+**Domain:** art collection inventory metadata\
 **Specs covered:**
 
 - [Additional (dynamic) properties](../../docs/spec.md#1816-object-controls-and-dynamic-properties)
@@ -33,7 +33,7 @@ No `uischemas.json`: nothing here needs a registered detail form.
 ## What the form contains
 
 ```text
-Inventory metadata
+Art collection inventory metadata
   Inventory labels      allowEmptyPropertyNames: true   -> 5 keys, incl. "" and "  spaced  "
   Telemetry readings   propertyNames: pattern+minLength -> "sensor-x" is too short  (invalid)
   Supplier headers      additionalProperties: false      -> only x-supplier- / x-trace-
@@ -183,9 +183,21 @@ Explore one feature at a time using the tabs: **Dynamic properties**, **Imported
 ## Static and dynamic properties
 
 The **Static and dynamic properties** tab shows **Inventory details** with schema-defined
-Reference and Quantity fields, followed by editable Warehouse and Handling keys
+Reference and Quantity fields, followed by editable Gallery and Medium keys
 in Additional Properties. Both sections belong inside the same object boundary.
 Static fields must not appear again in the dynamic list.
+
+## Host feedback on literal property keys
+
+For a host check, create dynamic object entries named `a.b/~`, `a.b/~other`
+and `""` under `labels`, each with a string field `code`. Send a distinct
+host error to each Code field at `/labels/a.b~1~0/code`,
+`/labels/a.b~1~0other/code` and `/labels//code`.
+
+Each Code editor shows only its own message. Edit the first Code field and
+confirm that the host receives one update to that literal key. Then remove
+only its original error from the host's list. The other two messages stay
+visible and preserve their original absolute paths.
 
 
 ## Proposed acceptance cases for clearing values

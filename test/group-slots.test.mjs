@@ -40,9 +40,11 @@ test('all-region indicator acceptance includes footer-only fields and unknown bo
   const vectors = await read('conformance/behavior.json');
   const vector = vectors.find(vector => vector.id === 'group-child-slot-all-region-indicators');
   assert.deepEqual(vector.input.placements, ['cover', 'header', 'footer', 'body', 'unknown', null]);
+  assert.ok(vector.input.uischema.label.trim(), 'every placement needs the same heading for the indicator');
   assert.equal(vector.expected.groupDataIndicator, true);
   assert.equal(vector.expected.groupDescendantValidationIndicator, true);
   assert.equal(vector.expected.presentationOnlyChildrenContribute, false);
+  assert.equal(vector.input.uischema.elements.find(child => child.type === 'ImageView').alt, '');
   const ui = await read('examples/group-layout/uischema.json');
   const category = ui.elements[0].elements.find(category => category.i18n === 'featureNavigation.regionBindings');
   const group = category.elements[0];

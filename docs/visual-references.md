@@ -54,7 +54,10 @@ Customers
 [Customer cards](../examples/composed-array/README.md) · §31.
 A single items placement produces two independent siblings. The pager stays
 inside the collection. Narrow layouts may wrap without changing page size.
-On the last page check that Remove addresses Chen.
+On the last page check that Remove addresses Chen. In the narrow state, each
+Remove button and its visible label fit inside its item frame. Add remains below
+the item grid in this example. Verify this in both native and Web Component
+hosts when available.
 
 ## Directory picker
 

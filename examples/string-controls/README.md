@@ -2,7 +2,7 @@
 
 **Example ID:** `string-controls`\
 **Demo entry:** **Spec: String controls** (`#/examples/spec-string-controls`)\
-**Domain:** customer intake\
+**Domain:** gallery workshop registration\
 **Specs covered:**
 
 - [Masked string control](../../docs/spec.md#18186-masked-string-control)
@@ -32,18 +32,18 @@ No `uischemas.json`: nothing here nests.
 ## What the form contains
 
 ```text
-Customer intake
+Gallery workshop registration
   Coordinator name          plain text + placeholder           -> "Marta Oliveira"
   Office city          suggestion (free text + hints)     -> "Portland"
   Appointment notes       multi                              -> two lines
   ---
-  Booking reference    mask ###-###, restrict, maxLength 6 -> stores "482913",   shows 482-913
+  Registration reference    mask ###-###, restrict, maxLength 6 -> stores "482913",   shows 482-913
   Contact phone        returnMaskedValue: true             -> stores "+1 (503) 555-0142"
   Account number       mask ["#### ####", "#### #### ####"] -> stores "123456789012", shows 1234 5678 9012
   ---
-  Deck position        mask D-##, tokens { D: [A-C] }      -> stores "B07",      shows B-07
-  Bay label            mask AAAA, tokens { A: \p{L} }      -> stores "Süd",      shows Süd
-  Gate code            mask ##-##, eager                   -> stores "814",      shows 81-4  (invalid)
+  Shelf position        mask D-##, tokens { D: [A-C] }      -> stores "B07",      shows B-07
+  Section label            mask AAAA, tokens { A: \p{L} }      -> stores "Süd",      shows Süd
+  Entry code            mask ##-##, eager                   -> stores "814",      shows 81-4  (invalid)
   ---
   Legacy reference     mask ###-###                        -> "PENDING-REVIEW"   (invalid, verbatim)
   Scheduled meeting     format: date, "mask": false         -> "2026-10-14"
@@ -56,12 +56,12 @@ data produces exactly two errors:
 
 | Instance path | Keyword | Message |
 | --- | --- | --- |
-| `/gateCode` | `pattern` | must match pattern `^[0-9]{4}$` |
+| `/entryCode` | `pattern` | must match pattern `^[0-9]{4}$` |
 | `/legacyReference` | `pattern` | must match pattern `^[0-9]{6}$` |
 
 The two are there for different reasons, and the difference is the point.
 
-**Gate code fits its mask perfectly and is still invalid.** `814` masks to
+**Entry code fits its mask perfectly and is still invalid.** `814` masks to
 `81-4` with nothing rejected — a mask guides structure, and the spec says
 plainly that "a generic mask does not imply that partial input is withheld
 until the mask is complete". Completeness is the validator's job, and the field
@@ -72,7 +72,7 @@ have nothing to report and an empty field.
 
 ## Expected behaviour
 
-**Type into Booking reference and read the Data tab.** The field shows
+**Type into Registration reference and read the Data tab.** The field shows
 `482-913`; the data holds `482913`. `returnMaskedValue` is off, so the
 separator is presentation and never reaches storage.
 
@@ -83,7 +83,7 @@ requires that "the schema must instead describe the stored representation
 containing the separator", and that the renderer "must not rewrite the schema
 when this option changes".
 
-**Clear Booking reference and type all six digits back.** All six go in. This is
+**Clear Registration reference and type all six digits back.** All six go in. This is
 worth trying deliberately: the field is `maxLength: 6` with `restrict: true`,
 and the displayed text is *seven* characters. Forwarding the schema limit to the
 input's own `maxlength` stops the field at six displayed characters and makes the sixth digit
@@ -94,16 +94,16 @@ Unicode code points, after masking.
 grouping becomes `1234 5678`; type twelve and it becomes `1234 5678 9012`. One
 control, two shapes, one stored string.
 
-**Deck position rejects a `D`.** Its token map narrows the first position to
+**Shelf position rejects a `D`.** Its token map narrows the first position to
 `[A-C]`; `#` and the other defaults are still there, because custom tokens are
 applied *over* the default table rather than replacing it.
 
-**Bay label accepts any alphabet.** Its token is `\p{L}`, a Unicode property
+**Section label accepts any alphabet.** Its token is `\p{L}`, a Unicode property
 escape, which only works because token patterns are compiled with the `u` flag
 first. Type Cyrillic or Greek into it. This is the regex-compatibility
 statement the renderer contract asks every implementation to make.
 
-**Gate code inserts its separator before you reach it.** `eager: true`, so the
+**Entry code inserts its separator before you reach it.** `eager: true`, so the
 `-` appears as soon as the second digit is typed rather than when the third is.
 Now delete back to empty: the stranded `-` goes with it.
 
@@ -131,7 +131,7 @@ and the descriptions translate. The stored values do not change.
 
 | Situation | Result |
 | --- | --- |
-| No `placeholder` on a masked field | The mask is the hint — `###-###`. Booking reference shows this; Contact phone overrides it. |
+| No `placeholder` on a masked field | The mask is the hint — `###-###`. Registration reference shows this; Contact phone overrides it. |
 | `placeholder: ""` | No hint at all; the fallback is suppressed, per the renderer contract. |
 | A set of alternative masks and no placeholder | No hint — several masks have no single shape. |
 | No `returnMaskedValue` | The value is stored without the mask literals. |

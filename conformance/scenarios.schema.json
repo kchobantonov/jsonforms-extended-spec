@@ -179,7 +179,8 @@
                 "focus",
                 "blur",
                 "removeItem",
-                "deleteProperty"
+                "deleteProperty",
+                "loadMore"
               ]
             },
             "target": {
@@ -198,7 +199,8 @@
             "action": {
               "enum": [
                 "updateData",
-                "resolveMock"
+                "resolveMock",
+                "resolveObsoleteMock"
               ]
             },
             "value": {}
@@ -352,7 +354,12 @@
           "type": "object",
           "properties": {
             "action": {
-              "const": "inputText"
+              "enum": [
+                "inputText",
+                "search",
+                "enterPropertyName",
+                "renameProperty"
+              ]
             },
             "target": {
               "$ref": "#/$defs/pointer"
@@ -401,6 +408,44 @@
               ]
             },
             "expected": {}
+          },
+          "required": [
+            "assert",
+            "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "const": "regionPlacement"
+            },
+            "expected": {
+              "type": "object",
+              "properties": {
+                "sectionCount": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "separatePager": {
+                  "type": "boolean"
+                },
+                "fixedFieldsVisible": {
+                  "type": "boolean"
+                },
+                "sectionBeforeFixed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "sectionCount",
+                "separatePager",
+                "fixedFieldsVisible",
+                "sectionBeforeFixed"
+              ],
+              "additionalProperties": false
+            }
           },
           "required": [
             "assert",
@@ -514,6 +559,36 @@
           "required": [
             "assert",
             "expected"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "assert": {
+              "const": "actionEnabled"
+            },
+            "expected": {
+              "type": "boolean"
+            },
+            "target": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "assert",
+            "expected",
+            "target"
           ],
           "additionalProperties": false
         },
@@ -804,7 +879,22 @@
             }
           }
         }
-      ]
+      ],
+      "properties": {
+        "hasMore": {
+          "type": "boolean"
+        },
+        "isLoadingMore": {
+          "type": "boolean"
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
     }
   }
 }

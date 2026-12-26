@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
+import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { compare, suite, suiteSha256 } from '../conformance/check.mjs';
 import { readJson, validators } from '../scripts/validation.mjs';
@@ -24,6 +25,7 @@ test('scenario definitions validate and reference real fixtures', async () => {
       const check = checks['jsonforms-extended-config.schema.json'];
       assert.ok(check(step.value), id + ': ' + ajv.errorsText(check.errors));
     }
+    assert.equal(Object.hasOwn(fixture.config?.jsonformsExtended?.dynamicValues ?? {}, 'namespaces'), false, id + ': obsolete Label namespace switch');
     if (fixture.example) {
       assert.ok(catalog.some(e => e.id === fixture.example), id);
       continue;
@@ -97,6 +99,61 @@ test('an invalid imported table value triggers only the intended row schema fail
   assert.equal(validate(corrected.value), true);
 });
 
+test('tuple ownership inputs keep prefix and tail violations independent', async () => {
+  const vectors = await load('behavior.json');
+  const { input, expected } = vectors.find(({ id }) => id === 'tuple-error-ownership');
+  const validator = new Ajv2020({ allErrors: true });
+  for (const name of ['numeric', 'escaped', 'nested']) {
+    const { schema, data } = input[name];
+    const validate = validator.compile(schema);
+    assert.equal(validate(data), false, name);
+    const targets = validate.errors.map(({ instancePath, keyword, params }) =>
+      keyword === 'items' ? `${instancePath}/${params.limit}` : instancePath);
+    assert.deepEqual(targets.sort(), [...(expected[name].initialErrorTargets ?? expected[name].errorTargets)].sort(), name);
+  }
+  const validate = validator.compile(input.numeric.schema);
+  assert.equal(validate(expected.numeric.afterRemoval.data), false);
+  assert.deepEqual(validate.errors.map(({ instancePath }) => instancePath), expected.numeric.afterRemoval.errorTargets);
+});
+
+test('unrestricted metaschema mount samples distinguish validator defaults from renderer changes', async () => {
+  const vectors = await load('behavior.json');
+  const { input } = vectors.find(({ id }) => id === 'unrestricted-schema-positions');
+  const schema = await readJson(new URL(`../examples/${input.arrayExample}/schema.json`, import.meta.url));
+  const buildValidator = useDefaults => new Ajv({ strict: false, meta: false, validateSchema: false, useDefaults }).compile(schema);
+  const validateWithoutDefaults = buildValidator(input.arrayValidation.assignDefaults);
+  const validateWithDefaults = buildValidator(true);
+  for (const { data } of input.arrayCases) {
+    const unchanged = structuredClone(data);
+    assert.ok(validateWithoutDefaults(unchanged));
+    assert.deepEqual(unchanged, data);
+    const assigned = structuredClone(data);
+    assert.ok(validateWithDefaults(assigned));
+    assert.notDeepEqual(assigned, data);
+    for (const [key, value] of Object.entries(assigned)) {
+      assert.deepEqual(value, Object.hasOwn(data, key) ? data[key] : schema.properties[key].default);
+    }
+  }
+});
+
+test('displayed-branch fixtures produce local errors at the exact literal instance paths', async () => {
+  const vectors = await load('behavior.json');
+  const ids = ['active-branch-literal-error-ownership', 'active-object-branch-literal-error-ownership'];
+  for (const id of ids) {
+    const { input, expected } = vectors.find(vector => vector.id === id);
+    const [short, long] = input.branches;
+    for (const [index, sample] of input.cases.entries()) {
+      const schema = rule => ({ type: 'object', properties: { [sample.field]: rule, a: input.siblingSchema } });
+      assert.equal(ajv.compile(schema({ anyOf: input.branches }))(sample.data), expected.documentValidThroughout[index]);
+      for (const [branch, paths] of [[short, expected.shortBranchErrorPaths], [long, expected.longBranchErrorPaths]]) {
+        const validate = ajv.compile(schema(branch));
+        const observed = validate(sample.data) ? [] : validate.errors.map(({ instancePath }) => instancePath);
+        assert.deepEqual(observed, paths[index]);
+      }
+    }
+  }
+});
+
 test('discarding an invalid editing draft fails even when committed data survives', () => {
   const result = compare({...evidence, results:[{
     id:'conditional.retained-draft', observations:[false,true,'5',[],{show:false,extra:'stored',amount:5}]
@@ -137,4 +194,15 @@ test('re-expansion restores the last selected category, not the first or initial
     assert.equal(result.passed, false);
     assert.equal(result.results[0].assertion, 'expanded');
   }
+});
+
+test('literal sibling fixture scopes use escaped JSON Schema pointers', () => {
+  const { fixture, steps } = suite.cases.find(c => c.id === 'path.siblings');
+  for (const control of fixture.uischema.elements) {
+    const targetSchema = control.scope.slice(2).split('/').reduce((value, segment) =>
+      value[segment.replaceAll('~1','/').replaceAll('~0','~')], fixture.schema);
+    assert.equal(targetSchema.type, 'string');
+  }
+  assert.equal(fixture.uischema.elements[1].scope, '#/properties/a~1b~0');
+  assert.equal(steps[2].target.pointer, '/a~1b~0');
 });

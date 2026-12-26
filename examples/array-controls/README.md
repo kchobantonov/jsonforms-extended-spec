@@ -197,6 +197,15 @@ Open either detail dialog, edit the draft, then cancel or apply it.
 clearing a draft must not commit until Apply. This supplements the existing
 Room and Holder detail examples with an array-valued cell.
 
+To check a host configuration update during confirmation, begin clearing a
+populated object cell, then update the host's `clearable` setting to `false`
+while the prompt is open. The stored object must survive. Repeat with an
+explicit `options.cells.<property>.clearable: true` on the column to verify
+that the local setting still permits clearing. Open the cell detail with
+direct Clear disabled and Apply an ordinary edit. The
+[portable vector](../../conformance/behavior.json) supplies exact fixtures and
+expected writes under `composite-cell-clear-revocation`.
+
 The grid supplies explicit column widths, disables filtering on composite and
 boolean columns, and enables pagination. A page size of one makes the second
 page visible with only two records; the selector offers 1, 2 and 10 rows.

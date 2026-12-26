@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "team": {
+      "type": "string",
+      "enum": [
+        "research",
+        "design"
+      ]
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "pageReviewer": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "team"
+  ]
+}

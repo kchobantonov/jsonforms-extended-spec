@@ -36,6 +36,10 @@ must support this path with an empty metadata registry and no live preview.
   unrelated renderer set. If a chosen profile rejects an imported feature,
   show the conflict without losing it. Changing target or disabling metadata
   must leave the document and undo history intact.
+  Distinguish an empty new-property draft from selection of a literal empty
+  key. Choosing New property must not load or authorize replacement or removal
+  of the existing empty key. Explicitly selecting that key makes its value
+  available for editing.
 * A host can supply a separately maintained manifest for a pinned upstream
   release without modifying its packages. Identify the provenance of these
   claims. A host profile can provide inspector hints even when no target
@@ -227,6 +231,13 @@ load no metadata. Inspect the declared `claim` at the element-relative
 fixture patch interpreter and the installed core predicate. These checks
 do not drive the editor or an upstream component.
 
+The [generic selection case](../conformance/metadata/generic-selection.json)
+checks that selection and draft changes write no document data. It also checks
+Apply and Undo when the imported options already contain an empty key.
+After adding and selecting a named property, clear its name field and blur.
+The inspector returns to a new-property draft, Apply and Remove remain
+unavailable, and both saved members remain intact until Undo.
+
 Run `editor.multiline` in [the scenario suite](../conformance/scenarios.json)
 through the real editor and registry. Verify the exact patch, multiline preview,
 retained extension and undo. Also check these boundaries when claiming support.
@@ -246,26 +257,10 @@ Compare declared support to observed behavior in both directions. Capture
 empty, populated, inherited, advanced, dynamic and error states with synthetic
 data for visual review. Full editor UI interaction, target switching and undo require separate runs.
 
-## Optional upstream integration probe
+## Upstream editing acceptance
 
-With trusted local builds and Node 22.15 or later, run the
-[command and preview probe](../conformance/metadata/upstream-smoke.mjs).
-
-```sh
-node --test --test-force-exit conformance/metadata/upstream-smoke.mjs
-```
-
-Override the default sibling package paths with `EDITOR_PACKAGE` and
-`MATERIAL_PACKAGE`. This probe uses the built inspector definition and
-document commands. It resolves the editor’s Svelte-only dependency to its
-installed grid-sizing module for Node. The target uses its unmodified
-Material registry. With editor 0.1.0 and Material 3.9.0 under React 17
-and jsdom, the edit produced the expected JSON, kept the vendor option
-and changed input to textarea. Reapplying the original document restored
-the input. This does not exercise the visible inspector or history buttons.
-
-The UI-only sample retained its opaque keys, but initialization added
-a data schema. The current history store forwards a clone of the active
-document on commit. Check the actual exported document after a UI-only
-change before claiming full preservation. The probe reports this risk
-separately from its positive checks.
+Run the generic fixtures with an empty metadata registry and the actual
+preview renderer. Compare the committed document after edits, Undo and Redo.
+Check that the requested editing surface changes, opaque fields survive, and
+a UI-only import exports without adding a data schema. Record which parts of
+the test used real editor history and which used fixture documents directly.

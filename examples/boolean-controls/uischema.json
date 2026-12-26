@@ -15,7 +15,10 @@
             },
             {
               "type": "Control",
-              "scope": "#/properties/notifications"
+              "scope": "#/properties/notifications",
+              "options": {
+                "clearable": true
+              }
             },
             {
               "type": "Control",
@@ -44,7 +47,8 @@
               "type": "Control",
               "scope": "#/properties/remoteWorker",
               "options": {
-                "toggle": true
+                "toggle": true,
+                "clearable": true
               }
             }
           ]
@@ -113,7 +117,8 @@
                 "table": true,
                 "cells": {
                   "onCall": {
-                    "toggle": true
+                    "toggle": true,
+                    "clearable": true
                   }
                 }
               }

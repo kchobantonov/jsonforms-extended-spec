@@ -54,6 +54,17 @@ in its enum. No radio is selected, the value stays in the data, and validation
 reports it. A renderer must not select the nearest option or clear the field to
 make the widget look valid.
 
+### Clear a radio choice
+
+**Processing speed** in Horizontal radio and **Billing department** in
+Constant choices opt in to Clear. **Workspace** in Vertical radio uses the
+default without a Clear button. Select a choice and activate that same radio again. It stays
+selected. Focus the group and move to **Clear value**, then activate it with the
+keyboard. All radios become unselected and the field is removed from the Data
+tab. To test precedence, set `clearable: true` in Config and check Workspace.
+Then set `options.clearable: false` on Workspace to override the host setting.
+Read-only groups keep their displayed value and have no operable Clear action.
+
 ## Fallback behaviour
 
 | Situation | Result |

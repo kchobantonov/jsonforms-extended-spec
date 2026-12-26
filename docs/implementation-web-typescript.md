@@ -2,8 +2,6 @@
 
 Companion to the [portable guide](implementation-guide.md). These are platform techniques, not required architecture for other languages.
 
-See [the shared TypeScript assessment](typescript-reuse.md) for code ownership, first extraction candidates and measurement.
-
 ## AG Grid and other data grids
 
 A visual cell renderer does not automatically define a filter value. Supply a value getter or appropriate filter-value hook derived from the authored summary. Resolve Label i18n and interpolation under the same policy as display, then use plain text for Markdown. For Control summaries resolve the bound display value, rather than passing the whole object. Preserve native column overrides according to documented precedence.

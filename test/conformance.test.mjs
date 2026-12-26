@@ -77,7 +77,7 @@ test('example data schemas use the standard meta-schema, without redefining exte
   assert.equal(dataSchemaValidator({type:'string', transform:['hostDefinedTransform']}), true);
 });
 
-test('every declared config path has a consumption audit and removed paths stay undeclared', async () => {
+test('the portable config inventory matches current and retired schema paths', async () => {
   const documents = new Map();
   for (const name of await readdir(join(root, 'schemas'))) if (name.endsWith('.json')) {
     documents.set(name, await readJson(join(root, 'schemas', name)));
@@ -113,12 +113,15 @@ test('every declared config path has a consumption audit and removed paths stay 
   assert.equal(new Set(audit.properties.map(p => p.path)).size, audit.properties.length);
   assert.deepEqual([...declared].sort(), audit.properties.filter(p => p.declaredAfter).map(p => p.path).sort());
   for (const item of audit.properties) {
-    assert.ok(item.evidence.length > 0, item.path);
-    assert.ok(item.finding, item.path);
+    assert.deepEqual(Object.keys(item).sort(), ['declaredAfter', 'declaredBefore', 'path', 'status'], item.path);
     if (item.declaredAfter) assert.ok(['consumed', 'core', 'core-default-only', 'container', 'pending-implementation'].includes(item.status), item.path);
     else assert.equal(declared.has(item.path), false, item.path);
   }
   const common = documents.get('jsonforms-config.schema.json');
+  const validateCommon = checks['jsonforms-config.schema.json'];
+  assert.ok(validateCommon({showEmptyButton:true}));
+  assert.ok(validateCommon({showEmptyButton:false}));
+  assert.equal(validateCommon({showEmptyButton:'true'}), false);
   for (const key of ['elementLabelProp', 'detail', 'summary']) {
     assert.equal(Object.hasOwn(common.properties, key), false);
     assert.ok(Object.hasOwn(documents.get('jsonforms-uischema.schema.json').$defs.controlOptions.properties, key));

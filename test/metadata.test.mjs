@@ -102,6 +102,24 @@ for (const vector of await readJson('conformance/metadata/generic.json')) {
   });
 }
 
+test('generic selection fixture appends a literal member and restores the import on undo', async () => {
+  const { input, newProperty, expected } = await readJson('conformance/metadata/generic-selection.json');
+  const edited = structuredClone(input);
+  const { name, value } = newProperty;
+  const key = name.replaceAll('~', '~0').replaceAll('/', '~1');
+  const undo = applyMemberPatch(edited, [{ op: 'add', path: '/uischema/options/' + key, value }]);
+  assert.deepEqual(edited, expected.afterApply);
+  assert.equal(edited.uischema.options[''], expected.emptyKeyValue);
+  assert.deepEqual(expected.afterNameClear, {
+    ...expected.initialSelection,
+    name: '',
+    documentWrites: expected.documentWritesAfterApply,
+  });
+  applyMemberPatch(edited, undo);
+  assert.equal(expected.afterUndoMatchesInput, true);
+  assert.deepEqual(edited, input);
+});
+
 test('perspective fixtures distinguish declared intersections from unknown support', async () => {
   const {input, targets, cases, afterEachSwitch} = await readJson('conformance/metadata/perspectives.json');
   const {customSize, opaque} = input.uischema.options;

@@ -279,6 +279,7 @@
                           "i18n": "employmentType",
                           "options": {
                             "format": "cards",
+                            "clearable": true,
                             "choices": [
                               {
                                 "value": "permanent",
@@ -324,7 +325,8 @@
                           "scope": "#/properties/workMode",
                           "i18n": "workMode",
                           "options": {
-                            "format": "radio"
+                            "format": "radio",
+                            "clearable": true
                           }
                         },
                         {
@@ -520,7 +522,10 @@
                         {
                           "type": "Control",
                           "scope": "#/properties/learningTopics",
-                          "i18n": "learningTopics"
+                          "i18n": "learningTopics",
+                          "options": {
+                            "clearable": true
+                          }
                         },
                         {
                           "type": "Control",
@@ -771,6 +776,247 @@
                         },
                         "variant": "ag-grid"
                       }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Category",
+          "label": "Review tools",
+          "i18n": "reviewTools",
+          "elements": [
+            {
+              "type": "Categorization",
+              "elements": [
+                {
+                  "type": "Category",
+                  "label": "Reference cards",
+                  "i18n": "referenceCards",
+                  "elements": [
+                    {
+                      "type": "Label",
+                      "i18n": "referenceCount",
+                      "options": {
+                        "interpolate": true,
+                        "textParams": {
+                          "count": "{size(data.referenceContacts)}"
+                        }
+                      }
+                    },
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/referenceContacts",
+                      "options": {
+                        "variant": "composed",
+                        "pagination": {
+                          "pageSize": 2,
+                          "pageSizeOptions": [
+                            2,
+                            4
+                          ]
+                        },
+                        "detail": {
+                          "type": "Group",
+                          "elements": [
+                            {
+                              "type": "Control",
+                              "scope": "#/properties/name",
+                              "i18n": "referenceContacts.name"
+                            },
+                            {
+                              "type": "Slot",
+                              "name": "jsonformsExtended.array.itemActions"
+                            }
+                          ]
+                        },
+                        "layoutTemplate": {
+                          "type": "VerticalLayout",
+                          "elements": [
+                            {
+                              "type": "HorizontalLayout",
+                              "options": {
+                                "gridColumns": 12,
+                                "wrap": true
+                              },
+                              "elements": [
+                                {
+                                  "type": "Slot",
+                                  "name": "jsonformsExtended.array.items",
+                                  "options": {
+                                    "layout": {
+                                      "span": 6
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "Slot",
+                              "name": "jsonformsExtended.array.empty"
+                            },
+                            {
+                              "type": "Slot",
+                              "name": "jsonformsExtended.pagination.controls"
+                            },
+                            {
+                              "type": "Button",
+                              "action": "jsonformsExtended.array.add",
+                              "label": "Add contact",
+                              "i18n": "referenceContacts.add"
+                            }
+                          ]
+                        },
+                        "showSortButtons": true,
+                        "emptyDetail": {
+                          "type": "Label",
+                          "text": "No references have been added.",
+                          "i18n": "referenceContacts.empty"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "Category",
+                  "label": "Reviewer selection",
+                  "i18n": "reviewSelection",
+                  "elements": [
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/reviewer",
+                      "i18n": "reviewer",
+                      "options": {
+                        "items": [],
+                        "loading": false,
+                        "error": null
+                      },
+                      "$resources": {
+                        "users": {
+                          "source": "workflow.assignees"
+                        }
+                      },
+                      "$dynamic": [
+                        {
+                          "overlay": {
+                            "options": {
+                              "loading": {
+                                "bind": "resources.users.isFetching"
+                              },
+                              "error": {
+                                "bind": "resources.users.error"
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "when": {
+                            "expression": "resources.users.hasData"
+                          },
+                          "overlay": {
+                            "options": {
+                              "items": {
+                                "bind": "resources.users.data"
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/reviewChannel",
+                      "i18n": "reviewChannel",
+                      "options": {
+                        "clearable": false
+                      }
+                    },
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/notifyReviewer",
+                      "i18n": "notifyReviewer",
+                      "options": {
+                        "toggle": true
+                      }
+                    },
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/allowFollowUp",
+                      "i18n": "allowFollowUp",
+                      "options": {
+                        "toggle": true,
+                        "clearable": true
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "Category",
+                  "label": "Layout tools",
+                  "i18n": "reviewLayout",
+                  "elements": [
+                    {
+                      "type": "Categorization",
+                      "options": {
+                        "variant": "accordion",
+                        "initial": "reviewFields"
+                      },
+                      "elements": [
+                        {
+                          "type": "Category",
+                          "name": "reviewFields",
+                          "label": "Review details",
+                          "i18n": "reviewFields",
+                          "elements": [
+                            {
+                              "type": "HorizontalLayout",
+                              "options": {
+                                "variant": "splitter",
+                                "height": "12rem"
+                              },
+                              "elements": [
+                                {
+                                  "type": "Control",
+                                  "scope": "#/properties/reviewChannel",
+                                  "i18n": "reviewChannel",
+                                  "options": {
+                                    "layout": {
+                                      "weight": 1
+                                    }
+                                  }
+                                },
+                                {
+                                  "type": "Control",
+                                  "scope": "#/properties/allowFollowUp",
+                                  "i18n": "allowFollowUp",
+                                  "options": {
+                                    "layout": {
+                                      "weight": 2
+                                    },
+                                    "clearable": true
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Category",
+                          "name": "reviewActions",
+                          "label": "Review actions",
+                          "i18n": "reviewActions",
+                          "elements": [
+                            {
+                              "type": "Button",
+                              "action": "review.preview",
+                              "label": "Preview review",
+                              "i18n": "reviewPreview"
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }

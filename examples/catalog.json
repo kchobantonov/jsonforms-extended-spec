@@ -191,7 +191,9 @@
   },
   {
     "id": "composed-array",
-    "profiles": ["scoped"],
+    "profiles": [
+      "scoped"
+    ],
     "title": "Customer cards with scoped actions",
     "files": [
       "config.json",
@@ -202,6 +204,23 @@
     ],
     "hostRequirements": [
       "Enable composed arrays, scoped actions and local pagination."
+    ]
+  },
+  {
+    "id": "composed-regions",
+    "profiles": [
+      "scoped"
+    ],
+    "title": "Composed object and tuple regions",
+    "files": [
+      "config.json",
+      "data.json",
+      "schema.json",
+      "translations.json",
+      "uischema.json"
+    ],
+    "hostRequirements": [
+      "Optional object and tuple runtime regions, scoped property actions and trailing-section pagination. Each capability can be enabled independently."
     ]
   },
   {
@@ -383,6 +402,9 @@
   },
   {
     "id": "kitchen-sink",
+    "profiles": [
+      "scoped"
+    ],
     "title": "Kitchen sink: job application",
     "files": [
       "invalid-data.json",
@@ -390,11 +412,13 @@
       "uischema.json",
       "data.json",
       "translations.json",
-      "config.json"
+      "config.json",
+      "icu-catalog.json",
+      "showcase.json"
     ],
     "hostRequirements": [
       "Register base and extended renderers/cells, including AG Grid, Monaco and signature capture. Enable standard format validation and load English or Bulgarian renderer messages. Phone validation checks international syntax, not assignment or reachability.",
-      "Support conditional object-context layouts, choice cards, chips, multi-select and portable input adornments (semantic lock/information icons). Label interpolation uses dynamicValues; optional part/textParamSpans styling requires host CSS in the form styling scope. Report unsupported capabilities; no experimental $dynamic or template engine is required."
+      "Support conditional object-context layouts, choice cards, chips, multi-select and portable input adornments (semantic lock/information icons). Label interpolation uses dynamicValues; optional part/textParamSpans styling requires host CSS in the form styling scope. Register the deterministic reviewer provider and a choice renderer for the reviewer field, activate resources and overlays for that example. Support composed arrays and scoped actions. Optionally load the ICU catalog for the reference count. Register the review.preview action as a local demonstration. Make all companion examples available from the grouped showcase navigation. Report unsupported capabilities."
     ]
   },
   {
@@ -546,8 +570,27 @@
     "hostRequirements": []
   },
   {
+    "id": "resource-interactions",
+    "profiles": [
+      "scoped"
+    ],
+    "title": "Resource interactions: search and paging",
+    "files": [
+      "config.json",
+      "data.json",
+      "schema.json",
+      "translations.json",
+      "uischema.json"
+    ],
+    "hostRequirements": [
+      "Optional resource interaction profiles. Register separate deterministic directory.search and directory.pages providers, explicit interaction and navigation permissions, and a renderer advertising the semantic searchChange and endReached events and typed data-only targets. The saved IDs must remain visible outside the current results."
+    ]
+  },
+  {
     "id": "resource-reviewer",
-    "profiles": ["scoped"],
+    "profiles": [
+      "scoped"
+    ],
     "title": "Invoice reviewer from a directory",
     "files": [
       "config.json",

@@ -301,5 +301,20 @@
   "portfolioImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNwav0CAALIAbyWt4nEAAAAAElFTkSuQmCC",
   "supportingImages": [
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNwav0CAALIAbyWt4nEAAAAAElFTkSuQmCC"
-  ]
+  ],
+  "referenceContacts": [
+    {
+      "name": "Alex"
+    },
+    {
+      "name": "Bea"
+    },
+    {
+      "name": "Chen"
+    }
+  ],
+  "reviewer": "u0",
+  "reviewChannel": "email",
+  "notifyReviewer": false,
+  "allowFollowUp": false
 }

@@ -16,8 +16,10 @@ what is true, what is false, and what is neither.
 
 | Renderer | Where | Shown as |
 | --- | --- | --- |
-| `BooleanControl` | `notifications`, `newsletter`, `handbookAccepted`, `payrollOptOut` | Checkbox |
+| `BooleanControl` | `notifications`, `newsletter`, `legacyFlag` | Checkbox |
 | `BooleanToggleControl` | `remoteWorker`, `importedCount` | Switch (`options.toggle`) |
+| Finite choice | `handbookAccepted` | Constrained choice for the single `const` value |
+| Nullable mixed value | `payrollOptOut` | Nullable boolean choice, including explicit null |
 | `BooleanCell` | `team[].active` | Checkbox in a table cell |
 | `BooleanToggleCell` | `team[].onCall` | Switch in a table cell |
 | `EnumArrayRenderer` | `channels` | Checkbox group — membership of an array, not a boolean value |
@@ -48,6 +50,14 @@ into the data — open the Data tab and confirm the property is still absent.
 switch has no committed boolean it carries an accessible *"Not set"*, since it
 cannot show indeterminate. Inspect it with a screen reader or check
 `aria-describedby`.
+
+**Clear actions are opt-in for checkboxes and switches.** `notifications`,
+`remoteWorker` and `team[].onCall` explicitly set `clearable: true` to
+demonstrate removing a committed value. The invalid stored `legacyFlag`,
+`importedCount` and `team[].active` use the default checkbox or switch
+presentation without an extra Clear button.
+An absent value remains distinct from false, and clearing a required value
+can expose a required validation error.
 
 ## Values that are not booleans
 
@@ -88,7 +98,7 @@ included here because it is the renderer most often mistaken for one.
 
 | Situation | Result |
 | --- | --- |
-| No `toggle` option | Checkbox, the default presentation. No variant is involved. |
+| Unconstrained boolean without `toggle` | Checkbox, the default presentation. No variant is involved. |
 | Value is not a boolean | Indeterminate checkbox / off switch, plus the validation error. Nothing is rewritten. |
 | Locale switched to Bulgarian | "Not set" and the type messages translate; the stored values do not change. |
 

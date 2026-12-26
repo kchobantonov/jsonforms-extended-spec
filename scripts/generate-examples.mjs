@@ -47,8 +47,27 @@ export async function exampleModule(root) {
       entries.push(`JSON.parse(${encoded})`);
     }
   }
-  return `// Generated from examples/catalog.json and its JSON fixtures. Run pnpm generate:examples.\n${runtime}\nexport const examples = [\n${entries.join(',\n')}\n];\n`;
+  return `// Generated from examples/catalog.json and its JSON fixtures. Run pnpm generate:examples.\n${runtime}\nexport const examples = [\n${entries.join(',\n')}\n];\n${navigationRuntime}\n`;
 }
+
+const navigationRuntime = `export function groupExampleEntries(entries, getId) {
+  const showcase = examples.find(example => example.id === 'kitchen-sink').showcase;
+  const definitions = [{ title: 'Kitchen sink', examples: ['kitchen-sink'] }, ...showcase.groups];
+  const byId = new Map();
+  for (const entry of entries) {
+    const id = getId(entry);
+    if (!byId.has(id)) byId.set(id, []);
+    byId.get(id).push(entry);
+  }
+  const result = definitions.map(definition => ({
+    title: definition.title,
+    entries: definition.examples.flatMap(id => byId.get(id) ?? []),
+  })).filter(group => group.entries.length !== 0);
+  const knownIds = new Set(definitions.flatMap(definition => definition.examples));
+  const remaining = entries.filter(entry => !knownIds.has(getId(entry)));
+  if (remaining.length) result.push({ title: 'Other examples', entries: remaining });
+  return result;
+}`;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = fileURLToPath(new URL('../', import.meta.url));

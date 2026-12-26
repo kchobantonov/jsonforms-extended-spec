@@ -88,7 +88,7 @@
               "elements": [
                 {
                   "type": "Label",
-                  "text": "Reference and quantity are defined in the schema. Warehouse and handling are additional properties that can be renamed or removed."
+                  "text": "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed."
                 },
                 {
                   "type": "Control",

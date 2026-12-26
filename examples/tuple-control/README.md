@@ -25,21 +25,15 @@ at one position can change another.
 | `data.json` | One empty tuple, one with a trailing value its schema forbids, one invalid position, and two complex positions. |
 | `config.json` | `showUnfocusedDescription` and `restrict`, both top level. |
 | `translations.json` | English and Bulgarian, including the two per-position label keys and the `{position}` fallback. |
-| `uischemas.json` | Registry entries for the complex positions, one per entry shape. **`.ts`, not `.json`** — see below. |
+| `uischemas.json` | Declarative registry matches and the UI schemas they select for complex positions. |
 
-### Why `uischemas.json` and not `uischemas.json`
+### Position registry matches
 
-A registry entry carries a **tester function**, and the UI-schema registry is
-host code rather than part of the serialized UI model: the renderer contract says to "use the
-existing ranked UI-schema registry to select a position-specific Control", which
-is a host mechanism. A UI schema is JSON; a registry is not.
-
-One consequence is visible in the demo: the **UI Schemas** tab shows these
-entries without their testers, because `JSON.stringify` cannot carry a function.
-Applying that tab leaves entries that match nothing, and the two complex
-positions fall back to a generated form — the summaries stay, the tailored
-dialog does not. The renderer ignores entries with no callable tester rather
-than crashing on one.
+Each `match` object provides a rank and a condition on the position schema's
+`/title`. A host turns each condition into a tester in its own language and
+registers it with the matching `uischema`. The packaged JavaScript example
+already supplies those testers. A host reading the JSON assets directly can
+build the same registry from `match`.
 
 ## What the form contains
 
@@ -50,7 +44,7 @@ Project record
   Survey point           positional, options.detail      -> Group, Longitude before Latitude
   ---
   Order line             positional, empty               -> []
-  Inspection record      typed tail, min 2 / max 4       -> [..., ..., "Call the yard..."]
+  Inspection record      typed tail, min 2 / max 4       -> [..., ..., "Call reception..."]
   Supplier reference      open tail, max 3                -> ["Cascade Supplies", 42]
   ---
   Project contact         object + array positions        -> dialogs
@@ -72,10 +66,11 @@ exactly two errors — deliberately one of each placement the renderer contract 
 **Crate dimensions is a position error.** It appears beside Item 3 and nowhere
 else; Items 1 and 2 are valid and are not marked.
 
-**Imported assignment is an array error.** It appears beneath the tuple as a
-whole. the renderer contract: "an array-level error must not automatically mark every positional
-field invalid" — Leg code and Sequence both hold valid values and are shown as
-such.
+**Imported assignment is an array error.** The forbidden third value stays
+visible and the two valid positions retain their normal state. The portable
+`tuple-error-ownership` case also covers a Draft 2020-12 tuple with both a
+failing prefix and a forbidden tail. Removing the tail leaves the prefix error
+in place. [Behavior cases](../../conformance/behavior.json)
 
 ## Expected behaviour
 
@@ -208,16 +203,9 @@ remains usable directly as the dialog detail" — no `Control` wrapper and no
 A missing value shows the localized **Not set**, and neither previewing nor
 opening a dialog creates or normalizes data.
 
-> **A combination used to be missing here.** A Control entry carrying
-> `summary` but **no** `detail` froze the browser, so it was kept out of the
-> fixture. That is fixed: the cause was never tuple-specific — any registry
-> entry that is a Control matching an object's schema made the object renderer
-> dispatch it back to itself. Such an entry now falls back to the generated
-> layout and reports `uischema.registryCycle`. See
-> [20.7](../../docs/spec.md#1811-tuple-control-positional-array-fields).
->
-> The fixture still shows `summary` **with** `detail`, because that is what an
-> author should write: the fallback is a recovery, not a feature.
+To customize both the closed summary and the dialog, supply `summary` and
+`detail` on the same registered Control. See the
+[tuple position layout rules](../../docs/spec.md#1823-tuple-position-layouts).
 
 ### Leaving a position out
 

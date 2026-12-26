@@ -40,9 +40,8 @@ through each adapter before claiming support. Verify slot placement, translated
 substitution names, local/host boolean precedence in both directions, Markdown
 equivalence, URL decisions, accessibility and disabled-path processing. Record
 native mappings or documented no-op fallbacks and Shadow Root styling limits.
-Renderer execution remains unverified here; the
-[config-consumption inventory](../conformance/config-consumption.json) records
-source-level evidence and its limits.
+Refer to the [configuration inventory](../conformance/config-consumption.json)
+for the declared paths and record runtime evidence alongside the tested renderer.
 
 ## TODO — portable input adornment verification
 

@@ -25,6 +25,12 @@ The specification and renderer acceptance guide govern requirements. This guide 
 
 Use native components and theme tokens. A native error icon may differ in shape; the error must still identify the same field and be discoverable at the same logical location. Framework-specific implementation details are not required APIs.
 
+Preserve an implementation's approved layout and visual presentation. An
+explicit user request or approval of a before-and-after comparison is required
+for an approved layout change. Use the same example, interaction state, theme
+and viewport in both views. When a native component needs additional behavior,
+prefer augmenting it within the existing layout.
+
 ## Presentation acceptance checklist
 
 | Element | Expected relationship |
@@ -47,7 +53,7 @@ Maintain a capability table with **supported**, **partial**, **unsupported**, an
 
 For each feature test: initial mount, editing, external data replacement, missing/invalid data, disabled/read-only behavior, translation, keyboard operation and narrow layouts. Test through the real renderer registry as well as unit helpers. Use the examples' invalid data deliberately; rendering without exceptions does not prove that all valid values are reachable.
 
-Behavior vectors are adapter inputs, not proof that a renderer passed. Each port should record its executed cases and results. Supplement them with interaction tests and browser/native UI checks. For schema transformations compare validation before and after transformation, then separately check that the UI exposes the intended editors.
+Use the behavior vectors as test case definitions. Write the tests in the target's framework and record their case IDs and results. Include browser or native UI checks where the outcome depends on user interaction. For schema transformations compare validation before and after transformation, then separately check that the UI exposes the intended editors.
 
 Measure expensive paths: compilation reuse, active versus inactive branch work, large collections, nested compositions and typing responsiveness. Bound schema traversal and distinguish reference cycles from legitimate recursive child editing. Do not claim arbitrary recursive-schema support from a mount-only test.
 
@@ -270,14 +276,8 @@ values before Markdown parsing and applying URL policy to resolved link targets.
 Test punctuation that component encoding intentionally leaves unchanged, including
 parentheses and apostrophes. Compare date-time output with a controlled viewer time
 zone and the active form locale; equal offset-bearing instants must agree.
-The `cel-helpers.json` cases and behavior vectors describe adapter acceptance;
-record executable renderer tests separately from these declarative cases.
-
-HTML/JavaScript acceptance runners can load the same JSON artifact after release:
-
-```js
-const vectors = await fetch('/spec/conformance/cel-helpers.json').then(response => response.json());
-```
+Use the `cel-helpers.json` cases and behavior vectors as inputs and expected
+outcomes for tests in the implementation's own framework.
 
 For a case carrying `utf16CodeUnits`, construct `scope.value` from those code
 units before evaluating its CEL expression. This represents malformed UTF-16
@@ -365,13 +365,13 @@ field binding, schema validation, and readonly state.
 
 ## A practical first port
 
-Start with [the protocol](conformance.md), [visual gallery](visual-references.md)
+Start with [the conformance cases](conformance.md), [visual gallery](visual-references.md)
 and [authoring profile](renderer-metadata.md). Keep a per-capability list of
 the spec sections, positive and negative case IDs, platform limits and actual
 results. Build one vertical slice from registry through editing, validation
 and external replacement before adding variants. Run only affected profiles
 during development, then all claimed profiles against the pinned release.
-Keep one negative control in each driver to prove it detects incorrect output.
+Include negative cases that catch incorrect output.
 A missing observer is a coverage gap.
 
 For an implementation task, supply the pinned revision, target family, example,
@@ -381,5 +381,4 @@ copying either. Ask the owner only about materially different outcomes the
 contract leaves open, with a recommended choice and its compatibility cost.
 Record the decision once in the spec, pitfalls and shared regression suite.
 
-See [localization](localization-review.md) and [TypeScript reuse](typescript-reuse.md)
-before selecting a message engine or copying a helper into a web port.
+See [the localization review](localization-review.md) before selecting a message engine.

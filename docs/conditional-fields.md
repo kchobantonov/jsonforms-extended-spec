@@ -98,7 +98,12 @@ reevaluating the same conditions for every nested layout. Never traverse a child
 Control's options.detail as if it belonged to the parent object.
 
 Filtering a sibling MUST NOT discard a retained editor's focus, draft value or
-pending update merely because its position in the filtered list changed.
+pending update. The requirement also applies when the projection creates a new
+object schema or updates an unrelated property. Use the retained occurrence's
+own resolved binding and editor compatibility to decide whether its local
+draft still applies. For example, an incomplete numeric draft remains in the
+active editor when a sibling field disappears, and the committed number stays
+available to other occurrences until the edit becomes valid and commits.
 Repeated bindings are separate authored occurrences and MUST retain independent
 editing state. A change to an editor's own binding, selected renderer or value type
 may require replacement; removing an unrelated binding does not. These are

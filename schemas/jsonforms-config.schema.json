@@ -10,6 +10,11 @@
       "default": false,
       "description": "Show object and array type markers in composite cells. Per-cell showTypeIndicator overrides this default, including false."
     },
+    "showEmptyButton": {
+      "type": "boolean",
+      "default": false,
+      "description": "Form-wide default for Clear inside fixed tuple position dialogs. Boolean position and tuple options take precedence."
+    },
     "restrict": {
       "type": "boolean",
       "default": true,
@@ -140,7 +145,7 @@
       ]
     },
     "clearable": {
-      "description": "Offers a clear action on supported inputs. Clearing remains subject to read-only state and mutation restrictions.",
+      "description": "Overrides the presentation-specific clear-action default. A local clearable option takes precedence. Checkbox, toggle, radio-group, finite-choice checkbox-group and choice-card presentations default to false. Ordinary dropdowns default to true.",
       "allOf": [
         {
           "$ref": "jsonforms-uischema.schema.json#/$defs/controlOptions/properties/clearable"
@@ -248,6 +253,11 @@
           "type": "boolean",
           "default": false,
           "description": "Opt in to computing and presenting the container error count. Omitted or false uses an error-presence marker without computing a count."
+        },
+        "showValidationDetails": {
+          "type": "boolean",
+          "default": true,
+          "description": "Opens the detailed descendant error summary. False shows a short localized notice and preserves direct and field-level errors."
         },
         "confirmation": {
           "allOf": [

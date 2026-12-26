@@ -45,9 +45,9 @@ own detail forms.
 **Scratch lines** is the tenth control: the same table as Order lines, with
 `options.confirmation: { delete: "never" }` on the element.
 
-That is the whole of §14's list. The only thing deliberately absent is the
-`anyOf` tab change, which the gap review says should not mutate data at all;
-fixing that is a separate change rather than a confirmation.
+The [array controls example](../array-controls/README.md#scalar-and-composite-cells)
+also covers composite-cell clearing and changes to the host's clear policy
+during confirmation. An `anyOf` tab change only changes the view.
 
 ## What the form contains
 
@@ -94,7 +94,7 @@ showing the coordinator you were reading — pressing a row's action does not se
 that row. Cancel, and you are still on the same one. The same applies to Project
 milestones, where a panel's Delete does not expand or collapse it. This is easy to
 get wrong, because the *data* ends up correct either way; only the selection
-differs, and only when the row being deleted is not the row being read. See
+differs, and only when the row being deleted is not the row being read.
 
 ### One operation asks once
 

@@ -271,5 +271,20 @@
   "learningTopics": [
     "mentoring",
     "courses"
-  ]
+  ],
+  "referenceContacts": [
+    {
+      "name": "Alex"
+    },
+    {
+      "name": "Bea"
+    },
+    {
+      "name": "Chen"
+    }
+  ],
+  "reviewer": "u0",
+  "reviewChannel": "retired",
+  "notifyReviewer": false,
+  "allowFollowUp": false
 }

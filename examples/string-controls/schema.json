@@ -4,7 +4,7 @@
     "contactName": {
       "type": "string",
       "title": "Coordinator name",
-      "description": "Name as it appears on the supplier's registration.",
+      "description": "Name as it appears on the workshop registration.",
       "minLength": 2
     },
     "officeCity": {
@@ -15,11 +15,11 @@
     "meetingNotes": {
       "type": "string",
       "title": "Appointment notes",
-      "description": "Anything the receiving yard needs to know."
+      "description": "Anything the gallery reception needs to know."
     },
-    "bookingReference": {
+    "registrationReference": {
       "type": "string",
-      "title": "Booking reference",
+      "title": "Registration reference",
       "description": "Six digits. Stored without the separator.",
       "pattern": "^[0-9]{6}$",
       "maxLength": 6
@@ -33,24 +33,24 @@
     "accountNumber": {
       "type": "string",
       "title": "Account number",
-      "description": "Eight digits for a office account, twelve for a supplier account.",
+      "description": "Eight digits for a member account, twelve for an institution account.",
       "pattern": "^([0-9]{8}|[0-9]{12})$"
     },
-    "deckPosition": {
+    "shelfPosition": {
       "type": "string",
-      "title": "Deck position",
-      "description": "Deck A to C, then the bay number.",
+      "title": "Shelf position",
+      "description": "Shelf A to C, then the position number.",
       "pattern": "^[A-C][0-9]{2}$"
     },
-    "gateCode": {
+    "entryCode": {
       "type": "string",
-      "title": "Gate code",
+      "title": "Entry code",
       "description": "Four digits.",
       "pattern": "^[0-9]{4}$"
     },
-    "bayLabel": {
+    "sectionLabel": {
       "type": "string",
-      "title": "Bay label",
+      "title": "Section label",
       "description": "Up to four letters, in any alphabet.",
       "maxLength": 4
     },
@@ -66,5 +66,5 @@
       "title": "Scheduled meeting"
     }
   },
-  "required": ["contactName", "bookingReference"]
+  "required": ["contactName", "registrationReference"]
 }

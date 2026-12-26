@@ -190,6 +190,28 @@
       "referenceValue": "0.25"
     },
     {
+      "id": "int-currency-zero-fraction",
+      "expression": "currency(123, \"JPY\")",
+      "scope": {},
+      "format": "currency",
+      "currency": "JPY",
+      "numericType": "int",
+      "referenceValue": "123",
+      "expectedFractionDigits": 0
+    },
+    {
+      "id": "double-currency-three-fractions",
+      "expression": "currency(value, \"JOD\")",
+      "scope": {
+        "value": 1.25
+      },
+      "format": "currency",
+      "currency": "JOD",
+      "numericType": "double",
+      "referenceValue": "1.25",
+      "expectedFractionDigits": 3
+    },
+    {
       "id": "double-literal-fixed-fraction",
       "expression": "number(1234.0, 2)",
       "scope": {},

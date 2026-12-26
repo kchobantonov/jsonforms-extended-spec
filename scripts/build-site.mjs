@@ -43,6 +43,7 @@ for (const file of await readdir(join(root, 'docs'))) {
 }
 await render('typescript/README.md', 'typescript/README.html');
 await render('schemas/README.md', 'schemas/README.html');
+await render('conformance/README.md', 'conformance/README.html');
 await render('examples/README.md', 'examples/README.html');
 for (const name of await readdir(join(root, 'examples'))) {
   if (name.includes('.')) continue;

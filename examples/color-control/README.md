@@ -121,6 +121,13 @@ populated picker while its panel remains open: the stored value and the panel's
 channel and alpha text should become empty. Switching HEX/RGB/HSB views should
 leave the value empty; selecting a new color should populate it again.
 
+**Change a channel, then select a color in the picker.** Any visible numeric
+fields and the swatch should reflect the selected color immediately. If a
+channel contains an invalid draft, a deliberate slider or spectrum edit
+replaces that draft and clears the stale error. See
+`color-picker-channel-synchronization` in the
+[behavior vectors](../../conformance/behavior.json).
+
 **Switch the demo to Bulgarian.** The entry hints, the clear-value tooltip, the
 picker's accessible name and the hex3 guidance all translate. The stored colors
 do not change.

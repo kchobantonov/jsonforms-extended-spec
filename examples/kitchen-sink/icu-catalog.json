@@ -1,0 +1,16 @@
+[
+  {
+    "locale": "en",
+    "profile": "icu-messageformat-1",
+    "messages": {
+      "referenceCount.text": "{count, plural, =0 {No contacts} one {# contact} other {# contacts}}"
+    }
+  },
+  {
+    "locale": "bg",
+    "profile": "icu-messageformat-1",
+    "messages": {
+      "referenceCount.text": "{count, plural, =0 {Няма контакти} one {# контакт} other {# контакта}}"
+    }
+  }
+]

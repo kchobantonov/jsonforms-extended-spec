@@ -1,0 +1,112 @@
+{
+  "type": "Categorization",
+  "elements": [
+    {
+      "type": "Category",
+      "label": "Profile references",
+      "i18n": "profile.tab",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/profile",
+          "i18n": "profile",
+          "options": {
+            "additionalProperties": {
+              "pagination": {
+                "pageSize": 2,
+                "pageSizeOptions": [
+                  2,
+                  4
+                ]
+              }
+            },
+            "detail": {
+              "type": "VerticalLayout",
+              "elements": [
+                {
+                  "type": "Group",
+                  "label": "Reference entries",
+                  "i18n": "references",
+                  "elements": [
+                    {
+                      "type": "Slot",
+                      "name": "jsonformsExtended.object.additionalProperties"
+                    },
+                    {
+                      "type": "Slot",
+                      "name": "jsonformsExtended.object.additionalProperties.pagination"
+                    },
+                    {
+                      "type": "Button",
+                      "action": "jsonformsExtended.object.addProperty",
+                      "label": "Add reference",
+                      "i18n": "reference.add"
+                    }
+                  ]
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/name",
+                  "i18n": "profile.name"
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/ref_primary",
+                  "i18n": "profile.primary"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "Category",
+      "label": "Course lessons",
+      "i18n": "course.tab",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/course",
+          "i18n": "course",
+          "options": {
+            "additionalItems": {
+              "pagination": {
+                "pageSize": 2,
+                "pageSizeOptions": [
+                  2,
+                  4
+                ]
+              }
+            },
+            "detail": {
+              "type": "VerticalLayout",
+              "elements": [
+                {
+                  "type": "Group",
+                  "label": "Lessons",
+                  "i18n": "lessons",
+                  "elements": [
+                    {
+                      "type": "Slot",
+                      "name": "jsonformsExtended.tuple.additionalItems"
+                    },
+                    {
+                      "type": "Slot",
+                      "name": "jsonformsExtended.tuple.additionalItems.pagination"
+                    }
+                  ]
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/items/0",
+                  "i18n": "course.code"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

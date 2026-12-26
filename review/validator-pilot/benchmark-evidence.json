@@ -1,0 +1,27 @@
+{
+  "unit": "milliseconds per operation, median of five warmed batches, concurrent test load",
+  "validationSettings": "Draft 7, format and content assertion disabled, no host-specific validation keywords",
+  "warm": {
+    "validCorvus": 0.005855917000000091,
+    "validAjv": 0.015173541999999998,
+    "invalidCorvus": 0.000054250000000024554,
+    "invalidAjv": 0.008141833000000133,
+    "invalidCorvusBasic": 0.154229875,
+    "invalidCorvusDetailed": 0.18330879099999992
+  },
+  "compilation": {
+    "corvus": 1.8894874999999955,
+    "ajvExistingInstance": 20.919124999999987
+  },
+  "bundleNote": "isolated browser bundle; compiler plus error collection APIs; Ajv draft-07 and draft-2020 constructors; no renderer plugins",
+  "bundle": {
+    "corvus": {
+      "minifiedBytes": 299124,
+      "gzipBytes": 73768
+    },
+    "ajv": {
+      "minifiedBytes": 138223,
+      "gzipBytes": 41055
+    }
+  }
+}

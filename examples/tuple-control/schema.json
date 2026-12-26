@@ -32,7 +32,7 @@
     "survey": {
       "type": "array",
       "title": "Survey point",
-      "description": "Its positions are placed by options.layout, not by the default row.",
+      "description": "The options.detail layout places Longitude before Latitude.",
       "items": [
         {
           "type": "number",

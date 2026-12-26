@@ -4,8 +4,9 @@ Companion to the [implementation guide](implementation-guide.md). These entries 
 
 ## Running the regression cases
 
-Use [the portable protocol](conformance.md) with the real registry. Filter
-[scenarios](../conformance/scenarios.json) by profile for a focused run.
+Use the [portable case definitions](conformance.md) to test the real registry
+in the target framework. Use the scenario profiles to identify relevant cases
+for a focused run. [Scenario catalog](../conformance/scenarios.json)
 
 | Earlier correction | Cases |
 | --- | --- |
@@ -16,8 +17,9 @@ Use [the portable protocol](conformance.md) with the real registry. Filter
 | Signature capture versus saved image | `signature.cancel`, `signature.accept` |
 | Literal Markdown and link policy | `markdown.link`, `markdown.lines`, `markdown.code`, `markdown.entity`, `markdown.recursive`, `markdown.refused` |
 
-The [behavior inventory](../conformance/behavior.json) also contains cases
-awaiting conversion to ordered driver steps. A written case has no pass status.
+The [behavior inventory](../conformance/behavior.json) also contains descriptive
+cases with expected outcomes. Record a pass only after a target test verifies
+those outcomes.
 
 ## P01 — Values are compared by JSON content
 
@@ -36,6 +38,73 @@ awaiting conversion to ordered driver steps. A written case has no pass status.
 **Behavior:** Address exact keys with the platform's correct path encoding and require own members when reading data or schema property maps. Separate display labels from binding paths. Renaming/deleting affects only the intended key and preserves values.
 
 **Check:** Edit `legacy.key`, `notes/1`, `items[0]`, `""` and whitespace-bearing keys independently. A recursive-tree label named `constructor` remains visible, but Rename is unavailable when that field has no own schema property. A literal dotted `childrenProperty` keeps selected child and grandchild detail edits and child-link navigation on those exact members. See [additional properties](../examples/additional-properties/README.md).
+
+### Property-name feedback follows the key
+
+Some validators report a constraint on the name using the same instance path
+as the property's value. Use the schema keyword path to place that feedback
+beside the name and keep the value editor's own errors independent. Distinguish
+a `propertyNames` keyword from a literal property named `propertyNames`.
+Opening Rename on an already invalid key should immediately show its name
+feedback and disable Apply. Test Cancel and a valid rename with the original
+value intact. See `property-name-constraints-and-rename-draft` in the
+[behavior cases](../conformance/behavior.json).
+
+**Error ownership:** The empty JSON Pointer is the root; `/` is the property
+with the empty name. Preserve consecutive separators and escaped segments:
+`//a~1b~0c` identifies the `a/b~c` child of the empty-name property. Resolve
+schema-authored messages for their own error owners, including nested empty
+keys and literal dependency names. Never trim separators or interpolate an
+unescaped property name through a regular-expression replacement. The
+[empty-key-error-message-ownership](../conformance/behavior.json) acceptance
+case checks distinct root, empty and escaped property messages when the
+validator supports schema-authored messages.
+
+Renderer-owned errors use the same literal pointers. When an accepted file
+violates a size limit, its additional error belongs to the file's exact field.
+For example, a file field named `""` inside `"profile.attachments"` owns
+`/profile.attachments/`. Clearing it removes its own size error and preserves
+host errors. See `file-size-literal-error-owner` in the
+[behavior vectors](../conformance/behavior.json).
+
+An isolated literal-value editor can validate its own value yet drop host
+diagnostics from the parent form. Scope and rebase the host diagnostics to the
+child's value, preserving the outer error list. Apply the same rule when an
+Additional properties control creates its own value editor. Match descendants
+at a pointer segment boundary, so `/labels/a.b` does not capture diagnostics
+from `/labels/a.bc`. Use
+`isolated-literal-host-error-owner` to check localized field messages, correction
+at one value and preservation of errors on its sibling and another control.
+
+**Composition summaries:** If a validator adapter synthesizes a missing
+`anyOf` summary, give it the instance path of the value evaluated by the
+`anyOf`. Keep the branch errors at their own paths. A failed row whose `code`
+and `count` fields fail different branches gets one row summary plus the two
+field errors. Another failed row gets its own summary, and a sibling that
+matches a branch gets none. Preserve literal and empty path segments when
+finding the owner. See `anyof-error-owner` in the
+[behavior vectors](../conformance/behavior.json).
+
+**Staged dialogs:** Use the same literal path encoding for opening, clearing and
+applying a row, composite cell or positional editor as for ordinary controls.
+A column `field: "profile.card"` selects the row's literal property. Applying
+its dialog must not modify `profile.card` as nested navigation, nor write to a
+similarly named nested parent of `"team.members"`. A tuple Clear inside a staged
+fixed-position dialog must preserve the original data until Apply and retain
+the position. See `literal-dialog-apply` in the
+[behavior vectors](../conformance/behavior.json).
+
+**Relative temporal bounds:** Do not split an encoded data path on dots or drop
+empty segments when locating a sibling for a `$data` format-bound reference.
+In a date control under `"a.b"` or `""`, `1/start` refers to the sibling in that
+object, even when the form root also contains a field named `start`. The
+restricted picker and validation must use the same owner and react to a host
+update of the bound. A normal day calendar can disable individual days while
+retaining the imported selection as its draft. Disable confirmation for that
+draft until it satisfies the current bounds. Keep the picker open when only the
+sibling bound changes and let Cancel preserve the host replacement. See
+`temporal-bound-literal-owner` in the
+[behavior vectors](../conformance/behavior.json).
 
 ## P03 — Pattern constraints intersect
 
@@ -69,6 +138,19 @@ awaiting conversion to ordered driver steps. A written case has no pass status.
 
 **Check:** A long string is document-valid via Long text while Short text is displayed. Compare enabled/disabled feedback and verify unchanged host validity. Check compilation reuse and nested validation cost. See [mixed control](../examples/mixed-control/README.md).
 
+Exercise a live opt-out together with a host data replacement. The transition
+must skip obsolete displayed-branch validation, including work scheduled before
+the updated configuration takes effect. Observe validator calls across the
+transition itself.
+
+**Check literal ownership:** In `active-branch-literal-error-ownership`, run
+the short and long branches for a literal `a.b/~` property and repeat with an
+empty property name. The nested `a` → `b/~` sibling stays clear in both cases.
+For renderers that use a single editor for validation-only scalar
+alternatives, use `active-object-branch-literal-error-ownership` to exercise
+distinct branch forms. Preserve the original segments when mapping
+branch-relative errors to field pointers.
+
 ### Bound reactive feedback across nested branches
 
 Keeping document and displayed-branch errors separate also requires bounded
@@ -78,6 +160,14 @@ A host replacement may then spend more time traversing the reactive graph than
 validating the document. Reuse equivalent error snapshots at each branch boundary,
 or use the platform's equivalent subscription boundary. Preserve current local
 feedback and independent document validity when errors appear and disappear.
+
+Structural layout adapters also need stable child presentation snapshots.
+Children without an effective visibility rule need no document-data lookup
+for visibility. When a ruled or dynamic child retains the same occurrence,
+visibility and sizing, retain its equivalent presentation snapshot instead of
+replaying an unchanged child list. Exercise a nested address edit in the
+kitchen-sink invalid dataset and then change a real visibility or sizing rule
+to verify both responsive editing and correct presentation updates.
 
 Adapter acceptance case: render five nested object/array composition levels, edit
 the deepest name, import a sixth level rejected by the final array's maxItems,
@@ -118,6 +208,13 @@ where supported. This is proposed cross-platform acceptance; the Svelte
 
 **Check:** Titled/untitled objects with static-only, dynamic-only and mixed fields. Confirm label and action ownership, and pagination inside the collection. See [additional properties](../examples/additional-properties/README.md).
 
+Check each shipped theme or alternate presentation independently. Theme-level
+border overrides and decorative SVG outlines can reintroduce a second frame
+around an embedded additional-property section. Honor the owning object's
+boundary and the grid cell's own border and focus indication, including when
+the inner editor changes from independently framed to embedded. Keep ordinary
+controls in separate dialogs framed and operable.
+
 ## P11 — Summaries are part of table behavior
 
 **Trap:** Filter raw objects or Markdown source while displaying a readable summary; use a different interpolation context for search.
@@ -131,6 +228,19 @@ where supported. This is proposed cross-platform acceptance; the Svelte
 **Trap:** Recreate cell renderer components or change an input's wrapper structure on each keystroke/error transition.
 
 **Behavior:** Keep the edited control mounted where practical; preserve caret, focus and selection while values and errors update. Stable identity must not freeze stale summaries or callbacks.
+
+**Delayed initial focus:** Some native widgets schedule autofocus after their
+first intersection or transition. Once the user has focused another control,
+a pending widget callback must not reclaim the original target. Prefer a
+mount-local focus request when the widget's native autofocus cannot guarantee
+that ownership. Check after the delayed callback as well as immediately after
+mounting and changing effective configuration.
+
+**Acceptance:** Mount a visible color field with initial focus, move focus to a
+second control, acknowledge a data update and toggle the effective focus
+configuration off and on. Keep the second control focused through the widget's
+settled lifecycle, without opening the color picker. Repeat with and without
+text entry. The initial target must still receive focus on a genuine mount.
 
 **Unavailable focus targets:** A web platform can keep its active element on a
 connected control after that control becomes hidden, native-disabled, or inert.
@@ -185,6 +295,19 @@ that every renderer adapter has executed it.
 
 **Check:** Light/dark themes, narrow form pane, many tabs, keyboard-only navigation and long translated labels. Avoid unnecessary vertical scrolling in horizontal tab bars.
 
+Check authored actions in a narrow composed-array card. Some UI kits give
+buttons a non-wrapping label with an intrinsic minimum width. Let the label
+wrap and the button grow vertically within its item frame. Look for a crossing
+at the decorative outline as well as the visible button bounds. The Add action
+keeps the position chosen by the layout template.
+
+Measure ListWithDetail against the width the form actually receives. A wide
+browser can still contain a narrow editor or dialog preview. Avatar and action
+width can crowd a side pane until a short label disappears, while its accessible
+name continues to work. Verify readable labels within clipping ancestors,
+visible selected detail, preserved selection and focus during resize and usable
+row actions. See `list-detail-narrow-labels` in the behavior vectors.
+
 A dark theme may inherit a destructive token intended for a filled button
 background. When that token also colors validation text and borders, it must
 have readable contrast against the form surface. Check the actual error
@@ -197,6 +320,12 @@ independent: an English form can still be presented RTL. Forward the effective
 container direction into native widget state, including live host changes,
 so arrow-key navigation agrees with the displayed order rather than changing
 CSS alone.
+
+**Choice group names:** A visible heading next to the choices can leave the
+group unnamed in the accessibility tree. Associate the label with the
+group itself and keep each radio or checkbox individually reachable. Check
+the name and orientation on the group alongside the visual order. See
+`choice-orientation-precedence` in the [behavior cases](../conformance/behavior.json).
 
 **Additional manual acceptance:** Render radio choices and rich cards in an
 English RTL container. Verify the RTL arrow-key order, then switch the same
@@ -219,6 +348,35 @@ owned by each renderer adapter.
 **Behavior:** Verify host updates, translated settings, reconnect/unmount behavior and published-package consumption. Treat lifecycle implementation as platform-specific, while preserving data and interaction behavior.
 
 **Check:** Mount, update schema/data/locale, disconnect and reconnect. Use the packaged implementation as well as source tests. Test nullable and recursive data without automatically materializing infinite children.
+
+Exercise live external context through each supported public host boundary,
+including custom elements. Check that context-driven layout and presentation
+changes reach the mounted renderer without remounting the form.
+
+**Server rendering and hydration:** Where offered, allocate control identifiers
+before server output. A client-only effect can leave several controls with the
+same undefined identifier, breaking labels and descriptions before hydration.
+Use deterministic occurrence-local identifiers across server rendering and
+hydration. Verify repeated scopes and independent forms, then hydrate and edit
+one mounted control. See `server-control-association`. In Vue, the upstream
+control binding assigns identifiers during `onBeforeMount`, which does not run
+on the server. Allocate identifiers in the renderer binding during setup, using
+the framework’s hydration-stable identifier mechanism. For independent Vue
+applications sharing one document, configure distinct application ID prefixes.
+
+A virtualized grid can create independent component roots within the same DOM
+or shadow root. A framework's per-root identifier allocation can therefore
+repeat IDs even when ordinary server-rendered forms have distinct IDs.
+Namespace the renderer-owned identifiers by the grid occurrence and stable
+row and column identity. Apply the same scope to any nested editor, popup
+title, label and validation feedback identifier.
+
+**Check:** Mount adjacent editable grid cells and open one cell's detail or
+picker. The dialog title and input label must resolve to their owning
+elements, with each referenced identifier appearing exactly once in the
+DOM root. Edit a value, open the neighboring cell and verify its independent
+association. Repeat for two separate grids in the same form.
+
 
 ### Independent overlays do not inherit dismissal ownership
 
@@ -257,18 +415,44 @@ extension value unchanged. Change presentation during an invalid text draft and
 composition, then verify the old draft is discarded, committed data is retained,
 and only the affected editor swaps.
 
+## Composition completion after host replacement
+
+A browser or widget may deliver a composition-end callback and its input event
+separately. Rejecting the stale callback alone can let the accompanying input
+overwrite the replacement. Use the event's composition information and the
+current editor's ownership to discard both. Keep the replacement open to fresh
+ordinary edits. Track platform-generated cancellation separately from a
+DOM-dispatched stale completion in `native-ime-host-replacement`. Chromium can
+cancel the original session upon value replacement, so another text injection
+can begin a fresh edit.
+
+Native field teardown can finish a composition before the replacement editor
+has attached. Check the callback against its bound value and current document
+owner before writing. Keep intermediate edits local, restore focus to the
+replacement input, and verify that a fresh composition still commits once.
+
 ## Portable acceptance vectors
 
-The `port-*` entries in [behavior.json](../conformance/behavior.json) cover representative cases from this guide. They require renderer-specific adapters; passing the specification package checks alone does not execute these UI scenarios.
+The `port-*` entries in [behavior.json](../conformance/behavior.json) cover representative cases from this guide. Exercise them through the renderer in the target’s native test suite. The specification package checks verify the fixtures and package.
 
 
 ## P19. Recursive branch selection and finite creation
 
 **Distinction:** Reusing a schema at a child data path is legitimate recursion. Expanding all references or recursively creating defaults before the user chooses a branch can fail to terminate. Compiling an extracted branch without its root definitions can also make a populated folder look like a file.
 
+**Default creation check:** An optional self-reference with a directly authored
+`name` default creates the finite object with that default and no recursive
+child. Two independent properties referencing an explicit object default both
+receive that default; a cycle guard must not globally suppress the second
+reference. Recursive alternatives without a terminating value must not prevent
+checking later explicit defaults. See `recursive-default-finite` in the
+[behavior vectors](../conformance/behavior.json).
+
 **Expected behavior:** Use a distinct required discriminator as an editing hint when available, retain original document validation, create one requested node at a time, and preserve siblings. Do not interpret an invalid descendant as a reason to switch its parent branch. An object-to-object branch change must still initialize the selected branch under the usual confirmation policy.
 
 **Check:** Use [recursive-tree](../examples/recursive-tree/README.md): load a folder containing another folder and files; load an invalid file inside a folder; add a single child to an empty folder; choose its branch, edit it and delete it. Separately test schema-only reference cycles and non-terminating required recursion. The example is local-reference coverage, not external resolver certification.
+
+For a finite recursive document containing a nested `$id` or `$anchor`, retain the resolved explicit schema and validator registration across ordinary data edits. Rebuilding a structurally equivalent reference graph on each edit can cause subtree remounts, repeated validation and a stalled browser. Edit a leaf and create a grandchild while checking the resolver and registration lifecycle. Changing the explicit schema or its resolution context must still invalidate the cache.
 
 ## Dialog movement uses measured geometry
 
@@ -362,6 +546,39 @@ unknown and duplicate assignments (rendered once in the body), and a first-match
 header disappearing and returning without promoting its duplicate.
 These are proposed adapter acceptance cases, not executed renderer tests.
 
+### Validation markers use an existing heading
+
+Include bound fields across all Group regions when computing the validation
+indicator. Display the marker in the Group's existing heading or disclosure
+row. A Group with only body, cover or footer content can have no heading. Keep
+its local field errors and existing layout even when an aggregate validation
+indicator is enabled. See [§8.3](spec.md#83-the-container-validation-indicator).
+
+When testing aggregation across placements, give the fixture a stable heading
+so moving the field out of `header` does not remove the marker's display area.
+Also check an unlabeled, non-collapsible Group without a header separately.
+
+Keep a section's validation trigger separate from the surrounding navigation.
+If pointer hover opens the detailed summary, keep it open while the pointer
+moves from the trigger to the summary and leave keyboard focus where it was.
+The marker must also support deliberate activation by keyboard or touch.
+With an invalid inactive category, activate its marker by pointer and keyboard.
+The selected category stays unchanged, and the disclosure lists the category's
+translated errors, including messages on inactive descendants. Check the
+default marker without a count and the total inside the disclosure. Expand a
+list of four errors, replace the host error list while the disclosure is open,
+then close it from the keyboard and check focus restoration. Opening, expanding,
+or closing feedback makes no data writes.
+
+### Short validation notices preserve direct errors
+
+`showValidationDetails: false` changes the descendant summary on a container
+marker. Keep direct errors such as `minItems` readable and keep individual field
+errors available. Resolve the local Boolean before the form-wide Boolean and
+keep the visibility and count options independent. Use the detailed summary
+when the marker is the only accessible way to learn what needs correcting.
+See the [container indicator example](../examples/container-validation-indicator/README.md#combined-error-summary).
+
 ## Equivalent composition feedback
 
 Document validation may report the same missing property through multiple alternatives, and local active-branch validation may report it again. Present equivalent errors once: compare instance path, keyword, parameters and message, rather than schema location alone. Preserve different constraint parameters, messages and targets. Deduplication of displayed branch feedback must not alter document validation or its emitted errors.
@@ -380,9 +597,63 @@ When branch layouts omit a discriminator field, its required error must still be
 
 When container indicators are enabled, each array item header must indicate errors at its own data path and in its descendants, even while collapsed. An indicator on the outer collection alone does not identify which item to open. Respect local indicator overrides and validation visibility; valid sibling items must remain unmarked.
 
+A validation badge that opens the error disclosure must expose a keyboard and
+accessibility activation equivalent to the pointer/touch action, even if a
+native tooltip adds long-press semantics. Preserve the badge's count and the
+error paths of literal numeric, slash, tilde and empty property names. Reopen
+from the row and replace the host error list while the disclosure is visible.
+See `list-validation-disclosure` in the [behavior vectors](../conformance/behavior.json).
+
 ## Scoped JSON drafts in mixed controls
 
+Keep invalid input local even when a tree parser accepts unquoted tokens or
+loose number syntax. Check `draft`, `{ "items": [01] }` and `1e+` as
+invalid drafts. Check quoted text, `null`, valid exponents and large integers
+for correct type and precision. Draft retention and privacy policy updates
+must never promote an invalid draft to stored data.
+
 Code editors validate a section while local references still belong to the document schema. Assign each editor a unique model and schema registration; preserve registrations owned by other editors. Keep malformed text across blur and contribute an owner-scoped additional error instead of overwriting stored data. Gate Apply/submit on these errors so an older parsed value cannot silently replace the visible draft. Schema diagnostics should remain Monaco markers and ordinary AJV errors, not duplicate additional errors.
+
+### Composed array action flags inherit only JSON booleans
+
+Resolve `disableAdd` and `disableRemove` before checking whether an action is
+available. A quoted `"false"` in an imported detail leaves the host's Boolean
+in effect. Treating it as false can enable an Add or Remove that the host
+disabled. Keep item editing and reorder available when only Add and Remove
+are restricted.
+
+Check omitted, quoted false and actual false independently under host true.
+Check quoted true under host false. Verify the real
+Add and Remove actions, preserve the original order and values when both
+actions are unavailable, and observe each successful edit, reorder, remove
+and add as a separate write. Repeat the option matrix for table row selection
+and tuple trailing actions. Table selection does not remove data by itself, and
+a trailing item command preserves fixed positions. See
+`composed-array-typed-action-flags` and `collection-typed-action-flags` in the
+[behavior vectors](../conformance/behavior.json).
+
+### Tuple prefix and tail errors have distinct owners
+
+A numeric object key and an outer row index can look like a tuple position.
+Resolve the tuple owner first, preserving literal keys including escaped and
+empty names. Keep a failed prefix constraint visible alongside a forbidden
+tail, even when the validator reports the tail at the tuple itself. Removing
+the tail must leave the prefix error intact and preserve the prefix value.
+See `tuple-error-ownership` in the [behavior vectors](../conformance/behavior.json).
+
+### Fixed tuple dialogs own their actions
+
+Resolve `showEmptyButton` from the selected position Control, the tuple,
+and the host default. Follow that order using Boolean values only. In
+particular, a quoted Boolean in a registered detail preserves the inherited
+setting. If the host reports an explicit replacement of a position with
+equal JSON, discard the old draft. An unrelated option update preserves it.
+
+Check both fallback directions for a malformed value. Then cancel one dialog,
+open another for the same position, and deliver any queued Apply, Clear or
+Cancel actions owned by the earlier dialog. The newer draft must retain its
+text and remain open. Applying it twice must produce one document change.
+See `tuple-dialog-command-ownership` in the [behavior vectors](../conformance/behavior.json).
 
 ### Embedded JSON strings have a separate editing contract
 
@@ -413,6 +684,13 @@ instead report a limit at the array path. Keep that feedback at the array when
 the error does not identify a specific index. The compiled validator's
 `evaluated` field is not a nested per-location result for renderer use.
 See the [unevaluated keyword notes](schema-visual-support-proposal.md#unevaluated-keywords).
+
+Verify the validator independently with `dialect.contains-tail` in
+[the dialect cases](../conformance/dialects.json). Draft 2020-12 evaluates
+only matching `contains` indices. Ajv 8.20.0 was observed accepting the
+forbidden extra number in this case even when called directly. Keep the
+expected rejection and report the failed validator case independently of
+renderer behavior. See [JSON Schema Core §10.3.1.3 and §11.2](https://json-schema.org/draft/2020-12/json-schema-core).
 
 ## Nested array selection and composed table cells
 
@@ -458,7 +736,28 @@ and View action. Preserve registered and explicitly supplied detail UI schemas.
 Do not treat the default-open first item as closed when testing the child row.
 
 Acceptance: render both array and object children of an `items: true` array
-with a type selector and View action.
+with a type selector and View action or equivalent inline detail. Focus the
+nested editor and check that it has an accessible name. A generated control
+with scope `#` has no property name to use as its label. Use the localized
+item label or associate the input with its item heading. A heading alone
+does not name the field. Apply the association to the selected detail editor
+and let its descendants retain their own labels. Preserve authored detail
+labels and instructions. Generated controls for `properties.value: true`
+must expose an editable arbitrary value.
+Preserve an independently imported value prohibited by a `false` sibling
+schema when editing the permitted property. See `unrestricted-schema-positions`
+in the [behavior vectors](../conformance/behavior.json).
+
+For the metaschema array mount cases, keep validation active and disable
+validator default assignment. The metaschema declares defaults for other
+properties of the edited schema. A separate default-profile check can observe
+those validator changes without attributing them to the array renderer.
+
+Apply the same distinction when selecting array-table columns. A declared
+property with schema `true` supports an editor in both automatic and authored
+columns. Keep a sibling value prohibited by `false` when editing the unrestricted
+cell. The `unrestricted-table-column` vector exercises both column selection
+paths and checks for zero writes on mount.
 
 ## Cleared mixed scalars versus absent values
 
@@ -608,11 +907,34 @@ conversion failure likewise preserves the committed value and shows a local
 error. An unrestricted file that is successfully stored with a known invalid
 original byte size contributes an owned size error. Pending reads participate
 in command validity; imported encoded values have no inferred byte-size result.
+If a native progress dialog sends delayed visibility notifications, keep the
+active file read authoritative. A platform read failure or quick success must
+close the progress dialog and settle pending validity. Never let an old open
+notification reopen settled progress. Associate native dialog notifications
+with the read that opened that dialog. A delayed close from a failed or
+replaced read must leave the next read pending. User cancellation uses the
+explicit clear contract. Unexpected platform abort follows the failed-read
+contract.
+
+An owned file-size error follows the retained file's current array index.
+When the host reorders the list, reconcile the known byte-size result against
+the committed values. Keep host errors at their original paths and discard size
+results for removed files. See `file-size-error-follows-current-position` in
+the [behavior vectors](../conformance/behavior.json).
 
 **Check:** Begin with a valid attachment. Reject an oversized replacement and
 fail a later read; verify the original value and validity remain, with warning
 and error feedback respectively. Then turn restriction off, store a size-invalid
 file, and verify its owned error joins host errors without replacing them.
+Also complete or abort a controlled platform read while progress is appearing;
+verify progress stays closed after settlement, the correct value is retained
+or committed and the form can be operated again. Fail a read and start a
+retry as its native progress dialog closes. Deliver the old close notification
+after the retry starts. Check that the retry stays pending with the original
+attachment, produces no premature write, and commits exactly once when its
+read completes. See `file-read-progress-retry-ownership` in the [behavior
+vectors](../conformance/behavior.json). The `file-read-progress-settlement`
+vector covers other progress and cancellation transitions.
 See [file control](../examples/file-control/README.md).
 
 ## P21 — Imported choice errors belong to their item and field
@@ -931,6 +1253,22 @@ and use the shared parser and serializer when a selection is committed. If a
 separate alpha field makes the picker hide alpha in its hex field, keep the
 alpha field visible and preserve its value through view changes.
 
+Picker fields sometimes keep separate text drafts. Changing a swatch or
+slider can then update the stored color while an older numeric draft remains
+visible. Synchronize these drafts after a deliberate picker selection or a
+replacement from the host. Preserve the caret and text while a user is
+typing. Check the next accepted edit as well as the displayed value, since a
+stale channel must not be used to calculate the next color. See
+`color-picker-channel-synchronization` in the
+[behavior vectors](../conformance/behavior.json).
+
+Keep the picker compact when the number of visible channel fields changes.
+Use the existing spectrum width to guide the channel row. Preset swatches are
+optional. In a picker with a compact channel row, cycle through HEX, RGB and
+HSB at both desktop and narrow widths. Check that the spectrum and popup keep
+their width, that the fields remain readable, and that opacity and Clear remain
+reachable.
+
 **Check:** Open empty and invalid imported colors, then switch HEX/RGB/HSB
 views without editing; stored data must remain unchanged. Change a channel and
 verify the configured save format and alpha survive. Reopen the picker and
@@ -1015,6 +1353,10 @@ Treat any bare identifier as a declared parameter, or retain an implicit text
 **Behavior:** Treat parts and named substitution hooks as optional platform
 integrations. On HTML, normalize authored part tokens onto existing layout
 slots; root and direct dispatch without slots do not acquire wrappers.
+For split layouts, select the existing pane allocation wrapper. Some native
+Pane components do not forward arbitrary HTML attributes. Verify the actual
+emitted `data-part` on the pane rather than assuming a component prop reaches
+the allocated DOM element.
 For Label substitutions, preserve the parsed structure as well as text and URL
 policy. Internal boundary markers must never leak, corrupt user characters,
 or reach URL validation. Fall back to unmarked Label output when equivalence
@@ -1024,7 +1366,11 @@ overrides a host false. Ignore a non-boolean local value as omitted. Only declar
 parameter keys are eligible for markers. Text cannot read host locale implicitly:
 pass it through a parameter expression. A declared parameter named `locale` is
 valid and eligible; undeclared `{locale}` reports an unknown variable and gets
-no span. Disabled hooks skip tracking and extra parsing. Native
+no span. Declared names such as `optional` and `string` can coincide with
+CEL built-in declarations. Honor the declared parameter in value positions
+without disabling callable built-ins, poisoning unrelated expressions, or
+exposing internal binding identifiers. Use the exact `styling-eligibility`
+input, including its null `optional` value. Disabled hooks skip tracking and extra parsing. Native
 callbacks and annotated ranges are optional; a documented no-op preserves the
 form's meaning and is not evidence of marker support.
 
@@ -1085,7 +1431,9 @@ an entire splitter to recompute sizes also resets every editor in it. Testing
 focus only on the discriminator before the removed field misses this problem.
 Stable supplied keys are insufficient if a native container replaces them with
 indices internally, or moves retained content between separate title/detail
-slots as earlier content disappears.
+slots as earlier content disappears. A stable node can still lose its draft if
+its local state resets when the whole projected object schema changes. Resolve
+draft compatibility from the editor's own occurrence, binding and value type.
 
 **Behavior:** Preserve the identity of each retained authored occurrence across
 conditional and ordinary-rule filtering, including Group regions and splitter
@@ -1104,6 +1452,11 @@ local opt-out and live global toggles. Run conditional projection together with
 dynamic scope/type resolution through the real renderer registry. An unchanged
 Control's DOM identity is useful React evidence, but functional preservation is
 the portable assertion.
+
+Use `conditional-numeric-draft-continuity` to begin an incomplete integer edit
+in one of two Controls bound to the same value. Change the branch through a
+host update without blurring the active editor. Check the draft and committed
+data independently, then complete the number and verify the resulting write.
 
 ## Conditional presentation needs a bounded static path
 
@@ -1207,9 +1560,45 @@ confirmation paths independently. Numeric variable-width month masks must allow
 all months, including unpadded 2–9. Unsupported token masks should report their
 capability and retain usable unmasked entry.
 
+Disabling the picker trigger leaves an already open dialog interactive unless
+the adapter retires the picker session. Test both the modal dismissal and a
+retained confirmation after permissions change. Keep the target identity
+stable when testing live bound and locale changes. Use an explicit replacement
+signal when testing a new document containing the same saved value.
+
+Lazy locale loading can change the UI library's provider tree if the locale
+becomes temporarily undefined. Keep the provider mounted with an explicit
+fallback while the chunk loads. Verify that the real open picker and its
+draft survive a locale change in packaged integrations as well as source tests.
+
+Keep the displayed picker draft and the pending Apply value in sync. If a
+clock displays an out-of-bounds edit, pass that draft to the confirmation
+state so Apply cannot save the previous valid selection. A calendar widget
+that deselects its current day on a second click can also bypass Clear
+policy. Check the selected-day click through the real calendar when Clear
+is disabled.
+
 Test hidden required markers on actual native editors and delegated table cells.
 A visual wrapper's `required` prop is not evidence of accessible required state.
+Check description visibility and the required marker separately with the
+control unfocused. Quoted booleans and null in either local display option
+inherit the host's valid Boolean. An explicit local false can hide help
+while showing the visual marker. Neither flag changes the accessible
+required state or causes a data write. An OTP label printed above the
+segments still needs to name the logical editor or its accessible group.
+See `control-typed-display-options` in the [behavior vectors](../conformance/behavior.json).
 Manual screen-reader and browser geometry acceptance remains separate evidence.
+
+### Quoted numeric steps are invalid configuration
+
+The step option is a JSON number. Do not coerce a quoted number or silently
+fall back to `multipleOf` when an explicit invalid step is supplied. Disable
+increment and decrement actions, report a localized configuration diagnostic,
+and preserve ordinary value editing and the stored number. For the portable
+regression case, start at 6 with `multipleOf: 3`, then supply integer `"2"`
+and number `"0.5"` as the explicit step. Both actions stay unavailable and the
+stored value stays 6. See `numeric-step-invalid-type` in the
+[behavior vectors](../conformance/behavior.json).
 
 ### A slider's minimum can shift its step grid
 
@@ -1256,6 +1645,13 @@ value should validate. Repeat with pointer input and an off-grid upper bound of
 `9`, where End and the right edge should select `8`. Run the check against the
 native widget in each renderer family. See the [slider contract](spec.md#slider-control)
 and the [numeric controls walkthrough](../examples/numeric-controls/README.md).
+
+Verify the accessible name and state description on the focusable thumb,
+including its association with the visible field label. Some library widgets
+forward accessibility properties from their root during updates and can
+overwrite a label set directly on the thumb. Test the rendered accessibility
+tree after mount and after updating the value or locale. An unset slider must
+announce that it is unset even when the thumb displays a provisional position.
 
 ## Pending validity is observable without a data change
 
@@ -1403,6 +1799,18 @@ shows the clean-host check with a shared form fixture and a selectable browser
 renderer. Canvas and native hosts can reuse the fixture and apply the face
 through their platform typography APIs.
 
+## Boolean permissions require typed values
+
+Host or imported UI Schema JSON can reach a renderer without prior authoring
+validation. A decoder may coerce the string `"true"` or `"false"` during lookup.
+Check the JSON value type before resolving precedence, so a malformed local
+option cannot override a valid host setting. The `typed-boolean-permissions`
+vector checks restricted collection Add, empty property names and image data
+URL loading with string and boolean inputs. Also check an explicit host
+`restrict: false` paired with a local `"true"` and a host
+`allowEmptyPropertyNames: true` paired with a local `"false"`. In each case the
+host boolean remains effective.
+
 ## URL component encoding does not replace markup escaping
 
 An identifier containing `/`, `?`, `&` or `#` changes a URL's structure when
@@ -1471,6 +1879,10 @@ content or overwrite a newer draft. Preview the committed PNG separately and
 start each capture with a blank draft. Clearing strokes affects the draft only.
 An asynchronous export belongs to that session and must settle without writing
 after cancellation, target replacement or permission changes.
+Comparing the saved PNG alone cannot identify the target after a host-declared
+document replacement. Retire the draft even when the replacement has identical
+bytes. Test a retained Accept action before the control redraws, both after
+replacement and after a rule disables editing.
 
 Give the Tap to sign and Sign again buttons their own accessible action names. A field
 label associated with the button can otherwise mask its visible action text.
@@ -1612,6 +2024,38 @@ list, refresh failure and revocation against [§32](spec.md#32-external-resource
 Only the current authorized query can retain results. Keep the stored ID.
 Verify denied actions by counting transport calls and checking exposed results.
 
+A provider can cancel a read while the field stays visible. Ignoring the
+cancellation can leave the picker busy indefinitely. Retain the last settled
+snapshot independently of the pending view. Cancel the first read, a refresh
+with usable choices and a retry after a sanitized failure. Verify idle,
+retained choices and the prior error respectively, then start a fresh request
+in each case. Exercise replacement, revocation and unmount separately. Late
+cancellation of a retired request cannot change the current owner's state.
+See `resource-active-cancellation` in the [behavior vectors](../conformance/behavior.json).
+
+A controlled host may recompute form props and an equivalent configuration
+after a selection. Do not dispose or recreate a resource session merely
+because the host's reactive property reader executes again. Compare provider
+identity, authorization revision and effective query inputs. On page two of
+the directory, choose an entry, synchronously acknowledge the change in the
+host, and verify that Previous remains available, the request count stays
+unchanged and returning to page one preserves the newly selected ID. See
+`resource-navigation-host-acknowledgement`.
+
+Apply the same identity rule at the custom-element boundary. Repeated property
+assignments may supply fresh but equivalent arrays of authorized picker scopes.
+Keep the trusted provider and registered picker identity stable for the same
+provider revision and scope set; a real authorization or registration change
+must still take effect. Exercise the actual element's change event and property
+setter, including the host's equivalent scope and config recomposition.
+A demo that switches from framework-native rendering to a separately bundled
+custom element must also forward its trusted resource capabilities through
+JavaScript properties. If approval is tied to a renderer identity, adapt that
+identity to the element's explicitly registered choice renderer while preserving
+the same provider authorization and allowed target paths. Exercise directory
+selection and numbered navigation through the actual production demo in both
+host modes.
+
 ## P27 — An effective value is not a document edit
 
 A generated inspector can accidentally save inherited defaults, delete
@@ -1623,8 +2067,23 @@ lookup, preset inspection or fixture preview may initiate a live request.
 ## P28 — Verify literal text after parsing
 
 General escaping can leave `&copy;` as an entity and `<https://x>` as a
-clickable link. Verify the semantic nodes after parsing, sanitization and
-optional span insertion. Run the Markdown profile in the [portable suite](conformance.md).
+clickable link. Disabling raw HTML and bare-URL linkification alone does not
+disable the parser's angle-bracket autolink grammar. Protect both angle
+brackets in substituted text, for example with text entities decoded only
+after Markdown syntax recognition. Verify the semantic nodes after parsing,
+sanitization and optional span insertion. Run the Markdown profile in the
+[portable suite](conformance.md).
+In a link destination, a raw parameter containing `%2F` must retain its
+literal percent sign after decoding the URL component once. An explicit
+`encodeUriComponent` result is already encoded and must survive Markdown
+escaping without a second percent-encoding pass. Test both cases and apply
+the complete destination's URL policy, including when the result came from
+an expression. See `cel-url-component-encoding`.
+A single expression that supplies the entire link destination must retain its
+scheme. Treating `[{member}]({url})` as a component converts an absolute safe
+URL into an unintended relative URL and can mask an unsafe scheme. Verify the
+exact safe href and refused unsafe destination in `styling-markdown-urls`,
+in addition to comparing marked and unmarked formatting.
 Keep the scope of translated parameters separate from host data. An open
 config bag does not enforce an invented namespace switch. Project only allowed
 values and check that a denied value stays absent under all aliases.
@@ -1642,6 +2101,14 @@ and export. Preserve unknown element children as opaque values until a
 trusted adapter identifies editable structure. Use the
 [generic cases](../conformance/metadata/generic.json) and check full saved
 documents, including missing properties, empty keys and literal extension names.
+Keep a new-property draft's selection independent of the name input. If an
+import has an empty key, using the name input as the selection makes an empty
+draft load or overwrite that key. The
+[generic selection case](../conformance/metadata/generic-selection.json)
+checks choosing the empty key, returning to a new draft, applying a different
+property and undoing the edit. Clearing the name field of the added property
+also returns to a new draft with zero additional document writes. The
+existing empty key remains independently selectable.
 
 ## P30 — Spacer defaults in a directional parent
 
@@ -1660,6 +2127,20 @@ can also mask a Canadian French renderer entry. Test the combined path with
 and its accessible name. Remove one key at a time. Check the matched locale
 and source in the test harness. Switch locale with a draft open and verify
 formatting still uses the requested region. See §9.9.
+Use the same case-insensitive locale lookup for validator-owned messages at
+validation time and display time. For example, `BG-bg` and
+`bg-BG-u-nu-latn` both reach the Bulgarian catalog. An unsupported locale
+falls back to the default. Test existing errors after a locale switch without
+rerunning validation or modifying the host's additional errors.
+
+Keep the effective translation context stable while the locale and translator
+functions are unchanged. Reconstructing a fallback error translator when the
+host acknowledges an unrelated data edit can invalidate every nested control
+and greatly increase reactive work. Preserve the context for equivalent host
+updates and replace it when a locale, catalog translator or error translator
+changes. Exercise the kitchen-sink address edit with a recomposed translation
+configuration, then change the locale with the document unchanged and verify
+that mounted error messages refresh.
 
 ## P32 — A formatted message is final text
 
@@ -1676,3 +2157,197 @@ A target switch can hide the only widget for an imported value. Keep the
 value selectable in source and preserve drafts and history. An unknown
 target cannot establish shared support. Run the [perspective cases](../conformance/metadata/perspectives.json)
 with redo available and compare document events as well as the final export.
+
+## Clear actions and choices that disappear
+
+Use local `clearable`, then `config.clearable`, then the presentation default.
+An imported non-boolean setting falls through to the next source. In a
+composite cell, a local string `"true"` must leave an explicit form-wide
+`false` effective. A local boolean `true` still takes precedence.
+Checkboxes, toggles, radio groups, finite-choice checkbox groups and choice cards default to no extra clear button.
+False is still a stored value; switching off is a write of false, while
+explicit clearing uses the host clear-value contract. Verify keyboard and hover
+access when enabled. Reserve no space when disabled. A boolean control inside a native table or grid shall remain centered when its optional clear action is absent or revealed. Anchor an enabled clear affordance at the cell edge without offsetting the checkbox or toggle. Verify actual cell geometry and focus in both states. Imported invalid choice
+values and selections removed from a resource list remain visible and unchanged
+until an explicit edit. See §18.28 and §19.
+Branch-card clearing uses the same confirmation and enclosing-property
+preservation rules as clearing a oneOf dropdown. A checkbox-group clear writes
+an empty array once, subject to `restrict` and `minItems`, without dispatching
+individual checkbox removals.
+
+A native radio group changes selection but does not provide a Clear action.
+Give enum and constant-based radios the shared action when enabled, outside
+the native radio group. Test a selected zero
+and an imported value outside the choice list. Clear should remove the value
+and leave the group unselected. Activating an already selected radio should
+leave its value in place. See `radio-clear-policy` in the
+[behavior vectors](../conformance/behavior.json).
+
+Re-evaluate the effective clear policy after a confirmation. Keep a direct
+cell clear separate from applying the draft in a composite cell detail dialog.
+With the clear confirmation open, set the form's `clearable` to false and
+confirm if the action is still available. The cell value and host change count
+must stay unchanged. Repeat with
+`options.clearable: true` for that cell, then verify that detail Apply remains
+usable when direct clear is disabled.
+
+The upstream JSON Forms configuration reducer inserts `restrict: false` when
+the host supplies no restriction option. An extended implementation must retain
+the authored configuration or normalize the default at its public form entry
+point before this reducer runs. Reading only the merged reducer configuration
+cannot distinguish an explicit false from the injected default.
+
+## Composed item actions need separate hit targets
+
+Placing several action buttons at the same coordinates can leave each action
+in the accessibility tree while pointer input reaches only the top button.
+This can turn a visible Move action into Remove. Keep the item editor and its
+action buttons in distinct layout positions. At a narrow width, move whole
+actions to another row or use accessible overflow. Verify that each command
+remains reachable and its short label stays readable. Measure this in the
+preview pane, which can be substantially narrower than the browser window.
+
+Use `composed-item-action-hit-targets` to exercise the default item actions
+and an authored `array.itemActions` Slot. Verify the first enabled Move down
+with an actual pointer or touch event and with keyboard or accessibility
+activation on a fresh form. Each activation reorders once and retains every
+item. Semantic invocation alone cannot establish physical hit testing.
+
+## Composed item slots need a sequence-capable parent region
+
+Expanding an items Slot into one wrapper changes column allocation and can
+silently place the entire collection inside a single grid cell. Expand
+individual occurrences before sizing the surrounding layout. Group body
+children accept a sequence, while the effective cover, header and footer
+regions each accept one child. Resolve ordinary Group placement rules before
+choosing the runtime region. If a required Slot becomes invisible, recover
+through the default shell with its ordinary collection actions.
+
+
+## Equal-valued host replacements and pending collection commands
+
+A deep equality check is insufficient to authorize a pending Remove after the
+host replaces the document. The replacement can contain indistinguishable
+values with new logical occurrences. Capture the trusted owner revision and
+item occurrence when starting a command and recheck both after drafts flush
+and when a confirmation is accepted. A verified host echo may retain the
+current presentation. For example, a synchronous acknowledgement of the just
+published draft-flush update may preserve the trusted occurrence revision.
+An ambiguous replacement must cancel the pending command. A renderer wrapper or
+custom element can accidentally lose the provenance of a synchronous host
+acknowledgement when forwarding data through reactive properties. Preserve
+the acknowledgement across that boundary. Exercise an actual mounted host
+that immediately accepts its change event, then rename a dynamic literal key
+while the value edit is still queued. The dialog must open after the edit is
+flushed, and accepting it must preserve the edited value. Repeat with a
+separate equal-valued external replacement while the command is pending; the
+old command must not target the replacement. See `collection-draft-acknowledgement`.
+
+Branch confirmation has the same ownership concern. Replacing a document
+can preserve the exact nested value at the branch scope. Bind the prompt to
+its document owner and recheck write permission at acceptance, even before
+the dialog redraws. Open a `oneOf` branch prompt, replace the document
+while retaining the branch value, then deliver the old acceptance. The new
+document and branch stay intact with zero writes. Repeat after revoking
+write permission. A fresh confirmation on an editable branch still writes
+once and preserves properties declared by the enclosing schema.
+
+An equal-valued replacement can reuse the same array instance. The array
+reference alone cannot authorize a pending row Delete or composite-cell
+Clear. Repeat the replacement case with the same array instance and deliver
+the stale acceptance before the dialog redraws. Observe zero writes and
+preserved row and cell values.
+
+A mixed-tree Rename draft must still belong to an editable member when it
+is applied. Open Rename for a literal required key such as `a.b`, enter a
+draft and enable `restrict`. The draft closes without writing to the
+literal key or the `b` member inside `a`. Disabling `restrict` does not
+revive the old draft. Reopen Rename and confirm a new valid name once.
+
+If a literal-key editor uses a nested form to address a value that ordinary
+paths cannot represent, flushing the inner editor must also make its committed
+value available to the collection owner before the command reads or replaces
+the collection. A delayed nested form change listener can otherwise close a
+newly opened rename dialog or allow the command to read stale data. Keep host
+publication timing independent from this internal commit boundary. In Vue,
+register isolated literal-key editors with the owning form’s pending-edit
+registry. Resolve that registry before opening rename or removal dialogs,
+and compare the committed root and occurrence identities when the host
+acknowledges or replaces the model.
+An editor's validation preview owns a separate sample document. Its
+custom-element change listener must acknowledge the exact committed sample
+synchronously at the host boundary, before propagating it through the
+editor's reactive data binding. Cloning the output or waiting for the next
+reactive effect can invalidate a newly opened consuming command. Keep
+explicit Form Input replacements independent and keep preview changes out
+of the authored document and its history.
+
+A verified acknowledgement of an already applied local edit should avoid
+replaying the same core update and document validation. Exercise a complex
+controlled form such as the kitchen sink while the host immediately accepts
+each edit. Verify that typing and subsequent focus changes remain responsive,
+and that a genuine external replacement still refreshes the form. A host
+may serialize the entire document, update a JSON editor or read unrelated host
+state inside its change callback. Publish outside the renderer's reactive
+dependency collection while retaining the exact synchronous acknowledgement.
+Reading host state during publication must not subscribe the form to unrelated
+editor or document properties.
+
+
+## Runtime fragments during collection reconciliation
+
+A layout can dispatch an old item or pager fragment between a collection update
+and removal of the previous child. Keep runtime-only markers private to their
+owning dispatch scope, with a current-fragment check before rendering. Retire old
+markers without a misleading unsupported-renderer diagnostic. An authored marker
+with a lookalike type or occurrence cannot access runtime fragments. Exercise a
+move and a delete while a composed layout is mounted, and verify the remaining
+occurrences, command authorization, and diagnostics.
+
+## Component stylesheet ownership in shadow-root hosts
+
+A styling library may cache a component's generated styles independently of
+its target DOM container. A Web Component must keep the cache and insertion
+root aligned with the owning instance. Otherwise a second form can receive a
+cache hit while its own shadow root lacks the styles, including the animation
+rules that settle a closing modal. Exercise two independent instances and
+remove and recreate a form while using a modal command. Verify computed
+styles, command settlement and isolation in both default and custom tag
+registrations. The `collection-draft-acknowledgement` interaction also applies
+when the form is packaged as a Web Component. For a package that relies on
+context-based styling, verify that the host resolves a compatible single
+instance of the styling dependency for the UI library and its helpers. Split
+instances can generate component rules in one root and theme variables in
+another. Check the computed theme values and the actual closing animation
+in the packed consumer, including its resolved peer versions.
+
+
+## Inferred schemas in editor previews
+
+A validation preview can have an authored UI schema without an authored data
+schema. Do not reject its control bindings solely because the schema is
+absent. Let the actual renderer infer the effective schema from the sample
+data, while preserving the authored model without a schema or initial data
+part. The `json-inference` example exercises this in both editor integrations:
+apply an input sample, edit an inferred field, and verify the source model
+still omits both parts. The authoring canvas keeps schema-free controls
+selectable and explains inference instead of treating an intentional missing
+authored schema as a broken binding.
+
+## Category references use authored siblings
+
+Resolve `options.initial` against direct sibling names before filtering rules.
+A hidden duplicate still makes the reference ambiguous. Use visible order to
+choose the fallback. When all categories are hidden, leave selection empty and
+report the author diagnostic without promising that another category opened.
+See `categorization-initial-reference-diagnostics` in the
+[behavior suite](../conformance/behavior.json).
+
+## OTP boxes describe the presentation
+
+Count the visible character positions when verifying a segmented OTP control.
+An accessible editor may use one masked input for all positions or a group of
+masked inputs. In both cases, test partial entry, paste, keyboard movement,
+masking and string values with leading zeros.
+See `otp-string-masking-and-validation` in the
+[behavior suite](../conformance/behavior.json).

@@ -22,7 +22,8 @@
           "type": "Button",
           "action": "jsonformsExtended.array.remove",
           "label": "Remove customer",
-          "i18n": "customers.remove"
+          "i18n": "customers.remove",
+          "color": "error"
         }
       ]
     },

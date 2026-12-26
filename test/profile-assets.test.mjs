@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import Ajv from 'ajv';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { readJson, validators } from '../scripts/validation.mjs';
 import { suite } from '../conformance/check.mjs';
@@ -67,6 +68,94 @@ test('all inline resource fixtures and declaration fragments validate in the sco
   }
 });
 
+test('scoped resource syntax follows declared UI roots and leaves data opaque', async t => {
+  const validate = (await validators('.'))['jsonforms-scoped-uischema.schema.json'];
+  const control = options => ({ type: 'Control', scope: '#', options });
+  const details = ['detail', 'object-detail', 'array-detail', 'string-detail', 'number-detail',
+    'integer-detail', 'boolean-detail', 'null-detail'];
+  const roots = [
+    ...details.map(option => [option, child => control({ [option]: child })]),
+    ['tuple details', child => control({ detail: { elements: [child] } })],
+    ['list detail', child => ({ type: 'ListWithDetail', scope: '#', options: { detail: child } })],
+    ['row detail', child => control({ rowDetail: { presentation: 'dialog', detail: child } })],
+    ['nested cell detail', child => control({ cells: { outer: { cells: { inner: { detail: child } } } } })],
+    ['cell summary', child => control({ cells: { column: { summary: child } } })],
+    ...['content', 'selectedContent', 'detail'].map(option => [
+      'choice ' + option, child => control({ choices: [{ value: true, [option]: child }] }),
+    ]),
+    ['template children', child => ({ type: 'Template', name: 'item', elements: [child] })],
+    ['array shell', child => control({ layoutTemplate: child })],
+    ['empty array detail', child => control({ emptyDetail: child })],
+  ];
+  const child = { type: 'Control', scope: '#' };
+  for (const [name, wrap] of roots) {
+    await t.test(name, () => {
+      assert.ok(validate(wrap({
+        ...child,
+        $resources: { lookup: { source: 'directory' } },
+        $resourceActions: { next: { resource: 'lookup', command: 'loadMore' } },
+      })), JSON.stringify(validate.errors));
+      for (const bad of [
+        { $resources: { lookup: { source: '' } } },
+        { $resourceActions: { next: { resource: 'lookup', command: 'DELETE' } } },
+      ]) {
+        assert.equal(validate(wrap({ ...child, ...bad })), false);
+        assert.ok(validate.errors.some(error => error.instancePath.includes('/' + Object.keys(bad)[0])),
+          JSON.stringify(validate.errors));
+      }
+    });
+  }
+  const data = { type: 'Control', scope: '#', $resources: { lookup: { source: '' } } };
+  assert.ok(validate(control({ objectDetailVendorOption: data, choices: [{ value: data }] })),
+    JSON.stringify(validate.errors));
+  assert.ok(validate({ type: 'VendorPanel', options: { choices: [{ content: data }] } }),
+    JSON.stringify(validate.errors));
+  assert.ok(validate(control({ detail: 'GENERATE', cells: { value: { detail: 'DEFAULT' } } })),
+    JSON.stringify(validate.errors));
+});
+
+test('portable interaction fixtures agree with their authoring shapes and data constraints', async () => {
+  const vectors = new Map((await readJson('conformance/behavior.json')).map(row => [row.id, row]));
+  const validateUi = (await validators('.'))['jsonforms-extended-uischema.schema.json'];
+  const ids = [
+    'choice-searchability-precedence', 'choice-search-labels-and-typed-values',
+    'otp-string-masking-and-validation', 'cron-picker-commit-and-spelling',
+    'cron-invalid-import-diagnostics', 'property-name-constraints-and-rename-draft',
+    'stepper-visible-navigation-with-invalid-step', 'pre-touch-keeps-structured-errors',
+    'file-size-error-follows-current-position', 'native-ime-host-replacement',
+    'grid-reorder-while-sorted-or-filtered', 'duration-incomplete-draft-and-exact-quantity',
+  ];
+  for (const id of ids) {
+    const {input} = vectors.get(id);
+    assert.ok(validateUi(input.uischema), id + ': ' + JSON.stringify(validateUi.errors));
+    assert.ok(input.actions.length > 0, id);
+  }
+  const ajv = new Ajv({strict:false});
+  const {input: otp, expected: code} = vectors.get('otp-string-masking-and-validation');
+  const validateOtp = ajv.compile(otp.schema);
+  assert.equal(validateOtp(code.partialData), false);
+  assert.ok(validateOtp.errors.some(error =>
+    error.keyword === code.partialError.keyword && error.instancePath === code.partialError.instancePath));
+  assert.equal(validateOtp(code.pastedData), code.pastedValid);
+  assert.equal(code.pastedData.code, otp.pastedText);
+
+  const {input: property, expected: rename} = vectors.get('property-name-constraints-and-rename-draft');
+  const validateNames = ajv.compile(property.schema);
+  assert.equal(validateNames(property.data), false);
+  assert.ok(validateNames.errors.some(error =>
+    error.keyword === rename.initialNameError.keyword && error.propertyName === rename.initialNameError.key));
+  assert.deepEqual(rename.afterCancel.data, property.data);
+  assert.equal(validateNames(rename.afterApply.data), true);
+
+  const {input: file, expected: upload} = vectors.get('file-size-error-follows-current-position');
+  assert.deepEqual(upload.acceptedData.attachments, file.files.map(entry => entry.base64));
+  const {input: resource, expected: generation} = vectors.get('resource-repeat-input-generation');
+  const example = await readJson('examples/' + resource.example + '/schema.json');
+  const validateResourceData = ajv.compile(example);
+  assert.ok(resource.teamValues.every(team => validateResourceData({...resource.data, team})));
+  assert.deepEqual(generation.snapshotAfterLateCompletions.data, resource.completions[0].choices);
+});
+
 test('locale precedence fixtures cover every source in order and a custom fallback', async () => {
   const {current} = await readJson('conformance/localization.json');
   // Check the fixture oracle for these simple language-region tags only.
@@ -85,6 +174,20 @@ test('locale precedence fixtures cover every source in order and a custom fallba
     assert.deepEqual(hits.map(hit => hit.source), expected.sources);
     assert.deepEqual(hits.map(hit => hit.message), expected.messages);
     assert.equal(expected.formattingLocale, locale);
+  }
+});
+
+test('currency fixture precision is independent of the formatting locale', async () => {
+  const {numericCases} = await readJson('conformance/cel-helpers.json');
+  const cases = numericCases.filter(entry => Object.hasOwn(entry, 'expectedFractionDigits'));
+  assert.deepEqual(cases.map(entry => entry.expectedFractionDigits), [0, 3]);
+  for (const entry of cases) {
+    const value = entry.numericType === 'int' ? BigInt(entry.referenceValue) : Number(entry.referenceValue);
+    for (const locale of ['en', 'bg']) {
+      const formatter = new Intl.NumberFormat(locale, {style:'currency', currency:entry.currency});
+      const fraction = formatter.formatToParts(value).find(part => part.type === 'fraction');
+      assert.equal(fraction?.value.length ?? 0, entry.expectedFractionDigits, entry.id);
+    }
   }
 });
 

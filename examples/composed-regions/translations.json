@@ -1,0 +1,28 @@
+{
+  "en": {
+    "profile.tab.label": "Profile references",
+    "profile.label": "Profile",
+    "references.label": "Reference entries",
+    "reference.add.label": "Add reference",
+    "profile.name.label": "Name",
+    "profile.primary.label": "Primary reference",
+    "course.tab.label": "Course lessons",
+    "course.label": "Course",
+    "lessons.label": "Lessons",
+    "course.code.label": "Course code",
+    "course.lesson.label": "Lesson"
+  },
+  "bg": {
+    "profile.tab.label": "Препратки към профил",
+    "profile.label": "Профил",
+    "references.label": "Препратки",
+    "reference.add.label": "Добавяне на препратка",
+    "profile.name.label": "Име",
+    "profile.primary.label": "Основна препратка",
+    "course.tab.label": "Уроци на курса",
+    "course.label": "Курс",
+    "lessons.label": "Уроци",
+    "course.code.label": "Код на курса",
+    "course.lesson.label": "Урок"
+  }
+}

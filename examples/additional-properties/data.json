@@ -7,7 +7,7 @@
     "  spaced  ": "kept exactly"
   },
   "telemetry": {
-    "sensor-deck-a": 4.5,
+    "sensor-gallery-a": 4.5,
     "sensor-x": 9.1
   },
   "headers": {
@@ -25,7 +25,7 @@
   "inventory": {
     "reference": "INV-204",
     "quantity": 12,
-    "warehouse": "Portland",
-    "handling": "Keep dry"
+    "gallery": "North Gallery",
+    "medium": "Watercolor"
   }
 }

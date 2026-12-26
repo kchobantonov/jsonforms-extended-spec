@@ -1,5 +1,612 @@
 [
   {
+    "id": "container-validation-details",
+    "section": "8.3 and 15",
+    "input": {
+      "cases": [
+        {"id":"default","options":{},"config":{}},
+        {"id":"host-notice","options":{},"config":{"showValidationDetails":false}},
+        {"id":"local-details","options":{"showValidationDetails":true},"config":{"showValidationDetails":false}},
+        {"id":"local-notice","options":{"showValidationDetails":false},"config":{"showValidationDetails":true}},
+        {"id":"malformed-local","options":{"showValidationDetails":"true"},"config":{"showValidationDetails":false}}
+      ],
+      "additionalErrors":[
+        {"instancePath":"/answer","keyword":"host","schemaPath":"","params":{},"message":"Check the answer"},
+        {"instancePath":"/items/0","keyword":"host","schemaPath":"","params":{},"message":"Check the first item"}
+      ],
+      "actions":[
+        "Mount a labeled Group bound to answer and an array bound to items with one item and minItems 2. Enable the validation marker on both.",
+        "Inspect both markers on hover and focus and activate each marker with the keyboard; use the case's local options and namespaced host options.",
+        "Repeat with counts explicitly enabled. Correct the answer and add the required item, checking that feedback updates without changing the chosen mode."
+      ]
+    },
+    "expected": {
+      "showsDescendantMessages":{"default":true,"host-notice":false,"local-details":true,"local-notice":false,"malformed-local":false},
+      "defaultMarkerShowsCount":false,
+      "countSettingIndependent":true,
+      "arrayOwnMinItemsMessageRemains":true,
+      "fieldMessagesRemain":true,
+      "writesFromDisclosure":0
+    }
+  },
+  {
+    "id": "choice-clear-precedence",
+    "section": "18.28",
+    "input": {
+      "cases": [
+        {"presentation":"toggle","value":false},
+        {"presentation":"checkbox","value":true,"config":{"clearable":true}},
+        {"presentation":"cards","value":"a","config":{"clearable":true},"options":{"clearable":false}},
+        {"presentation":"checkbox-group","value":["a"]},
+        {"presentation":"dropdown","value":"a"},
+        {"presentation":"toggle","value":false,"options":{"clearable":true}}
+      ]
+    },
+    "expected": {"clearAvailableWhenFocused":[false,true,false,false,true,true],"mountWrites":0}
+  },
+  {
+    "id": "radio-clear-policy",
+    "section": "18.5 and 18.28",
+    "input": {
+      "choices": {
+        "enum":{"type":"integer","enum":[0,1]},
+        "constant":{"type":"integer","oneOf":[{"const":0,"title":"Zero"},{"const":1,"title":"One"}]}
+      },
+      "uischema":{"type":"Control","scope":"#/properties/answer","options":{"format":"radio"}},
+      "cases": [
+        {"id":"default","data":{"answer":0},"options":{},"config":{},"readonly":false},
+        {"id":"host-enabled","data":{"answer":0},"options":{},"config":{"clearable":true},"readonly":false},
+        {"id":"local-enabled","data":{"answer":0},"options":{"clearable":true},"config":{"clearable":false},"readonly":false},
+        {"id":"local-disabled","data":{"answer":0},"options":{"clearable":false},"config":{"clearable":true},"readonly":false},
+        {"id":"malformed-local","data":{"answer":0},"options":{"clearable":"true"},"config":{"clearable":false},"readonly":false},
+        {"id":"read-only","data":{"answer":0},"options":{"clearable":true},"config":{},"readonly":true},
+        {"id":"empty","data":{},"options":{"clearable":true},"config":{},"readonly":false},
+        {"id":"invalid-import","data":{"answer":9},"options":{"clearable":true},"config":{},"readonly":false}
+      ],
+      "actions": [
+        "Mount each case as an object property, for both choice schema kinds",
+        "Check the selected value, or lack of selection, and the current data",
+        "Activate the already selected radio when editable, then check that its data is unchanged",
+        "Focus the radio group and, where offered, reach the Clear action with the keyboard and activate it"
+      ]
+    },
+    "expected": {
+      "radioClearAvailableWhenFocused":{"default":false,"host-enabled":true,"local-enabled":true,"local-disabled":false,"malformed-local":false,"read-only":false,"empty":false,"invalid-import":true},
+      "writesBeforeClear":0,
+      "afterClear":{"data":{},"writes":1,"selectedValue":null,"clearAvailable":false,"focusWithinRadioGroup":true}
+    }
+  },
+  {
+    "id": "choice-branch-clear",
+    "section": "18.28",
+    "input": {
+      "presentation":"cards",
+      "schema":{"type":"object","properties":{"shared":{"type":"string"}},"oneOf":[{"type":"object","properties":{"kind":{"const":"first"},"note":{"type":"string"}},"required":["kind"]},{"type":"object","properties":{"kind":{"const":"second"}},"required":["kind"]}]},
+      "options":{"format":"cards","clearable":true},
+      "data":{"shared":"keep","kind":"first","note":"draft"},
+      "actions":["Focus the selected card","Activate Clear value","Cancel confirmation","Activate Clear value","Accept confirmation"]
+    },
+    "expected":{"afterCancel":{"shared":"keep","kind":"first","note":"draft"},"afterAccept":{"shared":"keep"},"selectedBranch":null,"branchDetailVisible":false,"clearAvailable":false}
+  },
+  {
+    "id": "choice-checkbox-clear",
+    "section": "18.28",
+    "input": {"presentation":"checkbox-group","schema":{"type":"array","uniqueItems":true,"items":{"enum":["a","b"]},"minItems":1},"data":["a","b"],"options":{"clearable":true}},
+    "expected": {"restrictedClearOperable":false,"unrestrictedClearData":[],"unrestrictedWrites":1,"unrestrictedValid":false}
+  },
+  {
+    "id": "choice-invalid-import",
+    "section": "19",
+    "input": {"schema":{"type":"string","enum":["a","b"]},"data":"retired","options":{"clearable":false}},
+    "expected": {"actualValueVisible":"retired","selectedAllowedValue":null,"invalid":true,"mountWrites":0,"clearAvailable":false}
+  },
+  {
+    "id": "choice-searchability-precedence",
+    "section": "5.5 and 18.5",
+    "input": {
+      "schema": {"type":"string","enum":["studio","garden"]},
+      "data": "garden",
+      "uischema": {"type":"Control","scope":"#","label":"Location"},
+      "cases": [
+        {"id":"local-disabled","options":{"autocomplete":false},"config":{"autocomplete":true}},
+        {"id":"local-enabled","options":{"autocomplete":true},"config":{"autocomplete":false}},
+        {"id":"host-enabled","options":{},"config":{"autocomplete":true}},
+        {"id":"host-disabled","options":{},"config":{"autocomplete":false}},
+        {"id":"family-default","options":{},"config":{}},
+        {"id":"radio-override","options":{"format":"radio","autocomplete":true},"config":{"autocomplete":true}}
+      ],
+      "actions": [
+        "Mount each case with its exact local options and host config in a fresh form",
+        "Open the dropdown if present and check whether a user can enter a search query",
+        "Read the selected value and document writes without choosing anything"
+      ]
+    },
+    "expected": {
+      "searchable": {
+        "local-disabled":false,"local-enabled":true,"host-enabled":true,"host-disabled":false,
+        "family-default":"documented-family-default","radio-override":false
+      },
+      "radioChoicesVisible":["studio","garden"],
+      "selectedValue":"garden",
+      "documentWritesPerCase":0
+    }
+  },
+  {
+    "id": "choice-search-labels-and-typed-values",
+    "section": "5.5 and 18.5",
+    "input": {
+      "schema": {
+        "oneOf": [
+          {"const":false,"title":"Shared"},
+          {"const":0,"title":"Shared"},
+          {"const":"internal-code","title":"Studio","i18n":"location.studio"}
+        ]
+      },
+      "data": false,
+      "uischema": {"type":"Control","scope":"#","label":"Location","options":{"autocomplete":true}},
+      "locale": "en",
+      "translations": {
+        "en": {"location.studio":"Workshop","enum.noMatches":"No locations match"}
+      },
+      "queries": ["ORK","internal-code","Shared"],
+      "actions": [
+        "Open the searchable finite-choice control",
+        "Enter each query in order, replacing the whole search text",
+        "After each query observe the selectable choices, committed data and local feedback",
+        "Choose the second Shared option through the keyboard"
+      ]
+    },
+    "expected": {
+      "queryResults": [
+        {"labels":["Workshop"],"data":false,"writes":0},
+        {"labels":[],"emptyFeedback":"No locations match","data":false,"writes":0},
+        {"labels":["Shared","Shared"],"data":false,"writes":0}
+      ],
+      "finalData":0,
+      "totalWrites":1
+    }
+  },
+  {
+    "id": "choice-orientation-precedence",
+    "section": "5.6 and 18.5",
+    "input": {
+      "choices":["studio","garden"],
+      "cases":[
+        {"id":"radio-default","presentation":"radio","options":{},"config":{}},
+        {"id":"radio-host","presentation":"radio","options":{},"config":{"jsonformsExtended":{"radio":{"vertical":true}}}},
+        {"id":"radio-local-false","presentation":"radio","options":{"vertical":false},"config":{"jsonformsExtended":{"radio":{"vertical":true}}}},
+        {"id":"radio-local-true","presentation":"radio","options":{"vertical":true},"config":{}},
+        {"id":"checkbox-isolation","presentation":"checkbox-group","options":{},"config":{"vertical":true,"jsonformsExtended":{"radio":{"vertical":true}}}},
+        {"id":"checkbox-local-true","presentation":"checkbox-group","options":{"vertical":true},"config":{}}
+      ],
+      "actions":[
+        "For radio cases mount a string enum with format radio and committed value studio",
+        "For checkbox cases mount a unique string array with the same item enum and committed array [studio]",
+        "At a width sufficient for one unwrapped row, observe arrangement, the accessible group name and native choice order",
+        "Observe radio-group orientation through the platform accessibility API"
+      ]
+    },
+    "expected": {
+      "groupOrientation":{
+        "radio-default":"horizontal","radio-host":"vertical","radio-local-false":"horizontal",
+        "radio-local-true":"vertical","checkbox-isolation":"horizontal","checkbox-local-true":"vertical"
+      },
+      "accessibleRadioOrientationMatchesArrangement":true,
+      "namedCheckboxGroup":true,
+      "choiceOrder":["studio","garden"],
+      "documentWritesPerCase":0
+    }
+  },
+  {
+    "id": "resource-repeat-input-generation",
+    "section": "32.1 and 32.2",
+    "input": {
+      "example":"resource-interactions",
+      "source":"directory.search",
+      "navigationCategory":"Search and load more",
+      "data":{"team":"research","reviewer":"u0","pageReviewer":"u0"},
+      "teamValues":["research","design","research"],
+      "completions":[
+        {"request":3,"choices":[{"value":"new","label":"Current"}]},
+        {"request":1,"choices":[{"value":"old","label":"Obsolete first result"}]},
+        {"request":2,"choices":[{"value":"middle","label":"Obsolete middle result"}]}
+      ],
+      "actions":[
+        "Use an authorized provider with no prefetch, no preloaded result and independently held requests",
+        "Activate the named category and wait for its first request",
+        "Replace only the host team value with design, then research, waiting for each new request",
+        "Settle the three request handles with the example's result envelope in the supplied order, including the two whose cancellation was requested",
+        "Read the selectable provider values separately from the retained saved selection"
+      ]
+    },
+    "expected": {
+      "requestTeams":["research","design","research"],
+      "obsoleteRequestsCancelled":[1,2],
+      "choiceIdsAfterEachCompletion":[["new"],["new"],["new"]],
+      "snapshotAfterLateCompletions":{
+        "status":"success","hasData":true,"isFetching":false,"error":null,
+        "data":[{"value":"new","label":"Current"}]
+      },
+      "finalData":{"team":"research","reviewer":"u0","pageReviewer":"u0"},
+      "rendererWrites":0
+    }
+  },
+  {
+    "id": "resource-shadowing-and-command-scope",
+    "section": "32.1 and 32.4",
+    "input": {
+      "choicePrototype":"resource-reviewer",
+      "alias":"users",
+      "rootSource":"directory.parent",
+      "localSource":"directory.local",
+      "providerResults":{
+        "directory.parent":[{"value":"outer","label":"Outer reviewer"}],
+        "directory.local":[{"value":"inner","label":"Inner reviewer"}]
+      },
+      "fields":{"parent":"parentReviewer","child":"childReviewer","sibling":"siblingReviewer"},
+      "data":{"parentReviewer":"outer","childReviewer":"saved","siblingReviewer":"outer"},
+      "cases":[
+        {"id":"ordinary","localDeclaration":{"source":"directory.local"},"protectedAliases":[]},
+        {"id":"malformed","localDeclaration":{"source":""},"protectedAliases":[]},
+        {"id":"protected","localDeclaration":{"source":"directory.local"},"protectedAliases":["users"]}
+      ],
+      "actions":[
+        "Mount three controls modeled on the reviewer example at the exact field keys shown",
+        "Declare users on their common layout and the supplied local declaration on a nested layout containing only childReviewer",
+        "Enable authorized resource and overlay support, register the supplied provider results and allow Refresh",
+        "Offer a Refresh command for users in the child layout and try to activate it when operable",
+        "For the malformed case, exercise imported UI directly at the runtime boundary"
+      ]
+    },
+    "expected": {
+      "parentChoicesPerCase":["outer"],
+      "siblingChoicesPerCase":["outer"],
+      "childChoices":{"ordinary":["inner"],"malformed":[],"protected":[]},
+      "childRefreshOperable":{"ordinary":true,"malformed":false,"protected":false},
+      "refreshSources":{"ordinary":["directory.local"],"malformed":[],"protected":[]},
+      "childDeclarationDiagnostic":{"ordinary":false,"malformed":true,"protected":true},
+      "finalData":{"parentReviewer":"outer","childReviewer":"saved","siblingReviewer":"outer"},
+      "writesPerCase":0
+    }
+  },
+  {
+    "id": "stepper-visible-navigation-with-invalid-step",
+    "section": "8.6 and 8.7",
+    "input": {
+      "schema":{
+        "type":"object","required":["title"],
+        "properties":{"title":{"type":"string"},"skip":{"type":"boolean"},"hideAll":{"type":"boolean"},"note":{"type":"string"}}
+      },
+      "data":{"skip":true,"hideAll":false,"note":"Saved"},
+      "uischema":{
+        "type":"Categorization","options":{"variant":"stepper","showNavButtons":true,"initial":"draft"},
+        "elements":[
+          {"type":"Category","name":"draft","label":"Draft","rule":{"effect":"HIDE","condition":{"scope":"#/properties/hideAll","schema":{"const":true}}},"elements":[{"type":"Control","scope":"#/properties/title"}]},
+          {"type":"Category","name":"review","label":"Review","rule":{"effect":"HIDE","condition":{"scope":"#/properties/skip","schema":{"const":true}}},"elements":[{"type":"Control","scope":"#/properties/skip"}]},
+          {"type":"Category","name":"summary","label":"Summary","rule":{"effect":"HIDE","condition":{"scope":"#/properties/hideAll","schema":{"const":true}}},"elements":[{"type":"Control","scope":"#/properties/note"}]}
+        ]
+      },
+      "actions":["Mount the invalid form","Activate Next","Activate Previous","Replace only hideAll with true through the host"]
+    },
+    "expected": {
+      "documentValid":false,
+      "visibleStepsBeforeHostUpdate":["draft","summary"],
+      "initial":{"active":"draft","previousOperable":false,"nextOperable":true},
+      "afterNext":{"active":"summary","previousOperable":true,"nextOperable":false},
+      "afterPrevious":{"active":"draft","previousOperable":false,"nextOperable":true},
+      "afterHostUpdate":{"active":null,"visiblePanels":[],"previousOperable":false,"nextOperable":false},
+      "rendererDataWrites":0,
+      "uischemaWrites":0
+    }
+  },
+  {
+    "id": "categorization-initial-reference-diagnostics",
+    "section": "2.1, 8.6, 8.7 and 21",
+    "input": {
+      "schema": {"type":"object","properties":{"hideAll":{"type":"boolean"},"hideDuplicate":{"type":"boolean"}}},
+      "uischema": {
+        "type":"Categorization","options":{"variant":"stepper","showNavButtons":true,"initial":"review"},
+        "elements":[
+          {"type":"Category","name":"start","label":"Start","rule":{"effect":"HIDE","condition":{"scope":"#/properties/hideAll","schema":{"const":true}}},"elements":[{"type":"Label","text":"Start panel"}]},
+          {"type":"Category","name":"review","label":"Review one","rule":{"effect":"HIDE","condition":{"scope":"#/properties/hideAll","schema":{"const":true}}},"elements":[{"type":"Label","text":"First review panel"}]},
+          {"type":"Category","name":"review","label":"Review two","rule":{"effect":"HIDE","condition":{"scope":"#","schema":{"anyOf":[{"properties":{"hideDuplicate":{"const":true}},"required":["hideDuplicate"]},{"properties":{"hideAll":{"const":true}},"required":["hideAll"]}]}}},"elements":[{"type":"Label","text":"Second review panel"}]}
+        ]
+      },
+      "mountCases":[
+        {"id":"both-duplicates-visible","data":{"hideAll":false,"hideDuplicate":false}},
+        {"id":"one-duplicate-visible","data":{"hideAll":false,"hideDuplicate":true}},
+        {"id":"initial-category-unavailable","initial":"start","data":{"hideAll":true,"hideDuplicate":false}}
+      ]
+    },
+    "expected": {
+      "mountCases":[
+        {"id":"both-duplicates-visible","activePanel":"Start panel","diagnostic":"categorization.duplicateName","initial":"review"},
+        {"id":"one-duplicate-visible","activePanel":"Start panel","diagnostic":"categorization.duplicateName","initial":"review"},
+        {"id":"initial-category-unavailable","activePanel":null,"diagnostic":"categorization.initialNotFound","initial":"start","diagnosticClaimsOpenedCategory":false}
+      ],
+      "initialReferenceWarningCount":1,
+      "documentWrites":0
+    }
+  },
+  {
+    "id": "otp-string-masking-and-validation",
+    "section": "18.24",
+    "input": {
+      "schema": {"type":"object","properties":{"code":{"type":"string","minLength":4,"maxLength":4}}},
+      "uischema": {"type":"Control","scope":"#/properties/code","label":"Access code","options":{"format":"password","variant":"otp"}},
+      "data": {},
+      "partialText": "0",
+      "pastedText": "0123",
+      "actions": [
+        "Mount the form, focus the first character box and enter the partial text",
+        "Paste the full text to replace the code through the OTP input",
+        "Mount the same control without minLength, then without maxLength",
+        "Mount one table row with the original schema and the same password and OTP options on the code cell"
+      ]
+    },
+    "expected": {
+      "maskedCharacterBoxes":4,
+      "partialData":{"code":"0"},
+      "partialError":{"instancePath":"/code","keyword":"minLength"},
+      "pastedData":{"code":"0123"},
+      "pastedValid":true,
+      "missingMinLengthPresentation":"single-masked-input",
+      "missingMaxLengthPresentation":"single-masked-input",
+      "cellPresentation":"single-masked-input"
+    }
+  },
+  {
+    "id": "cron-picker-commit-and-spelling",
+    "section": "18.25",
+    "input": {
+      "schema": {"type":"object","properties":{"schedule":{"type":"string","format":"cron"}}},
+      "uischema": {"type":"Control","scope":"#/properties/schedule","label":"Schedule"},
+      "data": {"schedule":"@hourly"},
+      "draft": "0 0 9 * * *",
+      "wildcards": "* * * * * *",
+      "hour": 9,
+      "actions": [
+        "Register the documented cron format for ordinary schema validation",
+        "Open the picker and Apply without editing",
+        "Open the picker, replace the expression with the draft and Cancel",
+        "Open the picker again, replace the expression with the draft, then Apply",
+        "Mount the all-wildcards value in a separate form with showActions false and choose hour 9 in the day view"
+      ]
+    },
+    "expected": {
+      "unchangedApply":{"data":{"schedule":"@hourly"},"writes":0},
+      "cancelledDraft":{"data":{"schedule":"@hourly"},"writes":0},
+      "editedApply":{"data":{"schedule":"0 0 9 * * *"},"writes":1},
+      "immediateHourChange":{"data":{"schedule":"0 0 9 * * *"},"writes":1},
+      "immediateApplyOffered":false
+    }
+  },
+  {
+    "id": "cron-invalid-import-diagnostics",
+    "section": "18.25",
+    "input": {
+      "schema": {"type":"object","properties":{"schedule":{"type":"string","format":"cron"}}},
+      "uischema": {"type":"Control","scope":"#/properties/schedule","label":"Schedule"},
+      "importedValues": ["0 9 * * *","0 0 9 * * * 2030","@reboot"],
+      "actions": [
+        "Register the documented cron format for ordinary schema validation",
+        "Mount each imported value independently and inspect it without editing"
+      ]
+    },
+    "expected": {
+      "visibleText":["0 9 * * *","0 0 9 * * * 2030","@reboot"],
+      "storedValues":["0 9 * * *","0 0 9 * * * 2030","@reboot"],
+      "schemaError":{"instancePath":"/schedule","keyword":"format"},
+      "additionalErrorsPerCase":[],
+      "mountWritesPerCase":0
+    }
+  },
+  {
+    "id": "pre-touch-keeps-structured-errors",
+    "section": "15.7",
+    "input": {
+      "schema":{"type":"object","required":["name"],"properties":{"name":{"type":"string"}}},
+      "uischema":{"type":"Group","label":"Profile","options":{"showValidationIndicator":true},"elements":[{"type":"Control","scope":"#/properties/name","label":"Name"}]},
+      "data":{},
+      "config":{"enableFilterErrorsBeforeTouch":true,"filterErrorKeywordsBeforeTouch":["required"]},
+      "additionalErrors":[{"instancePath":"/name","keyword":"server","message":"Name is already in use"}],
+      "actions":["Mount with normal visible validation","Focus Name without editing","Blur Name without editing"]
+    },
+    "expected": {
+      "mountInlineKeywords":["server"],
+      "focusedInlineKeywords":["server"],
+      "blurredInlineKeywords":["required","server"],
+      "structuredKeywordsThroughout":["required","server"],
+      "groupIndicatorVisibleThroughout":true,
+      "validThroughout":false,
+      "documentWrites":0
+    }
+  },
+  {
+    "id": "native-ime-host-replacement",
+    "section": "18.4, native input composition",
+    "input": {
+      "schema":{"type":"object","properties":{"text":{"type":"string"}}},
+      "uischema":{"type":"Control","scope":"#/properties/text"},
+      "data":{"text":"Saved"},
+      "intermediateText":"a",
+      "completedText":"あ",
+      "hostReplacement":{"text":"Host value"},
+      "actions":[
+        "In one form, select the existing text, begin composing, present the intermediate text and then finish the composition",
+        "In another form, repeat the same start and intermediate state, replace the document through the host while composing, then finish that earlier composition"
+      ]
+    },
+    "expected": {
+      "intermediate":{"data":{"text":"Saved"},"writes":0},
+      "normalCompletion":{"data":{"text":"あ"},"writes":1},
+      "staleCompletion":{"data":{"text":"Host value"},"writes":0},
+      "settledPending":false
+    }
+  },
+  {
+    "id": "grid-reorder-while-sorted-or-filtered",
+    "section": "18.18.1",
+    "input": {
+      "schema":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"}}}},
+      "uischema":{"type":"Control","scope":"#","options":{"variant":"ag-grid","showSortButtons":true}},
+      "data":[{"id":"z","name":"Zoe"},{"id":"a","name":"Ada"},{"id":"b","name":"Bea"}],
+      "actions":[
+        "Mount this array in a reorderable table with sorting and filtering for the name column",
+        "Sort the visible grid by name ascending and attempt to move Zoe",
+        "Remove the sort, filter the grid to show Ada and Bea, and attempt to move Ada",
+        "Remove the filter and move Zoe after Ada"
+      ]
+    },
+    "expected": {
+      "sortedVisibleIds":["a","b","z"],
+      "sortedStoredIds":["z","a","b"],
+      "reorderOperableWhileSorted":false,
+      "filteredVisibleIds":["a","b"],
+      "filteredStoredIds":["z","a","b"],
+      "reorderOperableWhileFiltered":false,
+      "writesWhileSortedOrFiltered":0,
+      "finalData":[{"id":"a","name":"Ada"},{"id":"z","name":"Zoe"},{"id":"b","name":"Bea"}],
+      "finalWrites":1
+    }
+  },
+  {
+    "id": "file-size-error-follows-current-position",
+    "section": "15.5, 18.27 and P20",
+    "input": {
+      "schema":{"type":"object","properties":{"attachments":{"type":"array","items":{"type":"string","format":"byte"}}}},
+      "uischema":{"type":"Control","scope":"#/properties/attachments","options":{"formatMaximum":2,"restrict":false}},
+      "data":{"attachments":[]},
+      "files":[{"name":"large.txt","mediaType":"text/plain","base64":"aGVsbG8="},{"name":"small.txt","mediaType":"text/plain","base64":"YQ=="}],
+      "additionalErrors":[{"instancePath":"/attachments/0","keyword":"server","message":"Check saved attachment"}],
+      "replacements":[{"attachments":["YQ==","aGVsbG8="]},{"attachments":["YQ=="]}],
+      "actions":[
+        "Select both files, in order, through the file control and let both reads settle",
+        "Replace the array through the host to swap the values, keeping the same host error",
+        "Replace the array through the host to remove the large value, keeping the same host error"
+      ]
+    },
+    "expected": {
+      "acceptedData":{"attachments":["aGVsbG8=","YQ=="]},
+      "ownedFileSizePathsAfterEachChange":[["/attachments/0"],["/attachments/1"],[]],
+      "hostErrorPathThroughout":"/attachments/0",
+      "pendingAfterEachSettlement":false,
+      "pickerWrites":1,
+      "rendererWritesForHostReplacements":0
+    }
+  },
+  {
+    "id": "mask-validates-stored-representation",
+    "section": "18.18.6",
+    "input": {
+      "text":"123456",
+      "mask":"###-###",
+      "cases":[
+        {"id":"unmasked","maxLength":6,"returnMaskedValue":false},
+        {"id":"masked","maxLength":7,"returnMaskedValue":true},
+        {"id":"restricted-masked","maxLength":6,"returnMaskedValue":true}
+      ],
+      "actions":[
+        "For each case mount an initially absent string using the given mask, maxLength and returnMaskedValue with restrict true",
+        "Paste the supplied text and settle the edit",
+        "Separately mount the imported value legacy with the same mask"
+      ]
+    },
+    "expected": {
+      "unmasked":{"visibleText":"123-456","storedValue":"123456"},
+      "masked":{"visibleText":"123-456","storedValue":"123-456"},
+      "restrictedMasked":{"commitsTooLongValue":false},
+      "imported":{"visibleText":"legacy","storedValue":"legacy","mountWrites":0}
+    }
+  },
+  {
+    "id": "duration-incomplete-draft-and-exact-quantity",
+    "section": "18.18.2",
+    "input": {
+      "schema":{"type":"object","properties":{"duration":{"type":"string","format":"duration"}}},
+      "uischema":{"type":"Control","scope":"#/properties/duration"},
+      "data":{"duration":"P1D"},
+      "incomplete":"P1DT",
+      "complete":"P001DT90M",
+      "pickerStart":{"duration":"PT90M"},
+      "minutes":120,
+      "actions":[
+        "Replace the input text with the incomplete draft",
+        "Complete the input with the exact supplied text",
+        "Mount the picker-start value separately, open the picker, change minutes, and Cancel",
+        "Reopen the picker, change minutes again, and accept"
+      ]
+    },
+    "expected": {
+      "incomplete":{"visibleText":"P1DT","data":{"duration":"P1D"},"pending":true,"writes":0},
+      "completed":{"visibleText":"P001DT90M","data":{"duration":"P001DT90M"},"pending":false,"writes":1},
+      "cancelled":{"data":{"duration":"PT90M"},"writes":0},
+      "accepted":{"data":{"duration":"PT120M"},"writes":1}
+    }
+  },
+  {
+    "id": "property-name-constraints-and-rename-draft",
+    "section": "Appendix B, Property-name validation and rename drafts",
+    "input": {
+      "schema": {
+        "type":"object",
+        "propertyNames":{"pattern":"^sensor-","minLength":9},
+        "additionalProperties":{"type":"number"}
+      },
+      "uischema": {"type":"Control","scope":"#"},
+      "data": {"sensor-x":7},
+      "newName": "sensor-xy",
+      "actions": [
+        "Mount with normal document validation and inspect the property name and numeric value",
+        "Open Rename and inspect the unchanged invalid name",
+        "Enter the new name and Cancel",
+        "Reopen Rename, enter the new name and Apply"
+      ]
+    },
+    "expected": {
+      "initialNameError":{"key":"sensor-x","keyword":"minLength"},
+      "initialValueErrors":[],
+      "initialNameFeedbackCount":1,
+      "initialRenameApplyOperable":false,
+      "afterCancel":{"data":{"sensor-x":7},"writes":0},
+      "afterApply":{"data":{"sensor-xy":7},"writes":1},
+      "nameErrorsAfterApply":[]
+    }
+  },
+  {
+    "id": "composite-cell-clear-revocation",
+    "section": "18.28, Shared clear-control behavior",
+    "input": {
+      "schema": {"type":"object","properties":{"rows":{"type":"array","items":{"type":"object","properties":{"contact":{"type":"object","properties":{"city":{"type":"string"}}}}}}}},
+      "uischema": {"type":"Control","scope":"#/properties/rows","options":{"table":true,"columnDefs":[{"field":"contact","headerName":"Contact"}],"confirmation":{"delete":"always"}}},
+      "data": {"rows":[{"contact":{"city":"Boston"}}]},
+      "initialConfig": {"clearable":true},
+      "updatedConfig": {"clearable":false},
+      "cellOverride": {"cells":{"contact":{"clearable":true}}},
+      "actions": ["Open direct cell clear confirmation", "Change host configuration", "Accept if confirmation is still available"],
+      "detailEdit": {"field":"city","value":"Salem"}
+    },
+    "expected": {
+      "withoutOverride": {"data":{"rows":[{"contact":{"city":"Boston"}}]},"writes":0,"clearAvailable":false},
+      "withOverride": {"data":{"rows":[{}]},"writes":1,"clearAvailable":false},
+      "detailApplyWithDirectClearDisabled": {"data":{"rows":[{"contact":{"city":"Salem"}}]},"writes":1}
+    }
+  },
+  {
+    "id": "composite-cell-clear-option-precedence",
+    "section": "18.28, Shared clear-control behavior",
+    "input": {
+      "fixture": "composite-cell-clear-revocation",
+      "cases": [
+        {"config":{"clearable":false},"cell":{"clearable":"true"}},
+        {"config":{"clearable":false},"cell":{"clearable":true}},
+        {"config":{"clearable":"false"},"cell":{"clearable":"false"}}
+      ],
+      "action": "Mount the populated contact cell and focus its actions without editing"
+    },
+    "expected": {"clearAvailableWhenFocused":[false,true,true],"writes":[0,0,0]}
+  },
+  {
     "id": "spacer-parent-default",
     "section": "7.4",
     "input": {
@@ -396,6 +1003,55 @@
       "localErrorWhenEnabled": true,
       "localErrorWhenDisabled": false,
       "extraBranchValidationWhenDisabled": false
+    }
+  },
+  {
+    "id": "active-branch-literal-error-ownership",
+    "section": "Configuring active-branch validation",
+    "input": {
+      "branches": [
+        {"title":"Short","type":"string","maxLength":5},
+        {"title":"Long","type":"string","minLength":3}
+      ],
+      "cases": [
+        {"field":"a.b/~","instancePath":"/a.b~1~0","scope":"#/properties/a.b~1~0","data":{"a.b/~":"Longer text","a":{"b/~":"Other text"}}},
+        {"field":"","instancePath":"/","scope":"#/properties/","data":{"":"Longer text","a":{"b/~":"Other text"}}}
+      ],
+      "siblingSchema": {"type":"object","properties":{"b/~":{"type":"string"}}},
+      "siblingScope": "#/properties/a/properties/b~1~0",
+      "presentation": "Run where the renderer presents separate scalar branch editors. For a single scalar editor, use the object-branch companion to test branch error ownership.",
+      "actions": ["Display the Short branch for the literal field", "Read local errors and document validity", "Display the Long branch and read errors again"]
+    },
+    "expected": {
+      "shortBranchErrorPaths": [["/a.b~1~0"],["/"]],
+      "longBranchErrorPaths": [[],[]],
+      "siblingHasLocalError": [false,false],
+      "documentValidThroughout": [true,true],
+      "writes": [0,0]
+    }
+  },
+  {
+    "id": "active-object-branch-literal-error-ownership",
+    "section": "Configuring active-branch validation",
+    "input": {
+      "branches": [
+        {"title":"Short","type":"object","properties":{"value":{"type":"string","maxLength":5},"format":{"type":"string"}},"required":["value"]},
+        {"title":"Long","type":"object","properties":{"value":{"type":"string","minLength":3},"details":{"type":"string"}},"required":["value"]}
+      ],
+      "cases": [
+        {"field":"a.b/~","instancePath":"/a.b~1~0/value","scope":"#/properties/a.b~1~0","data":{"a.b/~":{"value":"Longer text"},"a":{"b/~":"Other text"}}},
+        {"field":"","instancePath":"//value","scope":"#/properties/","data":{"":{"value":"Longer text"},"a":{"b/~":"Other text"}}}
+      ],
+      "siblingSchema": {"type":"object","properties":{"b/~":{"type":"string"}}},
+      "siblingScope": "#/properties/a/properties/b~1~0",
+      "actions": ["Display the Short object branch", "Read the value field's local error and document validity", "Display the Long branch and read errors again"]
+    },
+    "expected": {
+      "shortBranchErrorPaths": [["/a.b~1~0/value"],["//value"]],
+      "longBranchErrorPaths": [[],[]],
+      "siblingHasLocalError": [false,false],
+      "documentValidThroughout": [true,true],
+      "writes": [0,0]
     }
   },
   {
@@ -926,7 +1582,7 @@
     "id": "styling-eligibility",
     "section": "9.4a",
     "input": {
-      "text": "{count} {active} {empty} {optional} {count + 1} {locale} {{count}}",
+      "text": "{count} {active} {empty} {optional} {int(count) + 1} {locale} {{count}}",
       "params": {
         "count": 0,
         "active": false,
@@ -946,6 +1602,7 @@
         "0",
         "false"
       ],
+      "compoundTextUnmarked": "1",
       "absentDataDiagnostic": false,
       "sameOutputAfterUnwrappingAsDisabled": true,
       "unknownVariableDiagnostics": [
@@ -2168,6 +2825,48 @@
     }
   },
   {
+    "id": "conditional-numeric-draft-continuity",
+    "section": "Conditional fields",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "expanded": { "type": "boolean" },
+          "count": { "type": "integer" }
+        },
+        "if": {
+          "properties": { "expanded": { "const": true } },
+          "required": ["expanded"]
+        },
+        "then": { "properties": { "notes": { "type": "string" } } }
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "options": { "conditionalFields": true },
+        "elements": [
+          { "type": "Control", "scope": "#/properties/notes" },
+          { "type": "Control", "scope": "#/properties/count", "label": "Edit count" },
+          { "type": "Control", "scope": "#/properties/count", "label": "Mirror count" }
+        ]
+      },
+      "data": { "expanded": true, "count": 123, "notes": "Retained" },
+      "draftText": "-",
+      "hostPatch": { "path": "/expanded", "value": false },
+      "insertText": "42"
+    },
+    "expected": {
+      "siblingVisibleAfterHostPatch": false,
+      "activeEditorRetainsFocus": true,
+      "draftCompletesAs": -42,
+      "mirrorValueBeforeCommit": 123,
+      "retainedDataBeforeCommit": { "expanded": false, "count": 123, "notes": "Retained" },
+      "retainedDataAfterCommit": { "expanded": false, "count": -42, "notes": "Retained" },
+      "editorWritesBeforeCommit": 0,
+      "editorWritesAfterCommit": 1,
+      "mirrorValueAfterCommit": -42
+    }
+  },
+  {
     "id": "conditional-layout-static-work",
     "section": "Conditional fields",
     "input": {
@@ -2340,10 +3039,6 @@
           {
             "type": "Control",
             "scope": "#/properties/vat"
-          },
-          {
-            "type": "Control",
-            "scope": "#/properties/nickname"
           }
         ]
       },
@@ -2376,7 +3071,7 @@
         "vat"
       ],
       "originalSchemaValidationPreserved": true,
-      "inactiveDataRetained": true
+      "unmodeledDataRetained": true
     }
   },
   {
@@ -2930,6 +3625,36 @@
     }
   },
   {
+    "id": "temporal-picker-retired-session",
+    "section": "Date, time and date-time bounds and feedback",
+    "input": {
+      "options": { "showActions": true },
+      "fields": [
+        { "format": "date", "stored": "2026-03-17", "candidate": "2026-04-17" },
+        { "format": "time", "stored": "09:30:00Z", "candidate": "09:30:25Z" },
+        { "format": "date-time", "stored": "2026-03-17T09:30:00Z", "candidate": "2026-03-17T09:30:25Z" }
+      ],
+      "fieldScope": "#/properties/value",
+      "initialRuleData": { "locked": false },
+      "rule": { "effect": "DISABLE", "condition": { "scope": "#/properties/locked", "schema": { "const": true } } },
+      "independentChanges": [
+        "while a picker is open, set /locked to true then restore it to false",
+        "while a picker is open, set form readonly then restore editing",
+        "while a picker is open, signal document replacement with an equal JSON copy",
+        "stage the candidate, retain Apply, set /locked to true and deliver Apply before redraw",
+        "update the bound or locale for the same editable target"
+      ]
+    },
+    "expected": {
+      "lostPermissionOrTargetClosesPicker": true,
+      "restoredPermissionDoesNotReopenPicker": true,
+      "retainedApplyCannotWrite": true,
+      "storedValueUnchanged": true,
+      "sameTargetBoundOrLocaleChangeKeepsPickerOpen": true,
+      "sameTargetBoundOrLocaleChangeUpdatesEligibilityOrFeedback": true
+    }
+  },
+  {
     "id": "pending-validity-without-data-change",
     "section": "Pending edits and validation",
     "input": {
@@ -3262,6 +3987,7 @@
     "input": {
       "uischema": {
         "type": "Group",
+        "label": "Region details",
         "options": {
           "showDataIndicator": true,
           "showValidationIndicator": true,
@@ -3285,6 +4011,7 @@
           {
             "type": "ImageView",
             "src": "/image.png",
+            "alt": "",
             "scope": "#/properties/decoration"
           }
         ]
@@ -3438,6 +4165,114 @@
       "dataChangeEventRequired": false,
       "newerDraftRemainsPendingUntilResolved": true,
       "independentPendingValidationPreserved": true
+    }
+  },
+  {
+    "id": "collection-draft-acknowledgement",
+    "section": "18.4, 31.1",
+    "input": {
+      "data": {
+        "legacy.key": "Before",
+        "notes/1": "Keep"
+      },
+      "queuedEdit": {
+        "path": ["legacy.key"],
+        "value": "Edited"
+      },
+      "command": {
+        "action": "rename",
+        "source": "legacy.key",
+        "destination": "renamed.key"
+      },
+      "hostCases": [
+        "acknowledge the exact flushed update during publication, through the normal host wrapper",
+        "replace the document independently with equal flushed JSON while the command is pending"
+      ]
+    },
+    "expected": {
+      "acknowledgedEditSettles": true,
+      "acknowledgedCommandOpensRenameDialog": true,
+      "acknowledgedCommandDataAfterAccept": {
+        "renamed.key": "Edited",
+        "notes/1": "Keep"
+      },
+      "externalReplacementCancelsOldCommand": true,
+      "externalReplacementData": {
+        "legacy.key": "Edited",
+        "notes/1": "Keep"
+      }
+    }
+  },
+  {
+    "id": "file-read-progress-settlement",
+    "section": "File operation feedback and pending edits",
+    "input": {
+      "schema": { "type": "string", "contentEncoding": "base64" },
+      "initialData": "b2xk",
+      "replacementBytes": "new",
+      "cases": [
+        "complete a quick read while native progress is appearing",
+        "unexpectedly abort the platform read without a user cancellation",
+        "cancel the read explicitly through the user action"
+      ],
+      "lateUiNotification": "progress open from the settled read, where progress UI is offered"
+    },
+    "expected": {
+      "quickSuccessData": "bmV3",
+      "platformAbortData": "b2xk",
+      "platformAbortLocalOperationError": true,
+      "platformAbortDoesNotPublishSizeError": true,
+      "userCancelClearsValue": true,
+      "pendingSettles": true,
+      "progressRemainsClosedAfterSettlement": true
+    }
+  },
+  {
+    "id": "file-read-progress-retry-ownership",
+    "section": "File operation feedback and pending edits",
+    "input": {
+      "when": "the platform exposes asynchronous file reads and progress dismissal notifications",
+      "schema": { "type": "string", "contentEncoding": "base64" },
+      "initialData": "b2xk",
+      "replacementBytes": "new",
+      "operations": [
+        { "action": "selectFile", "read": "first", "file": "replacement" },
+        { "action": "failRead", "read": "first", "observe": "afterFailure" },
+        { "action": "selectFile", "read": "retry", "file": "replacement" },
+        { "action": "deliverProgressClose", "read": "first", "observe": "afterPreviousClose" },
+        { "action": "completeRead", "read": "retry", "observe": "afterRetrySuccess" }
+      ]
+    },
+    "expected": {
+      "afterFailure": { "data": "b2xk", "pending": false, "localOperationError": true, "writes": 0 },
+      "afterPreviousClose": { "data": "b2xk", "pending": true, "progressOpen": true, "retryAborted": false, "writes": 0 },
+      "afterRetrySuccess": { "data": "bmV3", "pending": false, "progressOpen": false, "writes": 1 }
+    }
+  },
+  {
+    "id": "server-control-association",
+    "section": "30.1",
+    "input": {
+      "when": "the DOM implementation offers server rendering and hydration",
+      "schema": { "type": "object", "properties": { "name": { "type": "string" } } },
+      "data": { "name": "Alex" },
+      "uischema": {
+        "type": "VerticalLayout",
+        "elements": [
+          { "type": "Control", "scope": "#/properties/name", "label": "Name" },
+          { "type": "Control", "scope": "#/properties/name", "label": "Repeat name" }
+        ]
+      },
+      "independentForms": 2,
+      "editedValue": "Sam"
+    },
+    "expected": {
+      "distinctControlIdentifiers": 4,
+      "labelsResolveToOwningControl": true,
+      "identifiersStableThroughHydration": true,
+      "hydrationRetainsRenderedControls": true,
+      "editedFormData": { "name": "Sam" },
+      "otherFormData": { "name": "Alex" }
     }
   },
   {
@@ -3674,12 +4509,22 @@
         {},
         { "format": "file", "accept": "image/png" }
       ],
+      "disableRule": {
+        "effect": "DISABLE",
+        "condition": {
+          "scope": "#/properties/locked",
+          "schema": { "const": true },
+          "failWhenUndefined": true
+        }
+      },
       "independentScenarios": [
         ["sign", "accept empty draft"],
         ["sign", "draw", "clear drawing", "cancel"],
         ["sign", "draw", "resize", "accept", "reload"],
         ["sign", "draw", "accept with export pending", "replace value externally", "export completes"],
-        ["sign", "draw", "set readonly", "accept"]
+        ["sign", "draw", "set readonly", "accept"],
+        ["sign", "draw", "retain Accept", "replace the document with a fresh copy of the same JSON", "deliver Accept before redraw"],
+        ["apply disableRule with locked absent", "sign", "draw", "retain Accept", "set /locked to true", "deliver Accept before redraw"]
       ]
     },
     "expected": {
@@ -3691,7 +4536,9 @@
         "original value preserved byte for byte",
         "draft proportions retained and one replacement PNG data URL committed and previewed",
         "external value preserved and stale export discarded",
-        "original value preserved and stale Accept cannot commit"
+        "original value preserved and stale Accept cannot commit",
+        "replacement document and saved PNG preserved with zero writes from the retired action",
+        "rule input and saved PNG preserved with zero writes from the disabled action"
       ],
       "savedRemovalUsesClearable": true,
       "clearDrawingIndependentOfSavedRemoval": true
@@ -3821,6 +4668,1241 @@
       "nestedFace": "registered with the original import conditions and a source URL relative to nested/faces.css",
       "concurrentImports": "both traversals complete and each stylesheet is fetched once per owning document during the run",
       "sourceOrder": "imported faces precede their own sheet's direct faces"
+    }
+  },
+  {
+    "id": "isolated-literal-host-error-owner",
+    "section": "15.9, P02",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "": { "type": "object", "properties": { "a/b~c": { "type": "string", "minLength": 3 } } },
+          "a/b~c": { "type": "object", "properties": { "": { "type": "number", "minimum": 1 } } },
+          "ordinary": { "type": "string" }
+        }
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "elements": [
+          { "type": "Control", "label": "Name", "scope": "#/properties//properties/a~1b~0c" },
+          { "type": "Control", "label": "Count", "scope": "#/properties/a~1b~0c/properties/" },
+          { "type": "Control", "label": "Ordinary", "scope": "#/properties/ordinary" }
+        ]
+      },
+      "data": { "": { "a/b~c": "x" }, "a/b~c": { "": 0 }, "ordinary": "original" },
+      "validationMode": "NoValidation",
+      "additionalErrors": [
+        { "instancePath": "//a~1b~0c", "keyword": "minLength", "schemaPath": "", "params": { "limit": 3 } },
+        { "instancePath": "/a~1b~0c/", "keyword": "minimum", "schemaPath": "", "params": { "comparison": ">=", "limit": 1 } },
+        { "instancePath": "/ordinary", "keyword": "host", "schemaPath": "", "params": {}, "message": "Independent host message" }
+      ],
+      "locale": "bg",
+      "translations": {
+        "error.minLength": "Минимум {limit} знака.",
+        "error.minimum": "Стойността трябва да е поне {limit}."
+      },
+      "edit": { "pointer": "//a~1b~0c", "value": "Working" }
+    },
+    "expected": {
+      "messagesBeforeEdit": {
+        "//a~1b~0c": "Минимум 3 знака.",
+        "/a~1b~0c/": "Стойността трябва да е поне 1.",
+        "/ordinary": "Independent host message"
+      },
+      "messagesAfterHostRefresh": {
+        "/a~1b~0c/": "Стойността трябва да е поне 1.",
+        "/ordinary": "Independent host message"
+      },
+      "dataAfterEdit": { "": { "a/b~c": "Working" }, "a/b~c": { "": 0 }, "ordinary": "original" },
+      "documentWrites": 1
+    }
+  },
+  {
+    "id": "composed-item-action-hit-targets",
+    "section": "31.3",
+    "input": {
+      "schema": {
+        "type": "array",
+        "items": { "type": "object", "properties": { "name": { "type": "string" } } }
+      },
+      "data": [{ "name": "Alpha" }, { "name": "Beta" }, { "name": "Gamma" }],
+      "uischema": {
+        "type": "Control",
+        "scope": "#",
+        "options": { "variant": "composed", "showSortButtons": true, "confirmation": { "delete": "never" } }
+      },
+      "authoredItemDetail": {
+        "type": "HorizontalLayout",
+        "options": { "wrap": true },
+        "elements": [
+          { "type": "Control", "scope": "#/properties/name" },
+          { "type": "Slot", "name": "jsonformsExtended.array.itemActions" }
+        ]
+      },
+      "placements": ["default item actions", "authored itemActions Slot"],
+      "viewports": ["ordinary", "narrow"],
+      "activationModes": ["physical pointer or touch", "keyboard or accessibility"],
+      "action": { "name": "jsonformsExtended.array.moveDown", "itemIndex": 0 }
+    },
+    "expected": {
+      "distinctOperableHitTargets": true,
+      "itemEditorRemainsOperable": true,
+      "dataAfterAction": [{ "name": "Beta" }, { "name": "Alpha" }, { "name": "Gamma" }],
+      "documentWrites": 1,
+      "itemsRemoved": 0
+    }
+  },
+  {
+    "id": "composed-slot-sequence-placement",
+    "section": "31.3",
+    "input": {
+      "cases": [
+        {
+          "parent": "HorizontalLayout",
+          "itemCount": 2,
+          "slotLayout": {
+            "span": 6
+          },
+          "detailLayout": {
+            "span": 12,
+            "weight": 2
+          }
+        },
+        {
+          "parent": "Group",
+          "region": "body",
+          "itemCount": 2
+        },
+        {
+          "parent": "Group",
+          "region": "header",
+          "itemCount": 2
+        },
+        {
+          "parent": "VerticalLayout",
+          "requiredSlotVisible": false
+        }
+      ]
+    },
+    "expected": {
+      "cases": [
+        {
+          "siblings": 2,
+          "layout": {
+            "span": 6,
+            "weight": 2
+          }
+        },
+        {
+          "siblings": 2
+        },
+        {
+          "fallback": "default-shell"
+        },
+        {
+          "fallback": "default-shell"
+        }
+      ]
+    }
+  },
+  {
+    "id": "recursive-explicit-schema-resolution-lifetime",
+    "section": "Finite recursive editing",
+    "input": {
+      "schema": {
+        "$id": "https://example.test/root.json",
+        "type": "object",
+        "$defs": {"Node": {"$id": "node.json", "type": "object", "properties": {"label": {"type": "string"}, "child": {"$ref": "#"}}}},
+        "properties": {"node": {"$ref": "#/$defs/Node"}}
+      },
+      "uischema": {"type": "Control", "scope": "#/properties/node"},
+      "data": {"node": {"label": "Root", "child": {"label": "Leaf"}}},
+      "actions": ["Edit leaf label", "Add grandchild", "Edit grandchild label"]
+    },
+    "expected": {
+      "data": {"node": {"label": "Root", "child": {"label": "Edited leaf", "child": {"label": "Grandchild"}}}},
+      "schemaResolutionContextReplacementsAfterMount": 0,
+      "finiteRendering": true
+    }
+  },
+  {
+    "id": "boolean-cell-clear-geometry",
+    "section": "18.28",
+    "input": {
+      "schema": {"type": "array", "items": {"type": "object", "properties": {"active": {"type": "boolean"}}}},
+      "data": [{"active": false}, {"active": true}],
+      "presentations": ["table", "grid"],
+      "configurations": [{}, {"clearable": true}]
+    },
+    "expected": {
+      "widgetCenteredInCell": true,
+      "clearActionReservedSpaceWhenAbsent": false,
+      "widgetCenterChangesWhenClearAppears": false,
+      "mountWrites": 0
+    }
+  },
+  {
+    "id": "resource-navigation-host-acknowledgement",
+    "section": "32.4",
+    "input": {
+      "example": "resource-interactions",
+      "source": "directory.pages",
+      "team": "research",
+      "selectedChoice": {"value": "u3", "label": "Bea Patel"},
+      "actions": ["Activate numbered pages", "Next page", "Select choice", "Host acknowledges selection and recomputes equivalent config", "Previous page"]
+    },
+    "expected": {
+      "pageRequestsBeforeAcknowledgement": [{"team": "research", "page": 1}, {"team": "research", "page": 2}],
+      "additionalPageRequestsOnAcknowledgement": 0,
+      "previousAvailableAfterAcknowledgement": true,
+      "dataAfterAcknowledgement": {"team": "research", "reviewer": "u0", "pageReviewer": "u3"},
+      "dataAfterPrevious": {"team": "research", "reviewer": "u0", "pageReviewer": "u3"}
+    }
+  },
+  {
+    "id": "empty-key-error-message-ownership",
+    "section": "15.9, P02, P09",
+    "input": {
+      "profile": "validator-specific schema-authored messages where supported",
+      "cases": [
+        {
+          "schema": {"type":"object","required":["title"],"allOf":[{"properties":{"":{"minLength":2}}}],"errorMessage":{"properties":{"":"Empty key is too short"},"_":"Missing title"}},
+          "data": {"":"x"}
+        },
+        {
+          "schema": {"properties":{"":{"properties":{"a/b~c":{"minLength":3}},"errorMessage":{"properties":{"a/b~c":"Nested name too short"}}},"a/b~c":{"properties":{"":{"minimum":1}},"errorMessage":{"properties":{"":"Nested count too small"}}}},"errorMessage":{"properties":{"":"Invalid draft","a/b~c":"Invalid section"}}},
+          "data": {"":{"a/b~c":"x"},"a/b~c":{"":0}}
+        }
+      ]
+    },
+    "expected": {
+      "messagesByInstancePath": [
+        {"":"Missing title","/":"Empty key is too short"},
+        {"//a~1b~0c":"Nested name too short","/a~1b~0c/":"Nested count too small"}
+      ]
+    }
+  },
+  {
+    "id": "numeric-step-invalid-type",
+    "section": "18.19",
+    "input": {
+      "cases": [
+        {"schema":{"type":"object","properties":{"value":{"type":"integer","multipleOf":3}}},"uischema":{"type":"Control","scope":"#/properties/value","options":{"step":"2"}},"data":{"value":6}},
+        {"schema":{"type":"object","properties":{"value":{"type":"number","multipleOf":3}}},"uischema":{"type":"Control","scope":"#/properties/value","options":{"step":"0.5"}},"data":{"value":6}}
+      ]
+    },
+    "expected": {"invalidStepDiagnostic":true,"incrementOperable":false,"decrementOperable":false,"data":{"value":6},"mountWrites":0}
+  },
+  {
+    "id": "temporal-bound-literal-owner",
+    "section": "18.19, P02",
+    "input": {
+      "profile": "relative $data temporal format bounds where supported",
+      "cases": [
+        {"schema":{"type":"object","properties":{"a.b":{"type":"object","properties":{"start":{"type":"string","format":"date"},"end":{"type":"string","format":"date","formatMinimum":{"$data":"1/start"}}}}}},"uischema":{"type":"Control","scope":"#/properties/a.b/properties/end","options":{"dateFormat":"YYYY-MM-DD","showActions":true}},"data":{"start":"2025-01-01","a.b":{"start":"2025-01-10","end":"2025-01-09"}},"replacement":{"start":"2025-01-01","a.b":{"start":"2025-01-08","end":"2025-01-09"}}},
+        {"schema":{"type":"object","properties":{"":{"type":"object","properties":{"start":{"type":"string","format":"date"},"end":{"type":"string","format":"date","formatMinimum":{"$data":"1/start"}}}}}},"uischema":{"type":"Control","scope":"#/properties//properties/end","options":{"dateFormat":"YYYY-MM-DD","showActions":true}},"data":{"start":"2025-01-01","":{"start":"2025-01-10","end":"2025-01-09"}},"replacement":{"start":"2025-01-01","":{"start":"2025-01-08","end":"2025-01-09"}}}
+      ],
+      "actions": ["Open the date picker", "Apply the replacement data while the picker is open", "Cancel without editing the selected date"]
+    },
+    "expected": {"initialValid":false,"initialPickerAcceptOperable":false,"afterReplacementValid":true,"afterReplacementPickerAcceptOperable":true,"cancelPreservesReplacement":true}
+  },
+  {
+    "id": "recursive-default-finite",
+    "section": "Recursive editing and reference ownership",
+    "input": {
+      "operation": "Create a value using the normal schema/default-generation mechanism",
+      "schemas": [
+        {"type":"object","properties":{"name":{"type":"string","default":"Draft"},"next":{"$ref":"#"},"notes":{"type":"string"}}},
+        {"type":"object","properties":{"first":{"$ref":"#/definitions/group"},"second":{"$ref":"#/definitions/group"}},"definitions":{"group":{"type":"object","default":{"title":"Draft"},"properties":{"title":{"type":"string"},"parent":{"$ref":"#/definitions/group"}}}}},
+        {"oneOf":[{"$ref":"#"},{"default":5}]},
+        {"anyOf":[{"$ref":"#"},{"default":5}]},
+        {"allOf":[{"$ref":"#"},{"default":5}]}
+      ]
+    },
+    "expected": {
+      "createdValues": [{"name":"Draft"},{"first":{"title":"Draft"},"second":{"title":"Draft"}},5,5,5],
+      "finiteDefaultGeneration": true
+    }
+  },
+  {
+    "id": "unrestricted-schema-positions",
+    "section": "Draft-07 visual support, Unrestricted array items need a control fallback",
+    "input": {
+      "arrayExample": "draft-07-metaschema",
+      "arrayValidation": {"assignDefaults":false},
+      "arrayCases": [
+        {"uischema":{"type":"Control","scope":"#/properties/examples"},"data":{"examples":[{"name":"Ada"}]}},
+        {"uischema":{"type":"Control","scope":"#/properties/enum"},"data":{"enum":[["Ada"]]}}
+      ],
+      "objectCase": {"schema":{"type":"object","properties":{"value":true,"hidden":false}},"data":{"value":"Ada","hidden":"Keep"},"action":"Generate the default UI and replace the value field with Sam"}
+    },
+    "expected": {
+      "arraySelectedTypes": ["object","array"],
+      "arrayDetailReachable": true,
+      "arrayDetailEditorsHaveAccessibleNames": true,
+      "arrayMountWrites": 0,
+      "objectValueEditable": true,
+      "objectDataAfterEdit": {"value":"Sam","hidden":"Keep"},
+      "objectWrites": 1
+    }
+  },
+  {
+    "id": "list-detail-narrow-labels",
+    "section": "15, List with detail",
+    "input": {
+      "schema": {"type":"object","properties":{"artwork":{"type":"array","items":{"type":"object","properties":{"title":{"type":"string","title":"Title"},"medium":{"type":"string","title":"Medium"}}}}}},
+      "data": {"artwork":[{"title":"Iris","medium":"Watercolor"},{"title":"Lily","medium":"Ink"}]},
+      "uischema": {"type":"ListWithDetail","scope":"#/properties/artwork","options":{"elementLabelProp":"title"}},
+      "formWidths": [920, 373, 920],
+      "actions": ["At the first width, adjust the divider when present", "Narrow the host with the viewport held wide", "Use the keyboard to select Lily", "Focus the Medium field", "Restore the first width"]
+    },
+    "expected": {
+      "shortLabelsFullyVisibleAtBothWidths": true,
+      "horizontalOverflow": false,
+      "selectedLabelFullyVisible": true,
+      "selectedDetailMedium": "Ink",
+      "removeActionReachable": true,
+      "selectionAndFocusPreservedOnRestore": true,
+      "adjustedDividerRestoredWhereSupported": true,
+      "writes": 0
+    }
+  },
+  {
+    "id": "list-validation-disclosure",
+    "section": "15, ListWithDetail validation",
+    "input": {
+      "schema": {"type":"object","properties":{"rows":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string","title":"Name"},"note/key~":{"type":"string","title":"Annotation"},"0":{"type":"string","title":"Numeric field"},"":{"type":"string","title":"Unnamed"}}}}}},
+      "data": {"rows":[{"name":"Ada"},{"name":"Jean"}]},
+      "uischema": {"type":"ListWithDetail","scope":"#/properties/rows","options":{"showValidationIndicator":true,"showValidationIndicatorCount":true}},
+      "additionalErrors": [
+        {"instancePath":"/rows/1/note~1key~0","message":"Check annotation"},
+        {"instancePath":"/rows/1/0","message":"Check number"},
+        {"instancePath":"/rows/1/","message":"Check unnamed"},
+        {"instancePath":"/rows/1","keyword":"required","params":{"missingProperty":"name"},"message":"Check spelling"}
+      ],
+      "actions": ["Activate aggregate indicator through its accessible action", "Expand the error list", "Change supported locale while open", "Collapse and close", "Open the second row indicator by pointer", "Replace host errors with only the last entry", "Close and clear all errors"]
+    },
+    "expected": {"aggregateCount":4,"secondRowCount":4,"firstRowCount":0,"accessibleActivation":true,"initiallyListed":3,"expandedCount":4,"localizedRefresh":true,"afterCollapseCount":3,"messagesOwnedBySecondRow":true,"afterReplacementCount":1,"afterClearIndicatorVisible":false,"writes":0}
+  },
+  {
+    "id": "literal-dialog-apply",
+    "section": "P02, Scoped JSON drafts in mixed controls",
+    "input": {
+      "table": {
+        "schema":{"type":"object","properties":{"team.members":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string"},"note":{"type":"string"},"profile.card":{"type":"object","title":"Card","properties":{"title":{"type":"string"}}}}}}}},
+        "uischema":{"type":"Control","scope":"#/properties/team.members","options":{"table":true,"columnDefs":[{"field":"name"},{"field":"profile.card"}],"pagination":{"pageSize":1},"rowDetail":{"presentation":"dialog","detail":{"type":"Control","scope":"#/properties/note"}},"cells":{"profile.card":{"summary":{"type":"Control","scope":"#/properties/title"}}}}},
+        "data":{"team.members":[{"name":"Ada","note":"Original","profile.card":{"title":"Reader"},"profile":{"card":{"title":"Other"}}}],"team":{"members":[{"note":"Untouched"}]}},
+        "rowEdit":{"value":"Approved"},"cellEdit":{"value":"Curator"}
+      },
+      "tuple": {
+        "schema":{"type":"object","properties":{"team.members":{"type":"array","items":[{"type":"object","title":"Profile","properties":{"name":{"type":"string"}}}]}}},
+        "uischema":{"type":"Control","scope":"#/properties/team.members","options":{"showEmptyButton":true}},
+        "data":{"team.members":[{"name":"Ada"}],"team":{"members":[{"name":"Other"}]}},
+        "action":"Open the fixed position editor, Clear its draft, then Apply"
+      }
+    },
+    "expected": {
+      "afterTableRowApply":{"team.members":[{"name":"Ada","note":"Approved","profile.card":{"title":"Reader"},"profile":{"card":{"title":"Other"}}}],"team":{"members":[{"note":"Untouched"}]}},
+      "afterTableCellApply":{"team.members":[{"name":"Ada","note":"Approved","profile.card":{"title":"Curator"},"profile":{"card":{"title":"Other"}}}],"team":{"members":[{"note":"Untouched"}]}},
+      "tableWrites":2,
+      "tupleClearStaged":true,
+      "afterTupleApply":{"team.members":[{}],"team":{"members":[{"name":"Other"}]}},
+      "tupleWrites":1
+    }
+  },
+  {
+    "id": "tuple-dialog-command-ownership",
+    "section": "Complex positional values and extended dialog contract",
+    "input": {
+      "schema": {"type":"array","items":[{"type":"object","title":"Profile","properties":{"name":{"type":"string","title":"Name"}}}],"additionalItems":false},
+      "uischema": {"type":"Control","scope":"#"},
+      "data": [{"name":"Sam"}],
+      "position": 0,
+      "policyCases": [
+        {"positionOption":"true","tupleOption":false,"hostDefault":false},
+        {"positionOption":"false","tupleOption":true,"hostDefault":false},
+        {"positionOption":"false","tupleOption":"true","hostDefault":false},
+        {"positionOption":"false","tupleOption":"true","hostDefault":true},
+        {"positionOption":false,"tupleOption":"true","hostDefault":true},
+        {"positionOption":true,"tupleOption":"true","hostDefault":false}
+      ],
+      "hostReplacement": {"draftName":"Draft","replacement":[{"name":"Sam"}]},
+      "retiredDialog": {"currentDraftName":"Current","lateActions":["apply","clear","cancel"],"currentApplyAttempts":2}
+    },
+    "expected": {
+      "clearOffered": [false,true,false,true,false,true],
+      "policyCheckWrites": 0,
+      "draftAfterUnrelatedHostUpdate": {"name":"Draft"},
+      "dialogOpenAfterExplicitEqualReplacement": false,
+      "dataAfterReplacementAndUnchangedApply": [{"name":"Sam"}],
+      "replacementCheckWrites": 0,
+      "dialogOpenAfterLateActions": true,
+      "draftAfterLateActions": {"name":"Current"},
+      "writesAfterLateActions": 0,
+      "dataAfterCurrentApply": [{"name":"Current"}],
+      "writesAfterRepeatedApply": 1
+    }
+  },
+  {
+    "id": "unrestricted-table-column",
+    "section": "18.21.1, Table columns",
+    "input": {
+      "schema": {"type":"array","items":{"type":"object","properties":{"nickname":true,"reserved":false,"name":{"type":"string"}}}},
+      "data": [{"nickname":"Ada","reserved":"imported","name":"Morgan"}],
+      "views": [
+        {"uischema":{"type":"Control","scope":"#","options":{"table":true}},"columnLabel":"Nickname"},
+        {"uischema":{"type":"Control","scope":"#","options":{"table":true,"columnDefs":[{"field":"nickname","headerName":"Public name"},{"field":"reserved"}]}},"columnLabel":"Public name"}
+      ],
+      "edit": {"field":"nickname","value":"River"}
+    },
+    "expected": {
+      "unrestrictedColumnEditable": true,
+      "prohibitedValueEditable": false,
+      "mountWrites": 0,
+      "writeCount": 1,
+      "data": [{"nickname":"River","reserved":"imported","name":"Morgan"}]
+    }
+  },
+  {
+    "id": "anyof-error-owner",
+    "section": "15.9, P02",
+    "input": {
+      "profile": "validators that expose keyword and branch errors",
+      "schema": {"type":"object","properties":{"a/b~c":{"type":"array","items":{"anyOf":[{"properties":{"code":{"minLength":3}}},{"properties":{"count":{"minimum":2}}}],"errorMessage":{"anyOf":"Supply a code or at least two entries"}}}}},
+      "data": {"a/b~c":[{"code":"x","count":1},{"code":"abc","count":0},{"code":"x","count":1}]}
+    },
+    "expected": {
+      "summaryPaths": ["/a~1b~0c/0","/a~1b~0c/2"],
+      "branchErrorPaths": ["/a~1b~0c/0/code","/a~1b~0c/0/count","/a~1b~0c/2/code","/a~1b~0c/2/count"],
+      "summaryMessageWhenSchemaMessagesSupported": "Supply a code or at least two entries"
+    }
+  },
+  {
+    "id": "file-size-literal-error-owner",
+    "section": "18.18.4, P02",
+    "input": {
+      "cases": [
+        {"parent":"profile.attachments","field":"","scope":"#/properties/profile.attachments/properties/","instancePath":"/profile.attachments/"},
+        {"parent":"profile.attachments","field":"notes/a~b","scope":"#/properties/profile.attachments/properties/notes~1a~0b","instancePath":"/profile.attachments/notes~1a~0b"}
+      ],
+      "fieldSchema": {"type":"string","contentEncoding":"base64"},
+      "options": {"propagateErrors":true,"restrict":false,"formatMaximum":1,"clearable":true},
+      "initialValue": "QQ==",
+      "selection": {"value":"bmV3","originalBytes":3},
+      "hostError": {"instancePath":"/profile/attachments","message":"Host error"},
+      "actions": ["Accept the selected file", "Clear the file field"]
+    },
+    "expected": {
+      "valueAfterSelection": "bmV3",
+      "additionalErrorsAfterSelection": 2,
+      "sizeErrorOwnedByCaseInstancePath": true,
+      "pendingAfterSelection": false,
+      "valuePresentAfterClear": false,
+      "hostErrorsUnchanged": true,
+      "additionalErrorsAfterClear": 1
+    }
+  },
+  {
+    "id": "typed-boolean-permissions",
+    "section": "12, Empty property name policy",
+    "input": {
+      "procedure": "Mount each option value independently with the specified initial data. Count writes after mount.",
+      "restrict": {
+        "schema": {"type":"array","items":{"type":"string","default":"New"},"maxItems":1},
+        "data": ["Existing"],
+        "config": {"restrict":true},
+        "uischema": {"type":"Control","scope":"#","options":{}},
+        "optionValues": ["false", false],
+        "action": "Activate Add when operable"
+      },
+      "emptyNames": {
+        "schema": {"type":"object","additionalProperties":{"type":"string","default":"New"}},
+        "data": {},
+        "config": {"allowEmptyPropertyNames":false},
+        "uischema": {"type":"Control","scope":"#","options":{}},
+        "optionValues": ["true", true],
+        "action": "Attempt to add the empty property name"
+      },
+      "image": {
+        "schema": {"type":"object","properties":{"photo":{"type":"string"}}},
+        "data": {"photo":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNg+A8AAQIBAEK+vGgAAAAASUVORK5CYII="},
+        "uischema": {"type":"ImageView","scope":"#/properties/photo","alt":"Portrait"},
+        "configOption": "jsonformsExtended.security.urlPolicy.allowImageDataUrls",
+        "optionValues": ["true", true],
+        "hostPolicy": "Permits PNG image data URLs when configured",
+        "observation": "Check whether URL policy permits the source independently of image decoding"
+      }
+    },
+    "expected": {
+      "restrict": [
+        {"addOperable":false,"data":["Existing"],"writes":0},
+        {"addOperable":true,"data":["Existing","New"],"writes":1}
+      ],
+      "emptyNames": [
+        {"emptyKeyPresent":false,"writes":0},
+        {"emptyKeyPresent":true,"writes":1}
+      ],
+      "image": [
+        {"sourcePermitted":false,"writes":0},
+        {"sourcePermitted":true,"writes":0}
+      ]
+    }
+  },
+  {
+    "id": "color-picker-channel-synchronization",
+    "section": "18.18.3, 18.27",
+    "input": {
+      "schema": {"type":"object","properties":{"shade":{"type":"string","format":"color"}}},
+      "uischema": {"type":"Control","scope":"#/properties/shade"},
+      "data": {"shade":"#ff0000"},
+      "config": {"jsonformsExtended":{"colorSaveFormat":"rgb","colorTextEntry":false}},
+      "procedure": "Use a fresh mount for each case. Count writes after the picker opens. Use a single discrete adjustment or one accepted edit. Exercise the equivalent picker action when the widget uses a different palette or input unit.",
+      "cases": [
+        {"id":"red", "view":"rgb", "invalidDraft":{"channel":"red","text":"361"}, "repair":{"channel":"red","value":17}, "pickerEdit":{"selectColor":"#22c55e"}},
+        {"id":"hue", "view":"hsb", "invalidDraft":{"channel":"hue","text":"361"}, "pickerEdit":{"channel":"hue","degrees":120}},
+        {"id":"alpha", "view":"rgb", "invalidDraft":{"channel":"alpha","percent":361}, "repair":{"channel":"alpha","percent":25}, "pickerEdit":{"channel":"alpha","percent":50}},
+        {"id":"clear", "data":{"shade":"#112233"}, "config":{}, "view":"hex", "invalidDraft":{"channel":"hex","text":"#xy"}, "pickerEdit":{"clear":true}}
+      ]
+    },
+    "expected": {
+      "afterInvalidDraft": {"writes":0,"invalidDraftVisible":true,"existingValuePreserved":true},
+      "cases": {
+        "red": {
+          "afterRepair":{"storageFormat":"rgb","rgba":[17,0,0,1],"writes":1,"invalidDraftVisible":false},
+          "afterPickerEdit":{"storageFormat":"rgb","rgba":[34,197,94,1],"red":34,"writes":2,"invalidDraftVisible":false}
+        },
+        "hue": {
+          "afterPickerEdit":{"storageFormat":"rgb","rgba":[0,255,0,1],"hueDegrees":120,"writes":1,"invalidDraftVisible":false}
+        },
+        "alpha": {
+          "afterRepair":{"storageFormat":"rgba","rgba":[255,0,0,0.25],"writes":1,"invalidDraftVisible":false},
+          "afterPickerEdit":{"storageFormat":"rgba","rgba":[255,0,0,0.5],"alphaPercent":50,"writes":2,"invalidDraftVisible":false}
+        },
+        "clear": {
+          "afterPickerEdit":{"data":{},"pickerChannelsEmpty":true,"outerTextEmptyWhenPresent":true,"writes":1,"invalidDraftVisible":false}
+        }
+      }
+    }
+  },
+  {
+    "id": "composed-array-typed-action-flags",
+    "section": "18.12, 31.2",
+    "input": {
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "default": "New"
+        }
+      },
+      "data": [
+        "First",
+        "Second"
+      ],
+      "config": {
+        "disableAdd": true,
+        "disableRemove": true
+      },
+      "uischema": {
+        "type": "Control",
+        "scope": "#",
+        "options": {
+          "variant": "composed",
+          "detail": {
+            "type": "Control",
+            "scope": "#"
+          },
+          "confirmation": {
+            "delete": "never"
+          },
+          "showSortButtons": true
+        }
+      },
+      "cases": [
+        {
+          "localOptions": {},
+          "actions": [
+            "Try Add and first-item Remove if either is operable",
+            "Edit the first item to Edited",
+            "Move Edited down"
+          ]
+        },
+        {
+          "localOptions": {
+            "disableAdd": "false",
+            "disableRemove": "false"
+          },
+          "actions": [
+            "Try Add and first-item Remove if either is operable",
+            "Edit the first item to Edited",
+            "Move Edited down"
+          ]
+        },
+        {
+          "localOptions": {
+            "disableAdd": false,
+            "disableRemove": false
+          },
+          "actions": [
+            "Remove the first item",
+            "Add an item"
+          ]
+        },
+        {
+          "config": {
+            "disableAdd": false,
+            "disableRemove": false
+          },
+          "localOptions": {
+            "disableAdd": "true",
+            "disableRemove": "true"
+          },
+          "actions": [
+            "Remove the first item",
+            "Add an item"
+          ]
+        }
+      ],
+      "procedure": "Mount each case independently, replacing config when the case supplies it. Merge its localOptions into the Control options as supplied. Pass malformed imported options through without coercion. Count writes after mount."
+    },
+    "expected": {
+      "cases": [
+        {
+          "addOperable": false,
+          "removeOperable": false,
+          "afterStructuralAttempts": {
+            "data": [
+              "First",
+              "Second"
+            ],
+            "writes": 0
+          },
+          "afterEdit": {
+            "data": [
+              "Edited",
+              "Second"
+            ],
+            "writes": 1
+          },
+          "afterReorder": {
+            "data": [
+              "Second",
+              "Edited"
+            ],
+            "writes": 2
+          }
+        },
+        {
+          "addOperable": false,
+          "removeOperable": false,
+          "afterStructuralAttempts": {
+            "data": [
+              "First",
+              "Second"
+            ],
+            "writes": 0
+          },
+          "afterEdit": {
+            "data": [
+              "Edited",
+              "Second"
+            ],
+            "writes": 1
+          },
+          "afterReorder": {
+            "data": [
+              "Second",
+              "Edited"
+            ],
+            "writes": 2
+          }
+        },
+        {
+          "addOperable": true,
+          "removeOperable": true,
+          "afterRemove": {
+            "data": [
+              "Second"
+            ],
+            "writes": 1
+          },
+          "afterAdd": {
+            "data": [
+              "Second",
+              "New"
+            ],
+            "writes": 2
+          }
+        },
+        {
+          "addOperable": true,
+          "removeOperable": true,
+          "afterRemove": {
+            "data": [
+              "Second"
+            ],
+            "writes": 1
+          },
+          "afterAdd": {
+            "data": [
+              "Second",
+              "New"
+            ],
+            "writes": 2
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "collection-typed-action-flags",
+    "section": "18.12",
+    "input": {
+      "procedure": "Use a fresh mount for each presentation and option case. Merge localOptions into the collection Control without coercion. Count writes after mount. For a table use row selection and delete the first selected row. For a tuple delete the first trailing item. Attempt removal and insertion only when operable.",
+      "presentations": [
+        {
+          "id": "tuple-tail",
+          "schema": {"type":"array","items":[{"type":"string"}],"additionalItems":{"type":"string","default":"New"}},
+          "uischema": {"type":"Control","scope":"#","options":{"confirmation":{"delete":"never"}}},
+          "data": ["Fixed","First","Second"]
+        },
+        {
+          "id": "table",
+          "schema": {"type":"array","items":{"type":"object","properties":{"name":{"type":"string","default":"New"}}}},
+          "uischema": {"type":"Control","scope":"#","options":{"table":true,"confirmation":{"delete":"never"}}},
+          "data": [{"name":"First"},{"name":"Second"}]
+        }
+      ],
+      "cases": [
+        {"config":{"disableAdd":true,"disableRemove":true},"localOptions":{}},
+        {"config":{"disableAdd":true,"disableRemove":true},"localOptions":{"disableAdd":"false","disableRemove":"false"}},
+        {"config":{"disableAdd":true,"disableRemove":true},"localOptions":{"disableAdd":false,"disableRemove":false}},
+        {"config":{"disableAdd":false,"disableRemove":false},"localOptions":{"disableAdd":"true","disableRemove":"true"}}
+      ]
+    },
+    "expected": {
+      "operable": [false,false,true,true],
+      "tuple-tail": {
+        "blocked":{"data":["Fixed","First","Second"],"writes":0},
+        "afterRemove":{"data":["Fixed","Second"],"writes":1},
+        "afterAdd":{"data":["Fixed","Second","New"],"writes":2}
+      },
+      "table": {
+        "blocked":{"data":[{"name":"First"},{"name":"Second"}],"writes":0},
+        "afterRemove":{"data":[{"name":"Second"}],"writes":1},
+        "afterAdd":{"data":[{"name":"Second"},{"name":"New"}],"writes":2}
+      }
+    }
+  },
+  {
+    "id": "resource-active-cancellation",
+    "section": "32.2 and 32.4",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "reviewer": {
+            "type": "string"
+          }
+        }
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "$resources": {
+          "users": {
+            "source": "workflow.assignees"
+          }
+        },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/reviewer",
+            "i18n": "reviewer",
+            "options": {
+              "items": [],
+              "loading": false,
+              "error": null
+            },
+            "$dynamic": [
+              {
+                "overlay": {
+                  "options": {
+                    "loading": {
+                      "bind": "resources.users.isFetching"
+                    },
+                    "error": {
+                      "bind": "resources.users.error"
+                    }
+                  }
+                }
+              },
+              {
+                "when": {
+                  "expression": "resources.users.hasData"
+                },
+                "overlay": {
+                  "options": {
+                    "items": {
+                      "bind": "resources.users.data"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "Button",
+            "label": "refresh",
+            "action": "jsonformsExtended.resource.refresh",
+            "params": {
+              "resource": "users"
+            }
+          },
+          {
+            "type": "Button",
+            "label": "retry",
+            "action": "jsonformsExtended.resource.retry",
+            "params": {
+              "resource": "users"
+            }
+          }
+        ]
+      },
+      "config": {
+        "jsonformsExtended": {
+          "resources": {
+            "enabled": true
+          },
+          "dynamic": {
+            "enabled": true
+          }
+        }
+      },
+      "data": {
+        "reviewer": "u1"
+      },
+      "providerResult": [
+        {
+          "value": "u1",
+          "label": "Alex"
+        }
+      ],
+      "privateFailureDetail": "untrusted provider detail",
+      "cases": [
+        {
+          "id": "initial",
+          "firstRead": "hold",
+          "commandAfterCancellation": "refresh"
+        },
+        {
+          "id": "refresh",
+          "firstRead": "succeed",
+          "commandToCancel": "refresh",
+          "commandAfterCancellation": "refresh"
+        },
+        {
+          "id": "retry",
+          "firstRead": "fail",
+          "commandToCancel": "retry",
+          "commandAfterCancellation": "retry"
+        }
+      ],
+      "actions": [
+        "Mount each case independently with an approved provider, no cached result, no automatic retries and separately held requests. Count form data writes from mount.",
+        "Leave the initial read pending for hold. For succeed, resolve it with providerResult. For fail, reject it with privateFailureDetail and verify the error contains only a safe message and optional safe code. Record the settled snapshot after success or failure.",
+        "If commandToCancel is present, activate that Button and hold the resulting request. Verify the current snapshot is fetching.",
+        "Have the provider signal cancellation of the outstanding read through the runtime cancellation mechanism. Keep the consumer, authorization, provider identity and query unchanged. Wait for settlement and compare the required snapshot members.",
+        "Activate commandAfterCancellation once, wait for its new request, resolve it with providerResult and inspect the snapshot, visible selection, request count and form data."
+      ]
+    },
+    "expected": {
+      "afterCancellation": {
+        "initial": {
+          "status": "idle",
+          "hasData": false,
+          "isFetching": false,
+          "data": null,
+          "error": null
+        },
+        "refresh": {
+          "status": "success",
+          "hasData": true,
+          "isFetching": false,
+          "data": [
+            {
+              "value": "u1",
+              "label": "Alex"
+            }
+          ],
+          "error": null
+        },
+        "retry": {
+          "status": "error",
+          "hasData": false,
+          "isFetching": false,
+          "data": null
+        }
+      },
+      "retryErrorEqualsPriorSanitizedError": true,
+      "privateFailureDetailExposed": false,
+      "commandAfterCancellationOperable": true,
+      "totalReadsAfterRecovery": {
+        "initial": 2,
+        "refresh": 3,
+        "retry": 3
+      },
+      "afterRecovery": {
+        "status": "success",
+        "hasData": true,
+        "isFetching": false,
+        "data": [
+          {
+            "value": "u1",
+            "label": "Alex"
+          }
+        ],
+        "error": null
+      },
+      "visibleSelectionAfterRecovery": "Alex",
+      "storedSelectionThroughout": "u1",
+      "writesPerCase": 0
+    }
+  },
+  {
+    "id": "control-typed-display-options",
+    "section": "18.24, 18.28",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 4,
+            "description": "Use your code"
+          }
+        }
+      },
+      "uischema": {
+        "type": "Control",
+        "scope": "#/properties/code",
+        "label": "Access code"
+      },
+      "data": {
+        "code": "01"
+      },
+      "presentations": [
+        {
+          "id": "text",
+          "options": {}
+        },
+        {
+          "id": "otp",
+          "options": {
+            "format": "password",
+            "variant": "otp"
+          }
+        }
+      ],
+      "cases": [
+        {
+          "config": {},
+          "localOptions": {}
+        },
+        {
+          "config": {
+            "showUnfocusedDescription": true,
+            "hideRequiredAsterisk": true
+          },
+          "localOptions": {}
+        },
+        {
+          "config": {
+            "showUnfocusedDescription": true,
+            "hideRequiredAsterisk": true
+          },
+          "localOptions": {
+            "showUnfocusedDescription": "false",
+            "hideRequiredAsterisk": "false"
+          }
+        },
+        {
+          "config": {
+            "showUnfocusedDescription": true,
+            "hideRequiredAsterisk": true
+          },
+          "localOptions": {
+            "showUnfocusedDescription": "true",
+            "hideRequiredAsterisk": "true"
+          }
+        },
+        {
+          "config": {
+            "showUnfocusedDescription": true,
+            "hideRequiredAsterisk": true
+          },
+          "localOptions": {
+            "showUnfocusedDescription": null,
+            "hideRequiredAsterisk": null
+          }
+        },
+        {
+          "config": {
+            "showUnfocusedDescription": true,
+            "hideRequiredAsterisk": true
+          },
+          "localOptions": {
+            "showUnfocusedDescription": false,
+            "hideRequiredAsterisk": false
+          }
+        },
+        {
+          "config": {
+            "showUnfocusedDescription": false,
+            "hideRequiredAsterisk": false
+          },
+          "localOptions": {
+            "showUnfocusedDescription": true,
+            "hideRequiredAsterisk": true
+          }
+        },
+        {
+          "config": {
+            "showUnfocusedDescription": true,
+            "hideRequiredAsterisk": true
+          },
+          "localOptions": {
+            "showUnfocusedDescription": false,
+            "hideRequiredAsterisk": null
+          }
+        },
+        {
+          "config": {
+            "showUnfocusedDescription": true,
+            "hideRequiredAsterisk": true
+          },
+          "localOptions": {
+            "showUnfocusedDescription": null,
+            "hideRequiredAsterisk": false
+          }
+        },
+        {
+          "config": {
+            "showUnfocusedDescription": "true",
+            "hideRequiredAsterisk": "true"
+          },
+          "localOptions": {}
+        }
+      ],
+      "actions": [
+        "For each supported presentation, mount an ordinary required Control outside a table with the supplied schema and data. Keep focus outside the Control while inspecting each case.",
+        "For each case, replace the top-level host config and set the Control options to the presentation options plus localOptions. Preserve the supplied JSON types and discard overrides from the previous case. Do not coerce imported options.",
+        "Inspect the visible description and visual required asterisk independently of the accessible name, associated help and required state. For segmented inputs inspect the logical editor or its accessible group. Do not require specific markup, translated words, punctuation or a particular accessibility API.",
+        "After the last case, focus the primary editor without editing. Check the description and required state again. Count writes throughout."
+      ]
+    },
+    "expected": {
+      "unfocused": [
+        {
+          "descriptionVisible": false,
+          "requiredAsteriskVisible": true
+        },
+        {
+          "descriptionVisible": true,
+          "requiredAsteriskVisible": false
+        },
+        {
+          "descriptionVisible": true,
+          "requiredAsteriskVisible": false
+        },
+        {
+          "descriptionVisible": true,
+          "requiredAsteriskVisible": false
+        },
+        {
+          "descriptionVisible": true,
+          "requiredAsteriskVisible": false
+        },
+        {
+          "descriptionVisible": false,
+          "requiredAsteriskVisible": true
+        },
+        {
+          "descriptionVisible": true,
+          "requiredAsteriskVisible": false
+        },
+        {
+          "descriptionVisible": false,
+          "requiredAsteriskVisible": false
+        },
+        {
+          "descriptionVisible": true,
+          "requiredAsteriskVisible": true
+        },
+        {
+          "descriptionVisible": false,
+          "requiredAsteriskVisible": true
+        }
+      ],
+      "focusedAfterLastCase": {
+        "descriptionVisible": true,
+        "requiredAsteriskVisible": true
+      },
+      "visibleDescriptionAssociatedWithControl": true,
+      "accessibleNameIncludesLabelThroughout": true,
+      "accessibleRequiredThroughout": true,
+      "dataThroughout": {
+        "code": "01"
+      },
+      "writes": 0
+    }
+  },
+  {
+    "id": "tuple-error-ownership",
+    "section": "18.11",
+    "input": {
+      "dialect": "https://json-schema.org/draft/2020-12/schema",
+      "numeric": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "0": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "minLength": 2
+                }
+              ],
+              "items": false
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/0"
+        },
+        "data": {
+          "0": [
+            "x",
+            3
+          ]
+        },
+        "action": "Remove the forbidden second item through the tuple control"
+      },
+      "escaped": {
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "properties": {
+            "0": {
+              "properties": {
+                "a/b~": {
+                  "properties": {
+                    "": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "string",
+                          "minLength": 2
+                        }
+                      ],
+                      "items": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "data": {
+          "0": {
+            "a/b~": {
+              "": [
+                "x",
+                3
+              ]
+            }
+          }
+        }
+      },
+      "nested": {
+        "schema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "minLength": 2
+              }
+            ],
+            "items": false
+          }
+        },
+        "data": [
+          [
+            "x",
+            3
+          ],
+          [
+            "OK",
+            4
+          ]
+        ]
+      },
+      "actions": [
+        "Validate each document using the supplied dialect. Check the independently actionable error targets. Resolve a tuple-level items diagnostic to its first forbidden position when the validator gives a tuple path.",
+        "Mount the numeric-key form with validation feedback visible. Check that the imported string and number are still present, that both errors are discoverable, and that mounting caused no writes.",
+        "Remove only the forbidden second item with the tuple's removal action. Check the committed data, write count and remaining error."
+      ]
+    },
+    "expected": {
+      "numeric": {
+        "initialData": {
+          "0": [
+            "x",
+            3
+          ]
+        },
+        "initialWrites": 0,
+        "initialErrorTargets": [
+          "/0/0",
+          "/0/1"
+        ],
+        "afterRemoval": {
+          "data": {
+            "0": [
+              "x"
+            ]
+          },
+          "writes": 1,
+          "errorTargets": [
+            "/0/0"
+          ]
+        },
+        "initialErrors": {
+          "/0/0": "minLength",
+          "/0/1": "items"
+        }
+      },
+      "escaped": {
+        "errorTargets": [
+          "/0/a~1b~0//0",
+          "/0/a~1b~0//1"
+        ]
+      },
+      "nested": {
+        "errorTargets": [
+          "/0/0",
+          "/0/1",
+          "/1/1"
+        ]
+      }
     }
   }
 ]

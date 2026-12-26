@@ -43,8 +43,7 @@ The optional [scoped profile](../docs/spec.md#31-scoped-renderer-composition)
 adds typed `$resources` and `$resourceActions` on elements and accepts the
 composed array variant with `layoutTemplate` and `emptyDetail`. Nested shell
 trees use the raw element boundary. Check them against the scoped schema and
-test placement, authorization and target applicability in the host. For shared
-runtime candidates see [the reuse assessment](../docs/typescript-reuse.md).
+test placement, authorization and target applicability in the host.
 
 ## The shape of it
 

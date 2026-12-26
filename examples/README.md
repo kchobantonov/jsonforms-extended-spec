@@ -3,62 +3,93 @@
 The catalog examples share the portable [specification](../docs/spec.md). Each includes a walkthrough and portable JSON assets. Localized fixtures include English and Bulgarian catalogs.
 The [catalog](catalog.json) lists files and required host capabilities.
 
+## Kitchen sink
+
+Begin with the [job application kitchen sink](kitchen-sink/README.md), which
+combines the common field, layout, collection and review workflows in five
+steps. Use its [grouped companion index](kitchen-sink/showcase.json) to explore
+the focused examples for every remaining feature.
+
+## Field editors
+
 | Example | Primary spec section |
 | --- | --- |
-| [Additional errors: server and editor](additional-errors/README.md) | [15.6](../docs/spec.md#156-renderer-published-additional-errors) |
+| [Boolean controls](boolean-controls/README.md) | [18.19](../docs/spec.md#1819-scalar-controls-and-temporal-editing) |
+| [String controls](string-controls/README.md) | [18.18.6](../docs/spec.md#18186-masked-string-control) |
+| [Numeric controls: numbers and integers](numeric-controls/README.md) | [18.19](../docs/spec.md#1819-scalar-controls-and-temporal-editing) |
+| [Password control](password-control/README.md) | [18.24](../docs/spec.md#1824-one-time-password-presentation) |
+| [Color control](color-control/README.md) | [18.27](../docs/spec.md#1827-file-and-color-profile-details) |
+| [Temporal controls](temporal-controls/README.md) | [18.19](../docs/spec.md#1819-scalar-controls-and-temporal-editing) |
+| [Cron control](cron-control/README.md) | [18.25](../docs/spec.md#1825-cron-control) |
+| [Null control](null-control/README.md) | [18](../docs/spec.md#18-renderer-behaviour-specifications) |
+| [File control](file-control/README.md) | [18.18.4](../docs/spec.md#18184-file-control) |
+| [Signature capture](signature-capture/README.md) | [18.18.8](../docs/spec.md#18188-signature-capture) |
+| [Code editor](code-editor/README.md) | [18.26](../docs/spec.md#1826-code-editor-profile) |
+| [JSON editor: any JSON type](json-editor/README.md) | [18.20](../docs/spec.md#1820-mixed-value-controls-and-navigation) |
+| [Input adornments](input-adornments/README.md) | [18.3a](../docs/spec.md#183a-input-adornments) |
+| [Choice controls](choice-controls/README.md) | [18.5](../docs/spec.md#185-choice-and-suggested-string-controls) |
+| [Array choices and tokens](array-choices/README.md) | [18.29](../docs/spec.md#1829-array-choices-and-tokens) |
+| [Presentation elements](presentation/README.md) | [13](../docs/spec.md#13-imageview-separator-link-and-templates) |
+
+## Layouts and navigation
+
+| Example | Primary spec section |
+| --- | --- |
+| [Categorization: tabs, stepper, accordion](categorization/README.md) | [8.6](../docs/spec.md#86-categorization) |
+| [Group layout](group-layout/README.md) | [8.1](../docs/spec.md#81-group) |
+| [Layout sizing](layout-sizing/README.md) | [6](../docs/spec.md#6-layout-types-and-sizing) |
+| [Split layout](split-layout/README.md) | [7.3](../docs/spec.md#73-splitter) |
+| [Container validation indicator](container-validation-indicator/README.md) | [8.3](../docs/spec.md#83-the-container-validation-indicator) |
+| [Pre-touch error filtering](pre-touch-errors/README.md) | [15.7](../docs/spec.md#157-pre-touch-error-filtering) |
+| [Destructive-change confirmation](destructive-confirmation/README.md) | [14.3](../docs/spec.md#143-shared-destructive-change-confirmation) |
+
+## Collections and schema structure
+
+| Example | Primary spec section |
+| --- | --- |
 | [Additional items pagination for courses](additional-items-pagination/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |
 | [Additional properties](additional-properties/README.md) | [18.16](../docs/spec.md#1816-object-controls-and-dynamic-properties) |
 | [AG Grid: portable options and native overrides](ag-grid/README.md) | [18.18.1](../docs/spec.md#18181-data-grid-array-control) |
-| [Array choices and tokens](array-choices/README.md) | [18.29](../docs/spec.md#1829-array-choices-and-tokens) |
 | [Array controls](array-controls/README.md) | [18.21](../docs/spec.md#1821-expandable-arrays-and-list-with-detail) |
 | [Array detail modes: generated and registered](array-detail-modes/README.md) | [18.6](../docs/spec.md#186-shared-detail-ui-schema-selection) |
-| [Boolean controls](boolean-controls/README.md) | [18.19](../docs/spec.md#1819-scalar-controls-and-temporal-editing) |
-| [Button actions](button-actions/README.md) | [14](../docs/spec.md#14-button-actions-and-script) |
-| [Categorization: tabs, stepper, accordion](categorization/README.md) | [8.6](../docs/spec.md#86-categorization) |
-| [Choice controls](choice-controls/README.md) | [18.5](../docs/spec.md#185-choice-and-suggested-string-controls) |
-| [Code editor](code-editor/README.md) | [18.26](../docs/spec.md#1826-code-editor-profile) |
 | [Collection pagination: recruitment](collection-pagination/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |
-| [Color control](color-control/README.md) | [18.27](../docs/spec.md#1827-file-and-color-profile-details) |
-| [Combinators and schema conditions](combinators/README.md) | [18.15](../docs/spec.md#1815-combinator-controls) |
-| [Composed customer cards](composed-array/README.md) | [31](../docs/spec.md#31-scoped-renderer-composition) |
-| [Conditional fields: generated and authored layouts](conditional-fields/README.md) | [Appendix B](../docs/spec.md#conditional-fields) |
-| [Conditional template slots](conditional-template-slots/README.md) | [Appendix B](../docs/spec.md#conditional-fields) |
-| [Container validation indicator](container-validation-indicator/README.md) | [8.3](../docs/spec.md#83-the-container-validation-indicator) |
-| [Cron control](cron-control/README.md) | [18.25](../docs/spec.md#1825-cron-control) |
-| [Destructive-change confirmation](destructive-confirmation/README.md) | [14.3](../docs/spec.md#143-shared-destructive-change-confirmation) |
-| [Draft-07 metaschema](draft-07-metaschema/README.md) | [29](../docs/spec.md#29-json-schema-artifacts-and-validation-boundary) |
-| [Editor details: objects, mixed types, and cells](editor-details/README.md) | [18.6](../docs/spec.md#186-shared-detail-ui-schema-selection) |
-| [Dynamic playground: preview and configuration forms](dynamic-playground/README.md) | [11](../docs/spec.md#11-dynamic-values-and-path-grammar) |
-| [File control](file-control/README.md) | [18.18.4](../docs/spec.md#18184-file-control) |
-| [Group layout](group-layout/README.md) | [8.1](../docs/spec.md#81-group) |
-| [Input adornments](input-adornments/README.md) | [18.3a](../docs/spec.md#183a-input-adornments) |
-| [Job application](job-application/README.md) | [24](../docs/spec.md#24-examples-requirement) |
-| [JSON editor: any JSON type](json-editor/README.md) | [18.20](../docs/spec.md#1820-mixed-value-controls-and-navigation) |
-| [JSON inference: paste data without a schema](json-inference/README.md) | [18.20](../docs/spec.md#1820-mixed-value-controls-and-navigation) |
-| [Kitchen sink: job application](kitchen-sink/README.md) | [24](../docs/spec.md#24-examples-requirement) |
-| [Label interpolation](label-interpolation/README.md) | [9](../docs/spec.md#9-internationalizable-text) |
-| [Layout sizing](layout-sizing/README.md) | [6](../docs/spec.md#6-layout-types-and-sizing) |
-| [Markup labels](markup-label/README.md) | [10](../docs/spec.md#10-markdown-policy) |
-| [Mixed control](mixed-control/README.md) | [18.20](../docs/spec.md#1820-mixed-value-controls-and-navigation) |
-| [Null control](null-control/README.md) | [18](../docs/spec.md#18-renderer-behaviour-specifications) |
-| [Numeric controls: numbers and integers](numeric-controls/README.md) | [18.19](../docs/spec.md#1819-scalar-controls-and-temporal-editing) |
-| [Object control](object-control/README.md) | [18.16](../docs/spec.md#1816-object-controls-and-dynamic-properties) |
-| [Password control](password-control/README.md) | [18.24](../docs/spec.md#1824-one-time-password-presentation) |
-| [Pre-touch error filtering](pre-touch-errors/README.md) | [15.7](../docs/spec.md#157-pre-touch-error-filtering) |
-| [Presentation elements](presentation/README.md) | [13](../docs/spec.md#13-imageview-separator-link-and-templates) |
 | [Property pagination: booking](property-pagination/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |
-| [Invoice reviewer from a directory](resource-reviewer/README.md) | [32](../docs/spec.md#32-external-resources) |
-| [Recursive tree: files and folders](recursive-tree/README.md) | [Appendix B](../docs/spec.md#recursive-node-tree-presentation) |
-| [Signature capture](signature-capture/README.md) | [18.18.8](../docs/spec.md#18188-signature-capture) |
-| [Split layout](split-layout/README.md) | [7.3](../docs/spec.md#73-splitter) |
-| [String controls](string-controls/README.md) | [18.18.6](../docs/spec.md#18186-masked-string-control) |
 | [Table row details: recruitment](table-row-details/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |
+| [Tuple control](tuple-control/README.md) | [18.11](../docs/spec.md#1811-tuple-control-positional-array-fields) |
+| [Combinators and schema conditions](combinators/README.md) | [18.15](../docs/spec.md#1815-combinator-controls) |
+| [Conditional fields: generated and authored layouts](conditional-fields/README.md) | [Appendix B](../docs/spec.md#conditional-fields) |
+| [Object control](object-control/README.md) | [18.16](../docs/spec.md#1816-object-controls-and-dynamic-properties) |
+| [Mixed control](mixed-control/README.md) | [18.20](../docs/spec.md#1820-mixed-value-controls-and-navigation) |
+| [Recursive tree: files and folders](recursive-tree/README.md) | [Appendix B](../docs/spec.md#recursive-node-tree-presentation) |
+| [Tree: maximum five levels](tree-max-depth/README.md) | [Appendix B](../docs/spec.md#finite-tree-depth) |
+| [JSON inference: paste data without a schema](json-inference/README.md) | [18.20](../docs/spec.md#1820-mixed-value-controls-and-navigation) |
+| [Editor details: objects, mixed types, and cells](editor-details/README.md) | [18.6](../docs/spec.md#186-shared-detail-ui-schema-selection) |
+| [Draft-07 metaschema](draft-07-metaschema/README.md) | [29](../docs/spec.md#29-json-schema-artifacts-and-validation-boundary) |
+
+## Composition, templates and resources
+
+| Example | Primary spec section |
+| --- | --- |
+| [Composed customer cards](composed-array/README.md) | [31](../docs/spec.md#31-scoped-renderer-composition) |
+| [Composed object and tuple regions](composed-regions/README.md) | [31.4](../docs/spec.md#314-optional-object-and-tuple-regions) |
+| [Conditional template slots](conditional-template-slots/README.md) | [Appendix B](../docs/spec.md#conditional-fields) |
 | [Template layout: string and native profiles](template-layout/README.md) | [13.5](../docs/spec.md#135-templatelayout) |
 | [Templates and slots: named UI schema reuse](template-slots/README.md) | [13.4](../docs/spec.md#134-template-and-slot) |
-| [Temporal controls](temporal-controls/README.md) | [18.19](../docs/spec.md#1819-scalar-controls-and-temporal-editing) |
-| [Tree: maximum five levels](tree-max-depth/README.md) | [Appendix B](../docs/spec.md#finite-tree-depth) |
-| [Tuple control](tuple-control/README.md) | [18.11](../docs/spec.md#1811-tuple-control-positional-array-fields) |
+| [Invoice reviewer from a directory](resource-reviewer/README.md) | [32](../docs/spec.md#32-external-resources) |
+| [Resource interactions: search and paging](resource-interactions/README.md) | [32.4](../docs/spec.md#324-optional-interactions) |
+| [Dynamic playground: preview and configuration forms](dynamic-playground/README.md) | [11](../docs/spec.md#11-dynamic-values-and-path-grammar) |
+
+## Text, host and validation
+
+| Example | Primary spec section |
+| --- | --- |
+| [Label interpolation](label-interpolation/README.md) | [9](../docs/spec.md#9-internationalizable-text) |
+| [Markup labels](markup-label/README.md) | [10](../docs/spec.md#10-markdown-policy) |
+| [Button actions](button-actions/README.md) | [14](../docs/spec.md#14-button-actions-and-script) |
+| [Additional errors: server and editor](additional-errors/README.md) | [15.6](../docs/spec.md#156-renderer-published-additional-errors) |
 | [Validator profile (Ajv)](validator-profile/README.md) | [15.9](../docs/spec.md#159-data-schemas-rules-and-validator-profile) |
+| [Custom fonts in a form](web-component-fonts/README.md) | [Custom fonts](#custom-fonts) |
+| [Job application](job-application/README.md) | [24](../docs/spec.md#24-examples-requirement) |
 
 ## Custom fonts
 

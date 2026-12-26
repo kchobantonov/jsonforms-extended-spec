@@ -21,6 +21,12 @@
         "profile": "basic"
       },
       "textParamSpans": true
+    },
+    "resources": {
+      "enabled": true
+    },
+    "dynamic": {
+      "enabled": true
     }
   }
 }

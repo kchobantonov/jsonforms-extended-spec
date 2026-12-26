@@ -17,6 +17,9 @@
           "name": "personal",
           "label": "Personal details",
           "i18n": "personalDetails",
+          "options": {
+            "showValidationDetails": false
+          },
           "elements": [
             {
               "type": "Control",
@@ -30,7 +33,8 @@
                 "collapsible": true,
                 "collapsed": true,
                 "showDataIndicator": true,
-                "showValidationIndicator": true
+                "showValidationIndicator": true,
+                "showValidationDetails": true
               },
               "elements": [
                 {

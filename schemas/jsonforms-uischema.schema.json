@@ -56,6 +56,11 @@
               "default": false,
               "description": "Opt in to computing and presenting the container error count. Omitted or false uses an error-presence marker without computing a count."
             },
+            "showValidationDetails": {
+              "type": "boolean",
+              "default": true,
+              "description": "Opens the detailed descendant error summary. False shows a short localized notice and preserves direct and field-level errors."
+            },
             "showDataIndicator": {
               "type": "boolean"
             },
@@ -788,6 +793,11 @@
           "type": "boolean",
           "default": false,
           "description": "Opt in to computing and presenting the container error count. Omitted or false uses an error-presence marker without computing a count."
+        },
+        "showValidationDetails": {
+          "type": "boolean",
+          "default": true,
+          "description": "Opens the detailed descendant error summary. False shows a short localized notice and preserves direct and field-level errors."
         },
         "showDataIndicator": {
           "type": "boolean"

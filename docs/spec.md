@@ -152,7 +152,8 @@ Where an extension needs both forms, mirror the confirmation shape: element
 **Established names that stay at the top level**, whatever their origin looks
 like, because this specification places them explicitly:
 `showUnfocusedDescription`, `hideRequiredAsterisk`, `disableAdd`,
-`disableRemove`, `restrict`.
+`disableRemove`, `restrict`, and the fixed tuple dialog default
+`showEmptyButton` (§18.13).
 
 The [extended config schema](../schemas/jsonforms-extended-config.schema.json)
 defines serialized keys and types. Sections 31 and 32 reserve the `jsonformsExtended.` prefix for standard actions and runtime Slots on opt-in. Examples under `jsonformsExtended` include
@@ -501,9 +502,11 @@ render as two choices.
 
 ### 5.5 Choice searchability
 
-A family MUST document its default for `options.autocomplete`; no universal
-default is imposed. Only `true` enables searching, so an element `false`
-overrides a config `true`, and absence behaves as `false`.
+A family MUST document its default for searchable finite-choice dropdowns.
+Resolve Boolean `options.autocomplete` first, then Boolean
+`config.autocomplete`, then the family default. An explicit local `false`
+overrides a host `true`. Effective `true` enables search. For radio
+presentation the option has no effect (§18.5).
 
 The consequence is worth stating plainly: **a UI schema written against a
 family that defaults to searching renders a plain dropdown in a family that
@@ -530,17 +533,19 @@ and tuple.vertical MUST NOT affect choice groups.
 
 
 
-| | Behaviour |
+| Effective `vertical` | Behaviour |
 | --- | --- |
-| Absent or `false` | Choices in a row, wrapping when the row runs out of space |
+| `false` | Choices in a row, wrapping when the row runs out of space |
 | `true` | Choices stacked in a column |
-| Announced | `aria-orientation` matches what is drawn |
+| Accessibility | Expose radio-group orientation through the native accessibility API. Expose checkbox-group labels and individual choices in display order. |
 | Not introduced | No `horizontal` alias, no `variant` for orientation, no per-family divergence |
 
-Only an explicit `true` stacks; a missing option is horizontal, not
-indeterminate. A group that renders individual controls rather than a grouping
-component MUST still declare a grouping role, or there is nothing for the
-orientation to describe.
+Only an effective `true` stacks. Group the choices under an accessible name
+and keep keyboard order consistent with the displayed order. On web hosts,
+`aria-orientation` supports the `radiogroup` role. Independent checkboxes use
+a named `group` or fieldset with their native checkbox semantics.
+See [WAI-ARIA orientation](https://www.w3.org/TR/wai-aria-1.2/#aria-orientation)
+and the [checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
 
 ### 5.7 Host styling markers
 
@@ -968,8 +973,9 @@ Collapsible groups preserve field data and validation when closed.
 #### Presentation recommendations (non-normative)
 
 Prefer the renderer family's standard disclosure or collapsible component.
-Make the full header a keyboard-operable disclosure trigger, with the title
+Make the heading area a keyboard-operable disclosure trigger, with the title
 at the leading edge and a state-dependent chevron at the trailing edge.
+Keep authored actions independently operable outside the trigger.
 Place data-presence and validation indicators in a separate trailing status
 area beside the chevron, with enough spacing to distinguish them from the
 title. Mirror this arrangement for right-to-left layouts.
@@ -1022,6 +1028,7 @@ for the messages themselves.
 | --- | --- | --- | --- |
 | `showValidationIndicator` | boolean | per container type, below | True shows the aggregated indicator; false hides it |
 | `showValidationIndicatorCount` | boolean | `false` | Explicit true requests a count; omitted or false shows the marker and skips counting |
+| `showValidationDetails` | boolean | `true` | True opens a structured summary. False shows a localized short notice for descendant errors. |
 
 The second exists because the two cost different amounts: presence is an index
 lookup, a count needs a pass over the errors.
@@ -1029,6 +1036,15 @@ lookup, a count needs a pass over the errors.
 Enabling the indicator does not enable counting. Counts require explicit
 `showValidationIndicatorCount: true` locally or through the namespaced global
 configuration; an explicit local false overrides a global true.
+
+Resolve `showValidationDetails` from the container's own Boolean option, then
+`config.jsonformsExtended.showValidationDetails`, then `true`. A non-Boolean
+value falls through. This option changes only aggregate descendant feedback.
+With details off, the notice can include the count when
+`showValidationIndicatorCount` is enabled. Keep direct errors on the container
+and inline feedback on individual fields. When the notice is the only feedback
+for an error without an available editor, use the detailed mode or provide
+another accessible explanation.
 
 **Nested sections and implementation guidance (non-normative).** A parent
 includes eligible errors in its descendant sections even if a child's indicator
@@ -1256,10 +1272,12 @@ current step before moving.** These actions change runtime selection, not form
 data and not the UI schema.
 
 `options.initial` references a direct Category `name`. Sibling names SHOULD be
-unique. Diagnose an ambiguous initial reference and treat it as missing.
-A missing target falls back to the first visible category **with a
-diagnostic** — reported to the author, not rendered to the person filling in
-the form, who can do nothing about it.
+unique. Check for ambiguity among authored direct siblings before applying
+visibility. Diagnose an ambiguous initial reference and treat it as missing.
+For initial selection, a missing or unavailable target falls back to the first
+visible category, when one exists. The author diagnostic identifies the
+reference problem without claiming a category opened when none is visible.
+It is reported to the author and stays out of the end user's form.
 
 ### 8.7 Container visibility and hidden children
 
@@ -1493,6 +1511,9 @@ not require different authoring expressions. The portable signatures are
 `int|double` denotes two separate overloads. The second `number` argument fixes
 both minimum and maximum fraction digits. CEL integer precision MUST be retained
 until formatting, including values outside JavaScript's safe integer range.
+For a currency with an ISO 4217 minor unit, use its fraction digits for both
+numeric overloads. The formatting locale controls digits, separators and
+currency symbol placement. See [ECMA-402 CurrencyDigits](https://402.ecma-international.org/13.0/#sec-currencydigits).
 
 The temporal functions `date`, `time`, and `dateTime` MUST also accept CEL
 `google.protobuf.Timestamp` values, including a value produced by
@@ -1530,6 +1551,16 @@ For example, with declared `name` and `id` text parameters:
 Component encoding MUST NOT replace the substitution escaping in §9.4 or the
 resolved-destination URL policy in §12. Parentheses and apostrophes left by
 component encoding still pass through the renderer's normal markup escaping.
+When substituting the result of an explicit `encodeUriComponent` call into a
+destination, preserve its percent escapes through the markup escaping step.
+An unencoded literal `%` in an ordinary substituted component still requires
+encoding. The complete resulting destination remains subject to URL policy.
+When one expression supplies the entire link destination, preserve its URL
+structure through markup escaping and apply the policy to that complete URL.
+For `[{member}]({url})`, an allowed `https://` destination retains its scheme;
+a disallowed `javascript:` destination is refused. An expression inserted into
+a larger authored destination instead supplies a URL component. Verify both
+forms independently, including with text-parameter markers enabled.
 
 `dateTime` preserves the instant represented by an offset; equivalent timestamps
 MUST render identically for the same locale and viewer time zone. Switching the
@@ -2641,6 +2672,11 @@ no wrap. Explicit `gap: 0` disables spacing.
 duplicated under the extension namespace, is unrelated to any validator's own
 strict mode, and no separate renderer `strict` option is introduced.
 
+Only JSON booleans participate in boolean option precedence. Ignore a
+non-boolean value and continue to the next applicable source or default.
+For example, `options.restrict: "false"` leaves an authored
+`config.restrict: true` in effect.
+
 Hosts must resolve this default from the authored config before a core integration
 seeds its own defaults: an injected `restrict: false` is not an author choice.
 The extension namespace does not define a second `restrict` key.
@@ -2659,6 +2695,7 @@ one: setting it produces no effect and no error. Image data URLs, when
 enabled, accept image MIME types only. This includes SVG image data URLs; a host
 may apply a narrower MIME policy. The image-data flag must not permit other
 media types or bypass the host's content security policy.
+Only the JSON boolean `true` enables image data URLs.
 
 ## 13. ImageView, Separator, Link and templates
 
@@ -3934,6 +3971,14 @@ validation-mode rules as the indicator. Counts describe errors, not visible
 controls or rendered list items; intentional empty-string translations must not
 change validity or counts.
 
+The count inside an open summary follows this rule even when
+`showValidationIndicatorCount` is off. That option controls the compact marker
+and its short preview. Activating a marker in a tab, step, or accordion header
+opens the summary without selecting the tab or toggling the enclosing section.
+With `showValidationDetails: false`, skip building the descendant list and show
+the localized notice under §8.3. Direct array messages still use their normal
+translation pipeline.
+
 Use the ordinary control `error.custom`, per-error translator, field keyword,
 global keyword, and schema `errorMessage` pipeline described above. Do not invent
 a parallel business-message dictionary or replace localized/schema messages
@@ -3960,6 +4005,15 @@ through the Ajv validator-message localization wrapper. Participating renderers
 must provide meaningful fallback messages and support translation, including
 Monaco's single error summary and file-selection failures. Preserve error
 ownership, paths, and validity independently of the displayed translation.
+Preserve empty JSON Pointer segments when routing and resolving authored
+messages. The empty pointer identifies the root, `/` identifies its empty-name
+property, and `//a~1b~0c` identifies that property's `a/b~c` child. Escaped
+property and dependency names remain literal when looking up messages.
+An isolated value editor MUST display host-provided errors owned by its exact
+document location. Translate their paths into the isolated editor's local
+coordinates for presentation and keep the host's original errors and document
+paths intact. This applies when host validation supplies the errors separately
+from the renderer's validator.
 Changing locale should refresh displayed messages without requiring a data edit;
 this applies to validator errors and renderer-generated additionalErrors alike.
 
@@ -4230,6 +4284,12 @@ latest draft is valid.
 - **An action that consumes form data MUST resolve pending edits** and use the
   resulting data and validation state before proceeding. Do not rely on blur
   alone: keyboard-triggered actions may run without moving focus.
+- A collection command that flushes a committable edit MUST remain eligible
+  when the host acknowledges that exact update and the command still targets
+  the same occurrence under the current permissions and constraints.
+  Preserve the acknowledgement through renderer wrappers and host adapters.
+  A separate or ambiguous replacement invalidates a pending occurrence-bound
+  command, even if its JSON is equal to the flushed data (see §31.1).
 - **Flushing does not** force incomplete drafts into the data model, bypass
   input restrictions, or accept edits explicitly staged until confirmation.
   An unresolved draft MUST NOT silently be treated as committed.
@@ -4291,7 +4351,7 @@ fallback to ordinary combinator rendering for unsupported combinations.
 | --- | --- |
 | UI `autocomplete: true` | Requests searchable finite-choice selection. |
 | UI `autocomplete: false` | Requests a non-searchable choice selector. It does not request radio buttons or imply a platform-native select. |
-| UI `autocomplete` absent | Preserves the renderer family's documented default. No universal default is imposed. |
+| UI `autocomplete` absent | Uses a Boolean `config.autocomplete` if supplied, otherwise the renderer family's documented default (§5.5). |
 | UI `format: "radio"` | Requests visible radio choices through the existing convention. Interactions with other presentation requests must be documented. |
 | UI `suggestion` | An array of suggested strings; does not add an enum constraint or authorize values forbidden by the schema. |
 | UI `placeholder` | Input/search/empty-selection hint; does not become a stored value. |
@@ -4337,14 +4397,17 @@ with options.format radio, using the existing JSON Forms convention. This does
 not apply to arbitrary oneOf branch forms. The orientation and interaction rules
 below define the project's shared presentation contract.
 
-`options.vertical` defaults to false: arrange choices horizontally and allow
-wrapping. True stacks choices vertically. Use one group label with a label beside
+Resolve radio orientation as in §5.6: local `options.vertical`, then
+`config.jsonformsExtended.radio.vertical`, then false. Effective false
+arranges choices horizontally and allows wrapping. Effective true stacks
+choices vertically. Use one group label with a label beside
 each radio, preserving schema choice order. Preserve original choice value types;
 labels and internal widget strings must not become stored values. Provide keyboard
 navigation and accessible orientation consistent with the displayed arrangement.
 
 Missing data starts with no selection; mounting must not choose the first option.
-Activating the selected radio does not clear it. Use the shared clear action,
+Activating the selected radio does not clear it. Radio groups default to
+no Clear action. When enabled, use the shared clear action,
 including focus/hover visibility, enabled/readonly handling, and dynamic-property
 clear semantics. Invalid/out-of-domain data remains available for correction and
 must not silently map to an unrelated choice. Group descriptions and errors
@@ -4853,6 +4916,11 @@ Apply the shared validation and pending-edit contracts to tuple fields:
   mark every positional field invalid.
 - Position-specific errors appear beside the corresponding delegated field,
   using its array-index data path.
+- A forbidden trailing item belongs to the tuple that contains it. If the
+  validator reports the failure at the tuple path, keep that association and
+  identify the first forbidden position in the feedback when available. An
+  invalid prefix and a forbidden tail remain independently visible, including
+  when a parent object key is numeric or the tuple is itself an array item.
 - Nested errors appear at the relevant fields inside a complex position's detail
   dialog. Keep an accessible error indicator beside the closed summary so errors
   remain discoverable without opening every dialog.
@@ -4948,7 +5016,10 @@ removal restrictions.
 
 `disableAdd` and `disableRemove` are booleans, both **false** by default,
 resolved from element options over global config, and retained at the **top
-level** of config.
+level** of config. Only JSON booleans participate. A malformed local value
+such as the string `"false"` leaves the global Boolean in effect. A malformed
+global value falls through to the default. This also applies to composed arrays
+and author-placed actions in §31.
 
 | Option | Effect |
 | --- | --- |
@@ -5183,23 +5254,32 @@ Nested dialog acceptance updates only its enclosing draft until that outer dialo
 is accepted. Opening and cancelling emit no form-data changes. Unchanged Apply
 also emits no change. Flush pending debounced input before Apply; cancel it on dismissal or an explicit
 Empty/Remove action so delayed edits cannot restore discarded contents.
-Discard late updates from unmounted draft editors.
-Do not overwrite an externally changed target with a stale draft; require reopening.
+Discard late updates and actions from a retired dialog, including after another
+dialog opens for the same position. Retire a draft when its target changes or
+the host identifies an explicit replacement, including an equal-content
+replacement. Preserve the draft during unrelated host updates that retain the
+target.
 Preserve validation feedback, enabled/readonly state, and focus restoration.
 Apply is not automatically gated on whole-form validity.
 
-| UI option (global default, per-control override) | Default | Meaning |
+| UI option | Default | Meaning |
 | --- | --- | --- |
 | `showEmptyButton` | `false` | Show Clear inside the dialog, subject to its usual restrictions. |
-| `showRemoveButton` | `false` | Show Remove inside the dialog only where the containing context permits removal. Never enables removing a tuple position. |
 | `okLabel` | Apply | Text/translation key for committing the draft. |
 | `cancelLabel` | Cancel | Text/translation key for discarding the draft. |
 | `emptyLabel` | Clear | Text/translation key for the optional empty action. |
-| `removeLabel` | Remove | Text/translation key for the optional remove action. |
+
+For a table, resolve these options from the selected cell descriptor. For a
+fixed tuple position, resolve `showEmptyButton` from its selected position
+Control, then the tuple options, then the established flat
+`config.showEmptyButton`. Use Boolean values only and continue to the next
+source for an absent or malformed value. Use `false` when no source supplies
+a Boolean. Resolve the tuple dialog labels from the position Control, then
+the tuple options. Non-string values do not supply labels.
 
 Reuse the temporal-action convention for explicit labels: translate the supplied
 string as a key, falling back to that same string. Without an override use
-`composite.apply`, `composite.cancel`, `composite.empty`, and `composite.remove`
+`composite.apply`, `composite.cancel`, and `composite.empty`
 with the defaults above. These options affect dialog actions; the external cell
 clear icon retains its existing `clearable` contract.
 
@@ -5213,9 +5293,11 @@ use the tuple options or the registry-selected position Control options.
 
 Apply is the default commit label (replacing the earlier Done wording); Cancel
 is the discard label. Temporal pickers retain their existing OK/Cancel defaults.
-Keep the option names `okLabel`, `cancelLabel`, `emptyLabel`, and `removeLabel`.
-Clear means emptying contents; Remove means unsetting the property. Both remain
-opt-in dialog actions and remain subject to contextual restrictions. Use
+Keep the option names `okLabel`, `cancelLabel` and `emptyLabel`.
+Clear means emptying contents. A renderer may offer a native Remove action
+where the containing context allows unsetting the property. The proposed
+authoring options for that dialog action remain in the [backlog](todo.md).
+Apply the existing permissions and confirmation contract. Use
 localized tooltips, available on hover and keyboard focus:
 
 | Action | Translation key | Default tooltip |
@@ -5664,7 +5746,8 @@ which operations are available.
 **Empty property name policy.** `allowEmptyPropertyNames` is a boolean option
 available in global config and `uischema.options`, defaulting to `false`.
 An explicitly supplied UI-schema option overrides global config, including
-`false` overriding `true`. It applies to Add and Rename in Additional Properties
+`false` overriding `true`. A non-boolean UI-schema value leaves the applicable
+global boolean or default in effect. It applies to Add and Rename in Additional Properties
 and to mixed-tree Rename. When disabled, reject names whose `trim().length` is
 zero. When enabled, accept empty and whitespace-only names subject to schema
 name constraints and collision checks. Preserve every accepted name exactly;
@@ -6193,19 +6276,30 @@ summary beneath an ordinary control or compact feedback in a cell. Include the
 original byte size and constraint/limit information in params as useful. A
 rejected selection and a read/conversion failure that preserves the previous
 value remain local operation feedback, not additionalErrors. Remove stale owned
-size errors on successful replacement, explicit clear, or cancel. Pending reads
-must participate in the same command-validity integration described for Monaco;
-ordinary schema rules do not acquire this dependency automatically.
+size errors on successful replacement, explicit clear, or cancel. In a file
+array, each accepted size error identifies its file's current item path.
+Reconcile retained files when the host changes their order, drop size results
+for removed files, and preserve host-owned errors at the paths the host
+supplied. Pending reads must participate in the same command-validity integration
+described for Monaco. Ordinary schema rules do not acquire this dependency
+automatically.
+When a renderer exposes progress UI, its open state and feedback MUST belong
+to the current file read. Once that read settles, close its progress UI and
+settle pending validity. A delayed native dialog or overlay notification MUST
+NOT reopen settled progress or cancel a different read.
 
 **Cancelling the file chooser leaves no selected file and clears the scoped
 form value**, including when a previous attachment was present. Apply the same
 empty-value contract as the explicit Clear action; required validation may
-then report an error. Aborting an in-progress attachment also leaves no
-selection or stored attachment. Distinguish cancellation from an invalid-file
-rejection as described above. Platform adapters must detect cancellation where
-possible and document limitations rather than silently claiming this behavior
-while retaining stale data. Stale asynchronous reads must not restore a cleared
-or cancelled value. All mutations remain subject to readonly/enabled state.
+then report an error. A user-initiated abort of an in-progress attachment also
+leaves no selection or stored attachment. An unexpected platform read abort
+without user cancellation is a read failure, preserving the previous committed
+attachment and reporting local operation feedback. Distinguish cancellation
+from an invalid-file rejection as described above. Platform adapters must
+detect cancellation where possible and document limitations rather than silently
+claiming this behavior while retaining stale data. Stale asynchronous reads
+must not restore a cleared or cancelled value. All mutations remain subject to
+readonly/enabled state.
 
 Previously stored encoded values may lack file metadata. Do not advertise
 size validation for those values unless a validator/decoder actually provides
@@ -6377,9 +6471,12 @@ The options influence new captures and leave existing images intact.
 
 A staged draft never writes on blur or form flush. Closing or disposing the
 control, rebinding its scope, external replacement of the value, or losing edit
-permission invalidates the session and any outstanding export. An ordinary
-resize keeps the draft and its proportions. Read-only and disabled controls
-can display the committed image and must prevent mutation.
+permission invalidates the session and any outstanding export. A replacement
+document identified by the host retires the session even when it contains the
+same saved signature. Recheck the current target and edit permission when
+handling Accept or Remove, including changes that precede the next redraw.
+An ordinary resize keeps the draft and its proportions. Read-only and disabled
+controls can display the committed image and must prevent mutation.
 
 Use localized actions, an accessible name and status for the drawing surface
 and preview, and keyboard access to the session actions. Return focus to an
@@ -6643,7 +6740,12 @@ Resolve number stepping as options.step, then schema.multipleOf, then 0.1.
 For integers use options.step, then a suitable schema.multipleOf-derived increment,
 then 1. An integer increment must be a positive integer; do not copy a fractional
 multipleOf directly into an integer spinner. A fractional explicit integer step
-is invalid configuration and needs a diagnostic. When a fractional multipleOf
+is invalid configuration and needs a diagnostic. An explicitly supplied step
+must be a JSON number. A string such as `"2"`, a non-finite or non-positive
+value, or an incompatible fractional integer step must not enable increment or
+decrement actions or fall through to the schema-derived step. Keep the stored
+value and ordinary numeric editing available under the applicable permissions.
+When a fractional multipleOf
 cannot directly supply an integer increment, use the integer fallback while
 retaining the multipleOf validation constraint. Stepping is not a guarantee that
 the resulting value satisfies all schema constraints.
@@ -6838,7 +6940,11 @@ not built-in JSON Schema keywords. Ajv validation requires a schema `format`
 with comparison support; UI `options.format` cannot supply that requirement.
 Literal bounds and `$data` references are separate support capabilities.
 A renderer claiming literal-bound support must not imply that it resolves
-`$data` bounds. See [Ajv's format comparison documentation](https://ajv.js.org/packages/ajv-formats.html).
+`$data` bounds. When offered, resolve relative references from the exact bound
+control's data path, preserving literal dotted, escaped and empty property
+segments. The validator comparison and restricted picker must resolve the same
+owner and update when the referenced sibling changes. See [Ajv's format
+comparison documentation](https://ajv.js.org/packages/ajv-formats.html).
 
 For Date control, bounds operate on calendar dates. An exclusive bound on
 2026-09-19 excludes that date; the adjacent selectable dates are September
@@ -6887,6 +6993,13 @@ feedback and leaves committed data and its validation unchanged. A form-level ac
 must follow the host's explicit policy for open confirmation drafts: require the
 user to Apply/Cancel, or deliberately operate on committed data. It must never
 silently apply the draft.
+
+Close an open date, time or date-time picker when its target is replaced or
+ceases to be editable. Invalidate its draft and any queued selection or
+confirmation. Restoring edit permission must leave the picker closed until the
+user opens it again. A host-declared document replacement counts even when the
+stored value is identical. A bound or locale change on the same editable
+target keeps the picker open and updates its eligibility or feedback.
 
 This feedback is also required when there are no confirmation buttons. If a typed
 or picker edit cannot be committed because it is incomplete, invalid, or outside
@@ -6944,7 +7057,7 @@ renderer family; document any unsupported behavior and fallback.
 | `okLabel`, `cancelLabel` | Strings; `OK`, `Cancel` | Translated labels for confirmation actions. |
 | `placeholder` | String; defaults to effective display format | Replaces the input hint without changing parsing or storage. |
 | `focus` | Boolean | Requests initial input focus where supported. |
-| `clearable` | Boolean; shared inspected bindings default to true when enabled | Exposes a clear action; empty-value serialization follows the renderer/host clear-value contract. Required validation remains independent. |
+| `clearable` | Boolean; defaults depend on presentation (§18.28) | Exposes a clear action; empty-value serialization follows the renderer/host clear-value contract. Required validation remains independent. |
 | `views` | Date accepts `year`, `month`, `day`; Time accepts `hours`, `minutes`, `seconds`; Date-time accepts all six. Absent uses the display-format-derived picker defaults. | Selects the finest calendar view and available time columns as defined in §18.2a. A view outside the control domain is ignored. Views never change `dateSaveFormat`, `timeSaveFormat`, or `dateTimeSaveFormat`. |
 | `pickerIcon` | Renderer-specific icon representation | Changes the picker trigger icon where supported; icon names are not cross-library portable. |
 
@@ -7287,9 +7400,11 @@ by a draggable vertical divider so users can adjust their relative widths. Use t
 renderer family's native splitter/resizable component where available. The default
 split MUST be resizable; no extra layout element is required in the UI schema.
 The list may scroll independently; avoid requiring fixed pixel widths and adapt
-the arrangement to available space. Resizing MUST preserve selection, data, pending
-edits and validation. Ordinary edits and selection changes MUST NOT reset the
-user's pane sizes. Apply the keyboard, focus and accessibility requirements in §7
+the arrangement to available space. Short item labels and their action controls
+MUST stay visible and usable at narrow supported form widths. A stacked
+arrangement is valid when the form cannot fit the panes side by side. Resizing
+MUST preserve selection, data, pending edits and validation. Ordinary edits
+and selection changes MUST NOT reset the user's pane sizes. Apply the keyboard, focus and accessibility requirements in §7
 to the divider, including when form data is read-only.
 List rows show item labels, selection/error state, and applicable reorder/delete
 actions. Keep actions separate from row selection and make them keyboard accessible.
@@ -7450,6 +7565,10 @@ selection/actions. Columns with `scope: "#"` bind to the whole row as described
 in the cell-summary contract; their field is a stable presentation key. Other unknown fields are ignored; duplicate fields use the first entry.
 Authors should specify minWidth <= maxWidth and keep width within these bounds.
 Column visibility never removes data or validation, or limits row detail fields.
+An unrestricted property declared with schema `true` is eligible for automatic
+and authored columns. Use an editor that can address the permitted value types.
+An imported value for a property with schema `false` remains subject to
+validation and must survive edits to sibling columns.
 `options.cells[field]` continues to configure editors and composite cell details.
 These portable definitions do not expose arbitrary AG Grid column callbacks or APIs.
 Explicit `agGridOptions.columnDefs` replaces the portable column list as a whole,
@@ -7737,10 +7856,12 @@ Control at `#` without a more specific detail must not redispatch itself forever
 A string password Control may request `options.variant: "otp"`. Both `minLength` and `maxLength` must be present; `maxLength` gives the box
 count. Otherwise fall back to the ordinary password field. Equal bounds describe
 a fixed-length code; lower `minLength` permits optional trailing boxes.
-Use separate character boxes with normal paste and keyboard navigation. Keep
-masking, labels, readonly state and string validation. Commit partial codes as entered so ordinary `minLength` validation describes
-the current value. In table cells, retain ordinary password masking rather than
-requiring a row of character boxes. It must not coerce numeric-looking codes into numbers or drop zeros.
+Use separate visible character boxes with normal paste and keyboard navigation.
+The boxes may share one underlying accessible editor when the platform provides
+that presentation. Keep masking, labels, readonly state and string validation.
+Commit partial codes as entered so ordinary `minLength` validation describes the
+current value. In table cells, retain ordinary password masking. Preserve all
+codes as strings, including leading zeros.
 
 ### 18.25 Cron control
 
@@ -7865,6 +7986,14 @@ The picker retains a clear action when `clearable` permits it. Its initial
 channel view follows the configured save format on each opening. Switching the
 channel view alone does not change the storage format or data.
 
+When an explicit picker action accepts a color, synchronize the visible
+channels, alpha and swatch with that color. A palette selection or slider
+edit supersedes a rejected or incomplete draft in another channel of the
+same picker. An external value replacement also refreshes the picker. A
+rejected channel draft does not write form data. Preserve the actively typed
+text and caret during ordinary entry, and keep the configured save format
+through every picker action.
+
 ### 18.28 Input, clear and required-state details
 
 ```json
@@ -7911,6 +8040,9 @@ restrictions without preventing valid text from being composed. An action that
 consumes form data must not mistake an unfinished composition for a completed
 edit; coordinate it with the pending-edit contract below. Underlying widget
 support may satisfy these requirements without renderer-specific event handlers.
+When a host update supersedes the composition's target, discard the retiring
+session. Its completion and any accompanying composition input must leave the
+replacement data intact. A new ordinary edit can still target the replacement.
 
 Restrictive string-length handling must measure the stored string using the
 selected validator's supported JSON Schema length semantics. JSON Schema strings
@@ -7983,6 +8115,12 @@ separate interaction responsibilities.
 | --- | --- | --- |
 | `showUnfocusedDescription` | false | Show the applicable schema description while the control is focused. True also shows it when unfocused. No description is shown for a hidden control or when no description exists. |
 | `hideRequiredAsterisk` | false | True hides the visual required asterisk without changing required validation or accessible required-state information. |
+
+For both options, use the local JSON Boolean, then the host JSON Boolean,
+then false. Ignore malformed values, including quoted booleans and null,
+at each precedence level. An explicit Boolean false overrides true.
+Table and AG Grid headers resolve the visual marker through their cell,
+collection and host precedence described in Appendix B.
 
 ``` json
 {
@@ -8081,8 +8219,14 @@ minLength. Existing readonly/enabled guards apply to all these operations.
 #### Shared clear-control behavior
 
 Editable value controls, including string, integer/number, temporal, choice, and
-oneOf dropdown controls, support `options.clearable`, default true. False opts
-out of the clear affordance. Disabled/read-only controls must not expose an
+oneOf dropdown controls, support `options.clearable`. Resolve an explicit
+boolean local option first, then the existing form-wide `config.clearable`.
+When neither supplies a boolean, the default is false for boolean checkboxes,
+switches (toggles), radio groups, finite-choice checkbox groups and choice cards, and true
+for ordinary value controls including dropdowns. False opts out of the clear
+affordance. Individual choice deselection and switching off remain available
+subject to mutation restrictions. Do not reserve a clear-button slot when
+clearing is disabled. Disabled/read-only controls must not expose an
 operable clear action. Required status alone does not remove clearing: the cleared
 value can produce a required or other schema-validation error.
 
@@ -8100,8 +8244,14 @@ uses the renderer/host clear-value contract and normal change dispatch, rather
 than applying a schema default or selecting the first available choice. It must
 not silently turn an absent value into JSON null unless that is the established
 storage contract. Existing mutation restrictions still apply where relevant.
+If clearing requires confirmation, recheck the current clearable and mutation
+policy when the user confirms. A pending confirmation cannot authorize a clear
+that has since become unavailable. A direct composite-cell clear follows the
+same rule. Applying edits from an open detail dialog uses the detail editor's
+own mutation policy.
 
-For a oneOf dropdown, clearing returns the selector to **no selection** and
+For a oneOf dropdown or branch-selection choice cards, clearing returns the
+selector to **no selection** and
 removes the selected branch form. When branch data would be discarded, use the
 same confirmation and cancellation behavior as a branch switch. Preserve values
 of properties declared in the enclosing schema under the oneOf preservation
@@ -8110,6 +8260,11 @@ If there are no enclosing properties to preserve, clear the scoped value using
 the normal clear-value contract. Clearing must not immediately trigger automatic
 selection of the first or a fitting branch. The clear icon disappears once there
 is no selection; preserved enclosing properties remain editable independently.
+
+For finite-choice checkbox groups, an enabled clear action replaces a nonempty
+selection with an empty array in one change. Under `restrict: true`, a positive
+`minItems` prevents that action. Under `restrict: false`, clearing may produce a
+validation error. Individual unchecking follows the usual array restrictions.
 ### 18.29 Array choices and tokens
 
 
@@ -8234,6 +8389,11 @@ without implying validity.
 > The UI represents actual form data. It does not invent nearby valid data to
 > make the widget look valid.
 
+For a choice control, retain a visible representation of an unsupported stored value
+and localized validation feedback even when its clear action is disabled. When
+choices come from a resource, distinguish pending membership from a completed
+list that excludes the stored value. A refresh must never select a replacement.
+
 The same rule governs repair: existing invalid data stays visible and
 editable, never truncated, padded, normalized or rewritten on mount.
 
@@ -8328,7 +8488,7 @@ Representative codes: `layout.multipleSizingModes`, `layout.spanUnsupported`,
 `layout.spanClamped`, `dynamic.invalidBinding`, `dynamic.pathNotFound`,
 `dynamic.forbiddenPath`, `dynamic.invalidTemplate`, `variant.inapplicable`,
 `variant.unsupported`, `i18n.missingKey`, `i18n.missingParameter`,
-`categorization.initialNotFound`, `action.unhandled`,
+`categorization.initialNotFound`, `categorization.duplicateName`, `action.unhandled`,
 `script.evaluationDisabled`, `script.evaluationFailed`.
 
 **Diagnostics address the author, not the person filling in the form.** A
@@ -8387,6 +8547,14 @@ The catalogue must cover **multiple representations of the same schema shape**
 — an array of choices as tokens, as a multi-select and as automatic checkboxes
 — and must include invalid supplied data outside the allowed set.
 
+Maintain a kitchen sink with representative workflows and a grouped companion
+index covering the entire catalog. Prefer separate categories for related
+presentations when a single form would be overwhelming. Include optional
+profiles with explicit host requirements and unsupported-capability feedback.
+When adding or changing a feature, update its worked example, companion index
+and applicable acceptance cases together. The demo must expose supported
+examples through its own native navigation.
+
 **Every specified behaviour carries a worked example.** An example is not
 illustration: writing one is how a contract is discovered to be unimplementable,
 ambiguous or already broken. An example that cannot be made to work is a
@@ -8394,11 +8562,12 @@ finding about the specification, not a failure of the example.
 
 ## 25. Conformance suites
 
-Portable implementations MUST share machine-readable conformance vectors.
-Use the [portable interaction protocol](conformance.md) for comparable
-case-level evidence. Record unsupported and unverified requirements alongside
-executed results. [Visual references](visual-references.md) illustrate semantic
-relationships, with no pixel matching requirement.
+Each implementation MUST test the applicable [portable conformance cases](conformance.md)
+in its own language and test framework. The cases define inputs, interactions
+and observable outcomes. Link the implementation's test results to the shared
+case IDs and record unsupported and unverified requirements alongside them.
+[Visual references](visual-references.md) illustrate semantic relationships,
+with no pixel matching requirement.
 Report restricted path lookup, path templates, text expressions and overlay
 CEL evaluation separately. Pin locale, time zone and locale-data version
 where relevant. Allow locale-specific spacing or punctuation differences
@@ -8566,6 +8735,13 @@ menus, tree and split panes when available. A host may adapt a library primitive
 for accessibility or the portable behavior; it must preserve the library's
 keyboard, focus and theme contracts. Core logic must not require that library.
 
+An integration that offers server rendering and hydration MUST produce valid
+accessible control associations in its server markup and preserve them through
+hydration. Repeated occurrences of the same scope and independent forms need
+distinct control identifiers. Labels, hints and errors resolve within the
+owning occurrence. Hydration preserves the rendered controls and their ability
+to edit data; it must not require duplicate global identifiers.
+
 ### 30.2 Demo workspace
 
 A demo exposes the example, live data, schema, UI schema, registered UI schemas,
@@ -8621,7 +8797,15 @@ dispatch. Bind a child to the actual local schema, lossless data path and
 current occurrence. Independent forms start a fresh scope. Preserve occurrence
 identity through known moves, even for equal values. Ambiguous replacement
 invalidates the old target, subscriptions, pending edits and confirmations.
+Equal JSON values alone cannot establish occurrence identity or continuation of
+a pending destructive command after a host replacement.
 A remounted component or a reused source index cannot establish identity.
+Internal renderer markers MUST carry trusted runtime-owned provenance. Authored
+element types and occurrence strings cannot establish this provenance. A marker
+that is no longer active may transiently remain during reconciliation, but it
+MUST NOT render former item content, acquire resource subscriptions or execute
+commands. Retiring such a marker must not be reported as an unsupported authored
+element.
 
 In these profiles reserve the case-sensitive prefix `jsonformsExtended.` for
 action IDs and runtime Slot names. Inventory existing host actions and named
@@ -8695,8 +8879,19 @@ an empty, unknown or unavailable reserved region.
 | `array.itemActions` | At most once per item detail. Place the default permitted item actions here instead of duplicating them. |
 | `pagination.controls` | Zero or more per shell, all sharing one pager state. Emit nothing when paging is disabled. |
 
+Default and authored action placements MUST preserve separate operable hit
+targets for the item editor and each item action at supported viewport sizes.
+Allow the action group to reflow or use the target platform's accessible
+overflow pattern when horizontal space is limited. Give short labels enough
+width to remain readable without splitting words into individual letters.
+A physical pointer or touch activation of a
+visible action MUST dispatch the same command and item identity as its keyboard
+or accessibility activation.
+
 A parent of `array.items` MUST accept a sequence, such as a VerticalLayout
-or HorizontalLayout body. Never wrap the sequence into a single grid cell.
+or HorizontalLayout body. A Group body also accepts a sequence, while each
+effective cover, header and footer region accepts one child. Resolve §8.1
+placement before expanding the sequence. Never wrap the sequence into a single grid cell.
 Runtime Slot `options.layout` overrides corresponding resolved fragment-root
 fields, then use ordinary defaults and sizing conflict rules. Do not mutate
 registered details or change ordinary Slot sizing. Diagnose invalid parent,
@@ -8750,8 +8945,10 @@ network client or additional Control type.
 On any UI element, `$resources` maps nonblank literal aliases to declarations.
 Each requires a nonblank virtual `source` registered by the host. Optional
 `params` maps names to §11 JSON values or descriptors. Wrap descriptor-shaped
-data with `literal`. For example a team picker can declare the following
-element field.
+data with `literal`. The scoped authoring schema checks the same declarations
+inside inline details, row and cell details, choice contents, templates and
+array shells. Keep choice data and vendor extension payloads opaque to UI-tree traversal.
+For example a team picker can declare the following element field.
 
 ```json
 {
@@ -8815,8 +9012,14 @@ a safe string `message` and optional string `code` only.
 | Failure without data or authorization denial | error | false | false | sanitized error |
 | Refresh failure, same authorized query | success | true | false | sanitized error |
 
-Cancellation while active restores the prior authorized settled state or
-idle. Revocation immediately removes data and invalidates affected caches,
+When the provider cancels the current request while its consumer, query and
+authorization remain active and unchanged, restore the last settled snapshot
+for that authorized query, or idle if none exists. Clear fetching and any
+loading-more state. A cancelled refresh retains prior data. A cancelled retry
+restores the prior sanitized error. Keep applicable refresh or retry commands
+usable and preserve the form data. A superseded request's cancellation cannot
+end a newer request, restore obsolete choices or reactivate a disposed
+consumer. Revocation immediately removes data and invalidates affected caches,
 requests and commands. Never retain data on denial. Reactivation may restore
 only currently authorized results. Keep user feedback separate from author
 diagnostics. Exclude credentials, raw responses, internal URLs, stack traces
@@ -8850,6 +9053,8 @@ result or option change automatically clears a saved selection.
 
 ### 32.4 Optional interactions
 
+The [resource interactions example](../examples/resource-interactions/README.md) shows optional
+search, accumulation and numbered page navigation in separate categories.
 Use §31.1 dispatch without requiring composition. Buttons use top-level
 `params`, for example
 `{"type":"Button","action":"jsonformsExtended.resource.refresh","params":{"resource":"users"}}`.
@@ -8891,6 +9096,14 @@ unknown cursor end. Never guess totals. Read-only presentation may allow
 authorized navigation and search. For selections outside the page, hydrate
 by a separate authorized ID lookup or retain the saved ID visibly. Backend
 submission authorization remains independent.
+
+Keep interaction state with the active declaring occurrence and its authorized
+query. Committing a choice and receiving the host's acknowledgement MUST
+preserve the current page, search input and accumulation when the declaration,
+provider identity, authorization and effective inputs remain unchanged.
+Recomputing equivalent form configuration during this acknowledgement does not
+create a new provider session or require a new request. Relevant input or
+authorization changes retain their normal invalidation behavior.
 
 ### 32.5 Transport boundary
 
@@ -8970,7 +9183,7 @@ Phone validation is an explicit international syntax pattern; it does not prove
 reachability. Standard email/date/time format validation must be enabled by the
 host. Its root layout opts into conditional work-location and relocation fields;
 employment cards, skills chips, language selection, adornments and live translated
-summaries demonstrate additional portable contracts. A separate Demo guide tab
+summaries demonstrate additional portable contracts. Review tools adds composed arrays, scoped pagination and actions, a mock external resource, an invalid imported choice and optional ICU localization. The grouped companion showcase keeps all focused fixtures available in independent forms. A separate Demo guide tab
 identifies what to try while applicant-facing captions stay business-oriented.
 Named substitution and slot markers require host styling for a visible effect.
 See the example for component coverage, adapter limits and library-locale requirements.
@@ -8984,8 +9197,9 @@ and uniqueItems) first. Below those messages, show a localized notice that
 items contain errors. Show the child-error count only when
 `showValidationIndicatorCount` is explicitly enabled through the applicable UI
 options or configuration; the default notice has no count. This notice helps
-users discover errors hidden by pagination. Do not expand child field messages
-into the array header tooltip. Keep navigation to the first invalid item.
+users discover errors hidden by pagination. Keep the hover tooltip brief.
+Activation may open the structured summary described in §15; apply the same
+visibility rules to its entries. Keep navigation to the first invalid item.
 
 Object feedback MUST include only errors belonging to the object itself, without
 a child-error notice or count. A required-property error belongs to the missing
@@ -9196,6 +9410,11 @@ When an anyOf or oneOf editor has exactly one branch to display, including after
 
 Document validation remains authoritative. A value may satisfy a different alternative while violating the displayed editing branch. With this option enabled, the renderer additionally validates that branch and exposes its errors through normal field styling, accessible feedback, tooltips and inline messages outside cells. These local errors must not change document errors, host onChange validity, stored data, branch selection or submission validity. Hosts must decide submission validity from document validation, not from local editor styling.
 
+Resolve each branch error's relative instance path against the editing value's
+literal path segments. Preserve empty property names and JSON Pointer
+escaping when assigning feedback to fields. A property named `a.b/~` and the
+nested path through `a` to `b/~` have separate error ownership.
+
 With `false`, only document errors are displayed; additional branch compilation and validation must be skipped. This is useful when document-only feedback is preferred or large branch schemas make repeated validation expensive. Native input constraints are independent and may still restrict input or provide library-specific feedback. Disabling this option does not disable AJV document validation.
 
 Only the active branch is validated. Compiled validators should be reused while their schema and validator instance remain unchanged. Data changes can trigger an extra validation pass per nested active branch; no universal performance guarantee is implied. Hidden/disabled validation modes continue to suppress local validation feedback. Unresolvable branch references must not crash the editor; independently compiling a branch is not a guarantee of complete reference support.
@@ -9209,7 +9428,7 @@ A recursive schema describes potentially nested values, not an instruction to cr
 
 For a discriminated `oneOf`, the required property with distinct `const` values can identify the branch even while other fields or descendants are invalid. Branch selection is an editing decision, not evidence that the document is valid. An empty node with no fitting branch must allow an explicit first selection; merely displaying the first alternative is not a substitute for initializing it. Branch labels with an explicit schema `i18n` prefix use `<prefix>.label` with the branch title as fallback. Do not fall back to the first branch merely because a referenced alternative cannot be compiled outside its root schema. Selecting a different branch initializes that branch under the existing preservation and confirmation rules, including when both branches are objects.
 
-Render only the active alternative. Descendant editing should follow finite data and explicit user expansion/creation; references must not be eagerly expanded into an unbounded schema tree. Cache reference work by schema identity and resolution context, and keep ordinary schemas on the existing path. A reference-resolution cycle at one schema/data location is different from visiting the same schema at successive child data locations: the latter is normal recursion.
+Render only the active alternative. Descendant editing should follow finite data and explicit user expansion/creation; references must not be eagerly expanded into an unbounded schema tree. Cache reference work by schema identity and resolution context, and keep ordinary schemas on the existing path. Ordinary data edits MUST reuse the resolution context for an unchanged explicit schema. Regenerate an inferred schema only when its inputs change. A reference-resolution cycle at one schema/data location is different from visiting the same schema at successive child data locations: the latter is normal recursion.
 
 The [recursive tree example](../examples/recursive-tree/README.md) illustrates populated folders, child creation and nested errors with local references. It does not certify all recursive schemas or external reference combinations.
 
@@ -9338,6 +9557,9 @@ object boundary; their local options are ignored in both directions. Group
 regions participate in the same filtering. Whole-value editors retain the
 original schema. Nested object, array-item and independent host form boundaries
 resolve independently.
+An unrelated conditional projection change MUST preserve a compatible retained
+editor's focus, local draft and pending update, including incomplete numeric
+text. Repeated Controls for one binding keep separate local drafts.
 Filtering the last child from a Group region MUST preserve compatible body
 editor instances, focus and local drafts. Choose a stable enclosing frame from
 the authored layout, or use an equivalent reconciliation strategy. Render only

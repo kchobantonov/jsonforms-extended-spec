@@ -1,0 +1,43 @@
+{
+  "id": "generic.select-empty-key",
+  "input": {
+    "schema": { "type": "string" },
+    "uischema": {
+      "type": "Control",
+      "scope": "#",
+      "options": { "": "Existing" }
+    }
+  },
+  "actions": [
+    "Open the generic options property editor",
+    "Select the existing empty key",
+    "Select New property",
+    "Enter the new property name and value and Apply",
+    "Select the added property, clear its name field and blur",
+    "Undo"
+  ],
+  "newProperty": { "name": "review", "value": "Draft" },
+  "expected": {
+    "initialSelection": { "kind": "new", "applyOperable": false, "removeOperable": false },
+    "emptyKeyValue": "Existing",
+    "newDraftValue": "",
+    "documentWritesBeforeApply": 0,
+    "afterApply": {
+      "schema": { "type": "string" },
+      "uischema": {
+        "type": "Control",
+        "scope": "#",
+        "options": { "": "Existing", "review": "Draft" }
+      }
+    },
+    "documentWritesAfterApply": 1,
+    "afterNameClear": {
+      "kind": "new",
+      "name": "",
+      "applyOperable": false,
+      "removeOperable": false,
+      "documentWrites": 1
+    },
+    "afterUndoMatchesInput": true
+  }
+}

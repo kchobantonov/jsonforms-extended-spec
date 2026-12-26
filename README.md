@@ -6,10 +6,10 @@ Forms renderer implementations.
 - [Read the specification](docs/spec.md)
 - [Implement a new renderer or port](docs/implementation-guide.md)
 - [Review easily overlooked behaviors](docs/implementation-pitfalls.md)
-- [Run portable interaction checks](docs/conformance.md) and [compare UI relationships](docs/visual-references.md)
+- [Find conformance cases](conformance/README.md) and [compare UI relationships](docs/visual-references.md)
 - [Describe a renderer for visual authoring](docs/renderer-metadata.md)
 - [Compose customer cards](examples/composed-array/README.md) or [bind a reviewer directory](examples/resource-reviewer/README.md)
-- [Read the consistency review](docs/review.md), [translation review](docs/localization-review.md) and [TypeScript reuse assessment](docs/typescript-reuse.md)
+- [Read the consistency review](docs/review.md), [translation review](docs/localization-review.md) and [migration notes](docs/migrating.md)
 - [Browse the examples](examples/README.md)
 - [Use the JSON schemas](schemas/README.md)
 - [Read the authoring-schema audit](docs/audit.md)
@@ -27,14 +27,14 @@ No component library is required by this package.
 | `docs/spec.md` | The single specification, organized by topic |
 | `schemas/` | JSON schemas with offline-resolvable references |
 | `examples/` | Authored schemas, UI schemas, data, config, translations and walkthroughs |
-| `conformance/authoring.json` | Executable positive and negative schema vectors |
-| `conformance/scenarios.json` | Ordered driver actions, fixtures and assertions for portable interaction profiles |
-| `conformance/check.mjs` | Optional comparator for observed JSON evidence |
-| `conformance/behavior.json` | Behavioral scenarios for renderer adapter suites |
+| `conformance/authoring.json` | Positive and negative authoring-schema cases |
+| `conformance/scenarios.json` | Ordered interactions, fixtures and expected observations for portable profiles |
+| `conformance/behavior.json` | Behavioral cases for the implementation’s native tests |
 | `provenance.json` | Source document hashes and reconciliation decisions |
 
-Behavioral vectors need a renderer-specific test adapter. This package tests
-schema authoring and packaging; it does not certify renderer implementations.
+The [portable case catalog](conformance/README.md) describes what each
+implementation tests in its own language and framework. This package's own
+checks cover schemas, examples, fixture integrity and packaging.
 Examples deliberately include invalid data and selected diagnostic cases.
 
 ## Use the package
@@ -120,7 +120,7 @@ See [the TypeScript guide](typescript/README.md) for schema-aware authoring help
 
 Use [the renderer/demo acceptance guide](docs/renderer-and-demo.md),
 [renderer selection](docs/renderer-selection.md), and the
-[authoring-schema audit](docs/audit.md). The specification and acceptance guide govern behavior. The audit records historical findings. See the [cross-adapter review](docs/adapter-cross-check.md) for open differences.
+[authoring-schema audit](docs/audit.md). The specification and acceptance guide govern behavior. The audit records historical findings. See the [conformance guide](docs/conformance.md) for independent verification.
 
 ## Automatic example discovery
 

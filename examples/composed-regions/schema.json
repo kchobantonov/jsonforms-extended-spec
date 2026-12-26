@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "properties": {
+    "profile": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref_primary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "patternProperties": {
+        "^ref_": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "course": {
+      "type": "array",
+      "items": [
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ],
+      "additionalItems": {
+        "type": "string",
+        "minLength": 1,
+        "title": "Lesson",
+        "i18n": "course.lesson"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "profile",
+    "course"
+  ]
+}

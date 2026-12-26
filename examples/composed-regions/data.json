@@ -1,0 +1,15 @@
+{
+  "profile": {
+    "name": "Alex Morgan",
+    "ref_primary": "HR-123",
+    "ref_secondary": "HR-456",
+    "ref_training": "HR-789",
+    "notes": "Verified"
+  },
+  "course": [
+    "ART-101",
+    "Drawing",
+    "Color theory",
+    "Composition"
+  ]
+}

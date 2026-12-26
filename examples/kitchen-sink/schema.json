@@ -598,6 +598,34 @@
         "$ref": "#/definitions/uploadImage"
       },
       "title": "Supporting images"
+    },
+    "referenceContacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reviewer": {
+      "type": "string",
+      "title": "Reviewer"
+    },
+    "reviewChannel": {
+      "type": "string",
+      "enum": [
+        "email",
+        "phone"
+      ]
+    },
+    "notifyReviewer": {
+      "type": "boolean"
+    },
+    "allowFollowUp": {
+      "type": "boolean"
     }
   },
   "allOf": [
