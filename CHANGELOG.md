@@ -1,5 +1,41 @@
 # @chobantonov/jsonforms-extended-spec
 
+## 1.4.0
+
+### Minor Changes
+
+- 9c2e96f: Clarify presentation-specific clear-action defaults and configuration precedence. Radio groups opt in to Clear, as do checkboxes, toggles and choice cards. Preserve unsupported imported selections and distinguish pending resource choices from confirmed invalid values.
+
+  Expand the kitchen sink with a Review tools step for composed arrays, external resources, an invalid imported choice, optional ICU messages and clear-action precedence. Include a grouped companion showcase covering the example catalog.
+
+- 5977ae1: Add optional scoped collection, directory binding and editor metadata profiles with portable interaction cases and an evidence checker. Check existing reserved action and Slot names before opting in. Replace links to the old resource proposal with §32.
+
+  Clarify configuration, lossless paths, expansion and translation boundaries. Keep substituted Markdown literal, including entities and autolinks. Restrict context projections in hosts that previously exposed private values. Update consumers of the course pagination, input adornment, layout sizing and categorization fixtures for renamed fields.
+
+  Restore the last active visible accordion category after host collapse and expansion. Clarify editing without renderer metadata. Include the example registry schema and expose the kitchen sink invalid data fixture in the catalog.
+
+  Resolve translations per key and locale, with form overrides ahead of renderer messages within each locale. Review partial catalogs where a broader form override previously masked a regional renderer translation.
+
+  Define the optional classic ICU MessageFormat catalog subset with typed counts and portable fixtures. Existing CEL catalogs remain supported.
+
+  Define Portable, Target-specific and Advanced authoring perspectives over one editor document. Keep target changes out of form data and document history.
+
+- 9c2e96f: Add showValidationDetails for container markers. Keep detailed summaries by default and allow a localized notice through a local or form-wide Boolean option. Direct and field-level errors remain available.
+
+### Patch Changes
+
+- 9c2e96f: Add portable cases for typed array flags in table and tuple editors and
+  for active resource request cancellation. Clarify recovery of the last
+  settled authorized snapshot and which commands remain available.
+- 9c2e96f: Clarify Boolean option precedence for array Add and Remove, including
+  composed arrays. Add portable cases for omitted options, malformed quoted
+  options and explicit Boolean overrides.
+- 9c2e96f: Clarify typed option precedence for description visibility and required
+  markers. Add an ordinary text and OTP case covering visible help,
+  accessible labeling and required state.
+- 9c2e96f: Clarify tuple validation ownership and add portable cases for a failed prefix
+  and forbidden tail under numeric keys, escaped keys and nested array items.
+
 ## 1.3.0
 
 ### Minor Changes
