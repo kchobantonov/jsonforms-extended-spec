@@ -72,12 +72,12 @@ can proceed with evidence collection independently.
 ## Human review when evidence is available
 
 - **React pilot23 visual checkpoint.** Actual production demo captures are ready
-  for the [Ant Design native reviewer](../../jsonforms-react-renderers/docs/implementation-evidence/pilot23/antd-reviewer-native.png),
-  [Ant Design Web Component reviewer](../../jsonforms-react-renderers/docs/implementation-evidence/pilot23/antd-reviewer-webcomponent.png),
-  [shadcn native numbered directory](../../jsonforms-react-renderers/docs/implementation-evidence/pilot23/shadcn-numbered-native.png),
-  [shadcn Web Component numbered directory](../../jsonforms-react-renderers/docs/implementation-evidence/pilot23/shadcn-numbered-webcomponent.png),
-  [shadcn native kitchen sink](../../jsonforms-react-renderers/docs/implementation-evidence/pilot23/shadcn-kitchen-native.png),
-  and [shadcn Web Component kitchen sink](../../jsonforms-react-renderers/docs/implementation-evidence/pilot23/shadcn-kitchen-webcomponent.png).
+  for the [Ant Design native reviewer](../../jsonforms-react-renderers/docs/conformance/reports/pilot23/antd-reviewer-native.png),
+  [Ant Design Web Component reviewer](../../jsonforms-react-renderers/docs/conformance/reports/pilot23/antd-reviewer-webcomponent.png),
+  [shadcn native numbered directory](../../jsonforms-react-renderers/docs/conformance/reports/pilot23/shadcn-numbered-native.png),
+  [shadcn Web Component numbered directory](../../jsonforms-react-renderers/docs/conformance/reports/pilot23/shadcn-numbered-webcomponent.png),
+  [shadcn native kitchen sink](../../jsonforms-react-renderers/docs/conformance/reports/pilot23/shadcn-kitchen-native.png),
+  and [shadcn Web Component kitchen sink](../../jsonforms-react-renderers/docs/conformance/reports/pilot23/shadcn-kitchen-webcomponent.png).
   The production demo verified both edited names in the data editor and
   reviewer selection followed by previous-page navigation in all four combinations.
 
@@ -174,26 +174,26 @@ while review is pending.
 - The refreshed [kitchen sink](../examples/kitchen-sink/README.md) and its grouped
   56 companion examples. Svelte has mounted all 57 examples in all eight
   native and standalone configurations, including Sketch.
-- The Svelte shadcn visual checkpoints for [grouped navigation](../../jsonforms-svelte/docs/implementation-evidence/choice-pilot/shadcn-showcase-navigation.png),
-  [choice cards](../../jsonforms-svelte/docs/implementation-evidence/choice-pilot/shadcn-kitchen-sink-choice-cards.png),
-  [composed array](../../jsonforms-svelte/docs/implementation-evidence/composition-pilot/shadcn-composed-array.png),
-  [composed tuple](../../jsonforms-svelte/docs/implementation-evidence/collection-regions-pilot/shadcn-tuple.png),
-  [directory search](../../jsonforms-svelte/docs/implementation-evidence/resource-interactions-pilot/shadcn-search.png)
-  and [numbered resource paging](../../jsonforms-svelte/docs/implementation-evidence/resource-interactions-pilot/shadcn-numbered.png).
+- The Svelte shadcn visual checkpoints for [grouped navigation](../../jsonforms-svelte/docs/conformance/reports/choice-pilot/shadcn-showcase-navigation.png),
+  [choice cards](../../jsonforms-svelte/docs/conformance/reports/choice-pilot/shadcn-kitchen-sink-choice-cards.png),
+  [composed array](../../jsonforms-svelte/docs/conformance/reports/composition-pilot/shadcn-composed-array.png),
+  [composed tuple](../../jsonforms-svelte/docs/conformance/reports/collection-regions-pilot/shadcn-tuple.png),
+  [directory search](../../jsonforms-svelte/docs/conformance/reports/resource-interactions-pilot/shadcn-search.png)
+  and [numbered resource paging](../../jsonforms-svelte/docs/conformance/reports/resource-interactions-pilot/shadcn-numbered.png).
   These captures are from prior implementation checkpoints; current source
   and packaging gates are tracked in progress.
 - The pilot23 normal build is ready for visual review, including
-  [Flowbite numbered resource selection](../../jsonforms-svelte/docs/implementation-evidence/pilot23/screenshots/flowbite-numbered-resource.png),
-  [Skeleton composed object regions](../../jsonforms-svelte/docs/implementation-evidence/pilot23/screenshots/skeleton-composed-regions.png),
-  [shadcn composed array cards](../../jsonforms-svelte/docs/implementation-evidence/pilot23/screenshots/shadcn-composed-array.png),
-  and [Sketch reviewer selection on a narrow phone](../../jsonforms-svelte/docs/implementation-evidence/pilot23/screenshots/sketch-reviewer-mobile.png).
+  [Flowbite numbered resource selection](../../jsonforms-svelte/docs/conformance/reports/pilot23/screenshots/flowbite-numbered-resource.png),
+  [Skeleton composed object regions](../../jsonforms-svelte/docs/conformance/reports/pilot23/screenshots/skeleton-composed-regions.png),
+  [shadcn composed array cards](../../jsonforms-svelte/docs/conformance/reports/pilot23/screenshots/shadcn-composed-array.png),
+  and [Sketch reviewer selection on a narrow phone](../../jsonforms-svelte/docs/conformance/reports/pilot23/screenshots/sketch-reviewer-mobile.png).
   The two resource captures show the actual selected reviewer after acknowledgement.
   The full portable comparator passed 52/52 for each of these families.
 - File renderer captures from the full Svelte browser checkpoint include
-  [Flowbite narrow multiple files](../../jsonforms-svelte/docs/implementation-evidence/pilot18/screenshots/flowbite-en-light-390-form.png),
-  [shadcn narrow multiple files](../../jsonforms-svelte/docs/implementation-evidence/pilot18/screenshots/shadcn-en-light-390-form.png),
-  [shadcn dark table cells](../../jsonforms-svelte/docs/implementation-evidence/pilot18/screenshots/shadcn-en-dark-1440-cell.png)
-  and [Skeleton Bulgarian grid](../../jsonforms-svelte/docs/implementation-evidence/pilot18/screenshots/skeleton-bg-light-1440-grid.png).
+  [Flowbite narrow multiple files](../../jsonforms-svelte/docs/conformance/reports/pilot18/screenshots/flowbite-en-light-390-form.png),
+  [shadcn narrow multiple files](../../jsonforms-svelte/docs/conformance/reports/pilot18/screenshots/shadcn-en-light-390-form.png),
+  [shadcn dark table cells](../../jsonforms-svelte/docs/conformance/reports/pilot18/screenshots/shadcn-en-dark-1440-cell.png)
+  and [Skeleton Bulgarian grid](../../jsonforms-svelte/docs/conformance/reports/pilot18/screenshots/skeleton-bg-light-1440-grid.png).
   The captures precede the final normal rebuild and provide reviewable examples
   of responsive renderer geometry and native controls.
 - The editor's native and standalone structural fragment, generic renderer,
@@ -244,11 +244,11 @@ modes, including a reviewer selected on the second directory page, navigation
 back to the first page with the saved ID retained in the Data editor, and
 edited kitchen-sink values. Review the native family presentations:
 
-- Ant Design Vue: [numbered reviewer](../../jsonforms-vue-renderers/docs/implementation-evidence/pilot23/demo/jsonforms-vue-antdv-native-numbered-reviewer.png), [composed array](../../jsonforms-vue-renderers/docs/implementation-evidence/pilot23/demo/jsonforms-vue-antdv-webcomponent-composed-array.png)
-- shadcn-vue: [numbered reviewer](../../jsonforms-vue-renderers/docs/implementation-evidence/pilot23/demo/jsonforms-vue-shadcn-native-numbered-reviewer.png), [composed array](../../jsonforms-vue-renderers/docs/implementation-evidence/pilot23/demo/jsonforms-vue-shadcn-webcomponent-composed-array.png)
-- Vuetify: [numbered reviewer](../../jsonforms-vue-renderers/docs/implementation-evidence/pilot23/demo/jsonforms-vue-vuetify-native-numbered-reviewer.png), [composed array](../../jsonforms-vue-renderers/docs/implementation-evidence/pilot23/demo/jsonforms-vue-vuetify-webcomponent-composed-array.png)
+- Ant Design Vue: [numbered reviewer](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo/jsonforms-vue-antdv-native-numbered-reviewer.png), [composed array](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo/jsonforms-vue-antdv-webcomponent-composed-array.png)
+- shadcn-vue: [numbered reviewer](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo/jsonforms-vue-shadcn-native-numbered-reviewer.png), [composed array](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo/jsonforms-vue-shadcn-webcomponent-composed-array.png)
+- Vuetify: [numbered reviewer](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo/jsonforms-vue-vuetify-native-numbered-reviewer.png), [composed array](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo/jsonforms-vue-vuetify-webcomponent-composed-array.png)
 
-The [complete capture directory](../../jsonforms-vue-renderers/docs/implementation-evidence/pilot23/demo)
+The [complete capture directory](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo)
 includes the composed regions, basic resource reviewer and edited kitchen sink
 for all six combinations. Final conformance and production coverage checks
 remain in progress.
@@ -275,15 +275,15 @@ Browser and device evidence is separate.
 
 ### Pilot27 visual review
 
-- [Svelte shadcn kitchen sink](../../jsonforms-svelte/docs/implementation-evidence/pilot27/screenshots/shadcn-kitchen-sink.png) and the [running preview](http://127.0.0.1:4193/#/examples/spec-kitchen-sink).
+- [Svelte shadcn kitchen sink](../../jsonforms-svelte/docs/conformance/reports/pilot27/screenshots/shadcn-kitchen-sink.png) and the [running preview](http://127.0.0.1:4193/#/examples/spec-kitchen-sink).
 - [Editor preview evidence](../../jsonforms-editor/docs/implementation-evidence/pilot27/README.md) includes native and Web Component screenshots of generic properties, renderer perspectives, composed arrays and resource selection. The [running editor demo](http://127.0.0.1:4194/) uses the verified local Svelte packages.
-- [React Ant Design kitchen sink](../../jsonforms-react-renderers/docs/implementation-evidence/pilot27/antd-kitchen-native.png) and [React shadcn reviewer selection](../../jsonforms-react-renderers/docs/implementation-evidence/pilot27/shadcn-reviewer-native.png). The [field report](../../jsonforms-react-renderers/docs/implementation-evidence/pilot27/README.md) covers the ten new vectors across the registries and shared functions.
+- [React Ant Design kitchen sink](../../jsonforms-react-renderers/docs/conformance/reports/pilot27/antd-kitchen-native.png) and [React shadcn reviewer selection](../../jsonforms-react-renderers/docs/conformance/reports/pilot27/shadcn-reviewer-native.png). The [field report](../../jsonforms-react-renderers/docs/conformance/reports/pilot27/README.md) covers the ten new vectors across the registries and shared functions.
 
 The [project index](implementation-projects.md) records the
 current package, coverage and delivery checks.
 
 The Sketch composed-array overflow is reproduced in the
-[425 px before capture](../../jsonforms-svelte/docs/implementation-evidence/pilot27/screenshots/sketch-composed-array-before.png).
-The [after capture](../../jsonforms-svelte/docs/implementation-evidence/pilot27/screenshots/sketch-composed-array-after.png)
+[425 px before capture](../../jsonforms-svelte/docs/conformance/reports/pilot27/screenshots/sketch-composed-array-before.png).
+The [after capture](../../jsonforms-svelte/docs/conformance/reports/pilot27/screenshots/sketch-composed-array-after.png)
 shows the wrapped labels within the card outlines. The dedicated browser
 check passed in native and Web Component mode.

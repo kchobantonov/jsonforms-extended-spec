@@ -114,6 +114,7 @@ The following are adapter acceptance instructions, not executed renderer tests.
 
 | Where | Feature | What to try |
 | --- | --- | --- |
+| Profile → Address and contact | Dropdown Clear alignment | Hover Preferred contact or tab to Clear. The Clear icon stays vertically centered in the dropdown, and its tooltip appears by the icon. |
 | Job → Job preferences | Conditional layouts and requiredness | Switch Work mode between Remote and Office/Hybrid. Home-office location replaces Preferred office. Toggle Open to relocation to show/hide its required city. Switch back and check that entered answers remain. |
 | Job → Job preferences | Choice cards and ordinary radio | Select Permanent, Fixed term or Contract; the stored employment value remains a string. Work mode retains its radio presentation. |
 | Job → Job preferences | Group footer and inherited Label spans | Edit the position/work mode; the footer follows both. It inherits the host span default. |

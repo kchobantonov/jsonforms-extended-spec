@@ -45,7 +45,8 @@ See [§29](spec.md#default-data-schema-dialect).
 | Element | Expected relationship |
 | --- | --- |
 | Ordinary control | One field label associated with the editor; description/help follows the control's documented visibility policy. Errors take precedence over ordinary help. |
-| Input adornment | Apply to supported input-like variants, including time, duration, cron and password where they expose a coherent text-entry surface. By default, start sits before native leading icons and end after native trailing icons. Use an established library slot order where applicable; translated content remains accessible without entering the value or obscuring built-in actions. |
+| Input adornment | Apply to supported input-like variants, including time, duration, cron and password where they expose a coherent text-entry surface. By default, start sits before native leading icons and end after native trailing icons. When actions share the trailing edge, keep persistent actions next to the input and any space for conditional Clear after them. Translated content stays accessible without entering the value or obscuring built-in actions. |
+| Verification code | Test the allocated field width with all boxes and actions present. Let the boxes compact before scrolling. For the Kitchen Sink example, all six boxes fit in the 220 px field when Clear appears. |
 | Invalid ordinary control | Native invalid styling, accessible state and the applicable error indicator; readable error text below the control. Tooltip-only feedback is insufficient. |
 | Table cell | Column header supplies the label. Compact local feedback belongs beside/in the cell; error text is available through the accessible indicator/tooltip instead of expanding every row. |
 | Container | Direct errors stay at the container boundary; descendant summaries follow the container-specific contract and do not replace field-level feedback. Object direct-error feedback excludes a child-error notice. |
@@ -55,6 +56,12 @@ See [§29](spec.md#default-data-schema-dialect).
 | Composition | A sole applicable branch needs no branch navigation; several alternatives retain the relevant selector. |
 
 These are semantic locations, not fixed coordinates. Follow the detailed feature rules for exceptions, such as boolean labels or explicitly hidden labels.
+
+When a Boolean property has a Boolean `const`, keep its default checkbox or
+requested switch and let schema validation report a constraint failure.
+For an invalid Boolean, use the validation feedback for the visible error.
+Keep a supplemental state description out of the visual layout and associate it
+with the control when supplied.
 
 ## Acceptance process for a new port
 

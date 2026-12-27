@@ -4260,10 +4260,10 @@ controls visible, operable, and distinguishable.
 
 Composition MUST preserve input focus, validation, accessible naming, and
 narrow-layout usability. Hovering, focusing, editing, and revealing native
-controls MUST NOT shift the value or hide an adornment. When a password reveal
-action is persistently visible and clear appears on hover or focus, place clear
-before reveal so the reveal action stays in a fixed position, unless the
-UI library has an established ordering. Adornments MUST preserve the control's
+controls MUST NOT shift the value or hide an adornment. When a persistent
+action or control indicator shares the trailing edge with conditional Clear,
+the persistent part MUST come first in logical input order. Space reserved
+for Clear MUST sit after the persistent part. Adornments MUST preserve the control's
 normal clear-button visibility policy; a clear action that ordinarily appears
 on hover or focus MUST NOT become permanently visible because adornments are
 present. Native clear, picker, and number stepper controls MUST NOT overlap
@@ -6616,6 +6616,10 @@ string "false" must not be shown as checked. Preserve invalid incoming data for
 correction, expose validation feedback, and do not present it as a valid true or
 false selection. Disabled/read-only state prevents changes.
 
+Show the localized validation message once per control. A supplemental Boolean
+state description that repeats the type failure is available to assistive
+technology without adding a second visible message.
+
 This feedback also applies to checkbox and switch cells in normal tables and
 grids. A field error such as a type failure at `/team/1/active` MUST be indicated
 on the second row's Active cell, with its localized validation message available
@@ -6636,6 +6640,12 @@ A required boolean with value false satisfies presence and type requirements.
 Native checkbox required behavior must not introduce an unintended true-only
 constraint. To require agreement, authors can explicitly constrain the schema
 with const true; neither checkbox nor switch presentation implies that rule.
+
+A Boolean schema with a Boolean `const` retains its checkbox or switch
+presentation by default. An explicit choice presentation can still be
+requested. For example, a stored `false` under `const: true` renders as an
+unchecked checkbox with its validation message. A Boolean widget does not add
+a separate out-of-choice message for that value.
 
 ``` json
 {
@@ -6672,7 +6682,10 @@ Reveal state is local runtime UI state, never serialized into data or UI schema.
 Do not introduce another portable option solely to disable the reveal action.
 
 Keep reveal and clear actions distinct, with separate accessible names and hit
-targets. Clearing follows the shared clear-control contract, including retaining
+targets. When they share a trailing edge, place reveal next to the input and
+before Clear in both visual and keyboard order. This applies to regular
+password fields and segmented verification codes. Clearing follows the
+shared clear-control contract, including retaining
 an empty string for a dynamic property. Ordinary string constraints and readonly/
 disabled mutation rules still apply. Password presentation itself imposes no
 complexity rules or additional content validation.
@@ -7874,6 +7887,10 @@ a fixed-length code; lower `minLength` permits optional trailing boxes.
 Use separate visible character boxes with normal paste and keyboard navigation.
 The boxes may share one underlying accessible editor when the platform provides
 that presentation. Keep masking, labels, readonly state and string validation.
+Size the boxes and their spacing to fit the field's allocated width whenever
+the characters are still legible and the controls remain usable. If the boxes
+need local horizontal scrolling at smaller widths or for longer codes, keep
+the active character reachable and any reveal and Clear actions visible.
 Commit partial codes as entered so ordinary `minLength` validation describes the
 current value. In table cells, retain ordinary password masking. Preserve all
 codes as strings, including leading zeros.

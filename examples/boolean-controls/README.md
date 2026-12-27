@@ -16,9 +16,8 @@ what is true, what is false, and what is neither.
 
 | Renderer | Where | Shown as |
 | --- | --- | --- |
-| `BooleanControl` | `notifications`, `newsletter`, `legacyFlag` | Checkbox |
+| `BooleanControl` | `notifications`, `newsletter`, `handbookAccepted`, `legacyFlag` | Checkbox |
 | `BooleanToggleControl` | `remoteWorker`, `importedCount` | Switch (`options.toggle`) |
-| Finite choice | `handbookAccepted` | Constrained choice for the single `const` value |
 | Nullable mixed value | `payrollOptOut` | Nullable boolean choice, including explicit null |
 | `BooleanCell` | `team[].active` | Checkbox in a table cell |
 | `BooleanToggleCell` | `team[].onCall` | Switch in a table cell |
@@ -75,12 +74,16 @@ checked"*. Truthiness also made `0`, `''` and `{}` look like deliberate
 answers. The data is preserved for correction and reported by validation; it is
 never presented as a valid true or false selection.
 
+The **Invalid values** tab shows one localized type error per field. Any
+supplemental state description is available to assistive technology.
+
 ## Agreement is a schema rule, not a widget
 
-`handbookAccepted` is `{"type": "boolean", "const": true}` and holds `false`,
-so it shows a `const` error. Neither a checkbox nor a switch implies a
-true-only constraint on its own — the renderer contract is explicit that a required boolean with
-value `false` satisfies presence.
+`handbookAccepted` has schema `{"type": "boolean", "const": true}` and holds
+`false`. The checkbox starts unchecked with the localized validation message
+“You must accept to continue.” Checking it stores `true` and clears the
+message. For a Boolean with no constant constraint, `false` satisfies both
+presence and type.
 
 ## Nullable
 

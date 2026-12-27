@@ -1173,12 +1173,15 @@ select's browser-drawn arrow can stay at the physical edge even after the
 value receives extra end padding; a separate combobox trigger can do the same.
 A tooltip rendered inside a clipped field wrapper may appear as a thin sliver
 instead of readable help.
+An inline tooltip trigger can add a line below a dropdown when only its Clear
+button is absolutely positioned. Anchor the tooltip to the visible Clear
+button and center that button against the dropdown trigger.
 
 A wrapper that measures padding already adjusted for adornments can add space
 on each hover or focus render; animating that padding makes the value slide.
-Focused field layers can hide the start icon. A clear action added after a
-persistent password reveal action can move the reveal action or leave an empty
-slot. Making clear permanently visible on date, date-time, or time fields can
+Focused field layers can hide the start icon. Putting conditional Clear between
+the input and a persistent reveal button or picker trigger leaves a gap when
+the slot is empty. Making clear permanently visible on date, date-time, or time fields can
 also change the control's usual hover/focus behavior. Mixing a text
 multiplication sign or a filled action button with the UI library's clear icon
 makes numeric controls look like a different action from text and temporal
@@ -1209,9 +1212,10 @@ permanently visible when composing adornments. Use the same UI-library
 clear icon and neutral button treatment across comparable field types,
 including numeric and temporal inputs. Give icon-only picker triggers and
 clear buttons visible tooltips as well as accessible names. Translate those
-tooltips with the active locale, including after a live locale change. Keep a
-persistent password reveal action in a fixed position, normally after a conditional clear action
-and before the end adornment. Keep informational content visible while
+tooltips with the active locale, including after a live locale change. When
+actions share the trailing edge, place persistent actions before conditional
+Clear in visual and keyboard order. Put any space reserved for Clear after
+those actions and before the end adornment. Keep informational content visible while
 the input is focused and edited. Follow a UI library's established slot order where applicable while
 preserving familiar placement and operability. Unsupported editor variants
 should report a capability gap rather than silently dropping adornments.
@@ -1232,9 +1236,9 @@ picker edits, and reveal toggles retain their original data and focus
 semantics. Compare value, adornment, picker, stepper, and clear-button bounds
 at rest, on hover, during focus, and while editing; none should jump,
 disappear, or overlap. In particular, check the start icon while typing,
-suffix text and icons when clear appears, and the password reveal position as
-clear appears and disappears. Check that the password value and masked glyphs
-have visible space after the reveal icon. Test both a native select arrow and
+suffix text and icons when clear appears. On regular passwords and segmented
+verification codes, compare the input-to-reveal gap with Clear visible and
+hidden. The gap should never include a slot for Clear. Test both a native select arrow and
 a separately positioned combobox trigger with an end adornment; the text,
 arrow, clear action, and adornment need distinct hit areas. On date,
 date-time, and time controls whose clear is normally conditional, verify that
@@ -2230,6 +2234,21 @@ value selectable in source and preserve drafts and history. An unknown
 target cannot establish shared support. Run the [perspective cases](../conformance/metadata/perspectives.json)
 with redo available and compare document events as well as the final export.
 
+## A Boolean constant can match a generic choice tester
+
+JSON Forms also matches `const` in its generic enum tester. For a Boolean
+property with a Boolean `const` and no authored choice list, select the Boolean
+widget by default in fields and cells. In the Boolean controls example, the
+handbook checkbox starts unchecked with “You must accept to continue.”
+Checking it stores `true` and clears that message. The payroll choice still
+represents explicit `null` separately. See `boolean-constant-presentation` in
+the [behavior vectors](../conformance/behavior.json).
+
+On the same example's Invalid values tab, each field shows its localized type
+error once. A supplemental state description can explain the indeterminate
+checkbox or off switch to assistive technology without occupying space next to
+the control. See `boolean-invalid-feedback` in the behavior vectors.
+
 ## Clear actions and choices that disappear
 
 Use local `clearable`, then `config.clearable`, then the presentation default.
@@ -2420,8 +2439,12 @@ See `categorization-initial-reference-diagnostics` in the
 Count the visible character positions when verifying a segmented OTP control.
 An accessible editor may use one masked input for all positions or a group of
 masked inputs. In both cases, test partial entry, paste, keyboard movement,
-masking and string values with leading zeros.
-See `otp-string-masking-and-validation` in the
+masking and string values with leading zeros. A wide row can still allocate
+a narrow column to the code field. Measure the boxes inside that column
+with both reveal and Clear present. Allow the boxes and spacing to compress
+before introducing a scrollbar. Verify that focusing the field leaves every
+box visible when the code fits.
+See `otp-string-masking-and-validation` and `otp-compact-layout` in the
 [behavior suite](../conformance/behavior.json).
 
 ## Remote pages are query results

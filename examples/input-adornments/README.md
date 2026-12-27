@@ -50,8 +50,9 @@ and Bulgarian keys with authored English fallbacks.
    and operable before end adornments. Toggle the password reveal icon without
    changing stored data; its reveal and clear controls remain distinct from the
    informational suffix. Cron and Duration picker actions remain usable. A
-   conditional clear button appears before the persistent password reveal
-   button without moving it, and neither action covers the suffix.
+   conditional clear button appears after the persistent password reveal
+   button. The reveal button stays next to the input and both actions stay
+   clear of the suffix.
 6. Follow a library's established slot order when it defines one; document
    that convention. Check narrow widths and right-to-left layout.
 7. On a renderer/variant without adornment support, report the capability gap.

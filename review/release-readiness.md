@@ -222,7 +222,7 @@ in 119 files. All four production source scopes met the 85% coverage floor
 with zero missing source maps. The three standalone and three demo Chromium
 coverage shards passed on the same build. The strict combined result had
 zero missing maps and at least 88.65% branch coverage in each scope.
-[Vue delivery evidence](../../jsonforms-vue-renderers/docs/implementation-evidence/portable-suite/README.md)
+[Vue delivery evidence](../../jsonforms-vue-renderers/docs/conformance/reports/portable-suite/README.md)
 
 ### Published dependencies
 

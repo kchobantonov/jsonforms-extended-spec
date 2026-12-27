@@ -1562,6 +1562,96 @@
     }
   },
   {
+    "id": "boolean-invalid-feedback",
+    "section": "18.19",
+    "input": {
+      "example": "boolean-controls",
+      "category": "Invalid values",
+      "fields": [
+        { "property": "legacyFlag", "role": "checkbox", "value": "false" },
+        { "property": "importedCount", "role": "switch", "value": 0 }
+      ],
+      "steps": [
+        "Open the Invalid values tab using the English catalog.",
+        "Observe the unchecked or indeterminate widgets and their validation messages.",
+        "Activate each control to store a Boolean and check that its error clears."
+      ]
+    },
+    "expected": {
+      "validationMessage": "This value is not a true or false value.",
+      "visibleValidationMessagesPerField": 1,
+      "visibleSupplementalStateMessages": 0,
+      "supplementalStateDescribedByWhenPresent": true,
+      "committedValue": true
+    }
+  },
+  {
+    "id": "boolean-constant-presentation",
+    "section": "18.19",
+    "input": {
+      "example": "boolean-controls",
+      "category": "Checkboxes",
+      "property": "handbookAccepted",
+      "nullableProperty": "payrollOptOut",
+      "steps": [
+        "Mount the example with its English catalog and open the Checkboxes tab.",
+        "Observe the handbook checkbox and its validation feedback.",
+        "Activate the handbook checkbox once and observe the stored value and feedback."
+      ]
+    },
+    "expected": {
+      "role": "checkbox",
+      "initialValue": false,
+      "initialChecked": false,
+      "validationMessage": "You must accept to continue.",
+      "choiceDiagnosticVisible": false,
+      "committedValue": true,
+      "validationMessageAfterEdit": false,
+      "nullableValue": null
+    }
+  },
+  {
+    "id": "otp-compact-layout",
+    "section": "18.24",
+    "input": {
+      "width": 220,
+      "schema": { "type": "object", "properties": { "code": { "type": "string", "format": "password", "minLength": 6, "maxLength": 6 } } },
+      "uischema": { "type": "Control", "scope": "#/properties/code", "label": "Verification code", "options": { "variant": "otp", "clearable": true } },
+      "data": { "code": "001234" }
+    },
+    "expected": {
+      "boxCount": 6,
+      "allBoxesVisibleAtRest": true,
+      "allBoxesVisibleWithClear": true,
+      "horizontalScrollNeeded": false
+    }
+  },
+  {
+    "id": "conditional-clear-follows-persistent-action",
+    "section": "18.3a, Password control interaction",
+    "input": {
+      "variants": [
+        { "control": "password", "value": "a secret", "persistentAction": "reveal" },
+        { "control": "password", "variant": "otp", "value": "123456", "persistentAction": "reveal" },
+        { "control": "date", "value": "2026-08-17", "persistentAction": "picker" },
+        { "control": "integer", "value": 0, "persistentAction": "stepper" },
+        { "control": "enum", "value": "open", "persistentAction": "dropdownIndicator" }
+      ],
+      "setup": "Enable Clear and use a renderer where both actions share the trailing edge.",
+      "steps": [
+        "Render the populated input at rest.",
+        "Focus the input or hover it to show Clear.",
+        "Tab through the keyboard-operable actions, activate Clear, then blur the input."
+      ]
+    },
+    "expected": {
+      "visibleActionOrder": ["persistentAction", "clear"],
+      "keyboardActionOrderWhenBothAreFocusable": ["persistentAction", "clear"],
+      "gapBetweenInputAndPersistentActionIncludesClearSlot": false,
+      "clearUnavailableAfterClearing": true
+    }
+  },
+  {
     "id": "adapter-operation-policy",
     "section": "14",
     "input": {
