@@ -4,6 +4,19 @@
   "description": "Published serialized UI vocabulary. Unknown extensions remain open; acceptance of an unknown key does not imply renderer support. Design proposals and provisional features are tracked in TODO.md.",
   "$ref": "#/$defs/element",
   "$defs": {
+    "collectionSource": {
+      "oneOf": [
+        { "type": "string", "pattern": "\\S" },
+        {
+          "type": "object",
+          "required": ["source"],
+          "additionalProperties": false,
+          "properties": {
+            "source": { "type": "string", "pattern": "\\S" }
+          }
+        }
+      ]
+    },
     "uiSchema": {
       "$ref": "#/$defs/element"
     },
@@ -527,6 +540,10 @@
       "additionalProperties": true,
       "description": "Options a Control may carry. Which apply depends on the schema the scope resolves to; this schema does not try to correlate the two, because the renderer chosen depends on the data schema, not on the UI schema alone.",
       "properties": {
+        "dataSource": {
+          "description": "Selects a trusted provider for a remote array Control. The current page is query state.",
+          "$ref": "#/$defs/collectionSource"
+        },
         "format": {
           "type": "string",
           "description": "Presentation hint; never rewrites the data schema format. Unknown or unavailable formats remain valid authoring values; renderer capability determines their presentation."

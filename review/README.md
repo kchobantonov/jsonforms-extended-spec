@@ -5,6 +5,11 @@ Use `review/local/` for draft notes and one-off artifacts. Raw validator
 reruns stay in local `*-results.json` files or CI artifacts. The npm package
 excludes this directory.
 
+See the [remote collections implementation handoff](remote-collections.md) for
+the 17 feature decisions, project tasks, acceptance scenarios and open questions.
+See the [model-driven workspace proposal](admin-workspace.md) for the pending
+admin design and editor host integration.
+
 **R1–R12 are resolved.** The remaining [human reviews](#human-review-when-evidence-is-available)
 and [release decisions](#release-decisions) are open. Ask one question at a time,
 mark the recommended answer and explain why. Wait for an explicit decision.
@@ -118,14 +123,25 @@ spec version recommendation, core publishing prerequisites and commit scope.
   The [isolated Corvus pilot](validator-pilot/README.md) passed all four
   canonical dialect samples. Preliminary compilation and boolean validation
   were fast, while detailed diagnostic collection and bundle size were larger
-  than the existing Ajv path. Neither candidate has been measured in our
-  mounted form lifecycle. A pilot must
-  test the canonical dialect cases and the official suite, preserve error
-  paths, authored messages and contextual validation, constrain remote
-  schema resolution, and benchmark compilation, per-edit validation and
-  browser bundle sizes. Review the [Bowtie report](https://bowtie.report/),
+  than the existing Ajv path. The Hyperjump host pilot passed all four
+  canonical dialect inputs in the Svelte browser and preserved localized
+  error ownership through edit in both React sets. A production candidate
+  still needs to preserve the normal renderer validation lifecycle and
+  registration isolation, cover required keywords, and measure per-edit
+  latency and complete browser bundle size. Review the
+  [validator pilot](validator-pilot/README.md), [Bowtie report](https://bowtie.report/),
   [Corvus JavaScript documentation](https://corvus-oss.org/Corvus.JsonSchema/docs/json-schema-for-javascript.html)
   and [Hyperjump API](https://github.com/hyperjump-io/json-schema).
+
+- [ ] **Review a production Draft 2020-12 integration.** Keep the existing
+  draft-07 path and caller-supplied validators. Prototype the dialect-specific
+  path in the shared TypeScript package. Compile before enabling validation,
+  retire pending compilation when the form's schema or registry changes and
+  use the supplied schema registry for reference resolution. Verify the
+  published React and Svelte artifacts preserve additional errors, translated
+  messages, defaults and the supported renderer keywords. Measure per-edit
+  latency and complete bundle size before deciding whether to enable the new
+  path. The pilot's host-supplied diagnostics do not meet this gate.
 
 ## Engineering follow-up
 

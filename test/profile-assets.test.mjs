@@ -211,3 +211,39 @@ test('optional ICU inputs pair typed arguments with expected plain text and reje
   });
   assert.ok(reject.every(entry => entry.pattern && entry.args));
 });
+
+test('a remote array Control accepts a named source and rejects transport configuration', async () => {
+  const validate = (await validators('.'))['jsonforms-extended-uischema.schema.json'];
+  const example = await readJson('examples/remote-collection/uischema.json');
+  assert.ok(validate(example));
+  const [view] = example.elements[0].elements;
+  assert.ok(validate(view));
+  const withSource = dataSource => ({ ...view, options: { ...view.options, dataSource } });
+  assert.ok(validate(withSource({ source: 'companies' })));
+  for (const dataSource of ['', {}, { source: 'companies', url: '/records' }]) {
+    assert.equal(validate(withSource(dataSource)), false);
+  }
+  assert.equal(view.type, 'Control');
+  assert.equal(view.scope, '#');
+  assert.equal(view.options.table, undefined);
+  assert.equal((await readJson('examples/remote-collection/schema.json')).type, 'array');
+  assert.ok(validate({ ...view, options: { table: true } }));
+});
+
+test('default schema dialect example and config encode the standard dialect URIs', async () => {
+  const root = 'examples/default-schema-dialect/';
+  const schema = await readJson(root + 'schema.json');
+  const data = await readJson(root + 'data.json');
+  const config = await readJson(root + 'config.json');
+  const validateConfig = (await validators('.'))['jsonforms-extended-config.schema.json'];
+  assert.ok(validateConfig(config));
+  for (const value of [true, '2020-12', 'https://example.org/dialect']) {
+    assert.equal(validateConfig({jsonformsExtended: {defaultSchemaDialect: value}}), false);
+  }
+  assert.equal(Object.hasOwn(schema, '$schema'), false);
+  assert.equal(new Ajv({strict:false}).validate(schema, data), true);
+  const validator = new Ajv2020();
+  assert.equal(validator.validate(schema, data), false);
+  assert.equal(validator.errors[0].keyword, 'dependentRequired');
+  assert.equal(validator.validate(schema, {...data, backupEmail: 'backup@example.org'}), true);
+});

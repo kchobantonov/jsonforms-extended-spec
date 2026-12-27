@@ -5,6 +5,10 @@ This is the maintained renderer and demo acceptance guide. It complements
 The [authoring-schema audit](audit.md#documentation-ownership) explains the archived sources.
 Portable data and option semantics are governed by spec.md when wording differs.
 
+For per-application renderer registrations, see the
+[Web Component registration contract](spec.md#web-component-registration)
+and [workspace registration example](web-component-registration.md).
+
 For implementation traps and cross-platform acceptance checks, also read the
 [implementation guide](implementation-guide.md) and [pitfalls](implementation-pitfalls.md).
 

@@ -1,5 +1,63 @@
 [
   {
+    "id": "default-schema-dialect",
+    "section": "29",
+    "input": {
+      "example": "default-schema-dialect",
+      "actions": [
+        "Mount the example, then remove and restore the configured default dialect.",
+        "With the configured 2020-12 fallback, set the schema declaration to Draft-07 and then 2020-12.",
+        "Supply a compatible host validator and verify it takes precedence over built-in selection."
+      ]
+    },
+    "expected": {
+      "validationKeywords": ["dependentRequired", null, "dependentRequired", null, "dependentRequired"],
+      "selectionPreservesData": true,
+      "hostValidatorTakesPrecedence": true
+    }
+  },
+  {
+    "id": "remote-collection-page-is-query-state",
+    "section": "33.1",
+    "input": { "source": "companies", "pageSize": 2, "data": [], "commands": ["open", "next"] },
+    "expected": { "requestPages": [0, 1], "data": [], "validationWrites": 0 }
+  },
+  {
+    "id": "remote-collection-preserves-array-presentation",
+    "section": "33.1",
+    "input": {
+      "source": "companies",
+      "actions": [
+        "Render the same read-only company records locally and through a registered provider. Change only whether the control declares dataSource.",
+        "Repeat with a flat item schema, then add a nested array property to the item schema, then set table to true on the nested control."
+      ]
+    },
+    "expected": {
+      "flatDefault": "table",
+      "nestedDefault": "expandable",
+      "nestedExplicitTable": "table",
+      "sameLocalAndRemotePresentation": true
+    }
+  },
+  {
+    "id": "remote-collection-opens-operation-form",
+    "section": "33.1",
+    "input": {
+      "actions": [
+        "Register separate Create and Edit forms for an authorized collection.",
+        "Open Add and inspect its new-record draft. Open Edit from a row on a later page.",
+        "Cancel one edit, then save a change in a new edit session."
+      ]
+    },
+    "expected": {
+      "createOmitsServerAssignedId": true,
+      "editLoadsCompleteRecordByProviderId": true,
+      "editCanShowReadOnlyId": true,
+      "cancelDoesNotWrite": true,
+      "saveTargetsOriginalIdAndRefreshesCollection": true
+    }
+  },
+  {
     "id": "container-validation-details",
     "section": "8.3 and 15",
     "input": {

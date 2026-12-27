@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "title": "Primary email"
+    },
+    "backupEmail": {
+      "type": "string",
+      "title": "Backup email"
+    }
+  },
+  "dependentRequired": {
+    "email": [
+      "backupEmail"
+    ]
+  }
+}

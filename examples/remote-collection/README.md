@@ -1,0 +1,32 @@
+# Browse companies with a collection provider
+
+The [remote browsing profile](../../docs/spec.md#33-remote-collections)
+uses an ordinary array Control with `options.dataSource`. The flat item schema
+selects the same default table as a local control. The table fetches one
+page at a time and displays Name and Country using the item schema titles.
+The schema is a root array and each browse control uses scope `#`. The Data
+tab shows an empty array throughout browsing. The same source also
+powers Expandable, List with detail, Composed, and AG Grid.
+
+1. Open the example and confirm the provider receives a request for page 0
+   with a size of two. The table shows the first two companies.
+2. Select Next. The provider receives a request for page 1. The Data tab
+   still shows the same empty array.
+3. Fail a page request and retry it. The same page is requested again.
+4. Close the collection during a pending request. Its result must be ignored.
+
+## Compare automatic presentation
+
+In the Schema tab, add an `offices` property of type array with string items
+to the company schema. Keep the Table tab's control free of a `table`
+option. Both local and remote controls now select expandable records.
+To compare the local view, remove `dataSource` and put the same company
+records in the Data tab. Set `table: true` in both views to select the table
+again.
+
+The demo offers read-only browsing. Mutation buttons and selection used for
+bulk deletion are hidden. ListWithDetail selection remains available for
+inspecting a record.
+
+A host can reproduce the sequence with static page documents or a test
+provider. The provider is registered by the application under `companies`.

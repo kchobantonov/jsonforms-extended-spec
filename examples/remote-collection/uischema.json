@@ -1,0 +1,201 @@
+{
+  "type": "Categorization",
+  "elements": [
+    {
+      "type": "Category",
+      "label": "Table",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#",
+          "label": "Companies",
+          "options": {
+            "dataSource": "companies",
+            "pagination": {
+              "pageSize": 2
+            },
+            "columnDefs": [
+              {
+                "field": "name"
+              },
+              {
+                "field": "country"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "Category",
+      "label": "Expandable",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#",
+          "label": "Companies",
+          "options": {
+            "table": false,
+            "dataSource": "companies",
+            "pagination": {
+              "pageSize": 2
+            },
+            "columnDefs": [
+              {
+                "field": "name"
+              },
+              {
+                "field": "country"
+              }
+            ],
+            "detail": {
+              "type": "VerticalLayout",
+              "elements": [
+                {
+                  "type": "Control",
+                  "scope": "#/properties/name"
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/country"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "Category",
+      "label": "List with detail",
+      "elements": [
+        {
+          "type": "ListWithDetail",
+          "scope": "#",
+          "label": "Companies",
+          "options": {
+            "dataSource": "companies",
+            "pagination": {
+              "pageSize": 2
+            },
+            "columnDefs": [
+              {
+                "field": "name"
+              },
+              {
+                "field": "country"
+              }
+            ],
+            "detail": {
+              "type": "VerticalLayout",
+              "elements": [
+                {
+                  "type": "Control",
+                  "scope": "#/properties/name"
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/country"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "Category",
+      "label": "Composed",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#",
+          "label": "Companies",
+          "options": {
+            "table": false,
+            "dataSource": "companies",
+            "pagination": {
+              "pageSize": 2
+            },
+            "columnDefs": [
+              {
+                "field": "name"
+              },
+              {
+                "field": "country"
+              }
+            ],
+            "variant": "composed",
+            "detail": {
+              "type": "VerticalLayout",
+              "elements": [
+                {
+                  "type": "Control",
+                  "scope": "#/properties/name"
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/country"
+                }
+              ]
+            },
+            "layoutTemplate": {
+              "type": "VerticalLayout",
+              "elements": [
+                {
+                  "type": "HorizontalLayout",
+                  "options": {
+                    "gridColumns": 12,
+                    "wrap": true
+                  },
+                  "elements": [
+                    {
+                      "type": "Slot",
+                      "name": "jsonformsExtended.array.items",
+                      "options": {
+                        "layout": {
+                          "span": 6
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "Slot",
+                  "name": "jsonformsExtended.pagination.controls"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "Category",
+      "label": "AG Grid",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#",
+          "label": "Companies",
+          "options": {
+            "table": true,
+            "dataSource": "companies",
+            "pagination": {
+              "pageSize": 2
+            },
+            "columnDefs": [
+              {
+                "field": "name"
+              },
+              {
+                "field": "country"
+              }
+            ],
+            "variant": "ag-grid"
+          }
+        }
+      ]
+    }
+  ]
+}

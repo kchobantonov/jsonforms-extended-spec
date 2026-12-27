@@ -285,6 +285,17 @@
     "hostRequirements": []
   },
   {
+    "id": "default-schema-dialect",
+    "title": "Default schema dialect",
+    "files": [
+      "config.json",
+      "data.json",
+      "schema.json",
+      "uischema.json"
+    ],
+    "hostRequirements": []
+  },
+  {
     "id": "draft-07-metaschema",
     "title": "Draft-07 metaschema",
     "files": [
@@ -568,6 +579,18 @@
       "uischemas.json"
     ],
     "hostRequirements": []
+  },
+  {
+    "id": "remote-collection",
+    "title": "Remote collection browsing",
+    "files": [
+      "data.json",
+      "schema.json",
+      "uischema.json"
+    ],
+    "hostRequirements": [
+      "Register an authorized companies collection provider with ordered pages of two rows. The browse rows stay outside form data."
+    ]
   },
   {
     "id": "resource-interactions",

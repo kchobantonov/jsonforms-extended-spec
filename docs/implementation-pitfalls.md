@@ -8,6 +8,12 @@ Use the [portable case definitions](conformance.md) to test the real registry
 in the target framework. Use the scenario profiles to identify relevant cases
 for a focused run. [Scenario catalog](../conformance/scenarios.json)
 
+When registering additional Web Component renderers, keep the registry on the
+tag definition. A global append or filter affects unrelated elements. Include
+the custom renderer in a build with the same framework runtime if it uses
+lifecycle hooks or form context. Exercise both the customized and default tag
+against the same UI schema.
+
 | Earlier correction | Cases |
 | --- | --- |
 | File storage, removal and feedback (P20) | `file.uri`, `file.raw`, `file.ordinary-uri`, `file.restricted`, `file.clear`, `file.reject`, `file.accept`, `file.read-error` |
@@ -670,6 +676,15 @@ model association to the authored subschema location when it is available.
 Keep the association stable through editor resizing and text edits. See the
 [code-editor example](../examples/code-editor/README.md#expected-behavior)
 for local references, malformed text and independent editors.
+
+## A configured dialect is a fallback
+
+Ajv uses separate constructors for Draft-07 and Draft 2020-12. Adding a
+meta-schema to a Draft-07 instance does not install 2020-12 keyword semantics.
+Select a compatible validator before compiling the form, without injecting a
+`$schema` or rewriting the authoring data. Recompute the selection when the
+effective config or schema declaration changes and respect a supplied validator.
+[Acceptance example](../examples/default-schema-dialect/README.md)
 
 ## Unevaluated keywords use validator feedback
 
@@ -2351,3 +2366,51 @@ masked inputs. In both cases, test partial entry, paste, keyboard movement,
 masking and string values with leading zeros.
 See `otp-string-masking-and-validation` in the
 [behavior suite](../conformance/behavior.json).
+
+## Remote pages are query results
+
+Run parent validation on the actual parent document. Validating a remote page
+as an array can report false count, matching or uniqueness errors and cause an
+ordinary form save to overwrite data the client never loaded. Exercise paging
+and retry while observing form change events and the submitted data. Keep
+the last successful page and mounted headers during a pending request. Test
+with a delayed response and verify that the header and navigation survive
+the request, a retry and the new page. See the
+[remote collection example](../examples/remote-collection/README.md).
+
+Adding a data source can change the data and navigation behavior without
+changing renderer selection. For example, forcing a table in the remote
+adapter bypasses the automatic expandable layout for nested records. Compare
+the same schema and control with and without `dataSource`, including a nested
+array with no explicit presentation and a nested array with an explicit table.
+
+An edit form can display a server-owned ID even when the create form omits
+it. Resolve the form by operation and load the complete record by its
+provider ID. Using the row index or the editable draft as the update target
+can change the wrong record after paging or sorting.
+
+A visible page can outlive its query while the next request is loading.
+Disable its write actions during that interval and reject callbacks retained
+from a replaced or unmounted page. Exercise a retained Edit callback with
+the same row index on two different pages.
+
+## Shadow-hosted controls need their border defaults
+
+When a control has a border color but no visible border, inspect its computed
+width and style inside the shadow root. A utility can specify a color while
+its border shorthand fails because the style variable is missing. Supply the
+missing style default in that root and let the renderer keep its theme, focus,
+and validation colors. Check a text field and a select on the actual host page.
+
+## Dynamic property and tuple item actions share their placement
+
+Match the action positions in both row types. With separate labels, align the
+actions with the label and keep the editor full width. With an integrated
+label, keep the actions in a compact column at the trailing edge of the
+control. Additional properties can be renamed, while tuple items use
+positional labels and offer Delete alone. Match Delete button size and icon
+weight across both rows in the same family.
+
+**Check** Compare both rows in the same renderer and theme. Exercise long labels,
+keyboard focus and narrow layouts. The label should wrap before the actions and
+the editor should keep its available width.

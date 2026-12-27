@@ -69,6 +69,7 @@ requirements in [the catalog](../examples/catalog.json).
 - [30. Host, demo and accessibility contracts](#30-host-demo-and-accessibility-contracts)
 - [31. Scoped renderer composition](#31-scoped-renderer-composition)
 - [32. External resources](#32-external-resources)
+- [33. Remote collections](#33-remote-collections)
 - [Appendix A. Proposals outside v1 conformance](#appendix-a-proposals-outside-v1-conformance)
 - [Appendix B. Accepted supplemental contracts](#appendix-b-accepted-supplemental-contracts)
 
@@ -4867,7 +4868,15 @@ icon for Add and a trash/delete icon for Delete, with localized tooltips and
 accessible names such as "Add item" and "Delete Item 3". Tooltips supplement,
 rather than replace, accessible button names. Preserve keyboard and touch access.
 
-Place the positional label above the complete item editor. For mixed values,
+Match row action placement for additional properties and additional items
+within a renderer set. With a separate label above the editor, put Rename and
+Delete at the trailing end of that label row. The item row offers Delete alone.
+Keep the editor at full width and reserve enough label space to prevent overlap.
+Use the same Delete button size for both rows within the renderer family.
+When the control integrates its label, use a compact trailing action column
+beside the editor, stacking multiple actions vertically.
+
+Place a separate positional label above the complete item editor. For mixed values,
 align the type selector and delegated value input on the same row; the label
 must not push only the selector down. Allow responsive stacking where necessary.
 Use each renderer set's normal container, spacing, and action presentation;
@@ -8668,6 +8677,28 @@ The schemas in this package use JSON Schema draft-07. Their `$id` values resolve
 under the documentation site's `schemas/` path. Register all the schemas by `$id`
 for offline validation; no network resolver is required.
 
+### Default data schema dialect
+
+`config.jsonformsExtended.defaultSchemaDialect` sets the validator dialect for
+a data schema that omits its root `$schema`. The setting is a form-wide
+meta-schema URI. Supported values are `http://json-schema.org/draft-07/schema#`
+(the default) and `https://json-schema.org/draft/2020-12/schema` where the
+integration supports Draft 2020-12. The standard URIs also accept an omitted
+or empty trailing fragment. An unsupported or malformed setting falls back to
+Draft-07.
+
+A host-supplied validator takes precedence. Otherwise an explicit root
+`$schema` selects the dialect before the configured fallback is considered.
+Report unsupported declarations through the integration's schema error path.
+Keep the authored schema and data intact when selecting the validator. A change
+to the effective dialect must refresh validation for the current data. The
+setting governs data validation and does not change the UI schema or config
+artifact dialect.
+
+[Default schema dialect example](../examples/default-schema-dialect/README.md)
+
+### Package schemas
+
 | Artifact | Validates |
 | --- | --- |
 | `jsonforms-uischema.schema.json` | Common UI element profile and shared definitions |
@@ -8729,6 +8760,38 @@ contracts. Switching hosts preserves current data and settings. Web components
 install actual component styles in their ShadowRoot and support styled portals,
 workers and overlays there. The host's color scheme must follow the selected
 mode, including system-mode changes.
+
+#### Web Component registration
+
+A Web Component distribution MUST provide a JavaScript registration API that
+accepts a custom element tag name, default host properties, and an optional
+`configureRenderers` callback. The callback receives the built-in
+renderer entries in dispatch order and returns the complete renderer registry
+for that tag. It can keep, add, remove, reorder, or replace entries. An empty
+result is valid. Omitting the callback preserves the built-in registry.
+Renderer dispatch uses the framework's ordinary tester ranking and tie
+behavior. Cell registrations are independent of the renderer registry.
+The form's built-in fallback and explicitly configured host capabilities
+continue to apply.
+
+The callback is trusted application code and is called once per customized tag
+against a read-only snapshot. The registration snapshots its result. Subsequent
+changes to the supplied arrays do not affect existing definitions. A customized
+tag, the default tag, and other customized tags have independent registries.
+Registering an already defined tag returns its existing definition without
+reapplying defaults or calling the callback.
+
+Renderer entry types are framework-specific. A renderer that uses framework
+hooks, context or reactive lifecycle APIs MUST use the same framework runtime
+as the Web Component. A distribution documents the suitable build or import
+entry point. A distribution MAY accept a registered custom element tag as an
+entry's `renderer`. It documents the JavaScript properties it assigns to that
+element. A renderer implemented as a custom element can be built independently
+of the wrapper.
+
+UI schemas may select registered types using ordinary renderer dispatch.
+Attributes, data and serialized configuration cannot supply or modify renderer
+registrations.
 
 Renderers use the underlying UI library's real controls, pickers, dialogs,
 menus, tree and split panes when available. A host may adapt a library primitive
@@ -9126,6 +9189,82 @@ and private, link-local and metadata destinations, allowing only explicitly
 approved internal services. Browser CORS and CSP confer no authorization.
 Denied operations issue no request and expose no cached data. See the
 [OWASP SSRF guidance](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html).
+
+## 33. Remote collections
+
+### 33.1 Paged browsing profile
+
+An array `Control` or `ListWithDetail` with `options.dataSource` reads pages through a host
+provider. Its scope resolves to a homogeneous array schema. A standalone
+browse view can use an array as its root schema with scope `#` and empty
+local data. A nested view scopes to an array property and may omit the
+optional property from the owning document. The item schema describes the
+columns and labels. The host validates the actual document,
+including genuine local arrays and any required properties. Browse rows are
+query state and MUST stay outside the owning form document, its change events
+and its validation. A renderer may adapt a page into an isolated read-only
+presentation with validation disabled.
+A projected row does not undergo full record validation.
+
+Apply the same array presentation selection as for the local schema and UI
+schema (§5.3a), including explicit choices. A plain flat object array uses the
+table, while a structurally nested object array uses the expandable detail
+presentation unless the author overrides it. Reuse the selected presentation,
+including its cells, detail layout and pagination placement, in read-only
+mode. Hide built-in Add, Delete,
+move, and mutation-only selection controls when remote mutations are
+unavailable. Preserve navigation used to inspect records, such as selecting
+a record in ListWithDetail. Disable local pagination and
+operations that would sort or filter only the loaded page. A renderer without
+support for the selected presentation or scope must display an unavailable
+state and issue no request or local mutation. Tuples and other specialized
+array editors retain their own data semantics. Omitting `dataSource` retains
+ordinary array behavior.
+
+Set `options.dataSource` to a nonblank virtual source name or an object with a
+nonblank `source` member. Both forms denote the same source. The host supplies
+a trusted registration independently of the UI schema. A declaration without
+a matching trusted registration makes no request and shows an unavailable
+state. Providers own access checks on every read. Names identify registrations,
+never network addresses. Existing resource declarations grant no collection
+capability.
+
+For a table, `options.columnDefs` selects display fields by literal field name.
+A provider can recommend columns for a host-generated browser. Do not expose
+undeclared or unauthorized fields by enumerating an arbitrary row object.
+For paged browsing, `options.pagination.pageSize` sets the requested positive
+integer size, with a default of 5. A host and provider may impose a smaller
+limit. Pages are numbered internally from zero. The provider returns stable,
+unique record IDs, projected data and a Boolean indicating whether a next page
+exists. A total is optional. Never infer a total from the number of loaded rows.
+Use the existing pager appearance. When the provider omits a total, show the
+current page and available navigation without a final page number.
+
+Request the first page when the view is mounted and visible, and request a new
+page through its pager. Display loading, empty and retryable failure states.
+After the first successful load, preserve the mounted header and navigation
+during page requests. Keep the last successful page visible until replacement
+rows arrive, and prevent overlapping navigation while the request is pending.
+On deactivation or replacement abort obsolete reads and ignore their results,
+including when the provider cannot abort. On replacement, retire the previous
+source's rows and actions immediately, even while the new source loads.
+Expose keyboard-accessible navigation
+inside the collection boundary. Keep selection and navigation independent of
+the parent document path. See the [Companies example](../examples/remote-collection/README.md).
+
+Hosts may opt in to opening separate Add and Edit forms from a supported
+browse presentation. Add opens the registered create form with new-record
+data. When persistence assigns the identifier, omit that field from the
+create form. Edit uses the registered edit form and loads the complete record
+using the stable provider ID. The edit form may display the ID as read-only.
+The host retains the original ID for the update and refreshes the collection
+after a successful save. Keep actions unavailable while the visible page is
+being replaced, when the host has not registered them, or when the collection
+is disabled. Authorization and form resolution are host responsibilities.
+
+Transport, mutation protocols, parent bindings, coordinated saves, computed
+columns and server-side sorting and filtering require the corresponding
+contracts and adapter evidence.
 
 ## Appendix A. Proposals outside v1 conformance
 

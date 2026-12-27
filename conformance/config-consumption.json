@@ -266,6 +266,12 @@
       "declaredAfter": false
     },
     {
+      "path": "config.jsonformsExtended.defaultSchemaDialect",
+      "status": "consumed",
+      "declaredBefore": false,
+      "declaredAfter": true
+    },
+    {
       "path": "config.jsonformsExtended.defaultTemplateLang",
       "status": "consumed",
       "declaredBefore": true,

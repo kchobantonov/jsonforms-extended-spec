@@ -31,6 +31,15 @@ for an approved layout change. Use the same example, interaction state, theme
 and viewport in both views. When a native component needs additional behavior,
 prefer augmenting it within the existing layout.
 
+## Data schema dialect selection
+
+For built-in validation, resolve the root `$schema` first and use
+`config.jsonformsExtended.defaultSchemaDialect` only when it is absent.
+Retain host-supplied validators, cache by effective dialect, and revalidate
+when that dialect changes. Check the configured Draft 2020-12 default, an
+explicit Draft-07 declaration and a change of config on the mounted form.
+See [§29](spec.md#default-data-schema-dialect).
+
 ## Presentation acceptance checklist
 
 | Element | Expected relationship |
@@ -91,6 +100,23 @@ child creation, ancestor permissions, confirmation after target replacement,
 root deletion prevention and parent selection after removal. Use the
 [recursive-tree example](../examples/recursive-tree/README.md); publish executed
 adapter results separately from the example's acceptance instructions.
+
+## Remote collection browsing
+
+Use the [paged browsing profile](spec.md#331-paged-browsing-profile) for
+registered sources. Keep request state at the collection occurrence. Verify
+that adding `options.dataSource` preserves the selected presentation for both
+flat and nested arrays, including when no presentation option is authored.
+Compare the same visible rows in local read-only and remote browsing modes.
+Verify that navigating pages or recovering from a failed request leaves the form
+document and its validation unchanged. The [Companies walkthrough](../examples/remote-collection/README.md)
+can run with a host provider that serves static JSON pages.
+
+When the host registers Add and Edit, check the purpose-specific form and
+initial data. Add can omit a server-assigned ID. Edit can display that ID
+read-only, loads the complete record, and targets the original provider ID.
+Verify that a successful save refreshes the list and that Cancel leaves it
+untouched.
 
 ## Array detail resolution
 

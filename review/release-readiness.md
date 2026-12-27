@@ -125,6 +125,38 @@ Review the public exports and GitHub/npm destinations under S2. Additional
 extractions can follow that first release and need their own consumer
 evidence.
 
+## Current collection and release checkpoint
+
+Changesets resolves the specification to 1.4.0 and the shared TypeScript
+package to 0.1.0. The specification package check passed with 58 examples
+and 10 offline schemas. The common TypeScript package passed 178 tests,
+including isolated page projection, local pagination precedence, and the
+lifecycle of retained host actions. Core production coverage was 95.94%
+statements, 91.45% branches, 98.87% functions, and 97.59% lines.
+
+React and Svelte consume the same packed collection policy during this
+work. React passed 52 extended and 18 base portable browser scenarios.
+Svelte passed 52 portable scenarios in each of four renderer sets. Both
+projects exercised the five remote browse presentations in native and Web
+Component demos and verified that provider replacement retires the old page.
+Svelte's remote browser suite passed 22 checks. The eight public React
+packages passed 4,523 tests and the React production coverage gate passed
+all six merged and strict owner scopes. Their project-owned records describe
+the exact boundaries of that evidence. The full Svelte production-coverage
+result and the complete per-set case mapping remain open.
+[React and Svelte project index](implementation-projects.md)
+
+Both installed Ajv 8.20.0 checks still accept `[1, "label", 2]` for
+`dialect.contains-tail` where the spec requires rejection. Ajv tracks this
+issue upstream. The Draft 2020-12 expectation remains in the release
+gate. The isolated Hyperjump browser probe passed all four dialect inputs
+against the current Svelte artifact. The React probe verified localized
+diagnostics and stable error ownership in Ant Design and shadcn. These
+probes supply validation results through a test host. R14 keeps Ajv in
+the production path pending a maintainer decision on integration.
+[Ajv issue 2720](https://github.com/ajv-validator/ajv/issues/2720) ·
+[Validator pilot](validator-pilot/README.md)
+
 ## Independent review rounds
 
 1. **Consistency.** Checked the normative rules against schemas and fixtures.

@@ -64,6 +64,7 @@ the focused examples for every remaining feature.
 | [Tree: maximum five levels](tree-max-depth/README.md) | [Appendix B](../docs/spec.md#finite-tree-depth) |
 | [JSON inference: paste data without a schema](json-inference/README.md) | [18.20](../docs/spec.md#1820-mixed-value-controls-and-navigation) |
 | [Editor details: objects, mixed types, and cells](editor-details/README.md) | [18.6](../docs/spec.md#186-shared-detail-ui-schema-selection) |
+| [Default schema dialect](default-schema-dialect/README.md) | [29](../docs/spec.md#default-data-schema-dialect) |
 | [Draft-07 metaschema](draft-07-metaschema/README.md) | [29](../docs/spec.md#29-json-schema-artifacts-and-validation-boundary) |
 
 ## Composition, templates and resources
@@ -76,6 +77,7 @@ the focused examples for every remaining feature.
 | [Template layout: string and native profiles](template-layout/README.md) | [13.5](../docs/spec.md#135-templatelayout) |
 | [Templates and slots: named UI schema reuse](template-slots/README.md) | [13.4](../docs/spec.md#134-template-and-slot) |
 | [Invoice reviewer from a directory](resource-reviewer/README.md) | [32](../docs/spec.md#32-external-resources) |
+| [Remote collection browsing](remote-collection/README.md) | [33.1](../docs/spec.md#331-paged-browsing-profile) |
 | [Resource interactions: search and paging](resource-interactions/README.md) | [32.4](../docs/spec.md#324-optional-interactions) |
 | [Dynamic playground: preview and configuration forms](dynamic-playground/README.md) | [11](../docs/spec.md#11-dynamic-values-and-path-grammar) |
 

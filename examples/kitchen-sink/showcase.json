@@ -65,6 +65,7 @@
         "template-layout",
         "template-slots",
         "resource-reviewer",
+        "remote-collection",
         "resource-interactions",
         "dynamic-playground"
       ]
@@ -76,6 +77,7 @@
         "markup-label",
         "button-actions",
         "additional-errors",
+        "default-schema-dialect",
         "validator-profile",
         "web-component-fonts",
         "job-application"

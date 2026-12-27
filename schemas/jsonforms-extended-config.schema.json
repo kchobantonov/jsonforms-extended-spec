@@ -170,6 +170,16 @@
           ],
           "description": "Permissions for string scripts and policies for URLs used by presentation elements."
         },
+        "defaultSchemaDialect": {
+          "description": "Meta-schema URI for data schemas without a root $schema. Host validators and explicit declarations take precedence.",
+          "enum": [
+            "http://json-schema.org/draft-07/schema#",
+            "http://json-schema.org/draft-07/schema",
+            "https://json-schema.org/draft/2020-12/schema",
+            "https://json-schema.org/draft/2020-12/schema#"
+          ],
+          "default": "http://json-schema.org/draft-07/schema#"
+        },
         "defaultTemplateLang": {
           "description": "Default TemplateLayout engine when the element does not specify lang. Falls back to ractive when no default is configured.",
           "allOf": [
