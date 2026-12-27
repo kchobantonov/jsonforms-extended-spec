@@ -64,22 +64,12 @@ can proceed with evidence collection independently.
 
 ### Evidence for the decisions
 
-- **R1** — [Cross-port findings](../../jsonforms-extended-core/docs/conformance/renderer-source-cross-check.md), [§8.8](../docs/spec.md) and `accordion.reopen` in [portable cases](../conformance/scenarios.json). The local React Ant Design run had seven passes and one failure. The other ports were inspected in source only.
-- **R2** — [Reuse and migration plan](../../jsonforms-extended-core/docs/conformance/reuse-assessment.md). In a sibling checkout see [core instructions](../../jsonforms-extended-core/README.md) and [the initial changeset](../../jsonforms-extended-core/.changeset/shared-layout.md). The packed consumer and source comparisons do not establish mounted renderer parity.
+- **R1** — [Cross-port findings](../../jsonforms-extended-core/docs/conformance/history/renderer-source-cross-check.md), [§8.8](../docs/spec.md) and `accordion.reopen` in [portable cases](../conformance/scenarios.json). The local React Ant Design run had seven passes and one failure. The other ports were inspected in source only.
+- **R2** — [Reuse and migration plan](../../jsonforms-extended-core/docs/conformance/history/reuse-assessment.md). In a sibling checkout see [core instructions](../../jsonforms-extended-core/README.md) and [the initial changeset](../../jsonforms-extended-core/.changeset/shared-layout.md). The packed consumer and source comparisons do not establish mounted renderer parity.
 - **R3–R4** — [Localization review](../docs/localization-review.md) and [current and proposed cases](../conformance/localization.json). Look for partial regional bundles, an intentionally empty translation and an accessible count after a locale switch.
 - **R5** — Compare the [reviewer walkthrough](../examples/resource-reviewer/README.md) with the [composed array](../examples/composed-array/README.md). Both profiles are optional.
 
 ## Human review when evidence is available
-
-- **React pilot23 visual checkpoint.** Actual production demo captures are ready
-  for the [Ant Design native reviewer](../../jsonforms-react-renderers/docs/conformance/reports/pilot23/antd-reviewer-native.png),
-  [Ant Design Web Component reviewer](../../jsonforms-react-renderers/docs/conformance/reports/pilot23/antd-reviewer-webcomponent.png),
-  [shadcn native numbered directory](../../jsonforms-react-renderers/docs/conformance/reports/pilot23/shadcn-numbered-native.png),
-  [shadcn Web Component numbered directory](../../jsonforms-react-renderers/docs/conformance/reports/pilot23/shadcn-numbered-webcomponent.png),
-  [shadcn native kitchen sink](../../jsonforms-react-renderers/docs/conformance/reports/pilot23/shadcn-kitchen-native.png),
-  and [shadcn Web Component kitchen sink](../../jsonforms-react-renderers/docs/conformance/reports/pilot23/shadcn-kitchen-webcomponent.png).
-  The production demo verified both edited names in the data editor and
-  reviewer selection followed by previous-page navigation in all four combinations.
 
 - [ ] **V1 · File interaction.** Review compact and narrow layouts against the [drawings](../docs/visual-references.md). Check whether individual removal, Clear all, long names, errors and keyboard focus are easy to find. Request screenshots or a live walkthrough from a real renderer first.
 - **Editor pilot23 visual checkpoint.** Review the [native numbered resource preview](../../jsonforms-editor/docs/implementation-evidence/pilot23/native-numbered-preview.png), [Web Component numbered resource preview](../../jsonforms-editor/docs/implementation-evidence/pilot23/webcomponent-numbered-preview.png), [native schema inference](../../jsonforms-editor/docs/implementation-evidence/pilot23/native-inference-preview.png), [Web Component schema inference](../../jsonforms-editor/docs/implementation-evidence/pilot23/webcomponent-inference-preview.png), [generic property editing](../../jsonforms-editor/docs/implementation-evidence/pilot23/native-generic-properties.png) and [renderer perspectives](../../jsonforms-editor/docs/implementation-evidence/pilot23/native-perspectives.png). See [editor implementation evidence](../../jsonforms-editor/docs/implementation-evidence/pilot23/README.md).
@@ -164,49 +154,9 @@ These checks need execution before asking for sign-off. Record the build and res
 - Verify denied, revoked and stale resource responses with an authorized mock. Test pending confirmations against replacement occurrences. Track individual port coverage in the [conformance workflow](../docs/conformance.md).
 - Before promotion revisit the [design backlog](../docs/todo.md), including newer JSON Schema behavior, timezone handling, reserved layout hints and content policies. Leave deferred work optional until a concrete use case warrants a decision.
 
-## Review-ready working artifacts
+## Current verification
 
-The current implementation checkpoints are recorded in [project status pages](implementation-projects.md),
-with exact revisions, test results and remaining gaps. Review the following
-working-tree artifacts when convenient. Implementation and verification continue
-while review is pending.
-
-- The refreshed [kitchen sink](../examples/kitchen-sink/README.md) and its grouped
-  56 companion examples. Svelte has mounted all 57 examples in all eight
-  native and standalone configurations, including Sketch.
-- The Svelte shadcn visual checkpoints for [grouped navigation](../../jsonforms-svelte/docs/conformance/reports/choice-pilot/shadcn-showcase-navigation.png),
-  [choice cards](../../jsonforms-svelte/docs/conformance/reports/choice-pilot/shadcn-kitchen-sink-choice-cards.png),
-  [composed array](../../jsonforms-svelte/docs/conformance/reports/composition-pilot/shadcn-composed-array.png),
-  [composed tuple](../../jsonforms-svelte/docs/conformance/reports/collection-regions-pilot/shadcn-tuple.png),
-  [directory search](../../jsonforms-svelte/docs/conformance/reports/resource-interactions-pilot/shadcn-search.png)
-  and [numbered resource paging](../../jsonforms-svelte/docs/conformance/reports/resource-interactions-pilot/shadcn-numbered.png).
-  These captures are from prior implementation checkpoints; current source
-  and packaging gates are tracked in progress.
-- The pilot23 normal build is ready for visual review, including
-  [Flowbite numbered resource selection](../../jsonforms-svelte/docs/conformance/reports/pilot23/screenshots/flowbite-numbered-resource.png),
-  [Skeleton composed object regions](../../jsonforms-svelte/docs/conformance/reports/pilot23/screenshots/skeleton-composed-regions.png),
-  [shadcn composed array cards](../../jsonforms-svelte/docs/conformance/reports/pilot23/screenshots/shadcn-composed-array.png),
-  and [Sketch reviewer selection on a narrow phone](../../jsonforms-svelte/docs/conformance/reports/pilot23/screenshots/sketch-reviewer-mobile.png).
-  The two resource captures show the actual selected reviewer after acknowledgement.
-  The full portable comparator passed 52/52 for each of these families.
-- File renderer captures from the full Svelte browser checkpoint include
-  [Flowbite narrow multiple files](../../jsonforms-svelte/docs/conformance/reports/pilot18/screenshots/flowbite-en-light-390-form.png),
-  [shadcn narrow multiple files](../../jsonforms-svelte/docs/conformance/reports/pilot18/screenshots/shadcn-en-light-390-form.png),
-  [shadcn dark table cells](../../jsonforms-svelte/docs/conformance/reports/pilot18/screenshots/shadcn-en-dark-1440-cell.png)
-  and [Skeleton Bulgarian grid](../../jsonforms-svelte/docs/conformance/reports/pilot18/screenshots/skeleton-bg-light-1440-grid.png).
-  The captures precede the final normal rebuild and provide reviewable examples
-  of responsive renderer geometry and native controls.
-- The editor's native and standalone structural fragment, generic renderer,
-  resource preview and ICU catalog preview screenshots in the sibling repository
-  `jsonforms-editor/docs/implementation-evidence/metadata-editor`.
-- Kotlin Material and Cupertino captures in
-  `jsonforms-kotlin/docs/scoped-pilot/pilot8/screenshots`.
-- React, Vue and Lit per-family observations and source coverage in each
-  implementation repository's `docs/implementation-evidence` folder.
-- R14 records the approved validator approach. The canonical case stays in
-  the suite and the built-in validator limitation stays visible. Renderer-host
-  ICU verification remains open after the shared formatter and offline editor
-  checks.
+See the [project index](implementation-projects.md) for status and reproduction commands. The [release checklist](release-readiness.md) records verification scope and blockers. Generate screenshots and reports from the installed spec when reviewing a new revision.
 
 ## Decision log
 
@@ -237,22 +187,6 @@ and [acknowledged selection](../../camunda-jsonforms-plugin/docs/implementation-
 The browser tests verify the submitted ID and the Maven tests exercise the
 embedded engine. Live container deployment remains to be verified.
 
-### Vue pilot23 visual checkpoint
-
-The production Vue demos were exercised in both native and Web Component
-modes, including a reviewer selected on the second directory page, navigation
-back to the first page with the saved ID retained in the Data editor, and
-edited kitchen-sink values. Review the native family presentations:
-
-- Ant Design Vue: [numbered reviewer](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo/jsonforms-vue-antdv-native-numbered-reviewer.png), [composed array](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo/jsonforms-vue-antdv-webcomponent-composed-array.png)
-- shadcn-vue: [numbered reviewer](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo/jsonforms-vue-shadcn-native-numbered-reviewer.png), [composed array](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo/jsonforms-vue-shadcn-webcomponent-composed-array.png)
-- Vuetify: [numbered reviewer](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo/jsonforms-vue-vuetify-native-numbered-reviewer.png), [composed array](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo/jsonforms-vue-vuetify-webcomponent-composed-array.png)
-
-The [complete capture directory](../../jsonforms-vue-renderers/docs/conformance/reports/pilot23/demo)
-includes the composed regions, basic resource reviewer and edited kitchen sink
-for all six combinations. Final conformance and production coverage checks
-remain in progress.
-
 ### Kotlin pilot23 native visual checkpoint
 
 Actual mounted Material and Cupertino demo journeys selected the second-page
@@ -272,18 +206,3 @@ mounts (57 examples per family) and 67 internal navigation paths in each family,
 including the current Group region bindings and the kitchen sink. The focused
 catalog and navigation results are available in the [JVM evidence](../../jsonforms-kotlin/docs/scoped-pilot/pilot25/gallery-focus/matrix/).
 Browser and device evidence is separate.
-
-### Pilot27 visual review
-
-- [Svelte shadcn kitchen sink](../../jsonforms-svelte/docs/conformance/reports/pilot27/screenshots/shadcn-kitchen-sink.png) and the [running preview](http://127.0.0.1:4193/#/examples/spec-kitchen-sink).
-- [Editor preview evidence](../../jsonforms-editor/docs/implementation-evidence/pilot27/README.md) includes native and Web Component screenshots of generic properties, renderer perspectives, composed arrays and resource selection. The [running editor demo](http://127.0.0.1:4194/) uses the verified local Svelte packages.
-- [React Ant Design kitchen sink](../../jsonforms-react-renderers/docs/conformance/reports/pilot27/antd-kitchen-native.png) and [React shadcn reviewer selection](../../jsonforms-react-renderers/docs/conformance/reports/pilot27/shadcn-reviewer-native.png). The [field report](../../jsonforms-react-renderers/docs/conformance/reports/pilot27/README.md) covers the ten new vectors across the registries and shared functions.
-
-The [project index](implementation-projects.md) records the
-current package, coverage and delivery checks.
-
-The Sketch composed-array overflow is reproduced in the
-[425 px before capture](../../jsonforms-svelte/docs/conformance/reports/pilot27/screenshots/sketch-composed-array-before.png).
-The [after capture](../../jsonforms-svelte/docs/conformance/reports/pilot27/screenshots/sketch-composed-array-after.png)
-shows the wrapped labels within the card outlines. The dedicated browser
-check passed in native and Web Component mode.

@@ -1,14 +1,15 @@
 # Implementation projects
 
-Each project owns its plan, status, test code and evidence. The spec supplies the
+Each project owns its plan, current status and tests. Reports are generated
+locally or by CI. The spec supplies the
 [portable case definitions](../docs/conformance.md), [verification criteria](../docs/conformance-verification.md)
 and [evidence template](../docs/conformance-report-template.md).
 
 | Project | Plan and status |
 | --- | --- |
-| React | [Plan](../../jsonforms-react-renderers/docs/conformance/implementation-plan.md) · [Status](../../jsonforms-react-renderers/docs/conformance/status.md) |
-| Svelte | [Plan](../../jsonforms-svelte/docs/conformance/implementation-plan.md) · [Status](../../jsonforms-svelte/docs/conformance/status.md) |
-| Vue | [Plan](../../jsonforms-vue-renderers/docs/conformance/implementation-plan.md) · [Status](../../jsonforms-vue-renderers/docs/conformance/status.md) |
+| React | [Status](../../jsonforms-react-renderers/docs/conformance/status.md) · [Plan](../../jsonforms-react-renderers/docs/conformance/implementation-plan.md) |
+| Svelte | [Status](../../jsonforms-svelte/docs/conformance/status.md) · [Plan](../../jsonforms-svelte/docs/conformance/implementation-plan.md) |
+| Vue | [Status](../../jsonforms-vue-renderers/docs/conformance/status.md) · [Plan](../../jsonforms-vue-renderers/docs/conformance/implementation-plan.md) |
 | Kotlin | [Plan](../../jsonforms-kotlin/docs/conformance/implementation-plan.md) · [Status](../../jsonforms-kotlin/docs/conformance/status.md) |
 | Lit | [Plan](../../jsonforms-lit/docs/conformance/implementation-plan.md) · [Status](../../jsonforms-lit/docs/conformance/status.md) |
 | Editor | [Plan](../../jsonforms-editor/docs/conformance/implementation-plan.md) · [Status](../../jsonforms-editor/docs/conformance/status.md) |
