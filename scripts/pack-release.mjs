@@ -48,6 +48,30 @@ try {
       JSON.parse(readFileSync(new URL(resolve('examples/object-control/uischemas.json'))));
       const celHelpers = JSON.parse(readFileSync(new URL(resolve('conformance/cel-helpers.json'))));
       assert.ok(celHelpers.cases.some(entry => entry.id === 'reserved-delimiters'), 'Portable CEL cases missing');
+      const suite = JSON.parse(readFileSync(new URL(resolve('conformance/suite.json'))));
+      for (const file of new Set(suite.collections.map(collection => collection.file))) {
+        JSON.parse(readFileSync(new URL(resolve('conformance/' + file))));
+      }
+      for (const [module, exportName] of [
+        ['remote-presentation', 'testRemotePresentation'],
+        ['remote-operation-forms', 'testRemoteOperationForms'],
+        ['web-component-fonts', 'testWebComponentFonts'],
+        ['url-policy', 'testWebComponentUrlPolicy'],
+        ['custom-registration', 'checkCustomRegistration'],
+      ]) {
+        const file = 'conformance/browser/' + module;
+        const adapter = await import(resolve(file + '.mjs'));
+        assert.equal(typeof adapter[exportName], 'function');
+        readFileSync(new URL(resolve(file + '.d.mts')));
+      }
+      readFileSync(new URL(resolve('conformance/browser/fixtures/PatrickHand-OFL.txt')));
+      const { mergeIntegrationLineHits } = await import(resolve('conformance/reporting/coverage-merge.mjs'));
+      assert.equal(typeof mergeIntegrationLineHits, 'function');
+      const { conditionalDiscovery, conditionalTemplateLookup, readonlyAlias } = await import(resolve('conformance/fixtures/renderer-cases.mjs'));
+      assert.ok(conditionalDiscovery.some(entry => entry.id === 'conditional-layout-discovery-nullable'));
+      assert.ok(conditionalTemplateLookup.registry.some(entry => entry.uischema.name === 'header'));
+      assert.ok(readonlyAlias.input.cases.some(entry => entry.config.readOnly === true));
+      readFileSync(new URL(resolve('conformance/fixtures/renderer-cases.d.mts')));
       const { examples } = await import(resolve('examples'));
       assert.deepEqual(examples.map(e => e.id), catalog.map(e => e.id), 'Example catalog mismatch');
       for (const entry of catalog) {

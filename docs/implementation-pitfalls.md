@@ -37,6 +37,12 @@ those outcomes.
 
 **Check:** Parse data separately from the schema and reload it. Object/array dropdowns, radios, cards and cells retain selection. See [choice controls](../examples/choice-controls/README.md).
 
+For orientation, resolve checkbox layout from the authored control before
+merging host defaults. Give the checkbox group an accessible name and preserve
+the individual choice order. Reserve the orientation announcement for roles
+that support it, such as radio groups. The `choice-orientation-precedence`
+vector distinguishes the observed layout from the accessible group state.
+
 ## P02 — Property keys are literal data
 
 **Trap:** Interpret dots, slashes, brackets or an empty key as navigation syntax; trim imported names; read inherited members such as `constructor` from a schema property map.
@@ -175,6 +181,19 @@ replaying an unchanged child list. Exercise a nested address edit in the
 kitchen-sink invalid dataset and then change a real visibility or sizing rule
 to verify both responsive editing and correct presentation updates.
 
+Paginated editors may also read their current bindings during widget cleanup.
+In Svelte, a raw snapshot at the control boundary keeps that cleanup from
+walking the full derivation graph. Exercise host replacement and page changes
+in a form with nested compositions and editable table cells. Verify that
+validation, page selection and subsequent edits settle through the actual
+renderer widgets.
+
+Render snapshots and action authority have different lifetimes. A retained
+picker button can receive an event after a peer edit changes permission and
+before the next render. Recheck the live enabled, visible and readonly state
+at commit time. Run the retained-Apply and valid-Apply variants through each
+temporal picker family.
+
 Adapter acceptance case: render five nested object/array composition levels, edit
 the deepest name, import a sixth level rejected by the final array's maxItems,
 and restore the original data. Verify both the descendant error and its removal,
@@ -258,7 +277,9 @@ control, preserve that newer ownership instead of reclaiming it.
 Native controls can synchronously update framework state from blur handlers.
 Release a retiring header's focus at a safe lifecycle boundary before hiding or
 removing it. A queued transition must not blur a newer focus owner. Keep native
-items, displayed labels, and selection consistent during the transition.
+items, displayed labels, and selection consistent during the transition. A rule
+can retire the focus target with its key still present. Check the target's next
+visibility as well as whether the key still exists.
 
 **Additional manual acceptance:** Focus a category header, then hide that category
 while retaining its disabled header in the DOM. Move focus to the selected
@@ -402,6 +423,13 @@ Cancel, verify focus returns to the opener, reopen, and accept a valid name.
 Repeat with translated messages and an isolated component host. This is a
 proposed interaction case, not evidence that any renderer has executed it.
 
+When a Web Component uses a toolkit that portals to the document by default,
+check the built element with only its packaged styles. The dialog content can
+appear while its backdrop has no hit area because the portal escaped the
+styled root. Keep the overlay in that root or supply the required styles and
+focus handling at its portal target. Click the actual backdrop after editing
+a tuple draft and check dismissal, preserved data and focus return.
+
 ## Dynamic overlays preserve typed values and committed data
 
 **Trap:** Treat a CEL integer as a JavaScript number without checking its range,
@@ -431,6 +459,11 @@ ordinary edits. Track platform-generated cancellation separately from a
 DOM-dispatched stale completion in `native-ime-host-replacement`. Chromium can
 cancel the original session upon value replacement, so another text injection
 can begin a fresh edit.
+
+Some native widgets defer displaying a controlled value while composition is
+active. Retiring the input can still leave a browser cancellation event aimed
+at its replacement. Check the visible value and committed document after that
+event, then use an ordinary keypress to verify the replacement remains editable.
 
 Native field teardown can finish a composition before the replacement editor
 has attached. Check the callback against its bound value and current document
@@ -684,6 +717,13 @@ meta-schema to a Draft-07 instance does not install 2020-12 keyword semantics.
 Select a compatible validator before compiling the form, without injecting a
 `$schema` or rewriting the authoring data. Recompute the selection when the
 effective config or schema declaration changes and respect a supplied validator.
+Reuse the compiled validation path when the host replaces only form data. A
+reactive host can republish every input in one props object even when the schema
+and selected validator have the same identities. Recreating the validator in
+that case repeats compilation and can restart diagnostics for a condition that
+never cleared. In an integration with a denied dynamic default, replacing data
+under the same schema keeps the default unapplied and its warning continuous.
+Switching to a plain schema and back starts a new warning interval.
 [Acceptance example](../examples/default-schema-dialect/README.md)
 
 ## Unevaluated keywords use validator feedback
@@ -756,8 +796,9 @@ nested editor and check that it has an accessible name. A generated control
 with scope `#` has no property name to use as its label. Use the localized
 item label or associate the input with its item heading. A heading alone
 does not name the field. Apply the association to the selected detail editor
-and let its descendants retain their own labels. Preserve authored detail
-labels and instructions. Generated controls for `properties.value: true`
+and let its descendants retain their own labels. When the inline layout hides
+repeated labels, still pass the item name to the input. Preserve authored
+detail labels and instructions. Generated controls for `properties.value: true`
 must expose an editable arbitrary value.
 Preserve an independently imported value prohibited by a `false` sibling
 schema when editing the permitted property. See `unrestricted-schema-positions`
@@ -1580,6 +1621,10 @@ the adapter retires the picker session. Test both the modal dismissal and a
 retained confirmation after permissions change. Keep the target identity
 stable when testing live bound and locale changes. Use an explicit replacement
 signal when testing a new document containing the same saved value.
+In `temporal-bound-literal-owner`, the replacement object describes the
+document after a single bound update. Apply that update to the bound's literal
+parent while the picker stays open. Use the host's document replacement path
+for the separate `temporal-picker-retired-session` case.
 
 Lazy locale loading can change the UI library's provider tree if the locale
 becomes temporarily undefined. Keep the provider mounted with an explicit
@@ -1746,6 +1791,18 @@ them again. Separate projection data from diagnostic publication ownership.
 Do not deduplicate by message globally: two object paths or independent forms
 can legitimately encounter the same failure. Clear ownership/reporting state
 when the failure resolves or the boundary changes.
+
+A lazy Markdown renderer should keep its diagnostic state while the same
+label remains mounted and its text changes. Recreating the renderer during
+that update can report both the old and new instance's refusal. Test a refused
+link, a successfully rendered safe link, and another refusal on the same
+label. Wait for each document update to render before applying the next one.
+
+An `ImageView` can carry a Control-style scope while remaining display-only.
+When an upstream tester identifies controls by the presence of `scope`, a
+generic editor can win on boolean or unconstrained properties. Assert the
+selected display renderer, literal member lookup and exposed `src`. Observe
+image loading feedback separately from URL policy approval.
 
 JSON Forms core accepts `readOnly` as a UI/config compatibility alias. Removing
 renderer-specific alias code does not remove that core behavior. Preserve core
@@ -2393,6 +2450,30 @@ A visible page can outlive its query while the next request is loading.
 Disable its write actions during that interval and reject callbacks retained
 from a replaced or unmounted page. Exercise a retained Edit callback with
 the same row index on two different pages.
+
+## Raw cron syntax and scheduler compatibility
+
+The six-field reference editor can preserve cyclic ranges such as `FRI-MON`
+without projecting them into the picker. A host that schedules with Spring
+should validate the stored expression with Spring's parser. Report scheduler
+syntax rejections through schema validation and keep the rejected text
+editable. [Spring range parsing](https://github.com/spring-projects/spring-framework/blob/main/spring-context/src/main/java/org/springframework/scheduling/support/BitsCronField.java)
+
+## URLs and image data require different checks
+
+Classify an authority using the web platform's URL grammar, including slash
+and backslash in the authority prefix. Apply the dedicated image-data flag
+even when `data` appears in the host's scheme allow-list. An allowed source
+still needs ordinary image loading and decoding. Verify all three decisions
+with the `url-policy-authority-and-inline-images` behavior case.
+
+## Registry reads on ordinary form edits
+
+Renderers and cells obtain their registries from the current host. A reactive
+copy of a supplied registry can schedule its entire dependent renderer graph
+when form data changes. Read the registry and readonly flag directly from the
+host when dispatching. Verify that a large form stays responsive after data
+updates and that replacing a registry still refreshes its dispatch results.
 
 ## Shadow-hosted controls need their border defaults
 

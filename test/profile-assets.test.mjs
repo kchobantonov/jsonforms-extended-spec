@@ -45,9 +45,14 @@ test('2020-12 samples preserve standard expectations independently of validator 
     const validate = ajv.compile(schema);
     for (const sample of samples) {
       const result = validate(sample.data);
-      if (id === 'dialect.contains-tail' && !sample.valid && result) {
-        t.diagnostic('Known validator gap: unevaluated tail accepted. No conformance credit.');
-      } else assert.equal(result, sample.valid, id);
+      if (id === 'dialect.contains-tail' && JSON.stringify(sample.data) === '[1,"label",2]') {
+        assert.equal(sample.valid, false, 'Draft 2020-12 rejects the unevaluated index');
+        if (result) {
+          t.diagnostic('Deferred Ajv discrepancy (ajv-validator/ajv#2720): unevaluated tail accepted.');
+          continue;
+        }
+      }
+      assert.equal(result, sample.valid, id);
     }
   }
 });

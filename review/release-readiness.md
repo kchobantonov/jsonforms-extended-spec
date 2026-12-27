@@ -108,8 +108,9 @@ native UI, form lifecycle, authorization and transport, and editor history
 with their current owners. Continue extraction after two consumers prove
 the same decision and interface.
 
-React, Svelte and Vue use the local resource-refresh archive. The editor and
-Lit have separate runtime pins. The latest [core check](../../jsonforms-extended-core/docs/implementation-evidence/installed-151/check.log.gz)
+React, Svelte and Vue used the local resource-refresh archive for the
+151-case checkpoint. The editor and Lit have separate runtime pins. That
+[core check](../../jsonforms-extended-core/docs/implementation-evidence/installed-151/check.log.gz)
 passed 167 tests against the 151-case spec snapshot, with 96.17% statements,
 92.39% branches, 99.55% functions and 97.75% lines. Lint, formatting, types,
 both packed module formats and Fallow passed. The
@@ -125,7 +126,7 @@ Review the public exports and GitHub/npm destinations under S2. Additional
 extractions can follow that first release and need their own consumer
 evidence.
 
-## Current collection and release checkpoint
+## Earlier collection and release checkpoint
 
 Changesets resolves the specification to 1.4.0 and the shared TypeScript
 package to 0.1.0. The specification package check passed with 58 examples
@@ -134,28 +135,101 @@ including isolated page projection, local pagination precedence, and the
 lifecycle of retained host actions. Core production coverage was 95.94%
 statements, 91.45% branches, 98.87% functions, and 97.59% lines.
 
-React and Svelte consume the same packed collection policy during this
-work. React passed 52 extended and 18 base portable browser scenarios.
+React and Svelte consumed the same packed collection policy at that
+checkpoint. React passed 52 extended and 18 base portable browser scenarios.
 Svelte passed 52 portable scenarios in each of four renderer sets. Both
 projects exercised the five remote browse presentations in native and Web
 Component demos and verified that provider replacement retires the old page.
 Svelte's remote browser suite passed 22 checks. The eight public React
 packages passed 4,523 tests and the React production coverage gate passed
 all six merged and strict owner scopes. Their project-owned records describe
-the exact boundaries of that evidence. The full Svelte production-coverage
-result and the complete per-set case mapping remain open.
+the exact boundaries of that evidence. The current Svelte production and
+per-set results are documented below.
 [React and Svelte project index](implementation-projects.md)
 
-Both installed Ajv 8.20.0 checks still accept `[1, "label", 2]` for
-`dialect.contains-tail` where the spec requires rejection. Ajv tracks this
-issue upstream. The Draft 2020-12 expectation remains in the release
-gate. The isolated Hyperjump browser probe passed all four dialect inputs
+Both installed Ajv 8.20.0 checks accepted `[1, "label", 2]` for
+`dialect.contains-tail` where the spec requires rejection. The maintainer
+deferred this one failure for React and Svelte release preparation on
+December 27, 2026. Keep the standard expectation and report the result as
+a deferred failure. The isolated Hyperjump browser probe passed all four dialect inputs
 against the current Svelte artifact. The React probe verified localized
 diagnostics and stable error ownership in Ant Design and shadcn. These
 probes supply validation results through a test host. R14 keeps Ajv in
-the production path pending a maintainer decision on integration.
+the production path. Work on replacing the validator is deferred.
 [Ajv issue 2720](https://github.com/ajv-validator/ajv/issues/2720) ·
 [Validator pilot](validator-pilot/README.md)
+
+## Portable suite and shared code cleanup
+
+The [JSON suite index](../conformance/suite.json) identifies 18 fixture
+collections, including 53 ordered scenarios and 160 behavior cases. The
+collections describe setup, actions and expected observations. Optional
+Playwright probes cover remote collections, Web Component fonts and URL
+policy. The example checker follows the same dialect precedence as the
+renderer contract. The spec passed 332 Node tests, 91 TypeScript tests, the
+site build and an offline install of the packed package with 59 examples
+and 10 schemas.
+
+The core owns the shared types and policies for dynamic path and input
+projection, layouts and control state, resources and choices, validation
+diagnostics, temporal and numeric controls, Markdown and CEL, fonts and
+signature surfaces, and Monaco schema registration. The core passed 446
+tests, with 95.42% statements, 91.11% branches, 97.47% functions and 97.45%
+lines. Both package formats, declaration checks and Fallow passed.
+
+The [combined Fallow audit](implementation-projects.md#active-release-preparation)
+found zero clone groups across 1,734 React and Svelte files using both existing
+configurations. Thirty-six audited sources have at least 400 lines. The
+largest is under 600 lines. The review addressed runtime responsibilities in
+the form host, grid controllers and Monaco wrappers. It also separated demo
+styles, public registration types and shared adapter contracts.
+
+### React and Svelte
+
+React completed 29 build targets, 68 release checks and 4,546 package tests.
+Ant Design and shadcn each passed 52 extended and 18 base ordered scenarios.
+Both delivered Web Components passed the standalone and extracted browser
+checks. All six production coverage scopes met the 85% floor on every metric.
+The [React status](../../jsonforms-react-renderers/docs/conformance/status.md)
+records the evidence by delivery and renderer.
+
+Svelte built 38 library and six demo targets, packed 14 public archives
+and passed 66 release checks. Flowbite, Skeleton, shadcn and shadcn Sketch
+each passed 52 ordered scenarios and the standalone delivery checks. The
+packed focused matrix passed 350 tests. The production coverage replay
+added 112 browser checks and cleared 85% on every metric with no missing
+source maps. Branch coverage was 85.20% for Flowbite, 85.43% for Skeleton,
+85.13% for shadcn and 85.31% for Sketch. The independent Sketch gate passed
+2,694 tests and reached 85.24% branches. The
+[Svelte status](../../jsonforms-svelte/docs/conformance/status.md) records
+the evidence by delivery and renderer.
+
+The renderer evidence records trusted Chromium composition and stale-event
+checks under the IME case. Physical OS IME delivery remains unverified. The
+specified rejection for the [deferred Ajv case](README.md#draft-2020-12-validator-follow-up)
+is the expectation used by the fixtures.
+
+### Vue
+
+Vue adopted the same core candidate after the React and Svelte gates.
+Its spec archive also includes the browser observer that accepts both
+Web Component event payload shapes. All three Vue families passed the 52
+applicable ordered cases in standalone and extracted delivery. Twelve
+browser adapters covering the 16 added behavior cases passed in both
+modes. The isolated application verified declarations, ESM and CommonJS
+for the ten Vue candidate archives. The mounted suite passed 1,072 tests
+in 119 files. All four production source scopes met the 85% coverage floor
+with zero missing source maps. The three standalone and three demo Chromium
+coverage shards passed on the same build. The strict combined result had
+zero missing maps and at least 88.65% branch coverage in each scope.
+[Vue delivery evidence](../../jsonforms-vue-renderers/docs/implementation-evidence/portable-suite/README.md)
+
+### Published dependencies
+
+The renderer rehearsals use local spec and TypeScript core candidates.
+After publication, replace the overrides with released versions and rerun
+the frozen installs, package checks and browser delivery checks before
+committing the renderer changes.
 
 ## Independent review rounds
 

@@ -113,6 +113,8 @@ the experimental resolver; they do not implement the advanced cases.
 Pass the supplied `schema.json`, `uischema.json` and `data.json` to the form host. Preserve absent documents. An example marked `profiles: ["scoped"]` uses the optional scoped authoring schema. Apply
 `config.json` and `translations.json` where present. Create a translator for the
 active locale and rebuild it when that locale changes.
+The example package check validates each data schema against its declared
+meta-schema or the configured [default dialect](../docs/spec.md#default-data-schema-dialect).
 
 Registered UI schemas live in portable `uischemas.json` ([registry schema](../schemas/example-registry.schema.json)). Each entry has a
 `uischema` and an optional declarative `match`. A named template omits `match`

@@ -1,7 +1,6 @@
 // Optional dependency-free comparator. Renderers need only read and write JSON.
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
@@ -11,6 +10,21 @@ export const suite = JSON.parse(bytes);
 export const suiteSha256 = createHash('sha256').update(bytes).digest('hex');
 const schema = JSON.parse(read('evidence.schema.json'));
 const profiles = new Set(suite.cases.map(c => c.profile));
+
+function sameJson(left, right) {
+  if (left === right) return true;
+  if (left === null || right === null || typeof left !== 'object' || typeof right !== 'object') {
+    return false;
+  }
+  if (Array.isArray(left) || Array.isArray(right)) {
+    return Array.isArray(left) && Array.isArray(right) && left.length === right.length &&
+      right.every((item, index) => Object.hasOwn(left, index) && sameJson(left[index], item));
+  }
+  if (Object.getPrototypeOf(left) !== Object.getPrototypeOf(right)) return false;
+  const keys = Object.keys(right);
+  return Object.keys(left).length === keys.length &&
+    keys.every(key => Object.hasOwn(left, key) && sameJson(left[key], right[key]));
+}
 
 function checkFields(value, shape) {
   assert.ok(value && typeof value === 'object' && !Array.isArray(value), 'Expected object');
@@ -52,7 +66,7 @@ export function compare(evidence, specRevision, selected = []) {
     let i = 0;
     for (const [step, instruction] of steps.entries()) {
       if (!instruction.assert) continue;
-      if (!isDeepStrictEqual(record.observations[i++], instruction.expected)) {
+      if (!sameJson(record.observations[i++], instruction.expected)) {
         return {...meta, status: 'failed', step, assertion: instruction.assert};
       }
     }

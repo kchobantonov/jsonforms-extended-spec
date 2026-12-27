@@ -71,6 +71,19 @@ test('require complete, correctly scoped evidence with independent expectations'
   assert.throws(() => compare(evidence,'fixture',['unknown']));
 });
 
+test('the comparator uses JSON number equality without coercing other types', () => {
+  const results = suite.cases.filter(item => item.profile === 'mixed-code').map(item => ({
+    id: item.id,
+    observations: structuredClone(item.steps.filter(step => step.assert).map(step => step.expected)),
+  }));
+  const draft = results.find(item => item.id === 'draft.json');
+  const committed = draft.observations.find(value => value?.amount?.x === 0);
+  committed.amount.x = -0;
+  assert.ok(compare({ ...evidence, results }, 'fixture', ['mixed-code']).passed);
+  committed.amount.x = '0';
+  assert.equal(compare({ ...evidence, results }, 'fixture', ['mixed-code']).passed, false);
+});
+
 test('CLI reports case-level failures and exits nonzero for missing evidence', async t => {
   const { spawnSync } = await import('node:child_process');
   const { mkdtemp, writeFile, rm } = await import('node:fs/promises');

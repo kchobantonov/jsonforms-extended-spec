@@ -1,5 +1,6 @@
 # Portable conformance case reference
 
+The [JSON suite index](../conformance/suite.json) lists all fixture collections.
 The [suite catalog](../conformance/README.md) identifies shared test inputs,
 expected outcomes and test boundaries. [Scenarios](../conformance/scenarios.json)
 give each interaction a stable ID, spec section, applicability profile,
@@ -27,7 +28,9 @@ the intended result. When a case leaves a mock request or a confirmation
 outstanding, its pending state is part of the observation.
 
 Compare typed JSON including exact strings and array order. Object key order
-is immaterial. Missing keys, null and empty containers are distinct.
+is immaterial. Missing keys, null and empty containers are distinct. Compare
+JSON numbers by their value, including signed representations of zero.
+[JSON Schema Core §4.2.2](https://json-schema.org/draft/2020-12/json-schema-core#section-4.2.2)
 
 | Fixture actions | Interaction being tested |
 | --- | --- |

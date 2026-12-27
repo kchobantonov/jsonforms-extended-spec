@@ -1,13 +1,23 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import Ajv from 'ajv';
+import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 
 // Use Ajv's bundled standard meta-schema; do not publish a fork.
-const dataAjv = new Ajv({ allErrors: true, strict: false, validateFormats: false });
-export function dataSchemaValidator(schema) {
-  const valid = dataAjv.validateSchema(schema);
-  dataSchemaValidator.errors = dataAjv.errors;
+const dataSchemaOptions = { allErrors: true, strict: false, validateFormats: false };
+const draft07 = new Ajv(dataSchemaOptions);
+const draft2020 = new Ajv2020(dataSchemaOptions);
+const draft2020Uri = 'https://json-schema.org/draft/2020-12/schema';
+
+export function dataSchemaValidator(schema, config) {
+  if (schema?.$schema === '') throw new Error('The root $schema declaration is empty');
+  const uri = schema?.$schema === undefined
+    ? config?.jsonformsExtended?.defaultSchemaDialect
+    : schema.$schema;
+  const validator = uri === draft2020Uri || uri === draft2020Uri + '#' ? draft2020 : draft07;
+  const valid = validator.validateSchema(schema);
+  dataSchemaValidator.errors = validator.errors;
   return valid;
 }
 
@@ -48,14 +58,23 @@ export async function validateProject(root) {
   let checked = 0;
   for (const entry of catalog) {
     if (checks['example.schema.json'] && !checks['example.schema.json'](entry)) failures.push(`${entry.id}: invalid catalog entry`);
+    const config = entry.files.includes('config.json')
+      ? await readJson(join(root, 'examples', entry.id, 'config.json'))
+      : undefined;
+    const exampleValidators = {
+      'schema.json': dataSchemaValidator,
+      'uischema.json': checks['jsonforms-extended-uischema.schema.json'],
+      'dynamic-uischema.json': checks['jsonforms-dynamic-uischema.schema.json'],
+      'config.json': checks['jsonforms-extended-config.schema.json'],
+    };
     for (const file of entry.files) {
-      const data = await readJson(join(root, 'examples', entry.id, file));
-      let schemaName = { 'uischema.json': 'jsonforms-extended-uischema.schema.json', 'dynamic-uischema.json': 'jsonforms-dynamic-uischema.schema.json', 'config.json':'jsonforms-extended-config.schema.json', 'schema.json':'http://json-schema.org/draft-07/schema#' }[file];
-      if (schemaName) {
-        const validate = file === 'schema.json' ? dataSchemaValidator : checks[schemaName];
+      const data = file === 'config.json' ? config : await readJson(join(root, 'examples', entry.id, file));
+      if (Object.hasOwn(exampleValidators, file)) {
+        const validate = exampleValidators[file];
+        const validateDocument = () => file === 'schema.json' ? validate(data, config) : validate(data);
         const exceptions = invalid.filter(x => x.example === entry.id && x.file === file);
         if (exceptions.length) {
-          validate(data);
+          validateDocument();
           const errors = structuredClone(validate.errors ?? []);
           for (const item of exceptions) {
             if (!errors.some(e => e.instancePath === item.pointer || e.instancePath.startsWith(item.pointer + '/'))) failures.push(`${entry.id}/${file}${item.pointer}: expected rejection absent`);
@@ -66,7 +85,7 @@ export async function validateProject(root) {
           const scoped = checks['jsonforms-scoped-uischema.schema.json'];
           if (!scoped(data)) failures.push(`${entry.id}: ${JSON.stringify(scoped.errors)}`);
         }
-        if (!validate(data)) failures.push(`${entry.id}/${file}: ${JSON.stringify(validate.errors)}`);
+        if (!validateDocument()) failures.push(`${entry.id}/${file}: ${JSON.stringify(validate.errors)}`);
         checked++;
       }
       if (file === 'uischemas.json') {

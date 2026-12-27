@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { validators, readJson, validateProject, dataSchemaValidator } from '../scripts/validation.mjs';
+import { atPointer, validators, readJson, validateProject, dataSchemaValidator } from '../scripts/validation.mjs';
 import { examples } from '../examples/index.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const checks = await validators(root);
@@ -40,6 +40,36 @@ test('behavior vectors are identified separately from executed authoring tests',
   assert.equal(new Set(vectors.map(x=>x.id)).size,vectors.length);
   for (const v of vectors) { assert.ok(v.section); assert.ok(v.input); assert.ok(v.expected); }
 });
+test('the portable suite indexes all fixture documents and resolves each case', async () => {
+  const { version, caseReference, verificationGuide, exampleCatalog, collections } =
+    await readJson(join(root, 'conformance/suite.json'));
+  assert.equal(version, 1);
+  for (const path of [caseReference, verificationGuide, exampleCatalog]) {
+    await readFile(join(root, 'conformance', path));
+  }
+  const paths = await readdir(join(root, 'conformance'), { recursive: true });
+  const supportFiles = new Set(['suite.json', 'metadata/pilot.json']);
+  const fixtures = paths.filter(path =>
+    path.endsWith('.json') && !path.endsWith('.schema.json') && !supportFiles.has(path));
+  assert.deepEqual([...new Set(collections.map(entry => entry.file))].sort(), fixtures.sort());
+
+  const keys = new Set();
+  for (const { file, pointer, idField, single, kind } of collections) {
+    assert.ok(kind, file);
+    const document = await readJson(join(root, 'conformance', file));
+    const selected = atPointer(document, pointer);
+    const entries = single ? [selected] : selected;
+    assert.ok(Array.isArray(entries) && entries.length > 0, file + '#' + pointer);
+    for (const [index, entry] of entries.entries()) {
+      assert.ok(entry && typeof entry === 'object' && !Array.isArray(entry), file);
+      const id = idField ? entry[idField] : single ? pointer : pointer + '/' + index;
+      assert.ok(typeof id === 'string' && id.length > 0, file);
+      const key = file + '#' + id;
+      assert.ok(!keys.has(key), 'Duplicate case ' + key);
+      keys.add(key);
+    }
+  }
+});
 test('spec and walkthroughs stay independent of component libraries', async () => {
   const catalog = await readJson(join(root,'examples/catalog.json'));
   for (const path of ['docs/spec.md',...catalog.map(x=>`examples/${x.id}/README.md`)]) {
@@ -75,6 +105,22 @@ test('published schemas do not advertise unimplemented options', async () => {
 test('example data schemas use the standard meta-schema, without redefining extension keywords', () => {
   assert.equal(dataSchemaValidator({type:'object', properties:{name:{type:'string', minLength:-1}}}), false);
   assert.equal(dataSchemaValidator({type:'string', transform:['hostDefinedTransform']}), true);
+});
+
+test('example data schemas use the configured meta-schema unless the schema declares its own', () => {
+  const draft07 = 'http://json-schema.org/draft-07/schema';
+  const draft2020 = 'https://json-schema.org/draft/2020-12/schema';
+  const tuple = { type: 'array', prefixItems: [] };
+  const config = { jsonformsExtended: { defaultSchemaDialect: draft2020 + '#' } };
+
+  assert.equal(dataSchemaValidator(tuple), true, 'Draft-07 treats prefixItems as an unknown keyword');
+  assert.equal(dataSchemaValidator(tuple, config), false, 'Draft 2020-12 requires a nonempty prefixItems array');
+  assert.equal(dataSchemaValidator({ ...tuple, $schema: draft07 }, config), true);
+  assert.equal(dataSchemaValidator({ ...tuple, $schema: draft2020 + '#' }), false);
+  assert.equal(dataSchemaValidator({ ...tuple, prefixItems: [{ type: 'number' }] }, config), true);
+  assert.equal(dataSchemaValidator(tuple, { jsonformsExtended: { defaultSchemaDialect: 'unknown' } }), true);
+  assert.throws(() => dataSchemaValidator({ ...tuple, $schema: '' }, config), /declaration is empty/);
+  assert.throws(() => dataSchemaValidator({ ...tuple, $schema: 'https://example.org/unknown' }, config), /no schema/);
 });
 
 test('the portable config inventory matches current and retired schema paths', async () => {

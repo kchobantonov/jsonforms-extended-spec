@@ -6,7 +6,7 @@ Forms renderer implementations.
 - [Read the specification](docs/spec.md)
 - [Implement a new renderer or port](docs/implementation-guide.md)
 - [Review easily overlooked behaviors](docs/implementation-pitfalls.md)
-- [Find conformance cases](conformance/README.md) and [compare UI relationships](docs/visual-references.md)
+- [Find conformance cases](conformance/README.md), [load the JSON suite index](conformance/suite.json), and [compare UI relationships](docs/visual-references.md)
 - [Describe a renderer for visual authoring](docs/renderer-metadata.md)
 - [Compose customer cards](examples/composed-array/README.md) or [bind a reviewer directory](examples/resource-reviewer/README.md)
 - [Read the consistency review](docs/review.md), [translation review](docs/localization-review.md) and [migration notes](docs/migrating.md)

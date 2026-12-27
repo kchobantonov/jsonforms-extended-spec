@@ -27,9 +27,20 @@
     "section": "33.1",
     "input": {
       "source": "companies",
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": { "name": { "type": "string", "title": "Name" } }
+        }
+      },
+      "uischema": { "type": "Control", "scope": "#", "label": "Companies", "options": { "readonly": true, "elementLabelProp": "name" } },
+      "id": "alder",
+      "record": { "name": "Alder Design" },
+      "nestedProperty": { "name": "offices", "schema": { "type": "array", "items": { "type": "string" } }, "data": ["Sofia"] },
       "actions": [
-        "Render the same read-only company records locally and through a registered provider. Change only whether the control declares dataSource.",
-        "Repeat with a flat item schema, then add a nested array property to the item schema, then set table to true on the nested control."
+        "Pair a local view containing the record with a remote view with empty document data. Add only options.dataSource to the remote UI schema. Register one page containing the supplied ID and record and hasNext false.",
+        "Compare the two flat views. Add the supplied offices property to the item schema and both kinds of record and compare again. Then set options.table true in both views and compare again."
       ]
     },
     "expected": {
@@ -43,10 +54,21 @@
     "id": "remote-collection-opens-operation-form",
     "section": "33.1",
     "input": {
+      "source": "companies",
+      "pageSize": 1,
+      "pages": [
+        { "rows": [{ "id": "provider-alder", "data": { "name": "Alder Design" } }], "hasNext": true },
+        { "rows": [{ "id": "provider-birch", "data": { "name": "Birch Studio" } }], "hasNext": false }
+      ],
+      "createData": { "name": "" },
+      "fullRecords": {
+        "provider-birch": { "id": "B-31", "name": "Birch Studio", "notes": "Full record only" }
+      },
+      "replacementName": "Birch Studio North",
       "actions": [
-        "Register separate Create and Edit forms for an authorized collection.",
-        "Open Add and inspect its new-record draft. Open Edit from a row on a later page.",
-        "Cancel one edit, then save a change in a new edit session."
+        "Mount a browse control for projected company names with the supplied page size. Register a provider serving the supplied pages and host actions that open separate Create and Edit forms.",
+        "Open Add and inspect createData without an identifier field, then close it. Navigate to the second page and open Edit. Resolve the full record using the provider row ID. Make the editor for its business identifier read-only.",
+        "Change the name to replacementName and cancel. Reopen Edit for the same row, change the name again and save. Record which provider ID was targeted, whether the page was reread and whether the updated record became visible."
       ]
     },
     "expected": {
@@ -1425,6 +1447,65 @@
             ]
           }
         ]
+      },
+      "localeChangeVariant": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "data": {
+          "notes": "Kept"
+        },
+        "uischema": {
+          "type": "Group",
+          "label": "Fallback",
+          "elements": [
+            {
+              "type": "VerticalLayout",
+              "slot": "header",
+              "elements": [
+                {
+                  "type": "Label",
+                  "text": "Hidden",
+                  "rule": {
+                    "effect": "HIDE",
+                    "condition": {
+                      "scope": "#",
+                      "schema": {}
+                    }
+                  }
+                },
+                {
+                  "type": "Label",
+                  "text": "Heading",
+                  "i18n": "heading"
+                }
+              ]
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/notes"
+            }
+          ]
+        },
+        "key": "heading.text",
+        "catalogs": {
+          "en": "Heading",
+          "bg": "Заглавие"
+        },
+        "operations": [
+          "mount with the English catalog",
+          "switch to the Bulgarian catalog"
+        ],
+        "expected": {
+          "initialAccessibleName": "Heading",
+          "translatedAccessibleName": "Заглавие",
+          "retainedInputIdentity": true
+        }
       }
     },
     "expected": {
@@ -3298,6 +3379,107 @@
     }
   },
   {
+    "id": "group-template-slot-lookup",
+    "section": "8.1 and 13.5",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "business"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "then": {
+          "properties": {
+            "vatNumber": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "vatNumber",
+            "notes"
+          ]
+        }
+      },
+      "data": {
+        "kind": "personal",
+        "notes": "Kept",
+        "vatNumber": "Retained VAT"
+      },
+      "uischema": {
+        "type": "Group",
+        "label": "Partner",
+        "options": {
+          "conditionalFields": true
+        },
+        "elements": [
+          {
+            "type": "Template",
+            "name": "partner-summary",
+            "slot": "header"
+          },
+          {
+            "type": "Template",
+            "name": "header"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/notes"
+          }
+        ]
+      },
+      "editorFields": [
+        { "type": "Control", "scope": "#/properties/vatNumber", "label": "VAT", "name": "vatNumber" },
+        { "type": "Control", "scope": "#/properties/notes", "label": "Notes", "name": "notes" }
+      ],
+      "registeredTemplates": [
+        {
+          "type": "VerticalLayout",
+          "name": "partner-summary",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Expanded header"
+            }
+          ]
+        },
+        {
+          "type": "VerticalLayout",
+          "name": "header",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Named body"
+            }
+          ]
+        }
+      ],
+      "operations": [
+        "mount the Group and expand both registered templates",
+        "observe the accessible Group name, the header, the body and the editable controls"
+      ]
+    },
+    "expected": {
+      "groupName": "Partner",
+      "headerText": "Expanded header",
+      "bodyText": "Named body",
+      "editableControlCount": 1
+    }
+  },
+  {
     "id": "conditional-template-positional",
     "section": "13.5 / Conditional fields",
     "input": {
@@ -3860,6 +4042,9 @@
     "section": "15.1",
     "input": {
       "integration": "JSON Forms core",
+      "schema": { "type": "string" },
+      "data": "Original",
+      "uischema": { "type": "Control", "scope": "#" },
       "cases": [
         {
           "config": {
@@ -3882,6 +4067,11 @@
             "readOnly": true
           },
           "readonly": false
+        },
+        {
+          "config": { "readOnly": true, "separateReadonlyFromDisabled": true },
+          "options": {},
+          "readonly": true
         },
         {
           "config": {
@@ -4183,6 +4373,139 @@
             "scope": "#/properties/notes"
           }
         ]
+      },
+      "allRegionVariant": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "footer",
+            "cover"
+          ],
+          "properties": {
+            "showHeader": {
+              "type": "boolean"
+            },
+            "duplicate": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            },
+            "footer": {
+              "type": "string",
+              "minLength": 2
+            },
+            "cover": {
+              "type": "string",
+              "minLength": 2
+            },
+            "unknown": {
+              "type": "string",
+              "minLength": 2
+            }
+          }
+        },
+        "data": {
+          "footer": "x",
+          "cover": "x",
+          "showHeader": true,
+          "notes": "",
+          "duplicate": ""
+        },
+        "uischema": {
+          "type": "Group",
+          "label": "Fallback",
+          "options": {
+            "collapsible": true,
+            "showDataIndicator": true,
+            "showValidationIndicator": true
+          },
+          "elements": [
+            {
+              "type": "VerticalLayout",
+              "slot": "header",
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#/properties/showHeader",
+                  "schema": {
+                    "const": true
+                  }
+                }
+              },
+              "elements": [
+                {
+                  "type": "Label",
+                  "text": "Heading"
+                },
+                {
+                  "type": "Label",
+                  "text": "Supporting text"
+                }
+              ]
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/duplicate",
+              "label": "Duplicate",
+              "slot": "header"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/notes",
+              "label": "Notes"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/footer",
+              "label": "Footer",
+              "slot": "footer",
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#/properties/showHeader",
+                  "schema": {
+                    "const": true
+                  }
+                }
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/cover",
+              "label": "Cover",
+              "slot": "cover",
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#/properties/showHeader",
+                  "schema": {
+                    "const": true
+                  }
+                }
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/unknown",
+              "label": "Unknown",
+              "slot": "unknown"
+            }
+          ]
+        },
+        "actions": [
+          "mount the group with the header rule enabled and focus the Notes field",
+          "replace showHeader with false through the host",
+          "replace showHeader with true and unknown with x through the host"
+        ],
+        "expected": {
+          "visibleLabel": "Heading",
+          "hiddenLabel": "Fallback",
+          "coverAndFooterHiddenWhenRuleFails": true,
+          "focusedBodyEditorRetained": true,
+          "laterHeaderMatchRemainsInBody": true,
+          "dataAndValidationIndicatorsRemainVisible": true
+        }
       },
       "actions": [
         "focus notes and select text",
@@ -4961,7 +5284,11 @@
         {"schema":{"type":"object","properties":{"a.b":{"type":"object","properties":{"start":{"type":"string","format":"date"},"end":{"type":"string","format":"date","formatMinimum":{"$data":"1/start"}}}}}},"uischema":{"type":"Control","scope":"#/properties/a.b/properties/end","options":{"dateFormat":"YYYY-MM-DD","showActions":true}},"data":{"start":"2025-01-01","a.b":{"start":"2025-01-10","end":"2025-01-09"}},"replacement":{"start":"2025-01-01","a.b":{"start":"2025-01-08","end":"2025-01-09"}}},
         {"schema":{"type":"object","properties":{"":{"type":"object","properties":{"start":{"type":"string","format":"date"},"end":{"type":"string","format":"date","formatMinimum":{"$data":"1/start"}}}}}},"uischema":{"type":"Control","scope":"#/properties//properties/end","options":{"dateFormat":"YYYY-MM-DD","showActions":true}},"data":{"start":"2025-01-01","":{"start":"2025-01-10","end":"2025-01-09"}},"replacement":{"start":"2025-01-01","":{"start":"2025-01-08","end":"2025-01-09"}}}
       ],
-      "actions": ["Open the date picker", "Apply the replacement data while the picker is open", "Cancel without editing the selected date"]
+      "actions": [
+        "Open the date picker.",
+        "While it stays open, update only the start field under the same literal parent to its value in replacement. Keep the form instance, current end value and target identity. Do not signal a document replacement.",
+        "Cancel without editing the selected date. The committed document still equals replacement."
+      ]
     },
     "expected": {"initialValid":false,"initialPickerAcceptOperable":false,"afterReplacementValid":true,"afterReplacementPickerAcceptOperable":true,"cancelPreservesReplacement":true}
   },
@@ -5205,6 +5532,116 @@
         {"sourcePermitted":false,"writes":0},
         {"sourcePermitted":true,"writes":0}
       ]
+    }
+  },
+  {
+    "id": "image-view-literal-source",
+    "section": "13.1",
+    "input": {
+      "uischema": {
+        "type": "ImageView",
+        "scope": "#/properties/photo~1~0.name",
+        "alt": "Portrait"
+      },
+      "schema": {
+        "type": "object",
+        "properties": {
+          "photo/~.name": true
+        }
+      },
+      "data": {
+        "photo/~.name": "/portrait.png"
+      },
+      "variants": [
+        {
+          "id": "literal-member"
+        },
+        {
+          "id": "null-source",
+          "data": {
+            "photo/~.name": null
+          }
+        },
+        {
+          "id": "boolean-false",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "photo/~.name": false
+            }
+          }
+        },
+        {
+          "id": "explicit-empty",
+          "uischema": {
+            "type": "ImageView",
+            "scope": "#/properties/photo~1~0.name",
+            "alt": "Portrait",
+            "src": ""
+          }
+        },
+        {
+          "id": "non-string-source",
+          "data": {
+            "photo/~.name": 42
+          }
+        }
+      ]
+    },
+    "expected": {
+      "literal-member": {
+        "src": "/portrait.png",
+        "alt": "Portrait",
+        "diagnostics": []
+      },
+      "null-source": {
+        "src": null,
+        "alt": null,
+        "diagnostics": []
+      },
+      "boolean-false": {
+        "src": null,
+        "alt": null,
+        "diagnostics": [
+          "image.scopeNotString"
+        ]
+      },
+      "explicit-empty": {
+        "src": null,
+        "alt": null,
+        "diagnostics": []
+      },
+      "non-string-source": {
+        "src": null,
+        "alt": null,
+        "diagnostics": [
+          "image.nonStringSource"
+        ]
+      }
+    }
+  },
+  {
+    "id": "url-policy-authority-and-inline-images",
+    "section": "12, 13.1, 13.3",
+    "input": {
+      "schema": {"type":"object"},
+      "linkLabel": "Policy link",
+      "imageLabel": "Policy image",
+      "action": "Mount each variant with a Link and ImageView. Inspect the exposed href and src without navigating or requiring the image to decode.",
+      "variants": [
+        {"id":"relative", "href":"/help", "src":"/conformance-image.png", "options":{}},
+        {"id":"authority", "href":"/\\assets.example.invalid/help", "src":"//assets.example.invalid/image.png", "options":{}},
+        {"id":"image-data-disabled", "href":"/help", "src":"data:image/png;base64,AAAA", "options":{"allowedSchemes":["data","https"],"allowImageDataUrls":false}},
+        {"id":"non-image-data", "href":"/help", "src":"data:text/plain,caption", "options":{"allowedSchemes":["data","https"],"allowImageDataUrls":true}},
+        {"id":"image-data-enabled", "href":"/help", "src":"DATA:IMAGE/PNG;base64,AAAA", "options":{"allowImageDataUrls":true}}
+      ]
+    },
+    "expected": {
+      "relative": {"href":"/help","src":"/conformance-image.png"},
+      "authority": {"href":null,"src":null},
+      "image-data-disabled": {"href":"/help","src":null},
+      "non-image-data": {"href":"/help","src":null},
+      "image-data-enabled": {"href":"/help","src":"DATA:IMAGE/PNG;base64,AAAA"}
     }
   },
   {

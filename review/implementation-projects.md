@@ -17,3 +17,53 @@ and [evidence template](../docs/conformance-report-template.md).
 
 Prioritize Svelte, React and the editor. Continue Kotlin before Lit.
 Track the [validator pilot](validator-pilot/README.md) separately.
+
+## Active release preparation
+
+- [x] Audit the spec, schemas, examples and tests for consistency with each
+  other and with upstream standards. Package the framework-neutral
+  [JSON suite index](../conformance/suite.json) and fixtures with the spec.
+- [x] Measure duplication in one Fallow run across React and Svelte. Resolve
+  duplicated implementation logic and shared type definitions in the
+  TypeScript core, under the feature that owns each contract. Run each
+  project's own Fallow checks as well.
+- [x] Review source files in the 400–600 line range and above. Split files
+  around distinct responsibilities where that improves readability. Review
+  folder placement, file names, public exports and function names.
+- [x] Run the ordered suites, linked behavior checks, delivery rehearsals
+  and production coverage gates for React and Svelte. The reports retain
+  the [single deferred Ajv failure](README.md#draft-2020-12-validator-follow-up)
+  and the physical OS IME evidence limit.
+- [x] Run the same release gates for Vue Ant Design, shadcn and Vuetify.
+- [ ] Prepare renderer changes for commits using the released spec and
+  TypeScript core.
+
+Run `node review/audit-renderer-duplication.mjs` from the spec checkout.
+The script snapshots the current tracked and unignored source files from
+both sibling projects, including uncommitted edits. It carries over their
+existing clone exclusions, runs Fallow once on the combined tree, and writes
+the full clone report and a source file list sorted by length to a temporary
+directory. The combined scan measures source duplication. Use the original
+projects with installed dependencies for dead-code, health and build checks.
+Add `--check` to fail when the combined scan finds clone groups.
+
+The combined baseline counted 145 clone groups, including 134 that
+crossed the React and Svelte boundary. It measured 42 sources at 400 lines
+or more and 12 at 600 lines or more. The strict release-candidate run
+passed with zero clone groups and zero duplicate lines across 1,734 files.
+The run used the existing clone exclusions from both projects. Its source
+inventory counted 36 files at 400 lines or more and zero at 600 lines or more.
+
+The core now owns policies and types used by both renderers, including
+dynamic binding and projection, Monaco schema registration, font
+registration, array choices, validation diagnostics and control
+presentation. The React grid separates its frame, column binding and row
+details. Svelte separates form initialization, dynamic readiness and
+result publication, and delegates grid columns, cells and row navigation.
+The file review also covered demo stylesheets, locale dictionaries and
+public export lists.
+
+The individual React and Svelte Fallow clone checks passed. React's
+dead-code scan passed. Svelte's scan flags `RadioClearFrame`, which Flowbite,
+Skeleton and shadcn render through the common package export. Both projects
+have Fallow health advisories.

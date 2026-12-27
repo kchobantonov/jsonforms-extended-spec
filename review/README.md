@@ -96,6 +96,17 @@ spec version recommendation, core publishing prerequisites and commit scope.
 
 ## Draft 2020-12 validator follow-up
 
+The maintainer deferred work on Ajv issue 2720 on December 27, 2026. The
+React and Svelte cleanup may proceed with this single known implementation
+exception. Keep `dialect.contains-tail` in the suite. Its sample
+`[1, "label", 2]` remains invalid under Draft 2020-12. Record an observed
+acceptance as a deferred failure with the installed Ajv version. Run and
+enforce the positive sample, the sibling case and every other applicable
+case. Any release-readiness claim under this exception identifies the
+failing sample and leaves full Draft 2020-12 validation unverified.
+[JSON Schema Draft 2020-12 §11.2](https://json-schema.org/draft/2020-12/draft-bhutton-json-schema-01#section-11.2) ·
+[Ajv issue 2720](https://github.com/ajv-validator/ajv/issues/2720)
+
 - [x] **R14 · Keep the current renderer validator and run a separate pilot.**
   Ajv 8.20.0 accepted `[1, "label", 2]` in the
   `dialect.contains-tail` case. The standard and the portable fixture

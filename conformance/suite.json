@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "caseReference": "../docs/conformance.md",
+  "verificationGuide": "../docs/conformance-verification.md",
+  "exampleCatalog": "../examples/catalog.json",
+  "collections": [
+    { "file": "scenarios.json", "pointer": "/cases", "kind": "scenarios", "idField": "id" },
+    { "file": "behavior.json", "pointer": "", "kind": "behavior", "idField": "id" },
+    { "file": "authoring.json", "pointer": "", "kind": "authoring", "idField": "id" },
+    { "file": "review.json", "pointer": "", "kind": "review", "idField": "id" },
+    { "file": "config-consumption.json", "pointer": "/properties", "kind": "configuration", "idField": "path" },
+    { "file": "dialects.json", "pointer": "", "kind": "dialect", "idField": "id" },
+    { "file": "expected-invalid.json", "pointer": "", "kind": "invalid-examples" },
+    { "file": "localization.json", "pointer": "/current", "kind": "localization", "idField": "id" },
+    { "file": "localization.json", "pointer": "/proposed", "kind": "localization", "idField": "id", "proposed": true },
+    { "file": "icu.json", "pointer": "/cases", "kind": "icu", "idField": "id" },
+    { "file": "icu.json", "pointer": "/reject", "kind": "icu", "idField": "id" },
+    { "file": "cel-helpers.json", "pointer": "/cases", "kind": "cel", "idField": "id" },
+    { "file": "cel-helpers.json", "pointer": "/numericCases", "kind": "cel", "idField": "id" },
+    { "file": "cel-helpers.json", "pointer": "/timestampCases", "kind": "cel", "idField": "function" },
+    { "file": "metadata/generic.json", "pointer": "", "kind": "editor", "idField": "id" },
+    { "file": "metadata/generic-selection.json", "pointer": "", "kind": "editor", "idField": "id", "single": true },
+    { "file": "metadata/perspectives.json", "pointer": "/cases", "kind": "editor", "idField": "id" },
+    { "file": "visuals.json", "pointer": "/references", "kind": "visual", "idField": "anchor" }
+  ]
+}

@@ -32,3 +32,7 @@ pages without replacing a saved ID whose choice is outside the current page.
 Both categories use mock directory records. No live service or credential is
 required. The optional interaction, cursor and numbered-navigation capabilities
 must be implemented and verified separately from the basic items-only picker.
+
+The [reference mock host](mock-host.mjs) supplies the same two directory
+providers to JavaScript demos. It contains fixture records, verifies request
+shape and origin, and exercises cancellation without a live service.

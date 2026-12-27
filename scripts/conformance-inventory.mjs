@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import assert from 'node:assert/strict';
 import MarkdownIt from 'markdown-it';
+import { atPointer } from './validation.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const hash = input => createHash('sha256').update(input).digest('hex');
@@ -97,6 +98,7 @@ const behavior = JSON.parse(vectors).map(({id, section}) => ({id, section}));
 // Pin all case sources, including new files that have no dedicated runner yet.
 // These are inventory rows. A runner must report the actual subtests and inputs.
 const files = [];
+const { collections } = JSON.parse(read('conformance/suite.json'));
 for (const directory of ['conformance', 'test', 'typescript/test']) {
   const names = readdirSync(new URL('../' + directory + '/', import.meta.url),
     { recursive: true, withFileTypes: true });
@@ -105,14 +107,18 @@ for (const directory of ['conformance', 'test', 'typescript/test']) {
     const path = folder.replaceAll('\\', '/') + '/' + entry.name;
     const bytes = readFileSync(new URL('../' + path, import.meta.url));
     const row = {path, sha256:hash(bytes), disposition:'unreviewed'};
-    if (path.endsWith('.json') && !path.endsWith('.schema.json')) {
+    const groups = collections.filter(collection => path === 'conformance/' + collection.file);
+    if (groups.length) {
       const document = JSON.parse(bytes);
-      const groups = Array.isArray(document) ? [['',document]] : Object.entries(document);
-      row.entries = groups.flatMap(([key, values]) => {
-        if (!Array.isArray(values)) return [];
-        const prefix = key ? '/' + key.replaceAll('~','~0').replaceAll('/','~1') : '';
-        return values.map((item, i) => ({
-          pointer: prefix + '/' + i, id: item?.id, status:'unverified'
+      row.entries = groups.flatMap(({ pointer, idField, kind, single, proposed }) => {
+        const value = atPointer(document, pointer);
+        const cases = single ? [value] : value;
+        return cases.map((item, index) => ({
+          pointer: single ? pointer : pointer + '/' + index,
+          id: idField === undefined ? undefined : item[idField],
+          kind,
+          proposed: proposed === true || item.status === 'proposed',
+          status: 'unverified',
         }));
       });
     }

@@ -2685,6 +2685,10 @@ The extension namespace does not define a second `restrict` key.
 **URL-bearing targets:** `Link.href`, `ImageView.src` including
 scope-resolved sources, and Markdown links and images.
 
+Allow a relative destination only if it inherits the host's authority.
+Reject a scheme-relative authority, including a slash and backslash sequence
+that the browser interprets as the start of an authority. [WHATWG URL parser](https://url.spec.whatwg.org/#relative-slash-state)
+
 For URL templates, data, item and locale substitutions MUST use
 **percent-encoding equivalent to `encodeURIComponent`**. Permitted config and
 context substitutions are host-provided URL components. The final URL MUST
@@ -2696,7 +2700,9 @@ one: setting it produces no effect and no error. Image data URLs, when
 enabled, accept image MIME types only. This includes SVG image data URLs; a host
 may apply a narrower MIME policy. The image-data flag must not permit other
 media types or bypass the host's content security policy.
-Only the JSON boolean `true` enables image data URLs.
+Only the JSON boolean `true` enables image data URLs. Listing `data` among
+allowed schemes does not enable image data URLs. Compare the scheme and MIME
+type case-insensitively.
 
 ## 13. ImageView, Separator, Link and templates
 
@@ -7886,7 +7892,12 @@ Support `*`, comma lists, inclusive ranges and positive steps. Field ranges are
 0–59 seconds/minutes, 0–23 hours, 1–31 days of month, 1–12 months, and 0–7 days
 of week (0 and 7 denote Sunday). The reference profile also supports named months
 and weekdays, `?` in the day fields, and the documented `L`, `W` and `#` day
-selectors. A host must register a validator for this format; a string format
+selectors. The reference editor preserves imported cyclic ranges such as
+`FRI-MON` as raw text. If the host sends expressions to Spring, validate them
+with Spring's parser before scheduling and surface any rejection through the
+form's ordinary schema validation. [Spring cron expression reference](https://docs.spring.io/spring-framework/reference/integration/scheduling.html#scheduling-cron-expression)
+
+A host must register a validator for this format. A string format
 annotation alone does not establish cron validation or schedule execution.
 Register cron validation as a JSON Schema format or keyword extension and report
 its failures through normal schema validation. The cron control MUST NOT
@@ -8731,8 +8742,10 @@ an expression is safe to execute, a bound is comparable, or a renderer behaves
 correctly. Those require semantic and behavioral conformance tests. Neither a
 schema nor an editor grants script permissions.
 
-Example data-schema documents are checked using the standard draft-07 meta-schema
-bundled with Ajv. This package does not republish or extend the JSON meta-schema.
+Example data-schema documents are checked against the standard meta-schema
+for the effective dialect. The example checker uses Ajv's bundled Draft-07
+and Draft 2020-12 meta-schemas. This package does not republish or extend
+those meta-schemas.
 Custom keyword shapes and behavior belong to the selected validator integration;
 standard meta-schema validation does not check those extensions. Applications
 using another dialect must select its corresponding validator and meta-schema.
