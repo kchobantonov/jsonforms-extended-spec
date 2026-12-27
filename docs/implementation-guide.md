@@ -49,6 +49,8 @@ See [§29](spec.md#default-data-schema-dialect).
 | Verification code | Test the allocated field width with all boxes and actions present. Let the boxes compact before scrolling. For the Kitchen Sink example, all six boxes fit in the 220 px field when Clear appears. |
 | Invalid ordinary control | Native invalid styling, accessible state and the applicable error indicator; readable error text below the control. Tooltip-only feedback is insufficient. |
 | Table cell | Column header supplies the label. Compact local feedback belongs beside/in the cell; error text is available through the accessible indicator/tooltip instead of expanding every row. |
+| Boolean table cell | Keep the widget at the same position in valid and invalid rows. Position the error and clear actions independently and check they remain distinct targets. |
+| Table validation | Keep the error indicator beside the table title and place the descendant notice after the rows, before pagination. Give the jump icon a localized tooltip and accessible name. Hover previews details. Keyboard and touch users can also reveal them. Only an explicit navigation action jumps to the first error. |
 | Container | Direct errors stay at the container boundary; descendant summaries follow the container-specific contract and do not replace field-level feedback. Object direct-error feedback excludes a child-error notice. |
 | Dynamic property | One property-name label. Name error indicator stays beside it, with edit/delete actions aligned separately. |
 | Object | The resolved Group identifies the object boundary. Do not replace it with a VerticalLayout merely because the title is absent. Omit empty static sections and redundant internal frames. |
@@ -56,6 +58,13 @@ See [§29](spec.md#default-data-schema-dialect).
 | Composition | A sole applicable branch needs no branch navigation; several alternatives retain the relevant selector. |
 
 These are semantic locations, not fixed coordinates. Follow the detailed feature rules for exceptions, such as boolean labels or explicitly hidden labels.
+
+Browser demo toolbars expose **Import form** and **Export form**. The embedded
+`.form.json` document uses the editor keys `schema`, `uischema`, `uischemas`,
+`data`, `config` and `i18n`. Check a round trip with edited data and an authored
+translation. Import opens a separate example and leaves the built-in catalog
+available. Stored values and the distinction between missing data and JSON
+`null` survive the round trip.
 
 When a Boolean property has a Boolean `const`, keep its default checkbox or
 requested switch and let schema validation report a constraint failure.

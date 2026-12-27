@@ -6629,6 +6629,21 @@ renderer-generated aggregation, not an additional validator error, and MUST NOT
 replace the cell's feedback. Correcting the value MUST clear the local error
 when validation succeeds.
 
+In a Boolean column, align checkboxes and switches across rows regardless of
+whether an individual cell shows a validation indicator or clear action. Give
+these actions their own space so appearing or disappearing feedback does not
+shift the editor.
+
+In a normal table, place the collection error indicator beside the table title
+when the collection validation policy enables it. Place the descendant notice
+after the rows and before pagination when both are visible. A collapsed table
+may show that notice beside its header so the navigation action remains
+available. When the notice offers navigation, use an icon button with a
+localized accessible name and tooltip. Activating it reveals the first
+affected item. Previewing validation details must leave the current page,
+selection and data intact. Support pointer hover and provide keyboard and touch
+access to the same details.
+
 Clearing follows the shared clear-control contract and is distinct from switching
 off: switching off stores false. False still counts as a present value for the
 clear affordance. In dynamic-property context clearing must retain the key under

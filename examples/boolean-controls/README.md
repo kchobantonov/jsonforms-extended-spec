@@ -77,6 +77,14 @@ never presented as a valid true or false selection.
 The **Invalid values** tab shows one localized type error per field. Any
 supplemental state description is available to assistive technology.
 
+On **Table cells**, check the error indicator beside **Team** and the local
+indicator on Richard Roe's **Active** cell. The summary appears below the rows.
+The Active checkboxes align across both rows while the invalid cell displays
+its error icon.
+Hover over the title indicator to preview details or use its keyboard or touch
+interaction. The icon beside the summary has a localized **Go to first error**
+tooltip and takes you to the affected row.
+
 ## Agreement is a schema rule, not a widget
 
 `handbookAccepted` has schema `{"type": "boolean", "const": true}` and holds

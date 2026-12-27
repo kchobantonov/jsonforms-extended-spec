@@ -215,7 +215,10 @@ where supported. This is proposed cross-platform acceptance; the Svelte
 
 **Behavior:** The invalid cell/control carries local feedback. Containers retain direct errors and a separate localized descendant notice. A notice such as “Some items contain errors” is renderer-generated, not an AJV keyword error. Respect hidden validation and count opt-ins.
 
-**Check:** The second row's boolean value is the string `"false"`. Mark that cell as well as the table summary. Correcting it removes both applicable indicators. Check direct array contains errors independently from row errors.
+Center Boolean widgets independently of local validation. A conditional icon in
+the same layout track as the widget can move only the invalid row's checkbox.
+
+**Check:** In Boolean controls → Table cells, mark Richard Roe's Active cell and put the collection indicator beside Team. The notice follows the rows and its localized icon action reveals the affected row. Hover over the title indicator and check that the details appear without changing selection, page or data. Check keyboard and touch access. Correcting the value removes the applicable indicators. Check direct array `contains` errors independently from row errors.
 
 ## P09 — Error translations have defined precedence
 
