@@ -110,12 +110,12 @@ the same decision and interface.
 
 React, Svelte and Vue used the local resource-refresh archive for the
 151-case checkpoint. The editor and Lit have separate runtime pins. That
-[core check](../../jsonforms-extended-core/docs/implementation-evidence/installed-151/check.log.gz)
+[core check](https://github.com/kchobantonov/jsonforms-extended-core/blob/408b37c147c67a3a729bd6e8f9bf5895575a760c/docs/implementation-evidence/installed-151/check.log.gz)
 passed 167 tests against the 151-case spec snapshot, with 96.17% statements,
 92.39% branches, 99.55% functions and 97.75% lines. Lint, formatting, types,
-both packed module formats and Fallow passed. The
-[source comparison](../../jsonforms-extended-core/docs/implementation-evidence/release-review/candidate-compare.log)
+both packed module formats and Fallow passed. The adapter source comparison
 matched Group, rows and default Spacer in React and Svelte.
+[Core conformance status](../../jsonforms-extended-core/docs/conformance/status.md#standalone-baseline)
 
 The [core repository](https://github.com/kchobantonov/jsonforms-extended-core)
 has a GitHub origin. Published spec 1.3.0 lacks several core test fixtures.
