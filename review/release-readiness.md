@@ -1,24 +1,37 @@
 # Specification and shared TypeScript release review
 
-## December 28 closeout rehearsal
+## December 28 release candidate
 
 The Changesets plans resolve to spec **1.4.0** and shared core **0.1.0**.
-The spec passed `pnpm check` with 422 Node tests, 94 TypeScript tests, 62
+The spec passed `pnpm check` with 423 Node tests, 95 TypeScript tests, 62
 examples, 303 subject docs and 10 schemas in the isolated package. Shared
-core passed `pnpm check` with 472 tests, type declarations, coverage, packed
+core passed `pnpm check` with 482 tests, type declarations, coverage, packed
 ESM and CommonJS delivery, and the Fallow thresholds.
 
 React, Svelte and Vue each completed a frozen install with the same local
 spec and core candidates. The active archives are
-`chobantonov-jsonforms-extended-spec-1.3.0-closeout-final.tgz` and
-`chobantonov-jsonforms-extended-core-0.0.0-closeout-final.tgz`. Changesets
+`chobantonov-jsonforms-extended-spec-1.3.0-second-review.tgz` and
+`chobantonov-jsonforms-extended-core-0.0.0-second-review-boundary.tgz`. Changesets
 assigns the release versions when the packages are prepared for publication.
 
-The nine standalone React, Svelte and Vue registries passed the
+On the first review candidate, the nine standalone React, Svelte and Vue registries passed the
 [responsive mode probe](probe-responsive-mode.cjs). It exercises fixed
 width, span, weight and restored width while retaining editor focus and
 selection. The [closeout checklist](spec-review-assessment.md#review-closeout)
-tracks outstanding renderer evidence for this candidate.
+tracks the first review's renderer evidence.
+
+The second review's focused checks covered malformed-table recovery,
+responsive and Slot sizing, hidden paging actions, expandable choice arrays,
+remote page retention, dialect fallback and scoped diagnostics. Custom nested
+array regressions passed in React, Svelte and Vue, including arrays with no
+stored value in Svelte and Vue. The React run passed 109 tests, and Flowbite,
+Skeleton and shadcn each passed 26 mounted Svelte tests. Vue passed 21 mounted
+tests across Ant Design Vue, shadcn-vue and Vuetify, including the full table
+suite in each registry, and eight scoped-profile tests. The native and Web Component editor
+checks verified Monaco markers for malformed and corrected tables. Ant Design
+React's date-time picker limitation is documented in its renderer status.
+These checks follow the first review candidate's standalone production runs
+described below.
 
 The React native and Web Component production demos passed the remote
 collection checks in Ant Design and shadcn. All 28 Svelte production demo

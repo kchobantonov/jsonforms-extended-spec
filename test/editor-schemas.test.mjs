@@ -130,3 +130,27 @@ test('offline UI schema editor checks Group label placement inside object detail
   assert.equal(validate(ui), false);
   assert.ok(validate.errors.some(error => error.instancePath === '/options/detail/options/labelPlacement'));
 });
+
+
+test('malformed table structures receive schema markers and unusable breakpoints warn at the override', async () => {
+  const cell = { type: 'Control', scope: '#/properties/note' };
+  for (const shape of [
+    { columns: [{header:'bad'}], rows: [[cell]] },
+    { columns: 0, rows: [[cell]] },
+    { rows: [[cell]] },
+    { columns: [null], rows: [[cell]] },
+    { columns: 1, rows: { invalid: true } },
+    { columns: 1, rows: [false, [cell]] },
+    { columns: 1, rows: [['bad']] },
+    { columns: 1, rows: [[cell]], caption: 'bad' },
+  ]) {
+    const invalid = { type: 'TableLayout', ...shape };
+    assert.equal(validate(invalid), false);
+  }
+  const ui = await load('responsive-horizontal-layout');
+  ui.options.breakpoints.medium = -1;
+  assert.equal(validate(ui), false);
+  assert.ok(uiSchemaWarnings(ui).some(warning =>
+    warning.code === 'layout.unknownBreakpoint' && warning.path.endsWith('/responsive/medium'),
+  ));
+});

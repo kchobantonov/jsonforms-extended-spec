@@ -64,6 +64,10 @@ function checkUi(node, report) {
     return;
   }
   if (!node || typeof node !== 'object') return;
+  if (node.type === 'Link' && node.href === '/untranslated' && node.label === 'Untranslated link') {
+    assert.equal(node.i18n, undefined, 'This link demonstrates the authored fallback');
+    return;
+  }
   for (const field of ['label', 'text', 'alt', 'description']) {
     if (
       typeof node[field] === 'string' && node[field].trim()

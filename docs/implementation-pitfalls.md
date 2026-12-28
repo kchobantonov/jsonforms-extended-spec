@@ -2683,6 +2683,12 @@ on the positional label row.
 
 ## Authored table cell position
 
+Check ordinary array-table column widths in a wide container. Expanding a fixed
+table to fill its wrapper can make the browser redistribute the extra width
+among authored columns. Verify the measured width against the resize handle's
+current value. Within a composite cell, reserve the validation indicator's
+space so adding or clearing an error preserves the preview width.
+
 In the release-readiness [TableLayout example](../examples/table-layout/README.md),
 compare the rollout status picker and deployment note in the framework-native
 view and in a standalone Web Component hosted on a plain page. Use the same
@@ -2720,11 +2726,12 @@ table. Use the actual cell edges, so a divider stops at a spanned cell and
 realigns when the cell geometry changes. Keep decorative strokes out of the
 accessibility tree and pointer hit testing.
 
-### Recover editors when table geometry is invalid
+### Recover editors when table structure or geometry is invalid
 
 A bad row or span can make the table grid impossible to render. Keep the
 layout diagnostic and derive recovery children from the authored caption,
-headers and rows. A partially resolved grid may have already dropped an editor that
+headers and rows, even when a header or row shape is malformed. Pass recovered
+children through the same rule and projection walkers as other children. A partially resolved grid may have already dropped an editor that
 occupies a covered position. Recover that editor in its authored order and
 dispatch each descriptor's child once without its span. Verify that the
 result has no table semantics, and that keyboard users can reach the
@@ -2738,6 +2745,7 @@ at a fixed window size. Use the row's logical content box for breakpoints.
 When a breakpoint supplies a new main-axis sizing mode, clear the inherited
 mode before resolving conflicts. Exercise a base fixed width followed by a
 span and then a weight, with an inherited minimum across all three states.
+Test an invalid override under the same property name as a valid inherited value.
 Check misspelled breakpoint names in the authoring tool and preserve base
 sizing when an unknown name is the child's only override.
 Change the sizing of each retained child wrapper without rebuilding its

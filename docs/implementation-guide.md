@@ -150,7 +150,10 @@ mounts, no provider is queried, and no form update is emitted. Check late
 resolved details before dispatch. Report the registry compatibility check
 separately from a supported registry's provider registration and access checks.
 
-Keep request state at the collection occurrence. Verify
+Keep request state at the collection occurrence. Republish an equivalent
+schema and UI schema while on page two and check that the pager retains focus
+without restarting the query. Exercise a collection under an isolated editor's
+own form context. Verify
 that adding `options.dataSource` preserves the selected presentation for both
 flat and nested arrays, including when no presentation option is authored.
 Compare the same visible rows in local read-only and remote browsing modes.
@@ -185,7 +188,8 @@ Keep tuple position layouts distinct from item editor layouts.
 
 Validate the resolved authored shell before visibility filtering. When the
 items Slot or its ancestor is hidden, keep the authored shell and suppress
-item editors and collection pagers. Apply the authored rules to other content,
+item editors, collection pagers and paging Buttons. Reject paging commands
+for that collection while hidden. Apply the authored rules to other content,
 and retain the page when the item region returns if that page still exists.
 Use [the composed-array example](../examples/composed-array/README.md#hide-and-restore-the-item-region)
 to verify the hidden region separately from whole-array visibility and

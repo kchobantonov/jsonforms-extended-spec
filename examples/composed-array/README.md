@@ -18,8 +18,10 @@ Each card takes six of twelve tracks, with two items per page.
 1. Navigate to page two, where Chen is visible.
 2. In the host's data editor, set the first customer's name to `Hide cards`.
    The authored rule hides the card layout. Both the cards and their pager
-   disappear, even though the pager is in a separate Slot. **Add customer**
-   stays visible. No default editors, actions or empty feedback appear.
+   disappear, even though the pager is in a separate Slot. A separately
+   authored **Next page** Button for this collection would also disappear.
+   **Add customer** stays visible. No default editors, actions or empty
+   feedback appear.
 3. In the data editor, restore the first customer's name to `Alex`. The cards
    and pager return on page two, with Chen still visible.
 

@@ -138,7 +138,7 @@ both.
 | --- | --- | --- |
 | Year and month picker | `["year","month"]` | The calendar stops at months |
 | Collection window | `["hours","minutes"]` | The picker drops its **seconds column** |
-| Published at, chosen to the minute | `["year","day","hours","minutes"]` | Only the time half applies |
+| Published at, chosen to the minute | `["year","day","hours","minutes"]` | Calendar views and time columns can both be configured |
 
 **Compare "Opening time, to the second" with "Collection window."** The two
 carry the *same* `timeFormat` and `timeSaveFormat` — both display and store

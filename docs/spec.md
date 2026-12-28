@@ -472,8 +472,9 @@ Array item enums select choice **cells**, not a different outer-array renderer.
 | Element | Variant | Applicability | Intended UI | Fallback |
 | --- | --- | --- | --- | --- |
 | Control | `table` | array eligible for the ordinary array table | Editable array table | Automatic array |
-| Control | `expandable` | array eligible for expandable item details | Expandable item forms | Automatic array |
+| Control | `expandable` | homogeneous array eligible for ordinary item editing, including finite-choice primitive items | Expandable item forms | Automatic array |
 | Control | `composed` | homogeneous array under §31.2 | Author-placed item details and actions | Ordinary array selection |
+| Control | `tuple` | positional schemas or equal non-negative integer array bounds under §18.11 | Positional item editors | Tuple configuration feedback for incompatible schemas |
 | Control | `chips` | array of string values | Removable tokens | Automatic array |
 | Control | `multi-select` | array + finite choices | Multiple-choice dropdown | Automatic array |
 | Categorization | `stepper` | Categorization | Ordered steps | Family default |
@@ -483,13 +484,16 @@ For an array Control, select an explicit presentation through `options.variant`.
 Without it, use the automatic selection rules. Selecting `"table"` or
 `"expandable"` does not replace the schema-defined tuple or specialized file
 editors. Report an inapplicable portable request and use the appropriate
-automatic renderer. The separate `ListWithDetail` UI element retains its
+automatic renderer. An applicable `expandable` request overrides the automatic
+checkbox group for a finite-choice array. `options.detail` sets the expanded
+row content when supplied; otherwise resolve the ordinary item editor. The
+separate `ListWithDetail` UI element retains its
 selection rules. Renderer specifications MAY add variants but MUST NOT
 rename canonical ones.
 `variant: "auto"` is not canonical output. A canonical variant is static in the
 published static authoring profile. The experimental §11 overlay profile supports
 dynamic tester inputs, including `options.variant`, in the reference
-reference integrations, with resolution before selection and the immediate
+integrations, with resolution before selection and the immediate
 replacement policy. This does not promote `$dynamic` into static v1 conformance.
 
 **The two array-choice variants outrank the automatic checkbox group**, because
@@ -784,8 +788,9 @@ override earlier values for the same property. A matching override that
 supplies a valid `width`, `span` or `weight` replaces the inherited main-axis
 mode. Clear the inherited values for those three properties before applying
 that override. If the same override sets competing modes, use §6.2
-precedence. Invalid values do not select a new mode. Cross-axis sizing and
-min/max constraints continue to merge by property. Apply normal constraints,
+precedence. Invalid values leave inherited sizing intact, including cross-axis
+dimensions and min/max constraints. Valid cross-axis sizing and min/max
+constraints continue to merge by property. Apply normal constraints,
 gap and wrap rules to the resolved sizing.
 
 Ignore unknown names when rendering. Authoring tools that check a child
@@ -3018,7 +3023,8 @@ span through `options.layout`. A runtime projection may represent that
 position with a spanning descriptor containing `element: null` without
 rewriting the authored UI schema.
 
-The authoring schema checks the structure. A row length that differs from the
+The authoring schema checks the structure. A malformed column, header, caption
+or row structure also invalidates the table at runtime. A row length that differs from the
 column count, overlapping or out-of-bounds spans, or an occupied covered
 position makes the table geometry invalid. Implementations MUST show an
 accessible, localized layout diagnostic and recover the valid children in a
@@ -4686,9 +4692,9 @@ filtering the list must not silently clear or substitute the current value.
 
 Renderer-family specifications must document default searchability, explicit
 option support, registry-dependent selection, matching behavior, label/i18n
-mapping, and keyboard interaction. The established existing renderer convention uses
-autocomplete by default and a select when `autocomplete` is false; other
-families may have different defaults or separately registered renderers.
+mapping, and keyboard interaction. Some renderer families use autocomplete by
+default and a select when `autocomplete` is false. Other families may have
+different defaults or separately registered renderers.
 This distinction does not create a new portable encoding.
 
 ### 18.6 Shared detail UI-schema selection
@@ -4866,7 +4872,7 @@ positions. Child controls retain their own field-level validation feedback.
 | Array with positional schemas (`items: [...]` in older drafts, or `prefixItems: [...]` in draft 2020-12) | Automatically eligible for the tuple control; no variant is necessary. Renderer ranking still applies. |
 | Array with a single item schema and equal explicit `minItems` / `maxItems` | Retain ordinary array selection unless tuple presentation is explicitly requested. |
 | The same uniform fixed-length array with `options.variant: "tuple"` | Render the specified number of positions using the shared item schema. Bounds must be equal non-negative integers. |
-| Uniform array with missing or unequal bounds and `variant: "tuple"`, or a non-array schema | Unsupported configuration; report a configuration diagnostic rather than guessing a positional count. |
+| Uniform array with missing or unequal bounds and `variant: "tuple"`, or a non-array schema | Inapplicable request; report `variant.inapplicable` rather than guessing a positional count. |
 
 `options.vertical` defaults to false: arrange positional fields in a row,
 allowing responsive wrapping; true stacks them in a column. Derive labels from
@@ -5721,8 +5727,7 @@ and translation machinery, with generated labels when titles are absent. Branch
 forms use registered/generated UI schemas at the same scoped data path. Outer
 properties are presented independently of selected branch content. The configured
 validator evaluates the full schema, not merely the currently visible branch.
-The inspected existing renderer `options.variant: "tab"` for oneOf is a renderer-specific
-alternative, not a new portable variant or a requirement for other families.
+Some renderers provide `options.variant: "tab"` for oneOf as a local extension.
 Additional-property editing, when available, follows the object contract below;
 options.allowAdditionalPropertiesIfMissing controls availability, not validation.
 
@@ -6509,9 +6514,8 @@ An embedded editor for string values, selected by a documented option.
 
 Suggested name: **Masked string control**. Presentation: a text field that
 uses a mask to guide entry of characters and separators, for example a
-reference displayed as `123-456`. This is an existing convention in the
-inspected existing renderer/existing renderer families, not a new extended element type or a
-claim of support in every JSON Forms renderer set.
+reference displayed as `123-456`. The masked string control is a presentation
+of the existing `Control` element. Check the active registry for support.
 
 Applicability: a `Control` targeting a string schema, with a mask pattern
 in `options.mask`. Schema `pattern` alone does not select this renderer.
@@ -7251,11 +7255,9 @@ from the stored offset or when daylight-saving transitions occur.
 
 #### Temporal controls: UI options and defaults
 
-The following established option meanings and observed default profile are
-based on the inspected existing renderer and neighboring existing renderer renderer families.
-They are not a claim of identical support in official existing renderer or every
-existing renderer release. Preserve the semantic effects when implementing another
-renderer family; document any unsupported behavior and fallback.
+The following table defines the option meanings and default profile for
+temporal controls. Preserve these effects when implementing another renderer
+family. Document any unsupported options and their fallbacks.
 
 | UI option | Domain and default profile | Observable effect |
 | --- | --- | --- |
@@ -7791,7 +7793,8 @@ editor from a text summary.
 Regular table data columns support interactive resizing through a visible header
 handle. Pointer dragging and keyboard resizing must honor minWidth/maxWidth,
 work in both text directions, and preserve data, selection, and pending edits.
-Authored width is the initial width; user-resized widths persist through ordinary
+Authored width is the initial width, including when the viewport has extra room.
+User-resized widths persist through ordinary
 row edits and pagination for the mounted table. Selection and action columns do
 not need resize handles. Provide an accessible localized name and current/min/max
 values for each resize handle.
@@ -8761,9 +8764,12 @@ such as an authored path or the unavailable source name.
 | `layout.invalidTable` | A TableLayout rejects its grid geometry before displaying recovered cells. |
 | `layout.unknownBreakpoint` | The authoring tool identifies the unknown breakpoint key on a direct child of an ordinary HorizontalLayout. |
 | `composition.invalidShell` | A composed array rejects resolved authored placement before default-shell recovery. |
+| `composition.pagerRestored` | The collection restores a pager inside an otherwise valid shell. |
+| `composition.invalidItemActions` | The collection omits an invalid optional item-action placement. |
 | `variant.inapplicable` | A portable variant is incompatible with the resolved schema or control kind. |
 | `variant.unsupported` | The active renderer registry lacks a requested applicable variant. |
-| `dialect.unsupported` | The form or validator host cannot select the requested data dialect. |
+| `dialect.unsupported` | The form or validator host uses a supported fallback for an unsupported data-dialect declaration. |
+| `variant.legacySelector` | The authoring tool identifies a removed array presentation selector. |
 | `collection.sourceUnavailable` | The collection boundary cannot resolve the named trusted provider or the source is unavailable to the host. |
 | `collection.presentationUnavailable` | The host or dispatch boundary cannot provide the required remote collection presentation. |
 | `slot.unavailable` | A reserved runtime Slot has no supported placement in this scope. |
@@ -8961,8 +8967,13 @@ Draft-07.
 
 A host-supplied validator takes precedence. Otherwise an explicit root
 `$schema` selects the dialect before the configured fallback is considered.
-Report unsupported declarations through the integration's schema error path.
-Keep the authored schema and data intact when selecting the validator. A change
+For an unsupported or malformed explicit root declaration, select the latest
+dialect supported by the active validator and report `dialect.unsupported`
+with the requested and effective dialects. Preserve the authored schema,
+including its `$schema`, and data. The effective schema view supplies the
+selected declaration to the validator. Its data errors determine form validity
+and appear according to the validation mode. The dialect diagnostic is separate
+from data errors. `NoValidation` still skips automatic validation. A change
 to the effective dialect must refresh validation for the current data. The
 setting governs data validation and does not change the UI schema or config
 artifact dialect.
@@ -9237,9 +9248,12 @@ as are the effective Group cover, header and footer regions. Custom layout
 parents can explicitly declare that they can accept the sequence. Resolve
 §8.1 placement before expanding the sequence. Never wrap the sequence into
 a single grid cell.
-Runtime Slot `options.layout` overrides corresponding resolved fragment-root
-fields, then use ordinary defaults and sizing conflict rules. Do not mutate
-registered details or change ordinary Slot sizing. Diagnose invalid parent,
+Runtime Slot `options.layout` overrides the resolved fragment-root sizing.
+A valid Slot mode replaces the inherited mode on the immediate parent's main
+axis. Valid cross-axis sizes and constraints merge by property. Responsive
+overrides merge by breakpoint name, applying the same mode and field rules
+when both sides define a name. Invalid values leave inherited sizing intact.
+Do not mutate registered details or change ordinary Slot sizing. Diagnose invalid parent,
 wrong scope, unknown reserved name, cycle or wrong cardinality. Recover with
 the default shell for an invalid shell and omit invalid optional item placements
 without duplicating editors. Check required placement in the resolved authored
@@ -9255,7 +9269,10 @@ whole shell. Invalid collection data uses §19 repair, never the empty state.
 Resolve pagination according to §18.21.1. Count items independently
 of columns. Preserve absolute paths, validation, drafts, page reconciliation
 and reveal behavior. While the item region is hidden, suppress all pagers for
-that collection, including authored pagination regions elsewhere in the shell.
+that collection, including authored pagination regions and Buttons for that
+collection's paging commands elsewhere in the shell. Those commands are
+unavailable while the region is hidden. Other authored content and actions
+continue to follow their own rules.
 Retain the current page and reconcile it with the current item count when the
 region returns. Hiding or showing the region does not itself write data.
 If the items region is visible and pagination is enabled without a reachable

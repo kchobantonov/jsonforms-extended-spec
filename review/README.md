@@ -13,6 +13,8 @@ See the [TableLayout decision](table-layout.md) for portable tables with
 authored rows and cells.
 See the [December 27 specification review assessment](spec-review-assessment.md)
 for the verified regressions, spec corrections and open design decisions.
+See the [release verification](release-readiness.md#december-28-release-candidate)
+for the second review's completed fixes and verification.
 Earlier working notes live in the [consistency review](review.md),
 [authoring-schema audit](audit.md), and [localization review](localization-review.md).
 

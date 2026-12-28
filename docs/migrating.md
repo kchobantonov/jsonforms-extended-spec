@@ -31,7 +31,12 @@
   to `options.variant: "table"`. Migrate `options.table: false` to
   `options.variant: "expandable"`. When the form already supplies the intended
   variant, remove the old selector. With no variant, the renderer selects the
-  presentation from the schema and detail options as usual.
+  presentation from the schema and detail options as usual. The legacy
+  selectors no longer change runtime selection. The source editor can flag
+  them with `variant.legacySelector`.
+- **Data dialects.** An unsupported root `$schema` uses the latest dialect
+  supported by the active validator and reports `dialect.unsupported`. Review
+  the diagnostic and correct the URI to get the intended schema semantics.
 - **Accordions.** If the host collapses and then reopens the same mounted
   accordion, it restores its previous visible category when possible.
   Initial mounting still honors `options.initial`.

@@ -69,9 +69,11 @@ function tableIssues(ui, report) {
 
 function breakpointIssues(ui, path, emit) {
   const known = ui.options?.breakpoints ?? {};
+  const usable = name => /^[A-Za-z][A-Za-z0-9_-]*$/.test(name) &&
+    Object.hasOwn(known, name) && Number.isFinite(known[name]) && known[name] >= 0;
   for (const [index, child] of ui.elements.entries()) {
     for (const name of Object.keys(child?.options?.layout?.responsive ?? {})) {
-      if (!Object.hasOwn(known, name)) {
+      if (!usable(name)) {
         emit('layout.unknownBreakpoint', `${path}/elements/${index}/options/layout/responsive/${escape(name)}`,
           `Unknown breakpoint ${JSON.stringify(name)}.`, { name });
       }

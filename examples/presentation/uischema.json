@@ -152,8 +152,7 @@
             {
               "type": "Link",
               "label": "Untranslated link",
-              "href": "/untranslated",
-              "i18n": "specPresentation.ui.elements.1.elements.1.elements.10"
+              "href": "/untranslated"
             }
           ],
           "i18n": "specPresentation.ui.elements.1.elements.1"

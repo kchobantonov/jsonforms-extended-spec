@@ -370,7 +370,7 @@
       "nestedProperty": { "name": "offices", "schema": { "type": "array", "items": { "type": "string" } }, "data": ["Sofia"] },
       "actions": [
         "Pair a local view containing the record with a remote view with empty document data. Add only options.dataSource to the remote UI schema. Register one page containing the supplied ID and record and hasNext false.",
-        "Compare the two flat views. Add the supplied offices property to the item schema and both kinds of record and compare again. Then set options.table true in both views and compare again."
+        "Compare the two flat views. Add the supplied offices property to the item schema and both kinds of record and compare again. Then set options.variant to table in both views and compare again."
       ]
     },
     "expected": {
@@ -5700,8 +5700,7 @@
         {
           "siblings": 2,
           "layout": {
-            "span": 6,
-            "weight": 2
+            "span": 6
           }
         },
         {

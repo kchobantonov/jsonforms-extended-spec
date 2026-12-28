@@ -165,7 +165,7 @@
             },
             {
               "type": "Label",
-              "text": "A date-time control takes both halves of views. Only the time half is applied: a date-time picker always offers a full date, so narrowing the calendar would leave it unable to express a value it must store.",
+              "text": "A date-time control applies both halves of views: year and month can narrow the calendar, while hours and minutes choose the time columns. The stored format stays independent.",
               "i18n": "specTemporalControls.ui.elements.1.elements.1.elements.10"
             },
             {
