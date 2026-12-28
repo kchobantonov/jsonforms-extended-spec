@@ -122,7 +122,7 @@ from the overlay resolver and does not grant CEL or trusted-function activation.
 | Feature | Work needed | Published schemas |
 | --- | --- | --- |
 | Timezone conversion and selectors | Settle source/display/save zone semantics, daylight-saving ambiguity, time-only reference dates and draft lifecycle, then implement. | No `timezone`, `saveTimezone`, `showTimezoneSelector` or `timezoneChangeMode` definitions. |
-| Layout `start` and `responsive` hints | Define placement, breakpoints, precedence and interaction with span/wrap/splitters, then implement. | Removed reserved definitions from child sizing. |
+| Layout `start` hint | Define explicit placement and its interaction with wrapping. | Reserved. Container breakpoint sizing is specified in [§6.7](spec.md#67-container-breakpoints). |
 | Markdown images and raw HTML | Decide whether these capabilities are wanted and define separate security profiles before implementation. | No enabling options; both supported Markdown profiles exclude these features. |
 
 ## Proposed authoring features awaiting design or implementation

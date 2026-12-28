@@ -326,8 +326,8 @@ parallel one:
 | Command | `Button` |
 | Navigation | `Link` |
 
-Deferred, and deliberately not specified here: progress indicators, explicit
-breakpoint overrides, grid `start`, validation-gated wizard semantics, and
+Deferred, and deliberately not specified here: progress indicators,
+grid `start`, validation-gated wizard semantics, and
 richer divider features.
 
 ## 5. Established presentation options and canonical variants
@@ -625,7 +625,7 @@ interface LayoutItemOptions {
   minHeight?: Dimension;
   maxHeight?: Dimension;
   start?: number;       // reserved
-  responsive?: unknown; // reserved
+  responsive?: Record<string, Omit<LayoutItemOptions, 'responsive' | 'start'>>;
 }
 
 interface LayoutContainerOptions {
@@ -640,6 +640,7 @@ interface LayoutContainerOptions {
 
 interface HorizontalLayoutOptions extends LayoutContainerOptions {
   gridColumns?: number;
+  breakpoints?: Record<string, number>;
 }
 
 interface VerticalLayoutOptions extends LayoutContainerOptions {}
@@ -744,6 +745,35 @@ available for a host that wants it, but MUST NOT register it at a rank that
 outranks the conforming layout — at a higher rank the sizing model could never
 take effect.
 
+### 6.7 Container breakpoints
+
+An ordinary `HorizontalLayout` may declare named minimum sizes in
+`options.breakpoints`. Names begin with an ASCII letter and may contain
+ASCII letters, digits, hyphens and underscores. Thresholds are finite,
+non-negative numbers. On the web these numbers are CSS pixels measured
+against the layout container's **content-box inline size**. This follows
+the CSS `inline-size` container query feature, including in vertical
+writing modes. Viewport width, padding, borders, device pixel ratio and
+transforms do not determine the breakpoint.
+[CSS Containment Level 3](https://www.w3.org/TR/css-contain-3/#inline-size)
+· [Resize Observer](https://www.w3.org/TR/resize-observer/)
+
+An immediate child may supply partial sizing overrides under
+`options.layout.responsive`, keyed by the parent's breakpoint names.
+At each size, start with the base child sizing and apply all matching
+overrides in ascending threshold order. A threshold matches inclusively.
+Names at the same threshold apply in ascending ASCII order. Later values
+override earlier values for the same property. Apply the normal sizing
+precedence, constraints, gap and wrap rules after resolving the overrides.
+Ignore unknown names. When size is unavailable, apply the base sizing.
+
+Sizing affects the child's layout slot. Preserve authored child identity,
+order, data path, focus and draft across breakpoint changes. Recalculate
+the matching breakpoints when the container resizes, including when the
+viewport stays fixed. Other layout types and splitter variants use their
+ordinary sizing rules. See the
+[responsive horizontal layout example](../examples/responsive-horizontal-layout/README.md).
+
 ## 7. Wrap, defaults, splitter and Spacer
 
 ### 7.1 Defaults and their resolution order
@@ -826,9 +856,7 @@ participation in a supporting parent.
 
 ### 7.5 Reserved and delegated
 
-`options.layout.start` and `options.layout.responsive` are **reserved**: they
-are accepted and ignored, and defined here only so a document carrying them
-does not look like a mistake.
+`options.layout.start` is reserved and has no layout effect.
 
 ## 8. Group and Categorization
 
@@ -4081,9 +4109,9 @@ on one device and a desktop picker on another; both are the same Control.
 
 Deeply nested structural layouts remain spacing-neutral.
 
-Explicit named breakpoint overrides are deferred. Renderer specifications may
-provide platform-specific enhancements, but portable documents SHOULD rely on
-content- and container-driven layout first.
+Named [container breakpoints](#67-container-breakpoints) adapt child sizing
+inside a horizontal layout. Use content- and container-driven layout before
+selecting different UI schemas for genuinely different workflows.
 
 A host MAY select a different UI schema where a product genuinely requires a
 substantially different workflow. That is **composition outside the portable
@@ -8611,6 +8639,7 @@ gridColumns         gap       wrap      minItemWidth
 resizable rows      align     justify   collapsible
 collapsed showDataIndicator   interpolate
 markup    textParams          textParamSpans       initial   responsive
+breakpoints
 name      size      fullWidth $dynamic  part
 $resources          $resourceActions    layoutTemplate    emptyDetail
 ```

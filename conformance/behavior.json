@@ -1,5 +1,54 @@
 [
   {
+    "id": "horizontal-responsive-container-size",
+    "section": "6.7",
+    "input": {
+      "example": "responsive-horizontal-layout",
+      "containerInlineSizes": [
+        1100,
+        1000,
+        999,
+        640,
+        639.5,
+        1100
+      ],
+      "actions": [
+        "Keep the viewport constant. Resize the container in the given order while the Order notes editor has focus.",
+        "Edit Order notes before the first resize and keep the same editor through the sequence."
+      ]
+    },
+    "expected": {
+      "spans": [
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "sameEditorIdentity": true,
+      "focusAndDraftPreserved": true
+    }
+  },
+  {
     "id": "table-layout-spanning-cells",
     "section": "13.6",
     "input": {

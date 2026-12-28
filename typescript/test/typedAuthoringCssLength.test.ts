@@ -62,6 +62,28 @@ describe('what a sizing option accepts', () => {
 });
 
 describe('the option names are the ones the renderer reads', () => {
+  it('authors container breakpoints and slot overrides on nested layouts and controls', () => {
+    const group = f.layout({
+      type: 'Group',
+      label: 'Order details',
+      options: {
+        layout: { span: 12, responsive: { medium: { span: 6, minWidth: '20ch' } } },
+      },
+      elements: [
+        f.control('note', {
+          options: { layout: { responsive: { wide: { maxWidth: '40rem' } } } },
+        }),
+      ],
+    });
+    const row = f.layout({
+      type: 'HorizontalLayout',
+      options: { breakpoints: { medium: 640, wide: 1000 } },
+      elements: [group],
+    });
+    expect(row.options?.breakpoints?.medium).toBe(640);
+    expect(group.options?.layout?.responsive?.medium?.minWidth).toBe('20ch');
+  });
+
   it('accepts minWidth and friends', () => {
     const control = f.control('note', {
       options: {

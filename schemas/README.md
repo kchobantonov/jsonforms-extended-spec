@@ -91,3 +91,11 @@ Later matches and unknown slot names are valid and remain in the body, as if
 placement requires the parent semantics. All region content is under `elements`.
 The removed Group-level region fields are unknown extension keys, not supported
 child locations. `slot` and Template `name` are independent.
+
+## Editor associations
+
+Monaco and other local JSON editors can import `uiSchemaEditorSchema` and
+`uiSchemaRegistryEditorSchema` from
+`@chobantonov/jsonforms-extended-spec/editor-schemas`. Both embed the
+published UI schemas and their package-local references. Associate them
+with the single UI schema document and the UI schema registry respectively.

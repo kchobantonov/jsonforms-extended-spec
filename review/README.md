@@ -32,6 +32,34 @@ notice and preserves direct validation messages and field feedback.
 [Rule](../docs/spec.md#83-the-container-validation-indicator) ·
 [Example](../examples/container-validation-indicator/README.md#combined-error-summary)
 
+## Responsive horizontal layout decision
+
+Approved named minimum container sizes and per-child sizing overrides in
+`HorizontalLayout`. The web rule uses the CSS content-box inline size and
+retains the mounted child when a breakpoint changes.
+[Rule](../docs/spec.md#67-container-breakpoints) ·
+[Example](../examples/responsive-horizontal-layout/README.md)
+
+The Chromium probe exercised the six sizes in `horizontal-responsive-container-size`
+in React Ant Design, React shadcn, Vue Ant Design and Svelte shadcn. It kept
+the viewport fixed and checked the original input, focus, selection and
+draft. To repeat it, run the four demo servers on the ports listed in
+[`probe-responsive-layout.cjs`](probe-responsive-layout.cjs) with the local
+spec and core previews installed, then run `node review/probe-responsive-layout.cjs`.
+Other theme variants, Lit and Kotlin have no browser or platform evidence
+for this case yet.
+
+## Demo Monaco UI schema verification
+
+The Chromium probe verified `TableLayout` completion, breakpoint type
+diagnostics in **UI Schema**, and span diagnostics in **UI Schemas** in the
+React Ant Design and shadcn demos, Vue Ant Design, shadcn and Vuetify demos,
+and Svelte shadcn, shadcn Sketch, Flowbite and Skeleton demos. To repeat the
+check, run the demo servers on the ports listed in
+[`probe-monaco-ui-schemas.cjs`](probe-monaco-ui-schemas.cjs) and run
+`node review/probe-monaco-ui-schemas.cjs`. Pass port numbers to check only
+the corresponding demos.
+
 ## Resolved design decisions
 
 | ID | Question and consequence | Option A | Option B | Status |

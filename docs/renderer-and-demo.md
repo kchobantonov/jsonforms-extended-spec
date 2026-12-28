@@ -217,6 +217,13 @@ count is greater than zero.
 Example-specific actions MUST appear on the same row as the `JSON Forms`
 heading and MUST use the selected UI library's buttons.
 
+Schema-aware editors MUST validate **UI Schema** against the UI vocabulary
+from the same spec package that supplies the examples. **UI Schemas** MUST
+use that vocabulary for the `uischema` value in each registry entry. Register
+schemas against their own editor models, including all referenced documents
+for offline validation. The Data editor continues to use the example's
+authored data schema.
+
 ### 7.3 Demo and Data layout
 
 The preferred desktop layout starts at approximately 75% form and 25% data

@@ -90,7 +90,6 @@ test('published schemas do not advertise unimplemented options', async () => {
     for (const key of Object.keys(node.properties ?? {})) assert.ok(!absent.has(key), `Unsupported schema option: ${key}`);
     if (node.properties?.span && node.properties?.weight) {
       assert.ok(!('start' in node.properties));
-      assert.ok(!('responsive' in node.properties));
     }
     for (const child of Object.values(node)) inspect(child);
   }

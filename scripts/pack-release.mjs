@@ -45,6 +45,9 @@ try {
       if (catalog.length !== ${report.examples}) throw new Error('Catalog missing');
       const schema = JSON.parse(readFileSync(new URL(resolve('schemas/jsonforms-extended-uischema.schema.json'))));
       if (!schema.$id) throw new Error('Schema missing');
+      const editorSchemas = await import('@chobantonov/jsonforms-extended-spec/editor-schemas');
+      assert.ok(editorSchemas.uiSchemaEditorSchema.definitions['jsonforms-extended-uischema.schema.json'].$defs.tableLayout);
+      assert.ok(editorSchemas.uiSchemaRegistryEditorSchema.items.properties.uischema.$ref);
       JSON.parse(readFileSync(new URL(resolve('examples/object-control/uischemas.json'))));
       const celHelpers = JSON.parse(readFileSync(new URL(resolve('conformance/cel-helpers.json'))));
       assert.ok(celHelpers.cases.some(entry => entry.id === 'reserved-delimiters'), 'Portable CEL cases missing');

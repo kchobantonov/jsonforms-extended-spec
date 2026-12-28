@@ -772,6 +772,14 @@ selection without silently editing a sibling at a reused index.
 
 An explicit `{}` accepts every JSON value; an omitted schema allows a host such as JSON Forms React to infer one from data. Preserve missing initial data as absence, not null. When switching the demo to an omitted schema, remove its previous Monaco schema registration without removing registrations belonging to other editors. Inferred constraints describe the sample and are not an authored business schema.
 
+**UI schema editor definitions can lag behind the renderer.** The published
+vocabulary and its referenced definitions should travel with the example
+catalog. For Monaco, `@chobantonov/jsonforms-extended-spec/editor-schemas`
+provides offline schemas for both a single UI schema and the UI schema
+registry. Check that Monaco suggests `TableLayout`, accepts a valid spanning
+cell, flags a zero span inside a registered UI schema, and validates numeric
+responsive breakpoints. Keep registrations scoped to their document models.
+
 JSON Forms 3.9.0-alpha.2 infers schemas for absent data, explicit null, arrays,
 objects and scalar roots. Pass an omitted schema directly to JSON Forms React so
 inference follows replacement data, including a change of root type. Earlier
@@ -2539,3 +2547,11 @@ element's authored position.
 Spans belong to their origin cell. A covered `null` produces no cell, while
 an uncovered `null` still produces an empty cell. Keep the native span
 attributes when a rule or conditional projection hides the origin's child.
+
+## Responsive layout bounds and identity
+
+Viewport queries cannot detect changes made by a split pane or sidebar
+at a fixed window size. Use the row's logical content box for breakpoints.
+Change the sizing of each retained child wrapper without rebuilding its
+renderer. Test the inclusive boundary with a focused editor and leave
+the viewport unchanged while resizing the row.

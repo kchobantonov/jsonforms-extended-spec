@@ -1,5 +1,15 @@
 [
   {
+    "id": "responsive-horizontal-layout",
+    "title": "Horizontal layout: container breakpoints",
+    "files": [
+      "data.json",
+      "schema.json",
+      "uischema.json"
+    ],
+    "hostRequirements": []
+  },
+  {
     "id": "table-layout-spans",
     "title": "Table layout: sales dashboard",
     "files": [

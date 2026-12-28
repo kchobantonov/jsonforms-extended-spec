@@ -441,6 +441,9 @@
             }
           ],
           "properties": {
+            "breakpoints": {
+              "$ref": "jsonforms-uischema.schema.json#/$defs/layoutBreakpoints"
+            },
             "gridColumns": {
               "type": "integer",
               "minimum": 1,

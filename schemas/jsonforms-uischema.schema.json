@@ -334,6 +334,9 @@
             }
           ],
           "properties": {
+            "breakpoints": {
+              "$ref": "#/$defs/layoutBreakpoints"
+            },
             "gridColumns": {
               "type": "integer",
               "minimum": 1,
@@ -1201,6 +1204,50 @@
       },
       "additionalProperties": true
     },
+    "layoutBreakpoints": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+      },
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      },
+      "description": "Named minimum content-box inline sizes in CSS pixels for a HorizontalLayout."
+    },
+    "responsiveLayoutSizing": {
+      "type": "object",
+      "properties": {
+        "span": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Columns of the parent's grid this child occupies."
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "width": {
+          "$ref": "#/$defs/dimension"
+        },
+        "minWidth": {
+          "$ref": "#/$defs/dimension"
+        },
+        "maxWidth": {
+          "$ref": "#/$defs/dimension"
+        },
+        "height": {
+          "$ref": "#/$defs/dimension"
+        },
+        "minHeight": {
+          "$ref": "#/$defs/dimension"
+        },
+        "maxHeight": {
+          "$ref": "#/$defs/dimension"
+        }
+      },
+      "additionalProperties": false
+    },
     "childLayout": {
       "type": "object",
       "properties": {
@@ -1230,6 +1277,15 @@
         },
         "maxHeight": {
           "$ref": "#/$defs/dimension"
+        },
+        "responsive": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/responsiveLayoutSizing"
+          }
         }
       },
       "additionalProperties": true

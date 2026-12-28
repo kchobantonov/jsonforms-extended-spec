@@ -16,6 +16,7 @@
   "packageManager": "pnpm@10.28.2",
   "files": [
     "schemas",
+    "editor",
     "examples",
     "conformance",
     "provenance.json",
@@ -27,6 +28,10 @@
   "exports": {
     "./package.json": "./package.json",
     "./schemas/*": "./schemas/*",
+    "./editor-schemas": {
+      "types": "./editor/schemas.d.ts",
+      "default": "./editor/schemas.js"
+    },
     "./examples/*": "./examples/*",
     "./conformance/*": "./conformance/*",
     "./typescript": {
@@ -69,6 +74,9 @@
   },
   "typesVersions": {
     "*": {
+      "editor-schemas": [
+        "editor/schemas.d.ts"
+      ],
       "typescript": [
         "typescript/lib/index.d.ts"
       ],

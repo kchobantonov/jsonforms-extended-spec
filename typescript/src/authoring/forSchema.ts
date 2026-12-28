@@ -23,6 +23,24 @@ import type { DynamicSpec, DynamicTarget, ResourceFields } from './dynamic';
 export type EditorDetail = string | UISchemaElement | { elements: UISchemaElement[] };
 export type ArrayDetail = EditorDetail;
 
+interface LayoutItemSizing {
+  span?: number;
+  weight?: number;
+  width?: CssLength;
+  minWidth?: CssLength;
+  maxWidth?: CssLength;
+  height?: CssLength;
+  minHeight?: CssLength;
+  maxHeight?: CssLength;
+}
+
+interface LayoutItemOptions extends LayoutItemSizing {
+  /** Reserved by the specification; accepted and ignored. */
+  start?: number;
+  /** Overrides grouped by breakpoint name on the immediate horizontal parent. */
+  responsive?: Record<string, LayoutItemSizing>;
+}
+
 /** Options every control understands, whatever it is bound to. */
 /** Selectable-card presentation; content is presentation-only UI schema. */
 export type CardChoice = ({ value: unknown; branch?: never } | { branch: number; value?: never }) & {
@@ -76,28 +94,8 @@ export interface CommonControlOptions {
   showUnfocusedDescription?: boolean;
   clearable?: boolean;
   placeholder?: string;
-  /**
-   * How this child participates in its parent layout.
-   *
-   * The names are the ones `itemSizing` actually reads - `minWidth` and
-   * friends, **not** `min`/`max`. An earlier draft of this type had the
-   * short forms, which are read by nothing: they would have type-approved a
-   * dead option while rejecting the one that works.
-   */
-  layout?: {
-    span?: number;
-    weight?: number;
-    width?: CssLength;
-    minWidth?: CssLength;
-    maxWidth?: CssLength;
-    height?: CssLength;
-    minHeight?: CssLength;
-    maxHeight?: CssLength;
-    /** Reserved by the specification; accepted and ignored. */
-    start?: number;
-    /** Reserved by the specification; accepted and ignored. */
-    responsive?: unknown;
-  };
+  /** How this control participates in its parent layout. */
+  layout?: LayoutItemOptions;
 }
 
 /**
@@ -224,6 +222,8 @@ export interface TypedLabelElement<S> extends ResourceFields {
   text?: string;
   i18n?: string;
   options?: Record<string, unknown> & {
+    /** How this label participates in its parent layout. */
+    layout?: LayoutItemOptions;
     /** Override the host default for named substitution markers; omit to inherit. */
     textParamSpans?: boolean;
   };
@@ -252,6 +252,8 @@ export interface TypedLayout<S> extends ResourceFields {
   i18n?: string;
   elements: (TypedElement<S> | TypedCategory<S>)[];
   options?: {
+    /** How this layout participates in its own parent layout. */
+    layout?: LayoutItemOptions;
     /** Own conditional object presentation for this layout subtree. */
     conditionalFields?: boolean;
     /** Host styling names on this element's slot in its parent layout. */
@@ -270,6 +272,8 @@ export interface TypedLayout<S> extends ResourceFields {
     resizable?: boolean;
     /** Horizontal layouts only. */
     gridColumns?: number;
+    /** Horizontal layouts only. Minimum inline sizes in CSS pixels. */
+    breakpoints?: Record<string, number>;
     collapsible?: boolean;
     collapsed?: boolean;
     showDataIndicator?: boolean;

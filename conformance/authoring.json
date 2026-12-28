@@ -1,5 +1,118 @@
 [
   {
+    "id": "horizontal-container-breakpoints",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "HorizontalLayout",
+      "options": {
+        "gridColumns": 12,
+        "wrap": true,
+        "gap": "1rem",
+        "breakpoints": {
+          "medium": 640,
+          "wide": 1000
+        }
+      },
+      "elements": [
+        {
+          "type": "Group",
+          "label": "Order details",
+          "options": {
+            "layout": {
+              "span": 12,
+              "responsive": {
+                "medium": {
+                  "span": 6
+                },
+                "wide": {
+                  "span": 8
+                }
+              }
+            }
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/reference"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/orderNotes"
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Delivery",
+          "options": {
+            "layout": {
+              "span": 12,
+              "responsive": {
+                "medium": {
+                  "span": 6
+                },
+                "wide": {
+                  "span": 4
+                }
+              }
+            }
+          },
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/deliveryCity"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/deliveryNotes"
+            }
+          ]
+        }
+      ]
+    },
+    "valid": true,
+    "section": "6.7"
+  },
+  {
+    "id": "horizontal-breakpoint-needs-number",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "HorizontalLayout",
+      "elements": [],
+      "options": {
+        "breakpoints": {
+          "wide": "1000px"
+        }
+      }
+    },
+    "valid": false,
+    "section": "6.7"
+  },
+  {
+    "id": "horizontal-breakpoint-override-invalid",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "HorizontalLayout",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Caption",
+          "options": {
+            "layout": {
+              "responsive": {
+                "wide": {
+                  "span": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "valid": false,
+    "section": "6.7"
+  },
+  {
     "id": "table-layout-missing-span-content",
     "schema": "jsonforms-extended-uischema.schema.json",
     "value": {

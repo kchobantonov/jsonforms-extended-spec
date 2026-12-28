@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "reference": {
+      "type": "string",
+      "title": "Order reference"
+    },
+    "orderNotes": {
+      "type": "string",
+      "title": "Order notes"
+    },
+    "deliveryCity": {
+      "type": "string",
+      "title": "Delivery city"
+    },
+    "deliveryNotes": {
+      "type": "string",
+      "title": "Delivery notes"
+    }
+  }
+}

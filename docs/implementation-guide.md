@@ -67,6 +67,11 @@ read `--jsonforms-table-layout-cell-padding`,
 The last property controls spacing in headerless tables. The table structure,
 cell contents and spans are authored in the UI schema.
 
+Observe the responsive horizontal layout's own content-box inline size.
+Use sizing overrides only on the existing child wrappers. Pass the
+original children and data paths through renderer dispatch so resizing
+preserves focus, validation and local drafts.
+
 Browser demo toolbars expose **Import form** and **Export form**. The embedded
 `.form.json` document uses the editor keys `schema`, `uischema`, `uischemas`,
 `data`, `config` and `i18n`. Check a round trip with edited data and an authored
