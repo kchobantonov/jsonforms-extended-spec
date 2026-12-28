@@ -8,7 +8,8 @@
       "options": {
         "detail": "DEFAULT",
         "collapsed": false
-      }
+      },
+      "i18n": "arrayDetail.0"
     },
     {
       "type": "Control",
@@ -17,7 +18,8 @@
       "options": {
         "detail": "generate",
         "collapsed": false
-      }
+      },
+      "i18n": "arrayDetail.1"
     },
     {
       "type": "Control",
@@ -26,7 +28,8 @@
       "options": {
         "detail": "REGISTERED",
         "collapsed": false
-      }
+      },
+      "i18n": "arrayDetail.2"
     },
     {
       "type": "Control",
@@ -35,7 +38,8 @@
       "options": {
         "detail": "REGISTERED",
         "collapsed": false
-      }
+      },
+      "i18n": "arrayDetail.3"
     },
     {
       "type": "Control",
@@ -48,17 +52,20 @@
             {
               "type": "Control",
               "scope": "#/properties/note",
-              "label": "Inline note"
+              "label": "Inline note",
+              "i18n": "arrayDetail.inlineNote"
             },
             {
               "type": "Control",
               "scope": "#/properties/name",
-              "label": "Inline name"
+              "label": "Inline name",
+              "i18n": "arrayDetail.inlineName"
             }
           ]
         },
         "collapsed": false
-      }
+      },
+      "i18n": "arrayDetail.4"
     },
     {
       "type": "Control",
@@ -67,7 +74,8 @@
       "options": {
         "detail": "GENERATED",
         "collapsed": false
-      }
+      },
+      "i18n": "arrayDetail.5"
     }
   ]
 }

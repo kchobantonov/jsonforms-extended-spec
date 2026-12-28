@@ -10,7 +10,8 @@
       "enum": [
         "basic",
         "pro"
-      ]
+      ],
+      "i18n": "specDynamicPlayground.schema.properties.plan"
     },
     "alternate": {
       "type": "string"
@@ -26,7 +27,8 @@
       "enum": [
         "normal",
         "hide"
-      ]
+      ],
+      "i18n": "specDynamicPlayground.schema.properties.mode"
     },
     "members": {
       "type": "array",

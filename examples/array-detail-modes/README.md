@@ -9,3 +9,6 @@ shows Registered name: upstream core recognizes GENERATE for forced generation.
 
 All controls edit separate copies of the same sample values. Inline and registered
 layouts intentionally omit fields without deleting those values.
+
+Compare the outer frames of the table and expandable arrays. In an item header
+with both actions on the trailing side, Delete precedes the disclosure chevron.

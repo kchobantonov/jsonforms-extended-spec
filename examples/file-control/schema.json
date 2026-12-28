@@ -84,5 +84,6 @@
         "format": "binary"
       }
     }
-  }
+  },
+  "i18n": "specFileControl.schema"
 }

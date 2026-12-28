@@ -34,7 +34,13 @@
     "dynamicAdvanced.wholeMemberDetail.label": "Replace whole member detail",
     "dynamicAdvanced.memberDetail.label": "Member detail",
     "dynamicAdvanced.restrictions.unspecified.text": "Restrictions not specified",
-    "dynamicAdvanced.amount.label": "Amount"
+    "dynamicAdvanced.amount.label": "Amount",
+    "specDynamicPlayground.schema.properties.plan.basic": "basic",
+    "specDynamicPlayground.schema.properties.plan.pro": "pro",
+    "specDynamicPlayground.schema.properties.mode.normal": "normal",
+    "specDynamicPlayground.schema.properties.mode.hide": "hide",
+    "specDynamicPlayground.configuration.schema.properties.presentation.automatic": "automatic",
+    "specDynamicPlayground.configuration.schema.properties.presentation.radio": "radio"
   },
   "bg": {
     "dynamicPlayground.name.label": "Име",
@@ -71,6 +77,12 @@
     "dynamicAdvanced.wholeMemberDetail.label": "Замени всички настройки на детайла",
     "dynamicAdvanced.memberDetail.label": "Детайли за члена",
     "dynamicAdvanced.restrictions.unspecified.text": "Ограниченията не са зададени",
-    "dynamicAdvanced.amount.label": "Сума"
+    "dynamicAdvanced.amount.label": "Сума",
+    "specDynamicPlayground.schema.properties.plan.basic": "Основен",
+    "specDynamicPlayground.schema.properties.plan.pro": "Професионален",
+    "specDynamicPlayground.schema.properties.mode.normal": "Обикновен",
+    "specDynamicPlayground.schema.properties.mode.hide": "Скриване",
+    "specDynamicPlayground.configuration.schema.properties.presentation.automatic": "Автоматично",
+    "specDynamicPlayground.configuration.schema.properties.presentation.radio": "Радио бутони"
   }
 }

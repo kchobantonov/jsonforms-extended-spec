@@ -15,7 +15,8 @@
         "Express",
         "Overnight"
       ],
-      "description": "A plain enum, laid out in a row."
+      "description": "A plain enum, laid out in a row.",
+      "i18n": "specChoiceControls.schema.properties.processing"
     },
     "workspace": {
       "type": "string",
@@ -27,7 +28,8 @@
         "Studio",
         "Open workspace"
       ],
-      "description": "The same control stacked, for longer labels."
+      "description": "The same control stacked, for longer labels.",
+      "i18n": "specChoiceControls.schema.properties.workspace"
     },
     "department": {
       "type": "string",
@@ -35,14 +37,17 @@
       "oneOf": [
         {
           "const": "eng",
-          "title": "Engineering"
+          "title": "Engineering",
+          "i18n": "specChoiceControls.schema.properties.department.oneOf.0.label"
         },
         {
           "const": "fin",
-          "title": "Finance"
+          "title": "Finance",
+          "i18n": "specChoiceControls.schema.properties.department.oneOf.1.label"
         }
       ],
-      "description": "Labels come from branch titles; the stored value stays the constant."
+      "description": "Labels come from branch titles; the stored value stays the constant.",
+      "i18n": "specChoiceControls.schema.properties.department"
     },
     "priority": {
       "type": "integer",
@@ -52,7 +57,8 @@
         2,
         3
       ],
-      "description": "Numeric choices keep their JSON type; 1 is never stored as \"1\"."
+      "description": "Numeric choices keep their JSON type; 1 is never stored as \"1\".",
+      "i18n": "specChoiceControls.schema.properties.priority"
     },
     "region": {
       "type": "string",
@@ -61,7 +67,8 @@
         "London",
         "Manchester"
       ],
-      "description": "Unselected on purpose: mounting must not choose the first option."
+      "description": "Unselected on purpose: mounting must not choose the first option.",
+      "i18n": "specChoiceControls.schema.properties.region"
     },
     "supplier": {
       "type": "string",
@@ -70,7 +77,8 @@
         "Internal",
         "External"
       ],
-      "description": "Holds a value outside the permitted set, preserved for correction."
+      "description": "Holds a value outside the permitted set, preserved for correction.",
+      "i18n": "specChoiceControls.schema.properties.supplier"
     },
     "origin": {
       "type": "string",
@@ -83,7 +91,8 @@
         "Sacramento",
         "San Jose"
       ],
-      "description": "Long enough to be worth searching; autocomplete is opt-in here."
+      "description": "Long enough to be worth searching; autocomplete is opt-in here.",
+      "i18n": "specChoiceControls.schema.properties.origin"
     },
     "handler": {
       "type": "string",
@@ -91,18 +100,22 @@
       "oneOf": [
         {
           "const": "eng",
-          "title": "Engineering"
+          "title": "Engineering",
+          "i18n": "specChoiceControls.schema.properties.handler.oneOf.0.label"
         },
         {
           "const": "fin",
-          "title": "Finance"
+          "title": "Finance",
+          "i18n": "specChoiceControls.schema.properties.handler.oneOf.1.label"
         },
         {
           "const": "ops",
-          "title": "Operations"
+          "title": "Operations",
+          "i18n": "specChoiceControls.schema.properties.handler.oneOf.2.label"
         }
       ],
-      "description": "Searching matches the visible label, not the stored constant."
+      "description": "Searching matches the visible label, not the stored constant.",
+      "i18n": "specChoiceControls.schema.properties.handler"
     },
     "cardDecision": {
       "type": "string",
@@ -117,15 +130,18 @@
       "oneOf": [
         {
           "const": false,
-          "title": "Off"
+          "title": "Off",
+          "i18n": "cardLevel.Off"
         },
         {
           "const": 1,
-          "title": "One"
+          "title": "One",
+          "i18n": "cardLevel.One"
         },
         {
           "const": 2,
-          "title": "Two"
+          "title": "Two",
+          "i18n": "cardLevel.Two"
         }
       ]
     },
@@ -189,7 +205,8 @@
       "enum": [
         "approve",
         "decline"
-      ]
+      ],
+      "i18n": "cards.requiredDecision"
     },
     "invalidCardDecision": {
       "type": "string",
@@ -197,7 +214,8 @@
       "enum": [
         "approve",
         "decline"
-      ]
+      ],
+      "i18n": "cards.invalidDecision"
     },
     "invalidCardContact": {
       "title": "Contact with invalid details",
@@ -213,13 +231,15 @@
             "address": {
               "type": "string",
               "title": "Email address",
-              "format": "email"
+              "format": "email",
+              "i18n": "specChoiceControls.schema.properties.invalidCardContact.oneOf.0.properties.address"
             }
           },
           "required": [
             "kind",
             "address"
-          ]
+          ],
+          "i18n": "specChoiceControls.schema.properties.invalidCardContact.oneOf.0"
         },
         {
           "title": "Postal mail",
@@ -230,20 +250,24 @@
             },
             "street": {
               "type": "string",
-              "title": "Street"
+              "title": "Street",
+              "i18n": "cardContact.street"
             },
             "city": {
               "type": "string",
-              "title": "City"
+              "title": "City",
+              "i18n": "cardContact.city"
             }
           },
           "required": [
             "kind",
             "street",
             "city"
-          ]
+          ],
+          "i18n": "specChoiceControls.schema.properties.invalidCardContact.oneOf.1"
         }
-      ]
+      ],
+      "i18n": "cards.invalidContact"
     },
     "objectDropdown": {
       "title": "Object dropdown",
@@ -268,7 +292,8 @@
           "title": "Postal mail",
           "i18n": "compositeChoices.option1"
         }
-      ]
+      ],
+      "i18n": "compositeChoices.objectDropdown"
     },
     "objectRadio": {
       "title": "Object radio choices",
@@ -293,7 +318,8 @@
           "title": "Postal mail",
           "i18n": "compositeChoices.option1"
         }
-      ]
+      ],
+      "i18n": "compositeChoices.objectRadio"
     },
     "arrayDropdown": {
       "title": "Array dropdown",
@@ -318,7 +344,8 @@
           "title": "Postal route",
           "i18n": "compositeChoices.option1"
         }
-      ]
+      ],
+      "i18n": "compositeChoices.arrayDropdown"
     },
     "arrayRadio": {
       "title": "Array radio choices",
@@ -343,7 +370,8 @@
           "title": "Postal route",
           "i18n": "compositeChoices.option1"
         }
-      ]
+      ],
+      "i18n": "compositeChoices.arrayRadio"
     },
     "compositeRows": {
       "type": "array",
@@ -400,7 +428,9 @@
             ]
           }
         }
-      }
+      },
+      "i18n": "compositeChoices.rows"
     }
-  }
+  },
+  "i18n": "specChoiceControls.schema"
 }

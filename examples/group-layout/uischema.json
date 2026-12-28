@@ -42,7 +42,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "i18n": "specGroupLayout.ui.elements.0.elements.0.elements.0"
             }
           ]
         },
@@ -84,9 +85,11 @@
                       "type": "Control",
                       "scope": "#/properties/afterHours"
                     }
-                  ]
+                  ],
+                  "i18n": "specGroupLayout.ui.elements.0.elements.1.elements.0.elements.2"
                 }
-              ]
+              ],
+              "i18n": "specGroupLayout.ui.elements.0.elements.1.elements.0"
             }
           ]
         },
@@ -112,7 +115,8 @@
                   "type": "Control",
                   "scope": "#/properties/policyNumber"
                 }
-              ]
+              ],
+              "i18n": "specGroupLayout.ui.elements.0.elements.2.elements.0"
             }
           ]
         },
@@ -132,7 +136,8 @@
                   "type": "Control",
                   "scope": "#/properties/auditNote"
                 }
-              ]
+              ],
+              "i18n": "specGroupLayout.ui.elements.0.elements.3.elements.0"
             }
           ]
         },
@@ -191,7 +196,8 @@
                       "options": {
                         "width": "100%"
                       },
-                      "slot": "cover"
+                      "slot": "cover",
+                      "i18n": "specGroupLayout.ui.elements.0.elements.5.elements.0.elements.0.elements.0"
                     },
                     {
                       "type": "VerticalLayout",
@@ -232,7 +238,8 @@
                           "params": {
                             "locale": "en"
                           },
-                          "color": "secondary"
+                          "color": "secondary",
+                          "i18n": "specGroupLayout.ui.elements.0.elements.5.elements.0.elements.0.elements.4.elements.1"
                         },
                         {
                           "type": "Button",
@@ -241,7 +248,8 @@
                           "params": {
                             "locale": "bg"
                           },
-                          "color": "secondary"
+                          "color": "secondary",
+                          "i18n": "specGroupLayout.ui.elements.0.elements.5.elements.0.elements.0.elements.4.elements.2"
                         }
                       ],
                       "slot": "footer"
@@ -289,6 +297,49 @@
                     }
                   ]
                 }
+              ],
+              "i18n": "specGroupLayout.ui.elements.0.elements.6.elements.0"
+            }
+          ]
+        },
+        {
+          "type": "Category",
+          "label": "Border and title",
+          "i18n": "groupFrame.tab",
+          "elements": [
+            {
+              "type": "Group",
+              "label": "Border with inside title",
+              "i18n": "groupFrame.default",
+              "elements": [
+                { "type": "Control", "scope": "#/properties/legalName" }
+              ]
+            },
+            {
+              "type": "Group",
+              "label": "Border with legend",
+              "i18n": "groupFrame.legend",
+              "options": { "showBorder": true, "labelPlacement": "legend" },
+              "elements": [
+                { "type": "Control", "scope": "#/properties/memberNumber" }
+              ]
+            },
+            {
+              "type": "Group",
+              "label": "No border with inside title",
+              "i18n": "groupFrame.borderless",
+              "options": { "showBorder": false, "labelPlacement": "inside" },
+              "elements": [
+                { "type": "Control", "scope": "#/properties/contactName" }
+              ]
+            },
+            {
+              "type": "Group",
+              "label": "Legend request without a border",
+              "i18n": "groupFrame.fallback",
+              "options": { "showBorder": false, "labelPlacement": "legend" },
+              "elements": [
+                { "type": "Control", "scope": "#/properties/contactEmail" }
               ]
             }
           ]

@@ -13,17 +13,20 @@
         "properties": {
           "name": {
             "type": "string",
-            "title": "Name"
+            "title": "Name",
+            "i18n": "specAgGrid.schema.properties.applicants.items.properties.name"
           },
           "email": {
             "type": "string",
             "format": "email",
-            "title": "Email"
+            "title": "Email",
+            "i18n": "specAgGrid.schema.properties.applicants.items.properties.email"
           },
           "experience": {
             "type": "integer",
             "minimum": 0,
-            "title": "Years of experience"
+            "title": "Years of experience",
+            "i18n": "specAgGrid.schema.properties.applicants.items.properties.experience"
           },
           "contact": {
             "type": "object",
@@ -35,14 +38,17 @@
               "phone": {
                 "type": "string"
               }
-            }
+            },
+            "i18n": "specAgGrid.schema.properties.applicants.items.properties.contact"
           },
           "notes": {
             "type": "string",
-            "title": "Interview notes"
+            "title": "Interview notes",
+            "i18n": "specAgGrid.schema.properties.applicants.items.properties.notes"
           }
         }
-      }
+      },
+      "i18n": "specAgGrid.schema.properties.applicants"
     }
   }
 }

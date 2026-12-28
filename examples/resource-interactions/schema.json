@@ -6,7 +6,8 @@
       "enum": [
         "research",
         "design"
-      ]
+      ],
+      "i18n": "specResourceInteractions.schema.properties.team"
     },
     "reviewer": {
       "type": "string"

@@ -3,7 +3,9 @@
 **Status:** consolidated v1 specification; future proposals are explicitly marked.\
 **Scope:** portable UI-model semantics and runtime/renderer behaviour layered
 on JSON Forms.\
-**Optional profiles** cover portable editor interoperability (§20), scoped composition (§31) and resources (§32). Concrete editor design and source organization remain implementation choices.
+**Optional profiles** cover portable editor interoperability (§20), scoped
+composition (§31), resources (§32) and remote collections (§33). Concrete
+editor design and source organization remain implementation choices.
 
 ## About this document
 
@@ -28,7 +30,8 @@ fallback that preserves data.
 
 Sections 1–28 define the model and renderer behavior. Section 29 defines the
 schema artifacts and validation boundary. Section 30 covers host integration,
-demo behavior and accessibility. Sections 31–32 cover optional composition and resource binding. Appendix A records proposals that are **not
+demo behavior and accessibility. Sections 31–33 cover optional composition,
+resource binding and remote collection profiles. Appendix A records proposals that are **not
 part of v1 conformance**. Appendix B contains accepted supplemental contracts;
 its placement does not make them proposals or certify adapter support. The
 examples are portable assets, with explicit host
@@ -157,7 +160,9 @@ like, because this specification places them explicitly:
 `showEmptyButton` (§18.13).
 
 The [extended config schema](../schemas/jsonforms-extended-config.schema.json)
-defines serialized keys and types. Sections 31 and 32 reserve the `jsonformsExtended.` prefix for standard actions and runtime Slots on opt-in. Examples under `jsonformsExtended` include
+defines serialized keys and types. Sections 23 and 31 reserve the
+`jsonformsExtended.` prefix for standard actions and runtime Slots.
+Examples under `jsonformsExtended` include
 `layoutDefaults`, `dynamicValues`, `dynamic`, `security`, `markup`, `confirmation`,
 `collapsed` and `showValidationIndicatorCount`. This spec defines precedence,
 effective defaults and security. Schema default annotations MUST NOT write
@@ -327,7 +332,7 @@ parallel one:
 | Navigation | `Link` |
 
 Deferred, and deliberately not specified here: progress indicators,
-grid `start`, validation-gated wizard semantics, and
+validation-gated wizard semantics, and
 richer divider features.
 
 ## 5. Established presentation options and canonical variants
@@ -466,13 +471,21 @@ Array item enums select choice **cells**, not a different outer-array renderer.
 
 | Element | Variant | Applicability | Intended UI | Fallback |
 | --- | --- | --- | --- | --- |
+| Control | `table` | array eligible for the ordinary array table | Editable array table | Automatic array |
+| Control | `expandable` | array eligible for expandable item details | Expandable item forms | Automatic array |
 | Control | `composed` | homogeneous array under §31.2 | Author-placed item details and actions | Ordinary array selection |
 | Control | `chips` | array of string values | Removable tokens | Automatic array |
 | Control | `multi-select` | array + finite choices | Multiple-choice dropdown | Automatic array |
 | Categorization | `stepper` | Categorization | Ordered steps | Family default |
 | Categorization | `accordion` | Categorization | Expandable sections | Family default |
 
-Renderer specifications MAY add variants but MUST NOT rename canonical ones.
+For an array Control, select an explicit presentation through `options.variant`.
+Without it, use the automatic selection rules. Selecting `"table"` or
+`"expandable"` does not replace the schema-defined tuple or specialized file
+editors. Report an inapplicable portable request and use the appropriate
+automatic renderer. The separate `ListWithDetail` UI element retains its
+selection rules. Renderer specifications MAY add variants but MUST NOT
+rename canonical ones.
 `variant: "auto"` is not canonical output. A canonical variant is static in the
 published static authoring profile. The experimental §11 overlay profile supports
 dynamic tester inputs, including `options.variant`, in the reference
@@ -617,6 +630,8 @@ type Dimension = number | string;
 
 interface LayoutItemOptions {
   span?: number;
+  colSpan?: number;     // TableLayout body cell
+  rowSpan?: number;     // TableLayout body cell
   weight?: number;
   width?: Dimension;
   minWidth?: Dimension;
@@ -624,8 +639,7 @@ interface LayoutItemOptions {
   height?: Dimension;
   minHeight?: Dimension;
   maxHeight?: Dimension;
-  start?: number;       // reserved
-  responsive?: Record<string, Omit<LayoutItemOptions, 'responsive' | 'start'>>;
+  responsive?: Record<string, Omit<LayoutItemOptions, 'responsive' | 'colSpan' | 'rowSpan'>>;
 }
 
 interface LayoutContainerOptions {
@@ -660,6 +674,9 @@ common authoring error:
 | --- | --- | --- |
 | `options.layout` on a **child** | How that child participates in its parent | `span`, `weight`, `width`, `height`, `minWidth`/`maxWidth`, … |
 | Flat `options` on the **layout** | The container itself | `gap`, `wrap`, `align`, `justify`, `minItemWidth`, `gridColumns` |
+
+Direct TableLayout body elements also use `options.layout` for placement.
+Their parent reads `colSpan` and `rowSpan` as defined in §13.6.
 
 ### 6.2 Modes and precedence
 
@@ -763,9 +780,19 @@ An immediate child may supply partial sizing overrides under
 At each size, start with the base child sizing and apply all matching
 overrides in ascending threshold order. A threshold matches inclusively.
 Names at the same threshold apply in ascending ASCII order. Later values
-override earlier values for the same property. Apply the normal sizing
-precedence, constraints, gap and wrap rules after resolving the overrides.
-Ignore unknown names. When size is unavailable, apply the base sizing.
+override earlier values for the same property. A matching override that
+supplies a valid `width`, `span` or `weight` replaces the inherited main-axis
+mode. Clear the inherited values for those three properties before applying
+that override. If the same override sets competing modes, use §6.2
+precedence. Invalid values do not select a new mode. Cross-axis sizing and
+min/max constraints continue to merge by property. Apply normal constraints,
+gap and wrap rules to the resolved sizing.
+
+Ignore unknown names when rendering. Authoring tools that check a child
+against its immediate ordinary HorizontalLayout SHOULD report an unknown
+breakpoint as a warning with the name and the path to the override. Matching
+overrides and base sizing still apply. Equal thresholds are valid. When size
+is unavailable, apply the base sizing.
 
 Sizing affects the child's layout slot. Preserve authored child identity,
 order, data path, focus and draft across breakpoint changes. Recalculate
@@ -784,7 +811,10 @@ ordinary sizing rules. See the
 
 These defaults are portable requirements, not renderer-family preferences. Explicit `gap: 0` remains zero. Schema defaults document fallback behavior; renderers MUST apply it even when the config object or property is absent, without relying on a validator to insert defaults.
 
-Layouts own spacing between their children. Renderers MUST avoid adding native field outer margins on top of the layout gap. In Ant Design this requires suppressing Form.Item bottom margins within the layout. Container children such as arrays and objects receive the same gap as ordinary fields. Internal control spacing remains the renderer's responsibility.
+Layouts own spacing between their children. Renderers MUST avoid adding native
+field outer margins on top of the layout gap. Container children such as arrays
+and objects receive the same gap as ordinary fields. Internal control spacing
+remains the renderer's responsibility.
 
 A platform limitation that prevents compliance MUST be documented with its reason and observable fallback; visual preference alone is not a reason to change these defaults.
 
@@ -854,16 +884,13 @@ Spacer can be a flexible push:
 Top-level `size` describes the Spacer itself; `options.layout` controls its
 participation in a supporting parent.
 
-### 7.5 Reserved and delegated
-
-`options.layout.start` is reserved and has no layout effect.
-
 ## 8. Group and Categorization
 
 ### 8.1 Group
 
-An ordinary Group presents related controls as a labelled section. Its default
-visual treatment belongs to the renderer family and requires no variant.
+An ordinary Group presents related controls as a labelled section. By default,
+it has a themed outer border with the title in the heading area inside that
+border. The renderer family chooses the border, typography and spacing tokens.
 
 All Group children are authored in `elements`. A direct child may declare the
 optional top-level `slot` field: `"cover"` places it before the heading,
@@ -937,8 +964,7 @@ merely by displaying content or carrying a `scope` field. This presentation boun
 For Groups that declare regions, keep the authored content in one card frame.
 In a collapsible presentation, the cover and one heading area stay inside the
 card frame and remain visible. The disclosure control uses the renderer's
-existing chevron, without a separate text button. Groups without regions retain
-their existing renderer presentation. Keep the title and authored header
+existing chevron, without a separate text button. Keep the title and authored header
 content in one heading area, with a row that can wrap at narrow widths. Keep footer
 elements in one area after the body, likewise wrapping instead of
 distributing each element across the full width or stacking them by default.
@@ -981,10 +1007,31 @@ aggregation; conditional omission still removes inactive presentation bindings.
 
 | Option | Default | Behaviour |
 | --- | --- | --- |
+| `showBorder` | `true` | Shows the themed outer border around the Group. `false` removes the outer stroke, including a ring used as the border. |
+| `labelPlacement` | `"inside"` | `"inside"` positions the title in the heading area above the body. `"legend"` positions the Group label across the top border in fieldset style. |
 | `collapsible` | `false` | Enables an accessible disclosure control |
 | `collapsed` | `false` | Initializes expansion and synchronizes it when the effective boolean changes. Ignored unless `collapsible` is true |
 | `showDataIndicator` | `false` | Shows a data-presence indicator when at least one bound descendant in any region contains data |
 | `showValidationIndicator` | `false` | Shows an aggregated descendant-error indicator. See §8.3 |
+
+These presentation options are local to the Group and apply to both authored
+and generated Group layouts. Omission uses the defaults. If invalid options
+reach a renderer, resolve each invalid value to its default without coercion.
+
+`"legend"` applies when the outer border is visible, the Group has a visible
+resolved label, and there is no visible cover or authored header. Otherwise
+use the normal heading area and region order. An untitled Group needs no empty
+legend or interruption in the border. A footer alone does not prevent a legend.
+Render the title once. On the web, use a fieldset and legend when suitable for
+the content, or provide equivalent accessible group naming and placement.
+
+Keep the same Group boundary, child dispatch, accessible name and heading
+controls with either option. A collapsed Group keeps its title and disclosure
+visible. Removing the border also applies to Groups with authored regions,
+which remain in one frame and retain their internal dividers. A change to
+either option preserves the mounted fields, focus, validation feedback and
+manual expansion state. When a Group supplies an object detail's frame, the
+object renderer must honor that Group's border choice.
 
 ```json
 {
@@ -1014,9 +1061,8 @@ accessible name (§8.2). Keep the disclosure's accessible name based on the
 group title so status text does not become part of the title.
 
 A rounded, subtly filled panel with content beneath the header is one suitable
-presentation. Colors, spacing, borders, and icons should follow the consuming
-application's theme and UI framework. These suggestions introduce no portable
-UI Schema options or additional conformance requirements.
+presentation. Colors, spacing and icons should follow the consuming
+application's theme and UI framework.
 
 Renderer families may have their own presentation options for a Group. Those
 are family conventions, not additional portable variants, and belong in that
@@ -1059,8 +1105,8 @@ for the messages themselves.
 | `showValidationIndicatorCount` | boolean | `false` | Explicit true requests a count; omitted or false shows the marker and skips counting |
 | `showValidationDetails` | boolean | `true` | True opens a structured summary. False shows a localized short notice for descendant errors. |
 
-The second exists because the two cost different amounts: presence is an index
-lookup, a count needs a pass over the errors.
+Checking for descendant errors uses the validation index. Counting them needs
+a pass over the errors.
 
 Enabling the indicator does not enable counting. Counts require explicit
 `showValidationIndicatorCount: true` locally or through the namespaced global
@@ -1280,6 +1326,12 @@ values, subject to the same synchronization behaviour.
 
 ### 8.6 Categorization
 
+Category headers use the data-presence rules in §8.2. An explicit Category
+`options.showDataIndicator` overrides `config.jsonformsExtended.showDataIndicator`.
+The default is false. When both validation and data-presence markers are
+visible, the data marker follows the validation marker in reading order.
+Apply this placement in tabs, steps, and accordion headers.
+
 Ordinary Categorization selects tabs without a variant.
 
 | Option | Default and behaviour |
@@ -1371,8 +1423,6 @@ local to the mounted accordion occurrence, including within repeated rows.
 Hiding the whole accordion by a rule is a separate visibility operation (§8.7).
 
 Accordion expansion uses `options.collapsed`, then `config.jsonformsExtended.accordion.collapsed`, then `config.jsonformsExtended.collapsed`; the default is false. Without an explicit `initial` selection, true starts all panels closed. Explicit initial selection takes precedence on mount. Changing the effective collapsed setting updates expansion; unrelated updates preserve user selection. Tabs and steppers ignore collapse settings.
-
-Mixed object/array outer frames use the same `collapsible` and `collapsed` options as Group: local options override `config.jsonformsExtended.mixed.collapsed` for expansion, which overrides the shared default. The global collapsed key is `config.jsonformsExtended.collapsed`. Mixed frames default to collapsible and expanded. A non-collapsible frame stays open and has no collapse action. Changes to the effective `collapsed` setting update expansion; unrelated data changes preserve user expansion. This does not control expansion of tree nodes or array items.
 
 Accordion panels are stacked vertically; the `vertical` orientation option and
 the stepper-only `showNavButtons` do not alter this presentation.
@@ -1504,7 +1554,7 @@ cost that a specification should name rather than hide.
 This English example assumes nonnegative whole counts. Even languages with
 two categories differ on zero and decimals. Translate the entire sentence so
 each language can supply its own condition and word order. See the
-[translation review](localization-review.md) for the optional ICU catalog profile (§9.10).
+[optional ICU catalog profile](#910-optional-icu-messageformat-catalog-profile).
 
 The canonical expression profile is CEL. ICU message patterns are not part of
 this profile. A host offering another message system must identify it as a
@@ -1568,8 +1618,10 @@ They are registered CEL functions, independent of JavaScript globals.
 and `=`, spaces as `%20`, and a literal `%` as `%25`. It MUST retain the same
 unescaped characters as `encodeURIComponent`, including `!`, `~`, `*`, apostrophes,
 and parentheses. It does not detect previously encoded text: `a%2Fb` becomes
-`a%252Fb`. An unpaired UTF-16 surrogate fails the expression. The CEL argument is
-string-only; use `encodeUriComponent(string(id))` for a numeric identifier.
+`a%252Fb`. An unpaired UTF-16 surrogate fails the expression. The CEL overload
+accepts only strings. A numeric argument fails overload resolution. Use
+`encodeUriComponent(string(id))` when CEL's conversion yields the required
+identifier text. Keep identifiers whose exact spelling matters as strings.
 
 For example, with declared `name` and `id` text parameters:
 
@@ -1819,6 +1871,11 @@ that skipped this.
 **Always supply the default for a renderer-owned string.** A translator that returns `undefined`
 for an absent key renders an empty control. A renderer MUST therefore pass its
 localized default from §9.9 with each such lookup. Optional validation probes must preserve a missing result so that later fallbacks can run. For a CEL-interpolated Label return the translated template unchanged to §9.4 to avoid double substitution. For explicitly marked ICU catalogs use §9.10.
+
+The same lookup applies to renderer-owned text supplied by a UI library, such
+as the page-size control and the accessible names of icon-only pager buttons.
+Use the active form locale and the framework's per-instance label hooks. A
+translated wrapper label does not supply the accessible name of a nested button.
 
 ### 9.9 A missing translation falls back to the locale, then to the default
 
@@ -2204,6 +2261,7 @@ Recommended explicit environment:
 | `errors` | Read-only current core schema-validation errors. Additional host and editor-owned errors remain outside this initial portable root. |
 
 Sections 31–32 define separately gated extensions for scoped consumers.
+Section 33 uses a separate host registration for remote collection providers.
 This is an environment contract, not unrestricted access to FormContext.
 Recommend `external` for new host bindings. Label `context` bindings use the §12 gate and §3 projection.
 The reference integrations expose `external` as
@@ -2898,43 +2956,85 @@ binding MUST NOT bypass read-only, `restrict`, or normal change dispatch.
 ### 13.6 TableLayout
 
 `TableLayout` lays out authored UI schema elements as a semantic table.
-`columns` MUST be a nonempty array of column definitions. Each definition
-may supply a `header` UI schema element. `rows` MUST be an array of positional
+`columns` MUST be a positive safe integer or a nonempty array of column
+definitions. An integer declares that many columns without headers and
+is equivalent to an array of that many empty definitions. Each array
+definition may supply a `header` UI schema element, `rowHeader` (Boolean),
+`width` (a §6 dimension), and `align` (`"start"`, `"center"`, or `"end"`,
+default `"start"`). Omit `header` for an authored column without one. A null
+header is an internal projection marker. Set `caption` on the TableLayout
+to a UI schema element that describes the table, typically a Label.
+`rows` MUST be an array of positional
 rows. Each row MUST contain exactly one entry per column. An entry is a UI
 schema element, `null`, or a spanning cell descriptor. To put several
 children in one cell, use an ordinary layout as the cell element.
 
-A spanning descriptor contains `element` (a UI schema element or `null`),
-and optional `colSpan` and `rowSpan`. A span defaults to 1. Use integers
+For a direct body element, use `options.layout.colSpan` and
+`options.layout.rowSpan` to set how many table columns and rows it occupies.
+These keys belong to the immediate TableLayout parent. A nested child and
+the contents of a column header do not set body cell geometry. HorizontalLayout's
+`options.layout.span` and its sizing precedence do not apply to TableLayout.
+
+A spanning descriptor remains supported. It contains `element` (a UI schema
+element or `null`) and optional `colSpan` and `rowSpan`. A descriptor always
+supplies its cell geometry, including the defaults for omitted spans.
+Use `element: null` in a descriptor to span an intentionally empty cell.
+
+A span defaults to 1. Use integers
 from 1 to 1000 for `colSpan` and from 1 to 65534 for `rowSpan`, within the
 remaining columns and body rows. All positions covered by the span other
 than its upper-left origin MUST contain `null`. An uncovered `null` is an
-ordinary empty cell. A covered `null` produces no separate cell. Diagnose
-overlap, out-of-bounds spans and occupied covered positions before
-dispatching the table. Apply spans to body cells and use native `colspan`
+ordinary empty cell. A covered `null` produces no separate cell. Apply spans
+to body cells and use native `colspan`
 and `rowspan` on the origin on the web. Header positions remain one per
 column. [HTML table span limits](https://html.spec.whatwg.org/multipage/tables.html#attributes-common-to-td-and-th-elements)
 
-Render native table semantics on the web. Use a column header for each
+Render native table semantics on the web. Dispatch a visible caption inside
+`caption` before the table's columns and rows. Omit the caption element while
+its content is hidden by a rule. Use a column header for each
 authored header and reserve the remaining header positions when a header row
-is present. Omit the header row when every column omits its header. Dispatch
-each header and body element with the enclosing schema and data path, normal
+is present. Omit the header row when every column omits its header. A body
+cell originating in a column with `rowHeader: true` is a row header
+(`th scope="row"` on the web). A column's width applies to the entire track,
+including when a body cell spans that track. Its logical alignment applies
+to the column header and to body cells originating in that column. Omitted
+width uses the renderer's normal table sizing. Dispatch each caption,
+header and body element with the enclosing schema and data path, normal
 renderer selection, i18n, enabled and read-only state, rules, and validation.
 When a rule hides a child, its cell retains its position. Table-level rules
 apply to the whole table. The layout does not derive rows from array data or
 introduce an array item scope.
 
-Conditional field projection at the enclosing object boundary visits table
-headers and cells in the same object context. A projected-out body element
+Conditional field projection at the enclosing object boundary visits the
+caption, headers and cells in the same object context. A projected-out
+caption is omitted. A projected-out body element
 leaves an empty cell. A projected-out header leaves an empty column header,
 including when it was the table's only authored header. Dynamic presentation
-visits headers and cells at the enclosing data path and carries unchanged
+visits the caption, headers and cells at the enclosing data path and carries unchanged
 cell positions forward when content updates. A spanning cell retains its
-footprint while its content is hidden or projected out.
+footprint while its content is hidden or projected out. In particular,
+retain the resolved geometry when removing a direct child that supplied its
+span through `options.layout`. A runtime projection may represent that
+position with a spanning descriptor containing `element: null` without
+rewriting the authored UI schema.
 
-The authoring schema checks the structure. Implementations MUST diagnose a
-row length that differs from the column count without dispatching its
-malformed table. See the examples for [authored cells](../examples/table-layout/README.md)
+The authoring schema checks the structure. A row length that differs from the
+column count, overlapping or out-of-bounds spans, or an occupied covered
+position makes the table geometry invalid. Implementations MUST show an
+accessible, localized layout diagnostic and recover the valid children in a
+vertical sequence without table semantics. This recovery does not make the
+authored table valid.
+
+Dispatch the independently valid caption first, followed by header elements
+in column order and body elements in authored row order. In recovery, a
+spanning descriptor contributes its `element` once. Ignore its span and
+include a valid element in a formerly covered position at its authored
+position. Skip null entries and entries that do not supply a valid UI schema
+element. Dispatch each authored occurrence once with the original enclosing
+schema and data path. Apply normal rules, translation, validation and enabled
+and read-only state. A table-level rule applies to the diagnostic and the
+recovery content together. Recovery does not write to the UI schema or data.
+See the examples for [authored cells](../examples/table-layout/README.md)
 and [spanning cells](../examples/table-layout-spans/README.md).
 
 ## 14. Button, actions and script
@@ -3015,8 +3115,8 @@ For example, two buttons filling equal halves of a twelve-column layout:
 }
 ```
 
-Map this to native UI capabilities (for example Ant Design `block`) or a width
-utility on the button itself. Preserve focus, disabled and pending behavior.
+Use the native full-width option or set the width on the button itself.
+Preserve focus, disabled and pending behavior.
 
 ### 14.1 The action path
 
@@ -5294,7 +5394,7 @@ an array-valued phoneNumbers property:
   "type": "Control",
   "scope": "#/properties/employees",
   "options": {
-    "table": true,
+    "variant": "table",
     "cells": {
       "address": {
         "summary": { "type": "Control", "scope": "#/properties/street" },
@@ -5877,7 +5977,7 @@ transport details, not additional schema restrictions:
 | --- | --- |
 | `a.b` | Isolated value editor; the dot is part of the key, never a separator in a dispatched child path. |
 | Empty string (`""`) | Isolated value editor; its root represents the value of the empty-named property, not the containing object. |
-| `test[0]`, `part]name[` | Normal delegation with core 3.9.0-alpha.1 or newer; brackets are literal characters. |
+| `test[0]`, `part]name[` | Normal delegation with the supported core range; brackets are literal characters. |
 | `15` on an object | Remains an object key; do not create an array merely because the segment is numeric. |
 | `  name  `, Unicode, `/`, `~`, or other schema-permitted characters | Preserve the exact name. Slash and tilde need escaping when constructing JSON Pointers, not when storing the key. |
 | `__proto__` and other names also found on object prototypes | Treat as own data properties. Use safe property definition/copying, never prototype assignment or inherited-property lookup. |
@@ -6519,7 +6619,7 @@ image. The host owns any identity verification, signing workflow or audit record
 
 | Action | Expected behavior |
 | --- | --- |
-| Preview | Display the committed image at its aspect ratio within the control. Apply the host image URL policy (§12) and bound encoded size and decoded image dimensions. If policy blocks the preview or the value is unreadable or unsupported, show accessible feedback and preserve the string. |
+| Preview | Display the committed image at its aspect ratio within the control. Apply the same host image URL policy (§12) and encoded-size and decoded-dimension limits to every committed signature, including imported values and newly accepted drawings. If policy blocks the preview or the value is unreadable or unsupported, show accessible feedback and preserve the string. Changing the preview policy does not write form data. |
 | Sign or replace | Open a blank draft. Keep the committed image until a replacement is accepted. |
 | Clear drawing | Clear only the draft. |
 | Accept | Enable only for a nonempty draft. Encode and commit once after rechecking that the current target and mutation permissions still match the session. An export failure leaves the draft available and the stored value intact. |
@@ -6550,8 +6650,10 @@ resolution is an adapter choice and can differ from the displayed dimensions.
 | `signatureBackgroundColor` | Optional opaque paper color as a three- or six-digit hexadecimal RGB string beginning with `#`. Apply it behind the draft and include it in the newly captured PNG. Without a valid override, the exported background is transparent. |
 | `signatureStrokeWidth` | Nominal ink thickness from 1 to 12, inclusive, in pixels on a reference surface 240 pixels high. Default 3. Adapters scale ink uniformly with the drawing and may vary the width naturally within a stroke. |
 
-Control options override form-wide configuration for each setting. Use the
-defaults for invalid option values. Apply the options when opening a new draft.
+Control options override the top-level `config.signaturePenColor`,
+`config.signatureBackgroundColor` and `config.signatureStrokeWidth` for each
+setting. Use the defaults for invalid option values. Apply the options when
+opening a new draft.
 The options influence new captures and leave existing images intact.
 
 A staged draft never writes on blur or form flush. Closing or disposing the
@@ -7322,7 +7424,8 @@ Readonly/disabled prevents mutations regardless of restrict. Inherit schema
 root does not authorize editing a locked descendant. Recheck current permissions
 in delete/rename handlers and when accepting a previously opened confirmation.
 
-The web integration requires JSON Forms core 3.9.0-alpha.1 or newer. Its data
+The web integration follows the `@jsonforms/core` peer dependency range in
+the package manifest. Its data
 paths use dots as separators and treat brackets literally: `test[0]` names a
 property, while `test.0` addresses an array element. Additional-property Add and
 Rename accept brackets (subject to schema name validation); edit, clear, rename,
@@ -7384,6 +7487,10 @@ parent nodes. All delegated edits operate on the original node path. Reconcile
 the tree and detail panel after type changes, deletion, rename, and external
 data updates without redirecting an edit to the wrong array item/property.
 ### 18.21 Expandable arrays and list with detail
+
+When an expandable item's Delete and disclosure icons share the trailing
+edge, put Delete before the disclosure icon. A leading disclosure icon
+retains the renderer family's placement.
 
 **List overflow.** The list navigation pane SHOULD have a bounded height and
 scroll vertically only when its items exceed that height. Scrolling the list
@@ -7583,12 +7690,23 @@ optional family capabilities, not required by this contract.
 unique positive integers, default [5, 10, 25, 50]). True enables the defaults;
 false disables pagination. An object enables it. If the initial pageSize is not
 in the choices, include it in the rendered selector without rewriting options.
-Hide unnecessary page navigation, but retain a size selector when it can change
-the visible result. Do not reserve empty rows to fill a page.
+When local pagination is enabled, keep one pager mounted for empty, single-page
+and multi-page results. Show the current page and retain previous and next
+controls, disabling each at its boundary. An empty collection has no available
+page navigation. Keep the page-size selector visible whenever at least two
+effective sizes are selectable, even if every current item fits on one page.
+With a fixed or automatically chosen size, omit the selector. Crossing a page
+boundary updates the footer in place. Do not reserve empty rows to fill a page.
 
-Pagination defaults to enabled for ordinary array tables and AG Grid; it defaults
-to disabled for expandable arrays and ListWithDetail. Fixed tuple positions,
-choice/token controls and mixed trees are not paginated by this option.
+The presentation determines the default.
+
+| Collection presentation | Default |
+| --- | --- |
+| Ordinary array tables and AG Grid | Enabled |
+| Expandable arrays, ListWithDetail, and composed arrays | Disabled |
+| Fixed tuple positions, choice/token controls, and mixed trees | No pagination through this option |
+| Remote browsing | Provider pages with the default requested size above |
+
 Element options override config.jsonformsExtended.array.pagination, then the
 presentation default. Flat config.pagination is not a supported default. Resolve the whole value, not a merge across config levels.
 
@@ -7666,6 +7784,10 @@ configuration. See the [AG Grid comparison example](../examples/ag-grid/README.m
 properties shown in an array table or AG Grid. Each entry has a `field` property name
 and optional positive numeric `width`, `minWidth`, and `maxWidth` in CSS pixels.
 Widths are table layout constraints; content must not overflow into adjacent cells.
+An inline field editor in an ordinary array table fills the cell's content
+width, allowing for padding and visible companion actions such as validation.
+Render it with the theme's visible field boundary so users can distinguish an
+editor from a text summary.
 Regular table data columns support interactive resizing through a visible header
 handle. Pointer dragging and keyboard resizing must honor minWidth/maxWidth,
 work in both text directions, and preserve data, selection, and pending edits.
@@ -7698,8 +7820,9 @@ schema lookup, then generation. Explicit detail is a UI-schema element/layout.
 Scopes and rules are item-relative; preserve root-schema references, i18n,
 enabled/read-only inheritance and the selected item's original data path.
 
-Dialog presentation adds a localized Edit details action to each row. Do not make
-summary text itself the trigger. Edit a deep isolated draft of the whole item;
+Dialog presentation adds a localized Edit details action to each row. Give an
+icon-only action a localized tooltip and accessible name. Do not make summary
+text itself the trigger. Edit a deep isolated draft of the whole item;
 Apply commits atomically, Cancel/close discards it under the existing draft and
 confirmation contracts. Recheck identity and mutation guards on Apply; stale
 external replacements must not be overwritten. Read-only users may inspect details.
@@ -7725,6 +7848,14 @@ highlight follows detail selection and disappears when the pane is hidden; reope
 the pane restores the highlight for its selected row. Detail selection is independent
 of bulk-delete checkbox selection: highlighting a row MUST NOT check its deletion
 checkbox, and checking a deletion checkbox MUST NOT change the detail selection.
+In an editable ordinary table that permits deletion, expose row checkboxes, a
+checkbox to select the visible page, and a single bulk Delete action in the
+table toolbar. Give the checkboxes and Delete action localized accessible
+names. In table and grid toolbars, place the collection's Collapse or Expand
+control before Delete and Add. Keep Delete before Add. Follow this sequence
+in visual reading order and keyboard tab order when the actions are present.
+Preserve checked rows across page changes and apply the same removal
+constraints and confirmation policy as for other array deletions.
 Clicking a row or its ordinary cells updates detail selection without revealing a
 hidden pane. The explicit row Edit details action selects that row and reveals the
 pane if hidden. Hiding details leaves the table visible and usable.
@@ -7944,8 +8075,8 @@ Editing the selected property or changing locale refreshes the displayed item
 label without changing selection or expansion. A label is presentation, not an
 item identifier; duplicate labels must not merge items or redirect actions.
 For elementLabelProp, dots remain path separators; this does not establish
-literal-dot addressing. Brackets are literal characters with core 3.9.0-alpha.1
-or newer. The Additional Properties isolated-editor contract below handles
+literal-dot addressing. The supported core range treats brackets as literal
+characters. The Additional Properties isolated-editor contract handles
 literal dotted names without interpreting them as paths. Do not introduce an additional authoring alias for elementLabelProp.
 ### 18.23 Tuple position layouts
 
@@ -8104,6 +8235,10 @@ round hue and percentages to whole units, and alpha to two decimal places when
 serializing an actual edit. Eight-digit hex uses 8-bit alpha precision.
 
 `colorTextEntry` defaults to true; false leaves the picker without text entry.
+When text entry and a picker trigger are both present, place the trigger
+within the same visible field boundary as the editable text. Keep the trigger
+independently keyboard operable and reserve enough space for it and for any
+clear action so neither overlaps the text.
 The picker retains a clear action when `clearable` permits it. Its initial
 channel view follows the configured save format on each opening. Switching the
 channel view alone does not change the storage format or data.
@@ -8366,6 +8501,8 @@ uses the renderer/host clear-value contract and normal change dispatch, rather
 than applying a schema default or selecting the first available choice. It must
 not silently turn an absent value into JSON null unless that is the established
 storage contract. Existing mutation restrictions still apply where relevant.
+When focus is on a Clear button that disappears after activation, return focus
+to the surviving editor or choice group. This also applies inside a shadow root.
 If clearing requires confirmation, recheck the current clearable and mutation
 policy when the user confirms. A pending confirmation cannot authorize a clear
 that has since become unavailable. A direct composite-cell clear follows the
@@ -8387,6 +8524,7 @@ For finite-choice checkbox groups, an enabled clear action replaces a nonempty
 selection with an empty array in one change. Under `restrict: true`, a positive
 `minItems` prevents that action. Under `restrict: false`, clearing may produce a
 validation error. Individual unchecking follows the usual array restrictions.
+
 ### 18.29 Array choices and tokens
 
 
@@ -8611,7 +8749,24 @@ Representative codes: `layout.multipleSizingModes`, `layout.spanUnsupported`,
 `dynamic.forbiddenPath`, `dynamic.invalidTemplate`, `variant.inapplicable`,
 `variant.unsupported`, `i18n.missingKey`, `i18n.missingParameter`,
 `categorization.initialNotFound`, `categorization.duplicateName`, `action.unhandled`,
+`action.scopedUnavailable`,
 `script.evaluationDisabled`, `script.evaluationFailed`.
+
+The following portable conditions report distinct codes at their owning
+boundary. Localize visible explanations. Hosts may include diagnostic details
+such as an authored path or the unavailable source name.
+
+| Code | Reporting boundary |
+| --- | --- |
+| `layout.invalidTable` | A TableLayout rejects its grid geometry before displaying recovered cells. |
+| `layout.unknownBreakpoint` | The authoring tool identifies the unknown breakpoint key on a direct child of an ordinary HorizontalLayout. |
+| `composition.invalidShell` | A composed array rejects resolved authored placement before default-shell recovery. |
+| `variant.inapplicable` | A portable variant is incompatible with the resolved schema or control kind. |
+| `variant.unsupported` | The active renderer registry lacks a requested applicable variant. |
+| `dialect.unsupported` | The form or validator host cannot select the requested data dialect. |
+| `collection.sourceUnavailable` | The collection boundary cannot resolve the named trusted provider or the source is unavailable to the host. |
+| `collection.presentationUnavailable` | The host or dispatch boundary cannot provide the required remote collection presentation. |
+| `slot.unavailable` | A reserved runtime Slot has no supported placement in this scope. |
 
 **Diagnostics address the author, not the person filling in the form.** A
 misconfigured element is not something the user can act on, so a diagnostic is
@@ -8644,7 +8799,12 @@ name      size      fullWidth $dynamic  part
 $resources          $resourceActions    layoutTemplate    emptyDetail
 ```
 
-Sections 31–32 also reserve the `jsonformsExtended.` action and runtime Slot prefix when those profiles are active.
+The case-sensitive `jsonformsExtended.` prefix is reserved for portable
+action IDs and runtime Slot names in every profile. Enabling an optional
+profile makes its supported commands and placements available within their
+scope. When a standard command or slot is unavailable, keep it unavailable
+and report the applicable diagnostic. Do not resolve it through an
+application handler, ordinary named slot, or slot fallback children.
 
 Renderer-specific namespaces MUST NOT redefine these with incompatible
 meanings.
@@ -8783,8 +8943,6 @@ The common config schema includes the audited core's `readonly` and
 `separateReadonlyFromDisabled` settings. Describing a core
 setting does not establish renderer support: separate read-only presentation
 needs adapter verification.
-The reference core version and implementation differences are recorded in
-[the audit](audit.md).
 
 
 The schemas in this package use JSON Schema draft-07. Their `$id` values resolve
@@ -8865,8 +9023,7 @@ claim renderer conformance or execute scripts embedded in example documents.
 ## 30. Host, demo and accessibility contracts
 
 The detailed host and demo acceptance requirements are maintained in
-[Renderer and demo guide](renderer-and-demo.md). See the
-[authoring-schema audit and source reconciliation](audit.md) for historical sources.
+[Renderer and demo guide](renderer-and-demo.md).
 
 ### 30.1 Host parity and reusable behavior
 
@@ -8961,10 +9118,12 @@ light/dark, RTL, narrow-screen and ShadowRoot behavior where applicable.
 
 ## 31. Scoped renderer composition
 
-Sections 31 and 32 define optional profiles. A claim covers the selected
-profile and its dependencies. Neither section changes automatic selection or
-requires additions to a static v1 renderer. Validate authoring syntax with
+Sections 31–33 define optional profiles. A claim covers the selected
+profile and its dependencies. These profiles leave ordinary selection in
+place for forms that do not request them. Validate scoped composition and
+resource binding syntax with
 [the scoped schema](../schemas/jsonforms-scoped-uischema.schema.json).
+Remote collections use the extended UI schema and the host contract in §33.
 The following rules also apply after resolving registered UI schemas.
 Report missing capabilities before enabling a form that depends on them.
 
@@ -8986,16 +9145,17 @@ MUST NOT render former item content, acquire resource subscriptions or execute
 commands. Retiring such a marker must not be reported as an unsupported authored
 element.
 
-In these profiles reserve the case-sensitive prefix `jsonformsExtended.` for
-action IDs and runtime Slot names. Inventory existing host actions and named
-slots before opting in and rename collisions. This reservation covers explicit
+The §23 reservation covers explicit
 actions, §14 name fallback, script calls and semantic events. Use §14 dispatch
 with a trusted originating occurrence supplied by the runtime. Keep Button
 `params`, pending, duplicate activation and error semantics. Hosts may deny a
 command. Never route a reserved command to an arbitrary host handler.
 
 Resolve at the nearest owner of that family, including a disabled collection
-or pager. An item command additionally requires a live item of that owner.
+or pager. An ordinary array presentation is a boundary for array and collection
+pagination commands, including in row and item details. If that presentation
+has no scoped command for the request, the command is unavailable there.
+An item command additionally requires a live item of that owner.
 A missing owner, unknown command, unsupported operation, disposed target or
 denial disables execution and produces an author diagnostic. Never continue
 at an outer owner. No authored path, element, DOM reference or parameter can
@@ -9028,9 +9188,10 @@ Select `options.variant: "composed"` on a homogeneous array Control. It wins
 over automatic table, choice or expandable selection. Tuple positions and
 specialized file arrays retain their own editors. Diagnose incompatible or
 unsupported requests and use normal selection without the composed options.
-Do not combine competing explicit modes such as `table: true` with this
-variant. On conflict ignore the composed request. Leave existing detail modes
-and automatic selection unchanged elsewhere.
+Use a single `options.variant` for the requested array presentation. Preserve
+existing detail lookup and automatic selection when no applicable variant is
+selected. An applicable explicit table or expandable request takes precedence
+over automatic finite-choice checkboxes.
 
 Use §18.6 `options.detail` for each item and `options.layoutTemplate` for
 one collection shell. The latter is a UI element, including a named Template.
@@ -9039,7 +9200,9 @@ including primitive root scope `#` and nested arrays. The default shell
 presents a vertical sequence, ordinary permitted collection and item actions,
 empty feedback and a pager below. An explicit shell owns action placement.
 It gets no implicit Add, Remove or move buttons. Use §14 Buttons, including
-in Group regions. Existing disable flags, `showSortButtons` and mutation
+in Group regions. In an explicit shell's item details, standard item actions
+appear only at an authored `array.itemActions` slot or as explicit Buttons.
+Existing disable flags, `showSortButtons` and mutation
 guards still apply. Hiding a button never grants or revokes permission.
 
 ### 31.3 Runtime Slots
@@ -9067,24 +9230,37 @@ A physical pointer or touch activation of a
 visible action MUST dispatch the same command and item identity as its keyboard
 or accessibility activation.
 
-A parent of `array.items` MUST accept a sequence, such as a VerticalLayout
-or HorizontalLayout body. A Group body also accepts a sequence, while each
-effective cover, header and footer region accepts one child. Resolve §8.1
-placement before expanding the sequence. Never wrap the sequence into a single grid cell.
+A parent of `array.items` MUST accept a sequence. The standard sequence
+destinations are an ordinary VerticalLayout or HorizontalLayout body, a Group
+body, and a Category body. A splitter in either orientation is ineligible,
+as are the effective Group cover, header and footer regions. Custom layout
+parents can explicitly declare that they can accept the sequence. Resolve
+§8.1 placement before expanding the sequence. Never wrap the sequence into
+a single grid cell.
 Runtime Slot `options.layout` overrides corresponding resolved fragment-root
 fields, then use ordinary defaults and sizing conflict rules. Do not mutate
 registered details or change ordinary Slot sizing. Diagnose invalid parent,
 wrong scope, unknown reserved name, cycle or wrong cardinality. Recover with
 the default shell for an invalid shell and omit invalid optional item placements
-without duplicating editors. Recheck required placements after visibility
-changes. Invalid collection data uses §19 repair, never the empty state.
+without duplicating editors. Check required placement in the resolved authored
+shell before filtering by visibility. Re-evaluate placement when the authored
+structure changes. A visibility rule on the items Slot or an ancestor of that
+Slot hides the item region without invalidating the shell. While the items
+region is hidden, keep the authored shell and continue to apply ordinary
+visibility and permission rules to independently authored content and actions.
+Do not restore item editors, insert default actions, or treat a populated
+collection as empty. A visibility rule that hides the array Control hides the
+whole shell. Invalid collection data uses §19 repair, never the empty state.
 
-Use §18.21.1 pagination, local setting then `config.jsonformsExtended.array.pagination`
-then false. Each setting replaces the whole value. Count items independently
+Resolve pagination according to §18.21.1. Count items independently
 of columns. Preserve absolute paths, validation, drafts, page reconciliation
-and reveal behavior. If multiple pages exist without reachable navigation,
-diagnose and restore the standard pager. On a single page, navigation can be omitted.
-Retain the page-size selector when a choice can affect the visible result (§18.21.1). Read-only
+and reveal behavior. While the item region is hidden, suppress all pagers for
+that collection, including authored pagination regions elsewhere in the shell.
+Retain the current page and reconcile it with the current item count when the
+region returns. Hiding or showing the region does not itself write data.
+If the items region is visible and pagination is enabled without a reachable
+pager, diagnose and restore the standard pager. Keep the same pager placement through
+empty, single-page and multi-page results (§18.21.1). Read-only
 users must still reach every page by keyboard or equivalent platform input.
 
 ### 31.4 Optional object and tuple regions
@@ -9311,7 +9487,23 @@ Denied operations issue no request and expose no cached data. See the
 ### 33.1 Paged browsing profile
 
 An array `Control` or `ListWithDetail` with `options.dataSource` reads pages through a host
-provider. Its scope resolves to a homogeneous array schema. A standalone
+provider in this optional profile. The declaration requires remote semantics
+for that collection. A host that loads a form containing such a collection
+MUST verify that the selected renderer registry supports the requested remote
+presentation before mounting the dependent form. Check registered or
+dynamically resolved details when they become effective and before dispatch.
+When support is absent or unknown, show an accessible unavailable state
+without mounting a local editor for the collection, requesting a page or
+writing form data. The host can determine support from its trusted integration
+or a registry capability declaration it trusts.
+
+A renderer outside this profile may ignore `dataSource` if invoked directly.
+The guarantee applies to forms opened through a host that performs the
+compatibility check. Provider registration is a separate check in a supported
+registry. It authorizes browsing for the named source subject to the provider's
+access checks. No additional serialized opt-in is required.
+
+The Control's scope resolves to a homogeneous array schema. A standalone
 browse view can use an array as its root schema with scope `#` and empty
 local data. A nested view scopes to an array property and may omit the
 optional property from the owning document. The item schema describes the
@@ -9338,7 +9530,8 @@ array editors retain their own data semantics. Omitting `dataSource` retains
 ordinary array behavior.
 
 Set `options.dataSource` to a nonblank virtual source name or an object with a
-nonblank `source` member. Both forms denote the same source. The host supplies
+nonblank `source` member. Both forms denote the same source. Additional members
+have no portable meaning. The host supplies
 a trusted registration independently of the UI schema. A declaration without
 a matching trusted registration makes no request and shows an unavailable
 state. Providers own access checks on every read. Names identify registrations,
@@ -9349,7 +9542,9 @@ For a table, `options.columnDefs` selects display fields by literal field name.
 A provider can recommend columns for a host-generated browser. Do not expose
 undeclared or unauthorized fields by enumerating an arbitrary row object.
 For paged browsing, `options.pagination.pageSize` sets the requested positive
-integer size, with a default of 5. A host and provider may impose a smaller
+integer size, with the default from §18.21.1. `pagination: false` disables
+local pagination only. Remote browsing still uses the provider's pages.
+A host and provider may impose a smaller
 limit. Pages are numbered internally from zero. The provider returns stable,
 unique record IDs, projected data and a Boolean indicating whether a next page
 exists. A total is optional. Never infer a total from the number of loaded rows.
@@ -9714,6 +9909,15 @@ Defaults in referenced alternatives may be applied by a mutating validator while
 
 Mixed controls support `options.structuredLayout`: `nested`, `code`, or `tree` (default). Resolve the local option before `config.jsonformsExtended.mixed.structuredLayout`, then fall back to `tree`. Nested presentation dispatches the selected object or array schema through the regular renderers, preserving detail and registered UI schemas. Tree presentation uses tree navigation and a selected-node editor. Both retain type selection, collapse settings and validation feedback. Presentation must not modify data or validation semantics.
 
+Mixed object and array frames use the same `collapsible` and `collapsed`
+options as Group. Resolve expansion from local options, then
+`config.jsonformsExtended.mixed.collapsed`, then
+`config.jsonformsExtended.collapsed`. Mixed frames default to collapsible
+and expanded. A non-collapsible frame stays open without a collapse action.
+Changes to the effective `collapsed` setting update expansion. Unrelated
+data changes preserve user expansion. Tree nodes and array items own their
+expansion independently.
+
 ### Authoring mixed values as JSON code
 
 Set `options.structuredLayout: "code"` on a mixed Control, or `jsonformsExtended.mixed.structuredLayout: "code"` in config. Tree remains the default. Code mode edits the entire value, including scalars and null, without a separate type selector. Use a code editor with an owner-scoped additional-error provider. The
@@ -9767,7 +9971,8 @@ Array controls support these case-insensitive string modes:
 
 GENERATE is the canonical upstream implementation spelling. The upstream controls
 webpage says GENERATED, but that spelling does not bypass the registry in core.
-An explicit table option retains this project's table-selection precedence.
+An applicable explicit `variant: "table"` takes precedence over
+automatic selection of an expandable editor from `detail`.
 Registry lookup and detail rendering are separate from renderer selection:
 DEFAULT does not force a table for structurally nested items.
 Use the existing detail mechanism for custom layouts instead of inventing a

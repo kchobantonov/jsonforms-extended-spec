@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
-import { uiSchemaEditorSchema, uiSchemaRegistryEditorSchema } from '../editor/schemas.js';
+import { configEditorSchema, uiSchemaEditorSchema, uiSchemaRegistryEditorSchema, uiSchemaWarnings } from '../editor/schemas.js';
 
 const load = async (name) =>
   JSON.parse(await readFile(new URL(`../examples/${name}/uischema.json`, import.meta.url), 'utf8'));
@@ -12,6 +12,50 @@ const ajv = new Ajv({ strict: false });
 addFormats(ajv);
 const validate = ajv.compile(uiSchemaEditorSchema);
 const validateRegistry = ajv.compile(uiSchemaRegistryEditorSchema);
+
+test('offline config editor resolves its shared profile and option definitions', () => {
+  const validateConfig = ajv.compile(configEditorSchema);
+  assert.ok(validateConfig({ signatureStrokeWidth: 2, jsonformsExtended: { group: { collapsed: true } } }));
+  assert.equal(validateConfig({ signatureStrokeWidth: '2' }), false);
+  assert.equal(validateConfig({ jsonformsExtended: { group: { collapsed: 'true' } } }), false);
+});
+
+test('authoring warnings identify contextual issues in otherwise valid UI schemas', async () => {
+  const vectors = JSON.parse(await readFile(new URL('../conformance/behavior.json', import.meta.url), 'utf8'));
+  const breakpoint = vectors.find(({ id }) => id === 'horizontal-responsive-unknown-breakpoint');
+  const [warning] = uiSchemaWarnings(breakpoint.input.uischema);
+  const { name, ...expected } = breakpoint.expected.warning;
+  assert.deepEqual(warning, { ...expected, message: 'Unknown breakpoint "meduim".', details: { name } });
+  assert.ok(validate(breakpoint.input.uischema));
+
+  const table = vectors.find(({ id }) => id === 'table-layout-malformed-recovery');
+  for (const { rows } of table.input.cases) {
+    const ui = { type: 'TableLayout', columns: table.input.columns, rows };
+    assert.ok(validate(ui));
+    assert.ok(uiSchemaWarnings(ui).some(entry => entry.code === 'layout.invalidTable'));
+  }
+  const items = { type: 'Slot', name: 'jsonformsExtended.array.items' };
+  const shell = { type: 'HorizontalLayout', options: { variant: 'splitter' }, elements: [items] };
+  const array = { type: 'Control', scope: '#', options: { variant: 'composed', layoutTemplate: shell } };
+  assert.equal(uiSchemaWarnings(array)[0].code, 'composition.invalidShell');
+  assert.deepEqual(uiSchemaWarnings({ ...array, options: { ...array.options, layoutTemplate: { ...shell, options: {} } } }), []);
+  const withShell = layoutTemplate => ({ ...array, options: { ...array.options, layoutTemplate } });
+  const tableShell = { type: 'TableLayout', columns: 1, rows: [[items]] };
+  assert.equal(uiSchemaWarnings(withShell(tableShell))[0].path, '/options/layoutTemplate/rows/0/0');
+  const customShell = { type: 'CustomStack', elements: [items] };
+  assert.deepEqual(uiSchemaWarnings(withShell(customShell)), []);
+  assert.equal(
+    uiSchemaWarnings(withShell(customShell), { acceptsSequence: () => false })[0].code,
+    'composition.invalidShell',
+  );
+  assert.deepEqual(uiSchemaWarnings({ type: 'CustomRenderer', options: { vendorOption: true } }), []);
+  const [customWarning] = uiSchemaWarnings({ type: 'CustomRenderer', options: { vendorOption: true } }, {
+    optionWarnings: ({ type }) => type === 'CustomRenderer'
+      ? [{ code: 'vendor.invalidOption', path: '/vendorOption', message: 'Expected a string.' }]
+      : [],
+  });
+  assert.equal(customWarning.path, '/options/vendorOption');
+});
 
 test('offline UI schema editor accepts the authored layouts and validates nested sizing', async () => {
   const table = await load('table-layout-spans');
@@ -49,4 +93,40 @@ test('registry entries use the same recursive UI schema definition', async () =>
     uiSchemaEditorSchema.definitions['jsonforms-extended-uischema.schema.json'].$defs.element
       .properties.type.examples.includes('TableLayout'),
   );
+});
+
+test('offline UI schema editor accepts a column count and direct TableLayout child spans', async () => {
+  const vectors = JSON.parse(await readFile(new URL('../conformance/behavior.json', import.meta.url), 'utf8'));
+  const { input } = vectors.find(({ id }) => id === 'table-layout-column-count-and-child-spans');
+  const { uischema } = input;
+  assert.equal(validate(uischema), true, JSON.stringify(validate.errors));
+  assert.equal(validate({ ...uischema, columns: [{}, {}] }), true, JSON.stringify(validate.errors));
+  for (const columns of [0, 1.5, '2']) {
+    assert.equal(validate({ ...uischema, columns }), false);
+  }
+  for (const [span, value] of [
+    ['colSpan', 0],
+    ['colSpan', 1001],
+    ['rowSpan', 1.5],
+    ['rowSpan', 65535],
+  ]) {
+    const invalid = structuredClone(uischema);
+    invalid.rows[0][0].options.layout[span] = value;
+    assert.equal(validate(invalid), false);
+    assert.ok(validate.errors.some(error => error.instancePath === `/rows/0/0/options/layout/${span}`));
+  }
+});
+
+test('offline UI schema editor checks Group label placement inside object detail', async () => {
+  const group = {
+    type: 'Group',
+    label: 'Contact',
+    options: { showBorder: true, labelPlacement: 'legend' },
+    elements: [],
+  };
+  const ui = { type: 'Control', scope: '#', options: { detail: group } };
+  assert.equal(validate(ui), true, JSON.stringify(validate.errors));
+  group.options.labelPlacement = 'outside';
+  assert.equal(validate(ui), false);
+  assert.ok(validate.errors.some(error => error.instancePath === '/options/detail/options/labelPlacement'));
 });

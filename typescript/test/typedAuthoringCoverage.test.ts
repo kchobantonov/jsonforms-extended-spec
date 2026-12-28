@@ -92,6 +92,28 @@ describe('every element kind is expressible', () => {
     });
   });
 
+  it('authors Group border visibility and label placement independently', () => {
+    const options = { showBorder: false, labelPlacement: 'legend' } as const;
+    const ui = f.layout({ type: 'Group', label: 'Contact', options, elements: [f.control('email')] });
+    expect(ui.options).toEqual(options);
+    f.layout({
+      type: 'Group',
+      elements: [],
+      // @ts-expect-error Placement uses an authored value, with no coercion.
+      options: { labelPlacement: 'outside' },
+    });
+  });
+
+  it('authors TableLayout cell spans on the child', () => {
+    const layout = { colSpan: 2, rowSpan: 3 };
+    const child = f.control('email', { options: { layout } });
+    expect(child.options?.layout).toEqual(layout);
+    f.control('email', {
+      // @ts-expect-error TableLayout cell spans are numeric.
+      options: { layout: { colSpan: '2' } },
+    });
+  });
+
   it('builds labels, categories, rules and the root scope', () => {
     const ui = f.layout({
       type: 'Categorization',

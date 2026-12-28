@@ -27,7 +27,8 @@
                 "number",
                 "object",
                 "string"
-            ]
+            ],
+          "i18n": "specDraft07Metaschema.schema.definitions.simpleTypes"
         },
         "stringArray": {
             "type": "array",
@@ -168,5 +169,6 @@
         "oneOf": { "$ref": "#/definitions/schemaArray" },
         "not": { "$ref": "#" }
     },
-    "default": true
+    "default": true,
+  "i18n": "specDraft07Metaschema.schema"
 }

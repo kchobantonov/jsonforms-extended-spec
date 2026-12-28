@@ -22,9 +22,11 @@
                 "field": "country"
               }
             ]
-          }
+          },
+          "i18n": "specRemoteCollection.ui.elements.0.elements.0"
         }
-      ]
+      ],
+      "i18n": "specRemoteCollection.ui.elements.0"
     },
     {
       "type": "Category",
@@ -35,7 +37,7 @@
           "scope": "#",
           "label": "Companies",
           "options": {
-            "table": false,
+            "variant": "expandable",
             "dataSource": "companies",
             "pagination": {
               "pageSize": 2
@@ -61,9 +63,11 @@
                 }
               ]
             }
-          }
+          },
+          "i18n": "specRemoteCollection.ui.elements.0.elements.0"
         }
-      ]
+      ],
+      "i18n": "specRemoteCollection.ui.elements.1"
     },
     {
       "type": "Category",
@@ -99,9 +103,11 @@
                 }
               ]
             }
-          }
+          },
+          "i18n": "specRemoteCollection.ui.elements.0.elements.0"
         }
-      ]
+      ],
+      "i18n": "specRemoteCollection.ui.elements.2"
     },
     {
       "type": "Category",
@@ -112,7 +118,6 @@
           "scope": "#",
           "label": "Companies",
           "options": {
-            "table": false,
             "dataSource": "companies",
             "pagination": {
               "pageSize": 2
@@ -166,9 +171,11 @@
                 }
               ]
             }
-          }
+          },
+          "i18n": "specRemoteCollection.ui.elements.0.elements.0"
         }
-      ]
+      ],
+      "i18n": "specRemoteCollection.ui.elements.3"
     },
     {
       "type": "Category",
@@ -179,7 +186,6 @@
           "scope": "#",
           "label": "Companies",
           "options": {
-            "table": true,
             "dataSource": "companies",
             "pagination": {
               "pageSize": 2
@@ -193,9 +199,11 @@
               }
             ],
             "variant": "ag-grid"
-          }
+          },
+          "i18n": "specRemoteCollection.ui.elements.0.elements.0"
         }
-      ]
+      ],
+      "i18n": "specRemoteCollection.ui.elements.4"
     }
   ]
 }

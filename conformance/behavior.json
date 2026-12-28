@@ -49,6 +49,61 @@
     }
   },
   {
+    "id": "horizontal-responsive-mode-replacement",
+    "section": "6.7",
+    "input": {
+      "example": "responsive-horizontal-layout",
+      "childLayout": {
+        "width": 300,
+        "minWidth": 200,
+        "responsive": {
+          "medium": { "span": 6 },
+          "wide": { "weight": 2 }
+        }
+      },
+      "containerInlineSizes": [639, 640, 1000, 639]
+    },
+    "expected": {
+      "sizing": [
+        { "width": 300, "minWidth": 200 },
+        { "span": 6, "minWidth": 200 },
+        { "weight": 2, "minWidth": 200 },
+        { "width": 300, "minWidth": 200 }
+      ],
+      "sameEditorIdentity": true,
+      "focusAndDraftPreserved": true
+    }
+  },
+  {
+    "id": "horizontal-responsive-unknown-breakpoint",
+    "section": "6.7",
+    "input": {
+      "uischema": {
+        "type": "HorizontalLayout",
+        "options": { "breakpoints": { "medium": 640, "alpha": 640 } },
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/name",
+            "options": {
+              "layout": { "width": 300, "responsive": { "meduim": { "span": 6 } } }
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "width": 300,
+      "warning": {
+        "code": "layout.unknownBreakpoint",
+        "path": "/elements/0/options/layout/responsive/meduim",
+        "name": "meduim",
+        "severity": "warning"
+      },
+      "equalThresholdOrder": ["alpha", "medium"]
+    }
+  },
+  {
     "id": "table-layout-spanning-cells",
     "section": "13.6",
     "input": {
@@ -63,9 +118,57 @@
       "coveredPositionsHaveNoCells": true,
       "hiddenSpanKeepsItsFootprint": true,
       "occupiedCoveredPositionRejected": true,
+      "occupiedCoveredPositionRecoversItsElement": true,
       "trendColumnSpan": 2,
       "orderStatusRowSpan": 2,
       "omittedHeaderRow": true
+    }
+  },
+  {
+    "id": "table-layout-column-count-and-child-spans",
+    "section": "13.6",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": { "showStatus": { "type": "boolean" } },
+        "if": { "required": ["showStatus"], "properties": { "showStatus": { "const": true } } },
+        "then": { "properties": { "status": { "type": "string", "title": "Order status" } } }
+      },
+      "data": { "showStatus": true, "status": "Processing" },
+      "uischema": {
+        "type": "TableLayout",
+        "columns": 2,
+        "options": { "conditionalFields": true },
+        "rows": [
+          [
+            { "type": "Label", "text": "Revenue", "options": { "layout": { "colSpan": 2 } } },
+            null
+          ],
+          [
+            { "type": "Control", "scope": "#/properties/status", "options": { "layout": { "rowSpan": 2 } } },
+            { "type": "Label", "text": "Shipped" }
+          ],
+          [
+            null,
+            { "type": "Label", "text": "Pending" }
+          ]
+        ]
+      },
+      "actions": [
+        "Render the numeric column count, then repeat with two empty column definitions.",
+        "Set showStatus to false. Check the Order status control is omitted, its origin cell still spans two rows, and its value remains in data.",
+        "Wrap the Revenue child in a descriptor with colSpan 1 and check that it occupies one column."
+      ]
+    },
+    "expected": {
+      "columnCount": 2,
+      "headerRow": false,
+      "rowCellCounts": [1, 2, 1],
+      "revenueColumnSpan": 2,
+      "orderStatusRowSpan": 2,
+      "conditionalOmissionPreservesOriginSpan": true,
+      "descriptorColumnSpan": 1,
+      "descriptorLeavesSecondColumnEmpty": true
     }
   },
   {
@@ -119,7 +222,78 @@
       "hiddenChildRetainsCell": true,
       "explicitNullRetainsCell": true,
       "nestedLayoutDelegatesChildren": true,
-      "malformedRowRejected": true
+      "malformedRowRejected": true,
+      "malformedRowRecoversRemainingEditors": true
+    }
+  },
+  {
+    "id": "table-layout-malformed-recovery",
+    "section": "13.6",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "status": { "type": "string" },
+          "note": { "type": "string", "minLength": 3 }
+        },
+        "required": ["note"]
+      },
+      "data": { "title": "Release", "status": "Ready", "note": "x" },
+      "columns": [
+        { "header": { "type": "Control", "scope": "#/properties/title" } },
+        {},
+        {}
+      ],
+      "cases": [
+        {
+          "kind": "short-row",
+          "rows": [
+            [{ "type": "Control", "scope": "#/properties/status" }],
+            [null, { "type": "Control", "scope": "#/properties/note" }, null]
+          ]
+        },
+        {
+          "kind": "overlapping-spans",
+          "rows": [
+            [null, { "element": { "type": "Control", "scope": "#/properties/status" }, "rowSpan": 2 }, null],
+            [{ "element": { "type": "Control", "scope": "#/properties/note" }, "colSpan": 2 }, null, null]
+          ]
+        },
+        {
+          "kind": "out-of-bounds-span",
+          "rows": [
+            [{ "element": { "type": "Control", "scope": "#/properties/status" }, "colSpan": 4 }, null, null],
+            [null, { "type": "Control", "scope": "#/properties/note" }, null]
+          ]
+        },
+        {
+          "kind": "occupied-covered-position",
+          "rows": [
+            [
+              { "element": { "type": "Control", "scope": "#/properties/status" }, "colSpan": 2 },
+              { "type": "Control", "scope": "#/properties/note" },
+              null
+            ]
+          ]
+        }
+      ],
+      "actions": [
+        "Mount a TableLayout using the common columns and each case's rows.",
+        "Inspect the layout diagnostic and keyboard order, then edit note to Ship it.",
+        "Repeat in read-only mode. Repeat with a table-level HIDE rule and a rule that hides only the note control."
+      ]
+    },
+    "expected": {
+      "localizedLayoutDiagnosticVisible": true,
+      "tableSemanticsPresent": false,
+      "recoveredScopesInOrder": ["#/properties/title", "#/properties/status", "#/properties/note"],
+      "initialFieldError": "/note",
+      "dataAfterEditing": { "title": "Release", "status": "Ready", "note": "Ship it" },
+      "dataValidAfterEditing": true,
+      "readOnlyPreserved": true,
+      "tableHideHidesDiagnosticAndRecovery": true,
+      "childHideHidesOnlyThatControl": true
     }
   },
   {
@@ -137,6 +311,39 @@
       "validationKeywords": ["dependentRequired", null, "dependentRequired", null, "dependentRequired"],
       "selectionPreservesData": true,
       "hostValidatorTakesPrecedence": true
+    }
+  },
+  {
+    "id": "remote-collection-requires-host-capability-check",
+    "section": "33.1",
+    "input": {
+      "example": "remote-collection",
+      "trustedSourceRegistration": "companies",
+      "cases": [
+        "Select a registry with no remote-collection support.",
+        "Select a registry whose remote-collection support is unknown.",
+        "Select a registry that supports the requested presentation with the provider registered.",
+        "Use the supported registry without the provider registration.",
+        "Resolve a registered detail with a remote collection after mount using an unsupported registry.",
+        "Remove dataSource and use the same unsupported registry for an ordinary array."
+      ]
+    },
+    "expected": {
+      "unsupportedOrUnknownRegistry": {
+        "accessibleUnavailableState": true,
+        "localCollectionEditorMounted": false,
+        "providerRequests": 0,
+        "documentWrites": 0
+      },
+      "supportedRegistryWithProvider": { "firstPageRequested": true },
+      "supportedRegistryWithoutProvider": {
+        "accessibleUnavailableState": true,
+        "localCollectionEditorMounted": false,
+        "providerRequests": 0,
+        "documentWrites": 0
+      },
+      "lateResolvedUnsupportedCollectionBlockedBeforeDispatch": true,
+      "localArrayMountsWithoutRemoteCapability": true
     }
   },
   {
@@ -271,13 +478,29 @@
         "Check the selected value, or lack of selection, and the current data",
         "Activate the already selected radio when editable, then check that its data is unchanged",
         "Focus the radio group and, where offered, reach the Clear action with the keyboard and activate it"
-      ]
+      ],
+      "hostModes": ["document", "shadow root where supported"]
     },
     "expected": {
       "radioClearAvailableWhenFocused":{"default":false,"host-enabled":true,"local-enabled":true,"local-disabled":false,"malformed-local":false,"read-only":false,"empty":false,"invalid-import":true},
       "writesBeforeClear":0,
       "afterClear":{"data":{},"writes":1,"selectedValue":null,"clearAvailable":false,"focusWithinRadioGroup":true}
     }
+  },
+  {
+    "id": "choice-clear-shadow-focus",
+    "section": "18.28",
+    "input": {
+      "host": "shadow root",
+      "uischema": {"type":"Control","scope":"#/properties/answer","options":{"clearable":true}},
+      "cases": [
+        {"presentation":"checkbox","propertySchema":{"type":"boolean"},"value":true},
+        {"presentation":"radio","propertySchema":{"type":"string","enum":["One","Two"]},"format":"radio","value":"One"},
+        {"presentation":"cards","propertySchema":{"type":"string","enum":["One","Two"]},"format":"cards","value":"One"}
+      ],
+      "actions": ["Focus the Clear value button inside the shadow root", "Activate Clear with Enter", "Observe the editor and emitted data after the button disappears"]
+    },
+    "expected": {"data":{},"documentWrites":1,"clearAvailable":false,"focusWithinEditor":true}
   },
   {
     "id": "choice-branch-clear",
@@ -781,7 +1004,7 @@
     "section": "18.28, Shared clear-control behavior",
     "input": {
       "schema": {"type":"object","properties":{"rows":{"type":"array","items":{"type":"object","properties":{"contact":{"type":"object","properties":{"city":{"type":"string"}}}}}}}},
-      "uischema": {"type":"Control","scope":"#/properties/rows","options":{"table":true,"columnDefs":[{"field":"contact","headerName":"Contact"}],"confirmation":{"delete":"always"}}},
+      "uischema": {"type":"Control","scope":"#/properties/rows","options":{"variant":"table","columnDefs":[{"field":"contact","headerName":"Contact"}],"confirmation":{"delete":"always"}}},
       "data": {"rows":[{"contact":{"city":"Boston"}}]},
       "initialConfig": {"clearable":true},
       "updatedConfig": {"clearable":false},
@@ -3143,6 +3366,19 @@
     }
   },
   {
+    "id": "conditional-dynamic-editor-continuity",
+    "section": "11.4 and Conditional fields",
+    "input": {
+      "schema": {"type":"object","properties":{"kind":{"type":"string"},"name":{"type":"string"}},"if":{"properties":{"kind":{"const":"business"}},"required":["kind"]},"then":{"properties":{"vat":{"type":"string"}}}},
+      "uischema": {"type":"VerticalLayout","options":{"conditionalFields":true},"elements":[{"type":"Control","scope":"#/properties/vat"},{"type":"Control","scope":"#/properties/name","label":"Name","$dynamic":{"label":{"bind":"external.nameLabel"}}}]},
+      "config": {"jsonformsExtended":{"dynamic":{"enabled":true}}},
+      "external": {"nameLabel":"Dynamic name"},
+      "data": {"kind":"business","name":"Ada","vat":"VAT123"},
+      "actions": ["Focus the name editor and enter a pending draft", "Switch kind to personal from the host so the earlier VAT field is pruned", "Let the name edit commit normally"]
+    },
+    "expected": {"overlayLabel":"Dynamic name","staticFallbackLabel":"Name","sameEditor":true,"focusPreserved":true,"draftPreserved":true,"commitTargets":"/name","inactiveDataRetained":true}
+  },
+  {
     "id": "conditional-layout-editor-continuity",
     "section": "Conditional fields",
     "input": {
@@ -4314,6 +4550,54 @@
     }
   },
   {
+    "id": "group-border-and-label-placement",
+    "section": "8.1",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string", "minLength": 5 }
+        }
+      },
+      "data": { "email": "a" },
+      "uischema": {
+        "type": "Group",
+        "label": "Contact",
+        "elements": [
+          { "type": "Control", "scope": "#/properties/email" }
+        ]
+      },
+      "cases": [
+        { "options": {} },
+        { "options": { "showBorder": true, "labelPlacement": "legend" } },
+        { "options": { "showBorder": false, "labelPlacement": "inside" } },
+        { "options": { "showBorder": false, "labelPlacement": "legend" } }
+      ],
+      "repeatWith": [
+        "Enable disclosure and change the presentation with the field focused after manually reopening the Group.",
+        "Add a visible cover or an authored header and request a legend. Repeat with a footer alone.",
+        "Remove the Group label and request a legend.",
+        "Render the generated Contact object detail in the Additional errors example."
+      ]
+    },
+    "expected": {
+      "cases": [
+        { "borderVisible": true, "labelPlacement": "inside" },
+        { "borderVisible": true, "labelPlacement": "legend" },
+        { "borderVisible": false, "labelPlacement": "inside" },
+        { "borderVisible": false, "labelPlacement": "inside" }
+      ],
+      "groupAccessibleName": "Contact",
+      "visibleTitleOccurrences": 1,
+      "mountedEditorFocusAndValidationPreserved": true,
+      "manualExpansionPreserved": true,
+      "visibleCoverOrAuthoredHeaderKeepsNormalHeading": true,
+      "footerAloneAllowsLegend": true,
+      "unlabelledGroupHasNoLegend": true,
+      "generatedObjectDetailUsesDefaultPresentation": true
+    }
+  },
+  {
     "id": "group-child-slot-placement",
     "section": "8.1",
     "input": {
@@ -5097,6 +5381,12 @@
     "input": {
       "example": "signature-capture",
       "scope": "#/properties/savedSignature",
+      "previewPolicyCheck": {
+        "config": {},
+        "savedScope": "#/properties/savedSignature",
+        "captureScope": "#/properties/newSignature",
+        "operations": ["inspect saved PNG", "draw and accept a new PNG", "enable image data URL previews"]
+      },
       "selectionSchema": { "type": "string", "format": "uri", "contentMediaType": "image/png" },
       "selectionVariants": [
         { "format": "signature" },
@@ -5124,6 +5414,11 @@
     "expected": {
       "selectionRoles": ["signature", "ordinary URI", "file"],
       "initialPreview": "saved PNG",
+      "previewPolicyResult": {
+        "withDefaultPolicy": "accessible preview feedback and the saved PNG remains intact",
+        "afterCaptureWithDefaultPolicy": "one PNG commit with accessible preview feedback",
+        "afterEnabling": "saved and newly captured PNGs preview without further form writes"
+      },
       "draftStartsBlank": true,
       "scenarioResults": [
         "Accept unavailable and original value preserved",
@@ -5348,6 +5643,17 @@
     }
   },
   {
+    "id": "nested-ordinary-array-command-boundary",
+    "section": "31.1",
+    "input": {
+      "schema": {"type":"array","items":{"type":"object","properties":{"lines":{"type":"array","items":{"type":"object","properties":{"title":{"type":"string"}}}}}}},
+      "data": [{"lines":[{"title":"Inner row"}]}],
+      "uischema": {"type":"Control","scope":"#","options":{"variant":"composed","detail":{"type":"Control","scope":"#/properties/lines","options":{"variant":"table","rowDetail":{"presentation":"panel","resizable":false,"detail":{"type":"Button","action":"jsonformsExtended.array.remove","label":"Nested remove"}}}}}},
+      "actions": ["Open the ordinary nested table's first row detail", "Inspect and attempt to activate Nested remove"]
+    },
+    "expected": {"enabled":false,"diagnostic":"action.scopedUnavailable","documentWrites":0,"data":[{"lines":[{"title":"Inner row"}]}]}
+  },
+  {
     "id": "composed-slot-sequence-placement",
     "section": "31.3",
     "input": {
@@ -5376,6 +5682,16 @@
         {
           "parent": "VerticalLayout",
           "requiredSlotVisible": false
+        },
+        {
+          "parent": "HorizontalLayout",
+          "variant": "splitter",
+          "itemCount": 2
+        },
+        {
+          "parent": "VerticalLayout",
+          "variant": "splitter",
+          "itemCount": 2
         }
       ]
     },
@@ -5390,6 +5706,14 @@
         },
         {
           "siblings": 2
+        },
+        {
+          "fallback": "default-shell"
+        },
+        {
+          "siblings": 0,
+          "shellValid": true,
+          "visibleItems": []
         },
         {
           "fallback": "default-shell"
@@ -5589,7 +5913,7 @@
     "input": {
       "table": {
         "schema":{"type":"object","properties":{"team.members":{"type":"array","items":{"type":"object","properties":{"name":{"type":"string"},"note":{"type":"string"},"profile.card":{"type":"object","title":"Card","properties":{"title":{"type":"string"}}}}}}}},
-        "uischema":{"type":"Control","scope":"#/properties/team.members","options":{"table":true,"columnDefs":[{"field":"name"},{"field":"profile.card"}],"pagination":{"pageSize":1},"rowDetail":{"presentation":"dialog","detail":{"type":"Control","scope":"#/properties/note"}},"cells":{"profile.card":{"summary":{"type":"Control","scope":"#/properties/title"}}}}},
+        "uischema":{"type":"Control","scope":"#/properties/team.members","options":{"variant":"table","columnDefs":[{"field":"name"},{"field":"profile.card"}],"pagination":{"pageSize":1},"rowDetail":{"presentation":"dialog","detail":{"type":"Control","scope":"#/properties/note"}},"cells":{"profile.card":{"summary":{"type":"Control","scope":"#/properties/title"}}}}},
         "data":{"team.members":[{"name":"Ada","note":"Original","profile.card":{"title":"Reader"},"profile":{"card":{"title":"Other"}}}],"team":{"members":[{"note":"Untouched"}]}},
         "rowEdit":{"value":"Approved"},"cellEdit":{"value":"Curator"}
       },
@@ -5649,8 +5973,8 @@
       "schema": {"type":"array","items":{"type":"object","properties":{"nickname":true,"reserved":false,"name":{"type":"string"}}}},
       "data": [{"nickname":"Ada","reserved":"imported","name":"Morgan"}],
       "views": [
-        {"uischema":{"type":"Control","scope":"#","options":{"table":true}},"columnLabel":"Nickname"},
-        {"uischema":{"type":"Control","scope":"#","options":{"table":true,"columnDefs":[{"field":"nickname","headerName":"Public name"},{"field":"reserved"}]}},"columnLabel":"Public name"}
+        {"uischema":{"type":"Control","scope":"#","options":{"variant":"table"}},"columnLabel":"Nickname"},
+        {"uischema":{"type":"Control","scope":"#","options":{"variant":"table","columnDefs":[{"field":"nickname","headerName":"Public name"},{"field":"reserved"}]}},"columnLabel":"Public name"}
       ],
       "edit": {"field":"nickname","value":"River"}
     },
@@ -6078,7 +6402,7 @@
         {
           "id": "table",
           "schema": {"type":"array","items":{"type":"object","properties":{"name":{"type":"string","default":"New"}}}},
-          "uischema": {"type":"Control","scope":"#","options":{"table":true,"confirmation":{"delete":"never"}}},
+          "uischema": {"type":"Control","scope":"#","options":{"variant":"table","confirmation":{"delete":"never"}}},
           "data": [{"name":"First"},{"name":"Second"}]
         }
       ],

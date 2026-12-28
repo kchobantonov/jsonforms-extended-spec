@@ -7,7 +7,8 @@
       "description": "Dynamic properties. Delete asks, because the fallback is always.",
       "additionalProperties": {
         "type": "string"
-      }
+      },
+      "i18n": "specDestructiveConfirmation.schema.properties.notes"
     },
     "lines": {
       "type": "array",
@@ -18,14 +19,17 @@
         "properties": {
           "code": {
             "type": "string",
-            "title": "Code"
+            "title": "Code",
+            "i18n": "specDestructiveConfirmation.schema.properties.lines.items.properties.code"
           },
           "quantity": {
             "type": "integer",
-            "title": "Quantity"
+            "title": "Quantity",
+            "i18n": "specDestructiveConfirmation.schema.properties.lines.items.properties.quantity"
           }
         }
-      }
+      },
+      "i18n": "specDestructiveConfirmation.schema.properties.lines"
     },
     "quietLines": {
       "type": "array",
@@ -36,10 +40,12 @@
         "properties": {
           "code": {
             "type": "string",
-            "title": "Code"
+            "title": "Code",
+            "i18n": "specDestructiveConfirmation.schema.properties.quietLines.items.properties.code"
           }
         }
-      }
+      },
+      "i18n": "specDestructiveConfirmation.schema.properties.quietLines"
     },
     "milestones": {
       "type": "array",
@@ -50,7 +56,8 @@
         "properties": {
           "name": {
             "type": "string",
-            "title": "Milestone"
+            "title": "Milestone",
+            "i18n": "specDestructiveConfirmation.schema.properties.milestones.items.properties.name"
           },
           "window": {
             "type": "object",
@@ -58,16 +65,20 @@
             "properties": {
               "from": {
                 "type": "string",
-                "title": "From"
+                "title": "From",
+                "i18n": "specDestructiveConfirmation.schema.properties.milestones.items.properties.window.properties.from"
               },
               "to": {
                 "type": "string",
-                "title": "To"
+                "title": "To",
+                "i18n": "specDestructiveConfirmation.schema.properties.milestones.items.properties.window.properties.to"
               }
-            }
+            },
+            "i18n": "specDestructiveConfirmation.schema.properties.milestones.items.properties.window"
           }
         }
-      }
+      },
+      "i18n": "specDestructiveConfirmation.schema.properties.milestones"
     },
     "coordinators": {
       "type": "array",
@@ -78,14 +89,17 @@
         "properties": {
           "name": {
             "type": "string",
-            "title": "Name"
+            "title": "Name",
+            "i18n": "specDestructiveConfirmation.schema.properties.coordinators.items.properties.name"
           },
           "registration": {
             "type": "string",
-            "title": "Registration"
+            "title": "Registration",
+            "i18n": "specDestructiveConfirmation.schema.properties.coordinators.items.properties.registration"
           }
         }
-      }
+      },
+      "i18n": "specDestructiveConfirmation.schema.properties.coordinators"
     },
     "charges": {
       "type": "array",
@@ -96,14 +110,17 @@
         "properties": {
           "label": {
             "type": "string",
-            "title": "Charge"
+            "title": "Charge",
+            "i18n": "specDestructiveConfirmation.schema.properties.charges.items.properties.label"
           },
           "amount": {
             "type": "number",
-            "title": "Amount"
+            "title": "Amount",
+            "i18n": "specDestructiveConfirmation.schema.properties.charges.items.properties.amount"
           }
         }
-      }
+      },
+      "i18n": "specDestructiveConfirmation.schema.properties.charges"
     },
     "payload": {
       "type": [
@@ -135,7 +152,8 @@
           "boolean",
           "null"
         ]
-      }
+      },
+      "i18n": "specDestructiveConfirmation.schema.properties.payload"
     },
     "scalar": {
       "type": [
@@ -144,7 +162,8 @@
         "null"
       ],
       "title": "Reference",
-      "description": "Also mixed, but holding a simple value: complex does not ask."
+      "description": "Also mixed, but holding a simple value: complex does not ask.",
+      "i18n": "specDestructiveConfirmation.schema.properties.scalar"
     },
     "contact": {
       "type": "object",
@@ -156,26 +175,31 @@
           "properties": {
             "email": {
               "type": "string",
-              "title": "Email"
+              "title": "Email",
+              "i18n": "specDestructiveConfirmation.schema.properties.contact.oneOf.0.properties.email"
             }
           },
           "required": [
             "email"
-          ]
+          ],
+          "i18n": "specDestructiveConfirmation.schema.properties.contact.oneOf.0"
         },
         {
           "title": "By phone",
           "properties": {
             "phone": {
               "type": "string",
-              "title": "Phone"
+              "title": "Phone",
+              "i18n": "specDestructiveConfirmation.schema.properties.contact.oneOf.1.properties.phone"
             }
           },
           "required": [
             "phone"
-          ]
+          ],
+          "i18n": "specDestructiveConfirmation.schema.properties.contact.oneOf.1"
         }
-      ]
+      ],
+      "i18n": "specDestructiveConfirmation.schema.properties.contact"
     },
     "compositeRows": {
       "type": "array",
@@ -198,7 +222,8 @@
             }
           }
         }
-      }
+      },
+      "i18n": "specDestructiveConfirmation.schema.properties.compositeRows"
     }
   }
 }

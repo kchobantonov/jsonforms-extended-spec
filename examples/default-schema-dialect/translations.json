@@ -1,0 +1,10 @@
+{
+  "en": {
+    "email.label": "Primary email",
+    "backupEmail.label": "Backup email"
+  },
+  "bg": {
+    "email.label": "Основен имейл",
+    "backupEmail.label": "Резервен имейл"
+  }
+}

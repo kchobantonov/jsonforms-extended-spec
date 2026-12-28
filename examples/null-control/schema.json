@@ -4,32 +4,38 @@
     "noSurcharge": {
       "type": "null",
       "title": "No surcharge applies",
-      "description": "Tick to record explicitly that no surcharge was assessed."
+      "description": "Tick to record explicitly that no surcharge was assessed.",
+      "i18n": "specNullControl.schema.properties.noSurcharge"
     },
     "exceptionsChecked": {
       "type": "null",
       "title": "No exceptions declared",
-      "description": "Must be recorded before approval."
+      "description": "Must be recorded before approval.",
+      "i18n": "specNullControl.schema.properties.exceptionsChecked"
     },
     "legacyApproval": {
       "type": "null",
       "title": "Additional approval not required",
-      "description": "Imported from a system that stored text here."
+      "description": "Imported from a system that stored text here.",
+      "i18n": "specNullControl.schema.properties.legacyApproval"
     },
     "reviewNote": {
       "type": "string",
       "title": "Review note",
-      "description": "An empty string is a note that says nothing, not an absent note."
+      "description": "An empty string is a note that says nothing, not an absent note.",
+      "i18n": "specNullControl.schema.properties.reviewNote"
     },
     "referenceNumber": {
       "type": "string",
       "title": "Reference number",
-      "description": "Absent: nobody has recorded one."
+      "description": "Absent: nobody has recorded one.",
+      "i18n": "specNullControl.schema.properties.referenceNumber"
     },
     "inspectionRemark": {
       "type": ["string", "null"],
       "title": "Inspection remark",
-      "description": "A union, so this is the mixed control rather than the null control."
+      "description": "A union, so this is the mixed control rather than the null control.",
+      "i18n": "specNullControl.schema.properties.inspectionRemark"
     }
   },
   "required": ["exceptionsChecked"]

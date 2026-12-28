@@ -17,6 +17,14 @@ accordion is drawn is a presentation choice, and nothing else about the form —
 navigation, visibility, validation or the section indicators — is allowed to
 depend on it.
 
+In the standalone form, Contact name displays a minimum length of 3. Switch
+between English and Bulgarian to check that the translated message includes
+the same number in both locales.
+
+Contact and Planning show separate validation and data markers. Notes shows
+only the data marker. Clear Notes to see its marker disappear. Check the same
+markers in the tabs, stepper, and accordion.
+
 ## Files
 
 | File | Role |

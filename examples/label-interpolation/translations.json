@@ -50,7 +50,14 @@
     "meetingTime.text": "Meeting: {dateTime(when)}.",
     "accountId.label": "Account identifier",
     "meetingAt.label": "Meeting time",
-    "overloadExamples.text": "Count: {number(count, 2)}; whole ratio: {percent(1)}; timestamp: {dateTime(timestamp(when))}."
+    "overloadExamples.text": "Count: {number(count, 2)}; whole ratio: {percent(1)}; timestamp: {dateTime(timestamp(when))}.",
+    "specLabelInterpolation.ui.elements.0.label": "Interpolation",
+    "specLabelInterpolation.ui.elements.1.label": "Markdown",
+    "specLabelInterpolation.ui.elements.2.label": "Both together",
+    "specLabelInterpolation.ui.elements.3.label": "Locale and translation",
+    "specLabelInterpolation.ui.elements.4.label": "Interpolation off",
+    "specLabelInterpolation.ui.elements.5.label": "JavaScript names",
+    "specLabelInterpolation.ui.elements.6.label": "Incorrect usage"
   },
   "bg": {
     "product.text": "Абонирани сте за {product}.",
@@ -103,6 +110,13 @@
     "meetingTime.text": "Среща: {dateTime(when)}.",
     "accountId.label": "Идентификатор на акаунта",
     "meetingAt.label": "Час на срещата",
-    "overloadExamples.text": "Брой: {number(count, 2)}; цял дял: {percent(1)}; времеви отпечатък: {dateTime(timestamp(when))}."
+    "overloadExamples.text": "Брой: {number(count, 2)}; цял дял: {percent(1)}; времеви отпечатък: {dateTime(timestamp(when))}.",
+    "specLabelInterpolation.ui.elements.0.label": "Заместване в текста",
+    "specLabelInterpolation.ui.elements.1.label": "Markdown",
+    "specLabelInterpolation.ui.elements.2.label": "Двете заедно",
+    "specLabelInterpolation.ui.elements.3.label": "Език и превод",
+    "specLabelInterpolation.ui.elements.4.label": "Без заместване",
+    "specLabelInterpolation.ui.elements.5.label": "JavaScript имена",
+    "specLabelInterpolation.ui.elements.6.label": "Неправилна употреба"
   }
 }

@@ -921,19 +921,19 @@
     },
     {
       "path": "config.jsonformsExtended.markup.textParamSpans",
-      "status": "pending-implementation",
+      "status": "consumed",
       "declaredBefore": false,
       "declaredAfter": true
     },
     {
       "path": "config.jsonformsExtended.resources",
-      "status": "pending-implementation",
+      "status": "container",
       "declaredBefore": false,
       "declaredAfter": true
     },
     {
       "path": "config.jsonformsExtended.resources.enabled",
-      "status": "pending-implementation",
+      "status": "consumed",
       "declaredBefore": false,
       "declaredAfter": true
     }

@@ -9,41 +9,48 @@
           "type": "string",
           "format": "date",
           "title": "Appointment date",
-          "description": "format: date. Validated as a calendar date."
+          "description": "format: date. Validated as a calendar date.",
+          "i18n": "specTemporalControls.schema.properties.schemaBased.properties.date"
         },
         "time": {
           "type": "string",
           "format": "time",
           "title": "Start time",
-          "description": "format: time. RFC 3339 requires seconds and an offset."
+          "description": "format: time. RFC 3339 requires seconds and an offset.",
+          "i18n": "specTemporalControls.schema.properties.schemaBased.properties.time"
         },
         "datetime": {
           "type": "string",
           "format": "date-time",
           "title": "Send reminder at",
-          "description": "format: date-time."
+          "description": "format: date-time.",
+          "i18n": "specTemporalControls.schema.properties.schemaBased.properties.datetime"
         },
         "duration": {
           "type": "string",
           "format": "duration",
           "title": "Session length",
-          "description": "format: duration. An ISO 8601 period."
+          "description": "format: duration. An ISO 8601 period.",
+          "i18n": "specTemporalControls.schema.properties.schemaBased.properties.duration"
         },
         "timeWithSeconds": {
           "type": "string",
           "format": "time",
           "title": "Start time, to the second",
-          "description": "The same format keyword, with seconds on screen."
+          "description": "The same format keyword, with seconds on screen.",
+          "i18n": "specTemporalControls.schema.properties.schemaBased.properties.timeWithSeconds"
         },
         "weeks": {
           "type": "string",
           "format": "duration",
-          "title": "Support period"
+          "title": "Support period",
+          "i18n": "specTemporalControls.schema.properties.schemaBased.properties.weeks"
         }
       },
       "required": [
         "date"
-      ]
+      ],
+      "i18n": "specTemporalControls.schema.properties.schemaBased"
     },
     "uiSchemaBased": {
       "type": "object",
@@ -53,34 +60,41 @@
           "type": "string",
           "title": "Renewal month",
           "pattern": "^[0-9]{4}-[0-9]{2}$",
-          "description": "A plain string. Only `pattern` validates it."
+          "description": "A plain string. Only `pattern` validates it.",
+          "i18n": "specTemporalControls.schema.properties.uiSchemaBased.properties.month"
         },
         "time": {
           "type": "string",
           "title": "Opening time",
-          "description": "A plain string shown on a twelve-hour clock."
+          "description": "A plain string shown on a twelve-hour clock.",
+          "i18n": "specTemporalControls.schema.properties.uiSchemaBased.properties.time"
         },
         "datetime": {
           "type": "string",
           "title": "Published at",
-          "description": "A plain string stored in a house format."
+          "description": "A plain string stored in a house format.",
+          "i18n": "specTemporalControls.schema.properties.uiSchemaBased.properties.datetime"
         },
         "timeSeconds": {
           "type": "string",
           "title": "Opening time, to the second",
-          "description": "A plain string storing HH:mm:ss."
+          "description": "A plain string storing HH:mm:ss.",
+          "i18n": "specTemporalControls.schema.properties.uiSchemaBased.properties.timeSeconds"
         },
         "datetimeSeconds": {
           "type": "string",
           "title": "Published at, to the second",
-          "description": "A plain string storing seconds in a house format."
+          "description": "A plain string storing seconds in a house format.",
+          "i18n": "specTemporalControls.schema.properties.uiSchemaBased.properties.datetimeSeconds"
         },
         "coarseTime": {
           "type": "string",
           "title": "Collection window",
-          "description": "Stores seconds, but is chosen to the minute. `views` and the save format are independent."
+          "description": "Stores seconds, but is chosen to the minute. `views` and the save format are independent.",
+          "i18n": "specTemporalControls.schema.properties.uiSchemaBased.properties.coarseTime"
         }
-      }
+      },
+      "i18n": "specTemporalControls.schema.properties.uiSchemaBased"
     },
     "bounded": {
       "type": "object",
@@ -91,36 +105,42 @@
           "format": "date",
           "title": "Booking date",
           "formatMinimum": "2026-10-01",
-          "formatMaximum": "2026-10-31"
+          "formatMaximum": "2026-10-31",
+          "i18n": "specTemporalControls.schema.properties.bounded.properties.bookingDate"
         },
         "notBefore": {
           "type": "string",
           "format": "date",
           "title": "Strictly after 19 October",
-          "formatExclusiveMinimum": "2026-10-19"
+          "formatExclusiveMinimum": "2026-10-19",
+          "i18n": "specTemporalControls.schema.properties.bounded.properties.notBefore"
         },
         "officeHours": {
           "type": "string",
           "format": "time",
           "title": "Within office hours",
           "formatMinimum": "09:00:00Z",
-          "formatMaximum": "17:00:00Z"
+          "formatMaximum": "17:00:00Z",
+          "i18n": "specTemporalControls.schema.properties.bounded.properties.officeHours"
         },
         "slot": {
           "type": "string",
           "format": "date-time",
           "title": "Appointment slot",
           "formatMinimum": "2026-10-05T09:00:00Z",
-          "formatMaximum": "2026-10-09T17:00:00Z"
+          "formatMaximum": "2026-10-09T17:00:00Z",
+          "i18n": "specTemporalControls.schema.properties.bounded.properties.slot"
         },
         "unrestricted": {
           "type": "string",
           "format": "date",
           "title": "Same bounds, restrict off",
           "formatMinimum": "2026-10-01",
-          "formatMaximum": "2026-10-31"
+          "formatMaximum": "2026-10-31",
+          "i18n": "specTemporalControls.schema.properties.bounded.properties.unrestricted"
         }
-      }
+      },
+      "i18n": "specTemporalControls.schema.properties.bounded"
     },
     "composed": {
       "type": "object",
@@ -128,11 +148,13 @@
       "properties": {
         "bookingPeriod": {
           "$ref": "#/$defs/dateRange",
-          "title": "Booking period"
+          "title": "Booking period",
+          "i18n": "specTemporalControls.schema.properties.composed.properties.bookingPeriod"
         },
         "reportPeriod": {
           "$ref": "#/$defs/dateRange",
-          "title": "Report period"
+          "title": "Report period",
+          "i18n": "specTemporalControls.schema.properties.composed.properties.reportPeriod"
         },
         "tupleRange": {
           "type": "array",
@@ -142,14 +164,17 @@
             {
               "type": "string",
               "format": "date",
-              "title": "From"
+              "title": "From",
+              "i18n": "specTemporalControls.schema.properties.composed.properties.tupleRange.items.0"
             },
             {
               "type": "string",
               "format": "date",
-              "title": "To"
+              "title": "To",
+              "i18n": "specTemporalControls.schema.properties.composed.properties.tupleRange.items.1"
             }
-          ]
+          ],
+          "i18n": "specTemporalControls.schema.properties.composed.properties.tupleRange"
         },
         "legacyTupleRange": {
           "type": "array",
@@ -158,16 +183,19 @@
             {
               "type": "string",
               "format": "date",
-              "title": "From"
+              "title": "From",
+              "i18n": "specTemporalControls.schema.properties.composed.properties.legacyTupleRange.items.0"
             },
             {
               "type": "string",
               "format": "date",
-              "title": "To"
+              "title": "To",
+              "i18n": "specTemporalControls.schema.properties.composed.properties.legacyTupleRange.items.1"
             }
           ],
           "additionalItems": false,
-          "minItems": 2
+          "minItems": 2,
+          "i18n": "specTemporalControls.schema.properties.composed.properties.legacyTupleRange"
         },
         "maybeDate": {
           "type": [
@@ -175,9 +203,11 @@
             "null"
           ],
           "format": "date",
-          "title": "Optional date"
+          "title": "Optional date",
+          "i18n": "specTemporalControls.schema.properties.composed.properties.maybeDate"
         }
-      }
+      },
+      "i18n": "specTemporalControls.schema.properties.composed"
     }
   },
   "$defs": {
@@ -187,7 +217,8 @@
         "from": {
           "type": "string",
           "format": "date",
-          "title": "From"
+          "title": "From",
+          "i18n": "specTemporalControls.schema.$defs.dateRange.properties.from"
         },
         "to": {
           "type": "string",
@@ -195,7 +226,8 @@
           "title": "To",
           "formatMinimum": {
             "$data": "1/from"
-          }
+          },
+          "i18n": "specTemporalControls.schema.$defs.dateRange.properties.to"
         }
       },
       "required": [

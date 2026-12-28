@@ -11,7 +11,8 @@
     "readonlyGroup.label": "Read-only preview",
     "importedGroup.label": "Width-limited signature",
     "participant.label": "Participant",
-    "savedSignature.description": "The UI schema opens the signing pad and configures the paper and ink."
+    "savedSignature.description": "The UI schema opens the signing pad and configures the paper and ink.",
+    "specSignatureCapture.schema.label": "Workshop acknowledgment"
   },
   "bg": {
     "requiredGroup.label": "Подпис по цялата ширина",
@@ -25,6 +26,7 @@
     "importedSignature.label": "Импортиран подпис",
     "newSignature.error.required": "Подпишете, за да потвърдите участието си.",
     "savedSignature.description": "UI схемата задава подложката и мастилото на подписа.",
-    "intro.text": "Нарисувайте подписа си и изберете „Приеми“, за да го запазите. Плъзнете разделителя, за да промените ширината на полето с персонализирани цветове."
+    "intro.text": "Нарисувайте подписа си и изберете „Приеми“, за да го запазите. Плъзнете разделителя, за да промените ширината на полето с персонализирани цветове.",
+    "specSignatureCapture.schema.label": "Потвърждение за участие в работилница"
   }
 }

@@ -8,16 +8,19 @@
         "Planned",
         "Ready",
         "Complete"
-      ]
+      ],
+      "i18n": "specTableLayout.schema.properties.rolloutStatus"
     },
     "releaseNote": {
       "title": "Deployment note",
       "type": "string",
-      "minLength": 6
+      "minLength": 6,
+      "i18n": "specTableLayout.schema.properties.releaseNote"
     },
     "showReleaseNote": {
       "title": "Show deployment note",
-      "type": "boolean"
+      "type": "boolean",
+      "i18n": "specTableLayout.schema.properties.showReleaseNote"
     }
   }
 }

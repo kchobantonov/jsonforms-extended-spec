@@ -56,5 +56,6 @@
   },
   "required": [
     "regionNote"
-  ]
+  ],
+  "i18n": "specGroupLayout.schema"
 }

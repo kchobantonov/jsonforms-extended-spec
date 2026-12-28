@@ -11,6 +11,10 @@ See the [model-driven workspace proposal](admin-workspace.md) for the pending
 admin design and editor host integration.
 See the [TableLayout decision](table-layout.md) for portable tables with
 authored rows and cells.
+See the [December 27 specification review assessment](spec-review-assessment.md)
+for the verified regressions, spec corrections and open design decisions.
+Earlier working notes live in the [consistency review](review.md),
+[authoring-schema audit](audit.md), and [localization review](localization-review.md).
 
 **R1–R12 are resolved.** The remaining [human reviews](#human-review-when-evidence-is-available)
 and [release decisions](#release-decisions) are open. Ask one question at a time,
@@ -31,6 +35,28 @@ the namespaced form setting. The default is true. False uses a localized
 notice and preserves direct validation messages and field feedback.
 [Rule](../docs/spec.md#83-the-container-validation-indicator) ·
 [Example](../examples/container-validation-indicator/README.md#combined-error-summary)
+
+## Group presentation decision
+
+The requested default is a visible border with the title inside, as in React
+shadcn. Keep the existing `showBorder` Boolean and add `labelPlacement` with
+`"inside"` and `"legend"`. Apply the same presentation contract to generated
+object Groups. Track renderer adoption in the [project index](implementation-projects.md#group-border-and-title-placement).
+[Rule](../docs/spec.md#81-group) ·
+[Example](../examples/group-layout/README.md#border-and-title-placement)
+
+## Composed array visibility decision
+
+Approved option A on December 28, 2026 (finding 2 in the December 27 review).
+Validate the authored items Slot before applying visibility. A hidden items
+region keeps the authored shell and its independent actions, hides all its
+pagers, and restores the page when it returns if that page still exists.
+Malformed layouts retain default-shell recovery. The current
+`composed.items-visibility` scenario passed in React Ant Design and shadcn,
+Svelte Flowbite, Skeleton and shadcn, and the Vue Ant Design, shadcn and
+Vuetify scoped suites.
+[Rule](../docs/spec.md#313-runtime-slots) ·
+[Example](../examples/composed-array/README.md#hide-and-restore-the-item-region)
 
 ## Responsive horizontal layout decision
 
@@ -62,6 +88,26 @@ the corresponding demos.
 
 ## Resolved design decisions
 
+The December 27 review decisions below were approved on December 28, 2026.
+The [assessment](spec-review-assessment.md) tracks implementation and test
+evidence independently.
+
+| Finding | Decision |
+| --- | --- |
+| 5–6 | An explicit mode in the active breakpoint replaces inherited main-axis sizing. Unknown names produce a path-specific authoring warning and leave base sizing available. Equal thresholds apply in name order. |
+| 8 | Put `caption` on TableLayout. Put `rowHeader`, `width` and logical `align` on a column definition. Keep the numeric shorthand for columns without metadata. |
+| 10 | Allow item sequences in ordinary HorizontalLayout and VerticalLayout, Group bodies, Category bodies, and custom parents that explicitly support sequences. |
+| 11 | Use `options.variant` for explicit table and expandable selection. Migrate legacy selectors and document their removal. |
+| 12 | Reserve `jsonformsExtended.` action and Slot names in every profile. Unknown or disabled reserved commands never reach application handlers. |
+| 14 | Selected A. Apply the shared host image URL policy to imported and newly accepted signature previews. Preserve the committed string and display accessible feedback when the preview is blocked. |
+| 15 | Keep `encodeUriComponent` string-only. Authors can convert numeric identifiers explicitly with `string(id)`. |
+| 17 | Publish stable diagnostic codes and reporting boundaries. Allow localized messages and adapter-specific detail. |
+| 21–22 | Convert data-loss, stale-edit and visibility cases first. Keep other acceptance vectors as documentation and report the two inventories separately. |
+| 23 | Fingerprint the inputs for current evidence. Use Git or the original CI report for historical results. |
+| 24 | Validate example data under its declared validator profile. Require exact error paths and keywords for intentional invalid data. |
+| 29 | Keep authoring schemas open and report contextual warnings. Validate custom options using matched renderer metadata when available. |
+| 31–32 | Keep the 1.4.0 release classification with a documented migration. Keep historical notes and the renderer coverage gate in the maintainer area. |
+
 | ID | Question and consequence | Option A | Option B | Status |
 | --- | --- | --- | --- | --- |
 | R1 | Beta was initially open. The user chose Gamma. All headers stay visible as the host changes collapsed from false to true to false. Which panel reopens? | Alpha, the first visible panel. Keep §8.8 and the portable case. This matches the Svelte, Vue and Kotlin source review. | **Recommended.** Restore Gamma within the same form if still visible, otherwise the first visible panel. This preserves the user’s place and requires per-instance state. C replays Beta as React Ant Design did. D keeps all panels closed. | Selected B |
@@ -85,7 +131,7 @@ can proceed with evidence collection independently.
 | ID | Topic | Decision |
 | --- | --- | --- |
 | R6 | Coverage | Decided. 100% of applicable spec tests must run and pass. Hybrid. Each available production coverage metric must independently reach 85% per set. Document genuine platform gaps. |
-| R7 | Profile scope | Selected A. All applicable accepted features for every extended set, with verified equivalents or documented platform limits. Track experiments separately. |
+| R7 | Profile scope | React, Svelte and Vue target full support for the applicable spec now, including opt-in `$dynamic` overlays. Kotlin and Lit follow. Use executed adapter evidence to track remaining gaps. |
 | R8 | Certification | Selected A. Run the full applicable suite independently through each actual registry and measure its production coverage separately. |
 | R9 | Presentation | Selected A. Prefer native styling and components. Require equivalent interactions and accessibility, with targeted adaptations where needed. |
 | R10 | Core scope | Selected B. Extract proven framework-independent behavior one feature at a time after comparison in two consumers. |
@@ -96,7 +142,7 @@ can proceed with evidence collection independently.
 
 - **R1** — [Cross-port findings](../../jsonforms-extended-core/docs/conformance/history/renderer-source-cross-check.md), [§8.8](../docs/spec.md) and `accordion.reopen` in [portable cases](../conformance/scenarios.json). The local React Ant Design run had seven passes and one failure. The other ports were inspected in source only.
 - **R2** — [Reuse and migration plan](../../jsonforms-extended-core/docs/conformance/history/reuse-assessment.md). In a sibling checkout see [core instructions](../../jsonforms-extended-core/README.md) and [the initial changeset](../../jsonforms-extended-core/.changeset/shared-layout.md). The packed consumer and source comparisons do not establish mounted renderer parity.
-- **R3–R4** — [Localization review](../docs/localization-review.md) and [current and proposed cases](../conformance/localization.json). Look for partial regional bundles, an intentionally empty translation and an accessible count after a locale switch.
+- **R3–R4** — [Localization review](localization-review.md) and [current and proposed cases](../conformance/localization.json). Look for partial regional bundles, an intentionally empty translation and an accessible count after a locale switch.
 - **R5** — Compare the [reviewer walkthrough](../examples/resource-reviewer/README.md) with the [composed array](../examples/composed-array/README.md). Both profiles are optional.
 
 ## Human review when evidence is available
@@ -111,7 +157,10 @@ can proceed with evidence collection independently.
 See the [release readiness and file inventory](release-readiness.md) for the
 spec version recommendation, core publishing prerequisites and commit scope.
 
-- [x] **S1 · Specification version.** Approved 1.4.0 for the current scope on December 26, 2026. The spec is consumed by our own projects. The [migration notes](../docs/migrating.md) describe the changes those projects need to account for.
+- [x] **S1 · Specification version.** Approved 1.4.0 on December 26, 2026.
+  Reaffirmed on December 28 for the combined review changes, including the
+  move to variant-only array selection. The [migration notes](../docs/migrating.md)
+  describe how consuming projects update existing forms.
 - [ ] **S2 · Shared core.** Review the proposed package name `@chobantonov/jsonforms-extended-core`, public exports and the planned 0.1.0 release after two consumer pilots. Confirm the GitHub destination, public npm scope and release workflow separately before publication. Keep credentials outside this file.
 
 ## Draft 2020-12 validator follow-up
@@ -236,3 +285,5 @@ mounts (57 examples per family) and 67 internal navigation paths in each family,
 including the current Group region bindings and the kitchen sink. The focused
 catalog and navigation results are available in the [JVM evidence](../../jsonforms-kotlin/docs/scoped-pilot/pilot25/gallery-focus/matrix/).
 Browser and device evidence is separate.
+
+See the [cross-renderer screenshot review](examples-audit/README.md) for the local example gallery, reproduction commands and open parity findings.

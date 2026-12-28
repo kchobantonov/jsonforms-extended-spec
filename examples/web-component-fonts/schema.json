@@ -3,7 +3,8 @@
   "properties": {
     "name": {
       "type": "string",
-      "title": "Your name"
+      "title": "Your name",
+      "i18n": "specWebComponentFonts.schema.properties.name"
     }
   },
   "examples": [

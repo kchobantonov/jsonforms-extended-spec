@@ -28,7 +28,8 @@
     "hint.description": "An ordinary string beside it, for contrast.",
     "serviceAccounts.label": "Service accounts",
     "serviceAccounts.name.label": "Name",
-    "serviceAccounts.token.label": "Token"
+    "serviceAccounts.token.label": "Token",
+    "specPasswordControl.schema.label": "Account credentials"
   },
   "bg": {
     "password.show": "Покажи паролата",
@@ -59,6 +60,7 @@
     "hint.description": "Обикновено текстово поле за сравнение.",
     "serviceAccounts.label": "Служебни профили",
     "serviceAccounts.name.label": "Име",
-    "serviceAccounts.token.label": "Токен"
+    "serviceAccounts.token.label": "Токен",
+    "specPasswordControl.schema.label": "Данни за вход"
   }
 }

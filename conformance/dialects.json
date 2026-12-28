@@ -3,7 +3,10 @@
     "id":"dialect.contains-tail",
     "status":"validator",
     "schema":{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"array","prefixItems":[{"type":"number"}],"contains":{"type":"string"},"unevaluatedItems":false},
-    "samples":[{"data":[1,"label"],"valid":true},{"data":[1,"label",2],"valid":false}]
+    "samples":[
+      {"data":[1,"label"],"valid":true},
+      {"data":[1,"label",2],"valid":false,"knownValidatorGap":{"validator":"Ajv","version":"8.20.0","issue":"https://github.com/ajv-validator/ajv/issues/2720","observedValid":true}}
+    ]
   },
   {
     "id":"dialect.sibling",

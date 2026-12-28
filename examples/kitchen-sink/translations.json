@@ -194,7 +194,19 @@
     "reviewFields.label": "Review details",
     "reviewActions.label": "Review actions",
     "reviewPreview.label": "Preview review",
-    "referenceContacts.empty.text": "No references have been added."
+    "referenceContacts.empty.text": "No references have been added.",
+    "employmentType.permanent": "permanent",
+    "employmentType.fixed-term": "fixed-term",
+    "employmentType.contract": "contract",
+    "specKitchenSink.schema.properties.languages.items.en": "English",
+    "specKitchenSink.schema.properties.languages.items.bg": "Bulgarian",
+    "specKitchenSink.schema.properties.languages.items.de": "German",
+    "specKitchenSink.schema.properties.languages.items.fr": "French",
+    "specKitchenSink.schema.properties.learningTopics.items.mentoring": "Mentoring",
+    "specKitchenSink.schema.properties.learningTopics.items.conferences": "Conferences",
+    "specKitchenSink.schema.properties.learningTopics.items.courses": "Courses",
+    "specKitchenSink.schema.properties.reviewChannel.email": "Email",
+    "specKitchenSink.schema.properties.reviewChannel.phone": "Phone"
   },
   "bg": {
     "firstName.label": "Име",
@@ -391,6 +403,18 @@
     "reviewFields.label": "Детайли за преглед",
     "reviewActions.label": "Действия",
     "reviewPreview.label": "Преглед",
-    "referenceContacts.empty.text": "Няма добавени препоръки."
+    "referenceContacts.empty.text": "Няма добавени препоръки.",
+    "employmentType.permanent": "Безсрочен",
+    "employmentType.fixed-term": "Срочен",
+    "employmentType.contract": "Договор",
+    "specKitchenSink.schema.properties.languages.items.en": "Английски",
+    "specKitchenSink.schema.properties.languages.items.bg": "Български",
+    "specKitchenSink.schema.properties.languages.items.de": "Немски",
+    "specKitchenSink.schema.properties.languages.items.fr": "Френски",
+    "specKitchenSink.schema.properties.learningTopics.items.mentoring": "Менторство",
+    "specKitchenSink.schema.properties.learningTopics.items.conferences": "Конференции",
+    "specKitchenSink.schema.properties.learningTopics.items.courses": "Курсове",
+    "specKitchenSink.schema.properties.reviewChannel.email": "Имейл",
+    "specKitchenSink.schema.properties.reviewChannel.phone": "Телефон"
   }
 }

@@ -576,7 +576,7 @@
                       "scope": "#/properties/team",
                       "i18n": "team",
                       "options": {
-                        "table": true,
+                        "variant": "table",
                         "pagination": {
                           "pageSize": 3
                         },
@@ -687,7 +687,6 @@
                       "scope": "#/properties/gridTeam",
                       "i18n": "gridTeam",
                       "options": {
-                        "table": true,
                         "pagination": {
                           "pageSize": 3
                         },

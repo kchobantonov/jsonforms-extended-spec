@@ -100,4 +100,11 @@ describe('the option names are the ones the renderer reads', () => {
     });
     expect(true).toBe(true);
   });
+
+  it('rejects undefined grid placement options in typed authoring', () => {
+    f.control('note', {
+      // @ts-expect-error The model defines sizing and spans here.
+      options: { layout: { start: 3 } },
+    });
+  });
 });

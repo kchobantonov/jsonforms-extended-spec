@@ -918,6 +918,69 @@
       ]
     },
     {
+      "id": "composed.items-visibility",
+      "section": "31.3",
+      "profile": "composition",
+      "fixture": {
+        "example": "composed-array"
+      },
+      "steps": [
+        {
+          "action": "activate",
+          "target": { "action": "jsonformsExtended.pagination.next" }
+        },
+        {
+          "assert": "visibleItems",
+          "expected": ["/customers/2"]
+        },
+        {
+          "action": "updateData",
+          "value": {
+            "customers": [{ "name": "Hide cards" }, { "name": "Bea" }, { "name": "Chen" }]
+          }
+        },
+        {
+          "assert": "visibleItems",
+          "expected": []
+        },
+        {
+          "assert": "actionVisible",
+          "target": { "action": "jsonformsExtended.pagination.previous" },
+          "expected": false
+        },
+        {
+          "assert": "actionEnabled",
+          "target": { "action": "jsonformsExtended.array.add" },
+          "expected": true
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "customers": [{ "name": "Hide cards" }, { "name": "Bea" }, { "name": "Chen" }]
+          }
+        },
+        {
+          "action": "updateData",
+          "value": {
+            "customers": [{ "name": "Alex" }, { "name": "Bea" }, { "name": "Chen" }]
+          }
+        },
+        {
+          "assert": "visibleItems",
+          "expected": ["/customers/2"]
+        },
+        {
+          "assert": "actionEnabled",
+          "target": { "action": "jsonformsExtended.pagination.previous" },
+          "expected": true
+        },
+        {
+          "assert": "originalData",
+          "expected": true
+        }
+      ]
+    },
+    {
       "id": "composed.add-reveal",
       "section": "31.2",
       "profile": "composition",
@@ -1302,6 +1365,32 @@
             "reviewer": "u0"
           }
         }
+      ]
+    },
+    {
+      "id": "table-layout.recover-short-row",
+      "section": "13.6",
+      "profile": "table-layout",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "properties": { "note": { "type": "string", "minLength": 3 } },
+          "required": ["note"]
+        },
+        "uischema": {
+          "type": "TableLayout",
+          "columns": [{}, {}],
+          "rows": [[{ "type": "Control", "scope": "#/properties/note" }]]
+        },
+        "data": { "note": "Draft" }
+      },
+      "steps": [
+        { "assert": "visible", "target": { "pointer": "/note" }, "expected": true },
+        { "action": "updateData", "value": {} },
+        { "assert": "valid", "expected": false },
+        { "action": "edit", "target": { "pointer": "/note" }, "value": "Ship it" },
+        { "assert": "data", "expected": { "note": "Ship it" } },
+        { "assert": "valid", "expected": true }
       ]
     },
     {

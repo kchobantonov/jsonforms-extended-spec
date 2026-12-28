@@ -3,19 +3,23 @@
   "properties": {
     "reference": {
       "type": "string",
-      "title": "Order reference"
+      "title": "Order reference",
+      "i18n": "specResponsiveHorizontalLayout.schema.properties.reference"
     },
     "orderNotes": {
       "type": "string",
-      "title": "Order notes"
+      "title": "Order notes",
+      "i18n": "specResponsiveHorizontalLayout.schema.properties.orderNotes"
     },
     "deliveryCity": {
       "type": "string",
-      "title": "Delivery city"
+      "title": "Delivery city",
+      "i18n": "specResponsiveHorizontalLayout.schema.properties.deliveryCity"
     },
     "deliveryNotes": {
       "type": "string",
-      "title": "Delivery notes"
+      "title": "Delivery notes",
+      "i18n": "specResponsiveHorizontalLayout.schema.properties.deliveryNotes"
     }
   }
 }

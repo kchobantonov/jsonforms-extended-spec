@@ -6,7 +6,8 @@
       "enum": [
         "personal",
         "business"
-      ]
+      ],
+      "i18n": "customerType"
     },
     "name": {
       "type": "string"

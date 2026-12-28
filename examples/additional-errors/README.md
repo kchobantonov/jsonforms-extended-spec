@@ -174,3 +174,7 @@ by a host adapter; the package validates the authored assets, not live UI behavi
 ## Standalone host setup
 
 - Handle the submit action and publish server errors through an owner-scoped additional-error store; register a code editor error producer.
+- Pass the example's translations and active locale to the form. The published schema and UI schema bind the Contact group, fields, and action labels directly to the catalog.
+- The Contact object uses a generated Group. Check that it draws one outer
+  border with the Contact title inside the frame. Repeat after submitting and
+  verify that the two field errors stay associated with their respective inputs.

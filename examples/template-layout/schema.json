@@ -4,11 +4,13 @@
   "properties": {
     "customerName": {
       "type": "string",
-      "title": "Customer"
+      "title": "Customer",
+      "i18n": "specTemplateLayout.schema.properties.customerName"
     },
     "priority": {
       "type": "boolean",
-      "title": "Priority booking"
+      "title": "Priority booking",
+      "i18n": "specTemplateLayout.schema.properties.priority"
     },
     "contacts": {
       "type": "array",
@@ -18,31 +20,39 @@
         "properties": {
           "name": {
             "type": "string",
-            "title": "Name"
+            "title": "Name",
+            "i18n": "specTemplateLayout.schema.properties.contacts.items.properties.name"
           }
         }
-      }
+      },
+      "i18n": "specTemplateLayout.schema.properties.contacts"
     },
     "jsxNote": {
       "type": "string",
-      "title": "Note (slotted into the jsx template)"
+      "title": "Note (slotted into the jsx template)",
+      "i18n": "specTemplateLayout.schema.properties.jsxNote"
     },
     "ractiveNote": {
       "type": "string",
-      "title": "Note (slotted into the ractive template)"
+      "title": "Note (slotted into the ractive template)",
+      "i18n": "specTemplateLayout.schema.properties.ractiveNote"
     },
     "reference": {
       "type": "string",
-      "title": "Reference"
+      "title": "Reference",
+      "i18n": "specTemplateLayout.schema.properties.reference"
     },
     "copies": {
       "type": "integer",
       "title": "Copies",
-      "minimum": 1
+      "minimum": 1,
+      "i18n": "specTemplateLayout.schema.properties.copies"
     },
     "nativeNote": {
       "type": "string",
-      "title": "Note (slotted into the native template)"
+      "title": "Note (slotted into the native template)",
+      "i18n": "specTemplateLayout.schema.properties.nativeNote"
     }
-  }
+  },
+  "i18n": "specTemplateLayout.schema"
 }

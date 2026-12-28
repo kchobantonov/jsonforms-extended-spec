@@ -11,7 +11,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "One array-of-choices shape, three presentations. Only the variant differs."
+              "text": "One array-of-choices shape, three presentations. Only the variant differs.",
+              "i18n": "specArrayChoices.text0"
             },
             {
               "type": "Control",
@@ -41,7 +42,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Chips: free tokens, repeated tokens, and limited ones"
+              "text": "Chips: free tokens, repeated tokens, and limited ones",
+              "i18n": "specArrayChoices.text1"
             },
             {
               "type": "Control",
@@ -73,7 +75,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Bounds, and a value the schema does not offer"
+              "text": "Bounds, and a value the schema does not offer",
+              "i18n": "specArrayChoices.text2"
             },
             {
               "type": "Control",

@@ -41,8 +41,8 @@ Require 100% execution and passing of applicable tests. List every exclusion
 and the project responsible for shared evidence. Independently report measured
 production coverage for this set with tool version, include/exclude globs,
 covered and total counts per metric, unrounded result, gate outcome and raw
-artifact paths. Apply the [85% floor](conformance-coverage.md) independently to
-each metric and set. Add a row for every additional supported counter.
+artifact paths. Apply the renderer project's coverage policy and add a row
+for every additional supported counter.
 
 | Production metric | Covered / total | Result | Tool, version and evidence or documented limitation |
 | --- | --- | --- | --- |

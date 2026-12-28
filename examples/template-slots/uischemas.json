@@ -11,7 +11,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Default heading"
+              "text": "Default heading",
+              "i18n": "specTemplateSlots.registry.0.elements.0.elements.0"
             }
           ]
         },
@@ -22,7 +23,8 @@
             {
               "type": "Control",
               "scope": "#/properties/name",
-              "label": "Default name"
+              "label": "Default name",
+              "i18n": "specTemplateSlots.registry.0.elements.1.elements.0"
             }
           ]
         },
@@ -30,7 +32,8 @@
           "type": "Slot",
           "name": "optional"
         }
-      ]
+      ],
+      "i18n": "specTemplateSlots.registry.0"
     }
   },
   {
@@ -46,11 +49,13 @@
             {
               "type": "Label",
               "name": "heading",
-              "text": "Local heading overrides inherited heading"
+              "text": "Local heading overrides inherited heading",
+              "i18n": "specTemplateSlots.registry.1.elements.0.elements.0"
             }
           ]
         }
-      ]
+      ],
+      "i18n": "specTemplateSlots.registry.1"
     }
   }
 ]

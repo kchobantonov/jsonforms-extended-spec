@@ -369,16 +369,26 @@
     "tableLayout": {
       "type": "object",
       "properties": {
+        "caption": { "$ref": "#/$defs/element" },
         "columns": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "object",
-            "properties": {
-              "header": { "$ref": "#/$defs/element" }
-            },
-            "additionalProperties": false
-          }
+          "description": "A column count without headers, or an array of column definitions with optional headers.",
+          "oneOf": [
+            { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "header": { "$ref": "#/$defs/element" },
+                  "rowHeader": { "type": "boolean" },
+                  "width": { "$ref": "jsonforms-uischema.schema.json#/$defs/dimension" },
+                  "align": { "enum": ["start", "center", "end"] }
+                },
+                "additionalProperties": false
+              }
+            }
+          ]
         },
         "rows": {
           "type": "array",
@@ -483,8 +493,10 @@
               "description": "Initial state, synchronized only when the effective collapsed option changes."
             },
             "showBorder": {
-              "type": "boolean",
-              "default": true
+              "$ref": "jsonforms-uischema.schema.json#/$defs/group/properties/options/properties/showBorder"
+            },
+            "labelPlacement": {
+              "$ref": "jsonforms-uischema.schema.json#/$defs/group/properties/options/properties/labelPlacement"
             }
           }
         }
@@ -697,10 +709,6 @@
           "type": "boolean",
           "default": false,
           "description": "Hides the child-error summary only. Validation is unaffected, and the array's own error explanation remains."
-        },
-        "table": {
-          "type": "boolean",
-          "description": "Forces the table renderer for an array whose items nest, which the detail renderer would otherwise outrank."
         },
         "cells": {
           "type": "object",
@@ -1250,9 +1258,6 @@
         },
         "hideArraySummaryValidation": {
           "$ref": "#/$defs/controlOptions/properties/hideArraySummaryValidation"
-        },
-        "table": {
-          "$ref": "#/$defs/controlOptions/properties/table"
         },
         "cells": {
           "$ref": "#/$defs/controlOptions/properties/cells"

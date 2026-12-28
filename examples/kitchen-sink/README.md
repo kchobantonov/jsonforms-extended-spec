@@ -75,7 +75,7 @@ Renderer implementations should provide the mask behavior described above. Inlin
 
 ## Domain and source inspiration
 
-This is a job-application example. See the [source provenance](../../docs/audit.md#job-application-example-provenance) for inspiration and adaptation details.
+This is a job-application example.
 The stable catalog ID remains `kitchen-sink` to preserve existing demo links.
 Future domain examples should use their own IDs and domain-qualified titles.
 

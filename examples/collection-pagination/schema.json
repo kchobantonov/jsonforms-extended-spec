@@ -7,17 +7,21 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.name"
           },
           "email": {
             "type": "string",
-            "format": "email"
+            "format": "email",
+            "i18n": "detailExample.email"
           },
           "notes": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.notes"
           }
         }
-      }
+      },
+      "i18n": "detailExample.applicants"
     }
   }
 }

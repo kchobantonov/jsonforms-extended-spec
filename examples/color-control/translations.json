@@ -1,6 +1,13 @@
 {
   "en": {
     "editor.chooseColor": "Choose a color",
+    "color.chooseFor": "Choose color for {label}",
+    "color.channels": "Color channels",
+    "color.channelValue": "Channel value",
+    "color.opacity": "Opacity",
+    "color.clear": "Clear color",
+    "color.empty": "No color",
+    "composite.close": "Close",
     "color.placeholder.hex": "#RRGGBB",
     "color.placeholder.hex3": "#RGB",
     "color.placeholder.rgb": "rgb(r, g, b)",
@@ -34,10 +41,18 @@
     "printSpot.label": "Print spot color",
     "printSpot.description": "Chosen from the picker; the text is not editable.",
     "importedTint.label": "Imported tint",
-    "importedTint.description": "Came from an upstream system in a syntax this profile does not support."
+    "importedTint.description": "Came from an upstream system in a syntax this profile does not support.",
+    "specColorControl.schema.label": "Processing label theme"
   },
   "bg": {
     "editor.chooseColor": "Изберете цвят",
+    "color.chooseFor": "Изберете цвят за {label}",
+    "color.channels": "Цветови канали",
+    "color.channelValue": "Стойност на каналите",
+    "color.opacity": "Непрозрачност",
+    "color.clear": "Изчистете цвета",
+    "color.empty": "Няма цвят",
+    "composite.close": "Затваряне",
     "color.placeholder.hex": "#RRGGBB",
     "color.placeholder.hex3": "#RGB",
     "color.placeholder.rgb": "rgb(r, g, b)",
@@ -71,6 +86,7 @@
     "printSpot.label": "Печатен цвят",
     "printSpot.description": "Избира се от палитрата без текстово въвеждане.",
     "importedTint.label": "Импортиран цвят",
-    "importedTint.description": "Стойност от външна система с неподдържан синтаксис."
+    "importedTint.description": "Стойност от външна система с неподдържан синтаксис.",
+    "specColorControl.schema.label": "Цветова тема на етикета за обработка"
   }
 }

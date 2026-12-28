@@ -9,7 +9,10 @@
     "featureNavigation.section1.label": "Script",
     "featureNavigation.section2.label": "Markup",
     "featureNavigation.section3.label": "Structured document",
-    "featureNavigation.jsonString.label": "JSON string"
+    "featureNavigation.jsonString.label": "JSON string",
+    "specCodeEditor.schema.label": "Deployment assets",
+    "specCodeEditor.schema.definitions.serverConfiguration.properties.host.description": "Hostname or address the server listens on.",
+    "specCodeEditor.schema.definitions.serverConfiguration.properties.port.description": "TCP port the server listens on."
   },
   "bg": {
     "intro.text": "Сравнете редакторите с автоматична и фиксирана височина, след което редактирайте JSON, съхранен като обект или като текст. Примерът за допълнителни грешки показва смяната на езика и публикуването на диагностични съобщения.",
@@ -21,6 +24,9 @@
     "featureNavigation.section1.label": "Скрипт",
     "featureNavigation.section2.label": "Маркиране",
     "featureNavigation.section3.label": "Структуриран документ",
-    "featureNavigation.jsonString.label": "JSON низ"
+    "featureNavigation.jsonString.label": "JSON низ",
+    "specCodeEditor.schema.label": "Файлове за внедряване",
+    "specCodeEditor.schema.definitions.serverConfiguration.properties.host.description": "Име на хоста или адрес, на който сървърът приема връзки.",
+    "specCodeEditor.schema.definitions.serverConfiguration.properties.port.description": "TCP порт, на който сървърът приема връзки."
   }
 }

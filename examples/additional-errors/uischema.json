@@ -49,13 +49,15 @@
                         "params": {}
                       }
                     ]
-                  }
+                  },
+                  "i18n": "specAdditionalErrors.ui.elements.1.elements.0.elements.1.elements.0"
                 },
                 {
                   "type": "Button",
                   "label": "Clear them",
                   "color": "secondary",
-                  "action": "clearServer"
+                  "action": "clearServer",
+                  "i18n": "specAdditionalErrors.ui.elements.1.elements.0.elements.1.elements.1"
                 }
               ]
             },

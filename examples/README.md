@@ -143,6 +143,13 @@ Invalid initial data demonstrates validation and preservation. The portable
 package checks schema/UI/config authoring; the renderer adapter suite checks
 interaction and business-data validation with its chosen validator profile.
 The [negative authoring cases](../conformance/expected-invalid.json) are explicit.
+CI validates example data against its schema and effective dialect. Examples
+that use `$data` declare it in the catalog's `dataValidation` settings. For
+fixtures that start invalid, [expected data errors](../conformance/expected-example-data-errors.json)
+records the exact instance paths and validation keywords, including repeated
+pairs from distinct schema branches. These are checks of the supplied data
+and schema constraints. Host transforms, dynamic defaults and localized error
+messages require the renderer or validator profile tests.
 The static site displays documentation and assets; it never executes the examples.
 
 ## Consuming the catalog

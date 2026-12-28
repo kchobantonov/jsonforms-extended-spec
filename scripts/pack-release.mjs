@@ -21,7 +21,10 @@ try {
     assert.equal(manifest.name, '@chobantonov/jsonforms-extended-spec');
     assert.equal(manifest.private, undefined);
     for (const group of ['dependencies','optionalDependencies','peerDependencies']) for (const version of Object.values(manifest[group] ?? {})) assert.ok(!/^(workspace:|link:|file:)/.test(version));
-    for (const file of ['docs/spec.md','docs/renderer-and-demo.md','docs/renderer-selection.md','docs/todo.md','docs/audit.md','docs/conformance.md','docs/renderer-metadata.md','conformance/scenarios.json','conformance/check.mjs','schemas/jsonforms-scoped-uischema.schema.json','README.md','LICENSE','provenance.json','conformance/authoring.json']) await readFile(join(packed,file));
+    for (const file of ['docs/spec.md','docs/renderer-and-demo.md','docs/renderer-selection.md','docs/todo.md','docs/conformance.md','docs/renderer-metadata.md','conformance/scenarios.json','conformance/check.mjs','schemas/jsonforms-scoped-uischema.schema.json','README.md','LICENSE','provenance.json','conformance/authoring.json']) await readFile(join(packed,file));
+    for (const name of ['audit.md', 'review.md', 'localization-review.md']) {
+      await assert.rejects(readFile(join(packed, 'docs', name)), { code: 'ENOENT' });
+    }
     for (const file of [
       'conformance/README.md', 'conformance/scenarios.schema.json', 'conformance/evidence.schema.json',
       'conformance/behavior.json', 'conformance/metadata/generic-selection.json',

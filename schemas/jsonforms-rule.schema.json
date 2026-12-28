@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://kchobantonov.github.io/jsonforms-extended-spec/schemas/jsonforms-rule.schema.json",
   "title": "JSON Forms rule",
-  "description": "Standalone serialized rule authoring for JSON Forms core 3.9.0-alpha.1, including READONLY and WRITABLE. Register alongside the UI schemas.",
+  "description": "Standalone serialized rule authoring for JSON Forms core 3.9.0, including READONLY and WRITABLE. Register alongside the UI schemas.",
   "$ref": "#/$defs/rule",
   "$defs": {
     "rule": {

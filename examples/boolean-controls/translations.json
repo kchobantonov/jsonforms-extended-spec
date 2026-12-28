@@ -43,7 +43,14 @@
     "team.active.label": "Active",
     "team.onCall.label": "On call",
     "escalation.label": "Escalation channels",
-    "escalation.description": "The same checkbox group stacked vertically."
+    "escalation.description": "The same checkbox group stacked vertically.",
+    "specBooleanControls.schema.label": "Employee onboarding consent",
+    "specBooleanControls.schema.properties.channels.items.Email": "Email",
+    "specBooleanControls.schema.properties.channels.items.SMS": "SMS",
+    "specBooleanControls.schema.properties.channels.items.Push": "Push",
+    "specBooleanControls.schema.properties.escalation.items.Email": "Email",
+    "specBooleanControls.schema.properties.escalation.items.SMS": "SMS",
+    "specBooleanControls.schema.properties.escalation.items.Push": "Push"
   },
   "bg": {
     "boolean.notSet": "Не е зададено",
@@ -89,6 +96,13 @@
     "team.active.label": "Активен",
     "team.onCall.label": "На разположение",
     "escalation.label": "Канали за ескалация",
-    "escalation.description": "Същата група отметки, подредена вертикално."
+    "escalation.description": "Същата група отметки, подредена вертикално.",
+    "specBooleanControls.schema.label": "Съгласие при постъпване на работа",
+    "specBooleanControls.schema.properties.channels.items.Email": "Имейл",
+    "specBooleanControls.schema.properties.channels.items.SMS": "SMS",
+    "specBooleanControls.schema.properties.channels.items.Push": "Push известие",
+    "specBooleanControls.schema.properties.escalation.items.Email": "Имейл",
+    "specBooleanControls.schema.properties.escalation.items.SMS": "SMS",
+    "specBooleanControls.schema.properties.escalation.items.Push": "Push известие"
   }
 }

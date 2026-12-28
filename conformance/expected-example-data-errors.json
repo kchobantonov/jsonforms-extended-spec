@@ -1,0 +1,209 @@
+[
+  {
+    "file": "additional-properties/data.json",
+    "errors": [
+      ["/telemetry","minLength"],
+      ["/telemetry","propertyNames"]
+    ]
+  },
+  {
+    "file": "array-choices/data.json",
+    "errors": [
+      ["/bonded","minItems"],
+      ["/imported/1","enum"]
+    ]
+  },
+  {
+    "file": "array-controls/data.json",
+    "errors": [
+      ["/reviewers","contains"],
+      ["/reviewers/0/lead","const"]
+    ]
+  },
+  {
+    "file": "boolean-controls/data.json",
+    "errors": [
+      ["/handbookAccepted","const"],
+      ["/importedCount","type"],
+      ["/legacyFlag","type"],
+      ["/team/1/active","type"]
+    ]
+  },
+  {
+    "file": "categorization/data.json",
+    "errors": [
+      ["/contactName","minLength"],
+      ["/itemCount","maximum"]
+    ]
+  },
+  {
+    "file": "choice-controls/data.json",
+    "errors": [
+      ["","required"],
+      ["/invalidCardContact","oneOf"],
+      ["/invalidCardContact","required"],
+      ["/invalidCardContact","required"],
+      ["/invalidCardContact/address","format"],
+      ["/invalidCardContact/kind","const"],
+      ["/invalidCardDecision","enum"],
+      ["/supplier","enum"]
+    ]
+  },
+  {
+    "file": "color-control/data.json",
+    "errors": [
+      ["/legacyBadge","pattern"]
+    ]
+  },
+  {
+    "file": "container-validation-indicator/data.json",
+    "errors": [
+      ["/applicants/0/allOfContact/phone","minLength"],
+      ["/applicants/0/anyOfContact","anyOf"],
+      ["/applicants/0/anyOfContact","required"],
+      ["/applicants/0/anyOfContact","required"],
+      ["/applicants/0/contact","required"],
+      ["/applicants/0/experience/0","required"],
+      ["/applicants/0/experience/0","required"],
+      ["/applicants/0/oneOfContact","oneOf"],
+      ["/certifications/1","required"],
+      ["/certifications/2/expiresOn","format"],
+      ["/certifications/2/name","minLength"],
+      ["/certifications/3/expiresOn","format"],
+      ["/certifications/3/name","minLength"],
+      ["/emergencyContact/phone","minLength"]
+    ]
+  },
+  {
+    "file": "default-schema-dialect/data.json",
+    "errors": [
+      ["","dependentRequired"]
+    ]
+  },
+  {
+    "file": "kitchen-sink/invalid-data.json",
+    "errors": [
+      ["/address/city","minLength"],
+      ["/age","minimum"],
+      ["/budget","minimum"],
+      ["/email","format"],
+      ["/experience/0/company","minLength"],
+      ["/gridTeam/4/phone","pattern"],
+      ["/otp","minLength"],
+      ["/phone","pattern"],
+      ["/reviewChannel","enum"],
+      ["/startDate","format"],
+      ["/team/4/email","format"]
+    ]
+  },
+  {
+    "file": "mixed-control/data.json",
+    "errors": [
+      ["/mixedRows/7","required"],
+      ["/overlappingChoice","oneOf"],
+      ["/priority","type"]
+    ]
+  },
+  {
+    "file": "null-control/data.json",
+    "errors": [
+      ["","required"],
+      ["/legacyApproval","type"]
+    ]
+  },
+  {
+    "file": "numeric-controls/data.json",
+    "errors": [
+      ["/batchCount","multipleOf"],
+      ["/weightKg","exclusiveMinimum"]
+    ]
+  },
+  {
+    "file": "object-control/data.json",
+    "errors": [
+      ["/address","required"],
+      ["/billing","dependencies"],
+      ["/identity","required"],
+      ["/preferences","minProperties"],
+      ["/routing","additionalProperties"]
+    ]
+  },
+  {
+    "file": "password-control/data.json",
+    "errors": [
+      ["/password","minLength"],
+      ["/verificationCode","minLength"]
+    ]
+  },
+  {
+    "file": "pre-touch-errors/data.json",
+    "errors": [
+      ["","required"],
+      ["","required"],
+      ["","required"],
+      ["/memberNumber","pattern"],
+      ["/notes","minLength"],
+      ["/offices","minItems"],
+      ["/offices/0","required"]
+    ]
+  },
+  {
+    "file": "recursive-tree/data.json",
+    "errors": [
+      ["/invalid","additionalProperties"],
+      ["/invalid","oneOf"],
+      ["/invalid/children/0","additionalProperties"],
+      ["/invalid/children/0","oneOf"],
+      ["/invalid/children/0","required"],
+      ["/invalid/children/0/kind","const"],
+      ["/invalid/children/0/name","minLength"],
+      ["/invalid/children/0/name","minLength"],
+      ["/invalid/kind","const"]
+    ]
+  },
+  {
+    "file": "signature-capture/data.json",
+    "errors": [
+      ["","required"]
+    ]
+  },
+  {
+    "file": "string-controls/data.json",
+    "errors": [
+      ["/entryCode","pattern"],
+      ["/legacyReference","pattern"]
+    ]
+  },
+  {
+    "file": "table-row-details/data.json",
+    "errors": [
+      ["/applicants/6/notes","minLength"]
+    ]
+  },
+  {
+    "file": "temporal-controls/data.json",
+    "errors": [
+      ["/bounded/unrestricted","formatMaximum"]
+    ]
+  },
+  {
+    "file": "tuple-control/data.json",
+    "errors": [
+      ["/dimensions/2","minimum"],
+      ["/legacyAssignment","additionalItems"]
+    ]
+  },
+  {
+    "file": "validator-profile/data.json",
+    "errors": [
+      ["/email","format"],
+      ["/fullName","minLength"],
+      ["/reference","pattern"],
+      ["/seats","maximum"],
+      ["/spoken","required"],
+      ["/spoken/age","minimum"],
+      ["/spoken/postcode","pattern"],
+      ["/tidy/level","enum"]
+    ]
+  }
+]

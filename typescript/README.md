@@ -83,7 +83,7 @@ export const uischema = f.layout({
     f.control('email'),
     f.control('age', { options: { slider: true } }),
     f.control('address.city', { label: 'Town' }),
-    f.control('orders', { options: { table: true, variant: 'ag-grid' } }),
+    f.control('orders', { options: { variant: 'ag-grid' } }),
     f.control('subscribed', {
       rule: {
         effect: 'HIDE',

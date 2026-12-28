@@ -15,7 +15,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Selected by the schema format"
+              "text": "Selected by the schema format",
+              "i18n": "passwordIntro0"
             },
             {
               "type": "Control",
@@ -30,7 +31,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Selected by options.format on a plain string"
+              "text": "Selected by options.format on a plain string",
+              "i18n": "passwordIntro1"
             },
             {
               "type": "Control",
@@ -52,7 +54,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "A fixed-length code: the same password, drawn one character per box"
+              "text": "A fixed-length code: the same password, drawn one character per box",
+              "i18n": "passwordIntro2"
             },
             {
               "type": "Control",
@@ -77,13 +80,14 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Masking survives inside a table cell"
+              "text": "Masking survives inside a table cell",
+              "i18n": "passwordIntro3"
             },
             {
               "type": "Control",
               "scope": "#/properties/serviceAccounts",
               "options": {
-                "table": true
+                "variant": "table"
               }
             }
           ]

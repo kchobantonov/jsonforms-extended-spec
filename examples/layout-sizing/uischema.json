@@ -14,7 +14,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Span: shares of a 16-column grid"
+              "text": "Span: shares of a 16-column grid",
+              "i18n": "specLayoutSizing.ui.elements.0.elements.0.elements.0"
             },
             {
               "type": "HorizontalLayout",
@@ -57,7 +58,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Weight: shares of what is left over"
+              "text": "Weight: shares of what is left over",
+              "i18n": "specLayoutSizing.ui.elements.0.elements.1.elements.0"
             },
             {
               "type": "HorizontalLayout",
@@ -100,7 +102,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Fixed beats span beats weight; min and max constrain"
+              "text": "Fixed beats span beats weight; min and max constrain",
+              "i18n": "specLayoutSizing.ui.elements.0.elements.2.elements.0"
             },
             {
               "type": "HorizontalLayout",
@@ -139,7 +142,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "A hidden child leaves layout entirely"
+              "text": "A hidden child leaves layout entirely",
+              "i18n": "specLayoutSizing.ui.elements.0.elements.3.elements.0"
             },
             {
               "type": "HorizontalLayout",
@@ -172,7 +176,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Spacer takes the parent's main axis"
+              "text": "Spacer takes the parent's main axis",
+              "i18n": "specLayoutSizing.ui.elements.0.elements.4.elements.0"
             },
             {
               "type": "HorizontalLayout",
@@ -210,7 +215,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Wrap, with a minimum item width"
+              "text": "Wrap, with a minimum item width",
+              "i18n": "specLayoutSizing.ui.elements.0.elements.5.elements.0"
             },
             {
               "type": "HorizontalLayout",
@@ -247,7 +253,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "4 / 8 / 4, and a toggle that removes the middle one"
+              "text": "4 / 8 / 4, and a toggle that removes the middle one",
+              "i18n": "specLayoutSizing.ui.elements.0.elements.6.elements.0"
             },
             {
               "type": "Control",
@@ -296,7 +303,8 @@
             },
             {
               "type": "Label",
-              "text": "The same three, by weight instead of span"
+              "text": "The same three, by weight instead of span",
+              "i18n": "specLayoutSizing.ui.elements.0.elements.6.elements.3"
             },
             {
               "type": "HorizontalLayout",

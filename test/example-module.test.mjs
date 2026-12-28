@@ -6,6 +6,13 @@ import { tmpdir } from 'node:os';
 import { examples } from '../examples/index.js';
 import { exampleModule } from '../scripts/generate-examples.mjs';
 
+test('the checked-in browser example module matches generation', async () => {
+  const { fileURLToPath } = await import('node:url');
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const current = await readFile(join(root, 'examples/index.js'), 'utf8');
+  assert.ok(current === await exampleModule(root), 'Run pnpm generate:examples');
+});
+
 test('the browser example module includes the catalog and canonical data', async () => {
   const catalog = JSON.parse(await readFile(new URL('../examples/catalog.json', import.meta.url)));
   assert.deepEqual(examples.map(e => e.id), catalog.map(e => e.id));

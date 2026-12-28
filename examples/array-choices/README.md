@@ -76,6 +76,10 @@ automatic match.
 data holds `"ops"`. "Preserve choice value types and constant titles rather than
 storing display labels."
 
+In the standalone element, check that both dropdown fields have visible edges
+and that an unchecked notification option is still identifiable. Open the
+Alert channels dropdown with the keyboard and close it with Escape.
+
 ### Chips, and what makes entry free
 
 **Catalog tags takes anything.** Its items are plain strings, so the adder is a

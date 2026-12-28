@@ -3,19 +3,23 @@
   "properties": {
     "courseName": {
       "type": "string",
-      "title": "Course name"
+      "title": "Course name",
+      "i18n": "specPresentation.schema.properties.courseName"
     },
     "badgeImage": {
       "type": "string",
-      "title": "Badge image URL"
+      "title": "Badge image URL",
+      "i18n": "specPresentation.schema.properties.badgeImage"
     },
     "notes": {
       "type": "string",
-      "title": "Notes"
+      "title": "Notes",
+      "i18n": "specPresentation.schema.properties.notes"
     },
     "showBanner": {
       "type": "boolean",
-      "title": "Show the banner"
+      "title": "Show the banner",
+      "i18n": "specPresentation.schema.properties.showBanner"
     }
   }
 }

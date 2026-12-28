@@ -4,13 +4,30 @@ import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { compare, suite, suiteSha256 } from '../conformance/check.mjs';
+import { compare, fingerprintSuite, suite, suiteSha256 } from '../conformance/check.mjs';
 import { readJson, validators } from '../scripts/validation.mjs';
 
 const ajv = addFormats(new Ajv({strict:false}));
 const load = name => readJson(new URL('../conformance/' + name, import.meta.url));
 const validSuite = ajv.compile(await load('scenarios.schema.json'));
 const validEvidence = ajv.compile(await load('evidence.schema.json'));
+
+test('the suite fingerprint changes when a referenced example asset changes', () => {
+  const scenario = JSON.stringify({ cases: [{ fixture: { example: 'cards' } }] });
+  const referenced = { id: 'cards', files: ['README.md', 'uischema.json', 'data.json'] };
+  const catalog = [referenced, { id: 'unreferenced', files: ['data.json'] }];
+  const assets = new Map([
+    ['cards/data.json', '{"name":"Alex"}'],
+    ['cards/uischema.json', '{"type":"Control","scope":"#"}'],
+  ]);
+  const readFixture = (id, filename) => assets.get(`${id}/${filename}`);
+  const hash = () => fingerprintSuite(scenario, catalog, readFixture);
+  const original = hash();
+  assets.set('unreferenced/data.json', '[]');
+  assert.equal(hash(), original);
+  assets.set('cards/data.json', '{"name":"Bea"}');
+  assert.notEqual(hash(), original);
+});
 
 test('scenario definitions validate and reference real fixtures', async () => {
   assert.ok(validSuite(suite), ajv.errorsText(validSuite.errors));
@@ -110,6 +127,27 @@ test('an invalid imported table value triggers only the intended row schema fail
   assert.equal(validate(invalid.value), false);
   assert.deepEqual(validate.errors.map(e => e.instancePath), ['/rows/1/active']);
   assert.equal(validate(corrected.value), true);
+});
+
+test('composed visibility fixture hides only the item region for the scenario trigger', async () => {
+  const { fixture, steps } = suite.cases.find(c => c.id === 'composed.items-visibility');
+  const example = file => readJson(new URL(`../examples/${fixture.example}/${file}.json`, import.meta.url));
+  const [ui, data] = await Promise.all([example('uischema'), example('data')]);
+  const { elements } = ui.options.layoutTemplate;
+  const itemRegion = elements.find(element => element.elements?.some(
+    child => child.name === 'jsonformsExtended.array.items',
+  ));
+  assert.equal(itemRegion.rule.effect, 'HIDE');
+  assert.equal(itemRegion.rule.condition.scope, '#');
+  const matchesHideRule = ajv.compile(itemRegion.rule.condition.schema);
+  assert.equal(matchesHideRule(data.customers), false);
+  const [hide, restore] = steps.filter(step => step.action === 'updateData');
+  assert.deepEqual(hide.value.customers.slice(1), data.customers.slice(1));
+  assert.equal(matchesHideRule(hide.value.customers), true);
+  assert.deepEqual(restore.value, data);
+  assert.equal(matchesHideRule(restore.value.customers), false);
+  assert.ok(elements.some(element => element.action === 'jsonformsExtended.array.add' && !element.rule));
+  assert.ok(elements.some(element => element.name === 'jsonformsExtended.pagination.controls' && !element.rule));
 });
 
 test('tuple ownership inputs keep prefix and tail violations independent', async () => {

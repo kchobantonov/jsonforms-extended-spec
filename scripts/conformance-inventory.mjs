@@ -8,6 +8,7 @@ import { isDeepStrictEqual } from 'node:util';
 import assert from 'node:assert/strict';
 import MarkdownIt from 'markdown-it';
 import { atPointer } from './validation.mjs';
+import { suite, suiteSha256 } from '../conformance/check.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const hash = input => createHash('sha256').update(input).digest('hex');
@@ -90,11 +91,26 @@ for (const path of ['docs/spec.md', 'docs/implementation-pitfalls.md',
     });
   }
 }
-const suite = read('conformance/scenarios.json');
 const vectors = read(behaviorPath);
-const cases = JSON.parse(suite).cases.map(({id, section, profile}) =>
-  ({ id, section, profile, status: 'unverified' }));
-const behavior = JSON.parse(vectors).map(({id, section}) => ({id, section}));
+const cases = suite.cases.map(({ id, section, profile, fixture }) =>
+  ({ id, section, profile, example: fixture.example, status: 'unverified' }));
+const behavior = JSON.parse(vectors).map(({ id, section, input }) =>
+  ({ id, section, example: input.example }));
+const sectionNumber = /^d+(?:.d+[a-z]?)*(?=[.s]|$)/;
+const specSections = sections.filter(row => row.source === 'docs/spec.md');
+const sectionIds = new Set(specSections.flatMap(row => row.headings.at(-1).match(sectionNumber)?.[0] ?? []));
+const coverage = [...sectionIds].map(section => ({
+  section,
+  scenarios: cases.filter(row => row.section === section).map(row => row.id),
+  behaviorVectors: behavior.filter(row => row.section === section).map(row => row.id),
+}));
+const unresolvedSectionReferences = [...cases, ...behavior]
+  .filter(row => !sectionIds.has(row.section))
+  .map(({ id, section }) => ({ id, section }));
+const citedExamples = new Set([...cases, ...behavior].map(row => row.example).filter(Boolean));
+const examplesWithoutDirectCase = JSON.parse(read('examples/catalog.json'))
+  .map(entry => entry.id)
+  .filter(id => !citedExamples.has(id));
 // Pin all case sources, including new files that have no dedicated runner yet.
 // These are inventory rows. A runner must report the actual subtests and inputs.
 const files = [];
@@ -126,5 +142,7 @@ for (const directory of ['conformance', 'test', 'typescript/test']) {
   }
 }
 files.sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
-console.log(JSON.stringify({digests, suiteSha256:hash(suite), behaviorSha256:hash(vectors),
-  sections, cases, behavior, files}, null, 2));
+console.log(JSON.stringify({
+  digests, suiteSha256, behaviorSha256: hash(vectors),
+  sections, cases, behavior, files, coverage, unresolvedSectionReferences, examplesWithoutDirectCase,
+}, null, 2));

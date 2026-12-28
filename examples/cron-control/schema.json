@@ -5,7 +5,8 @@
     "jobName": {
       "type": "string",
       "title": "Job name",
-      "minLength": 3
+      "minLength": 3,
+      "i18n": "cronExample/properties/jobName"
     },
     "selectedBySchema": {
       "type": "object",
@@ -15,22 +16,26 @@
           "type": "string",
           "format": "cron",
           "title": "Stock sync",
-          "description": "format: cron. Six fields, seconds first."
+          "description": "format: cron. Six fields, seconds first.",
+          "i18n": "cronExample/properties/selectedBySchema/properties/stockSync"
         },
         "supplierFeed": {
           "type": "string",
           "format": "cron",
           "title": "Supplier feed",
-          "description": "A schedule the picker states as a list of weekdays."
+          "description": "A schedule the picker states as a list of weekdays.",
+          "i18n": "cronExample/properties/selectedBySchema/properties/supplierFeed"
         },
         "monthEndReport": {
           "type": "string",
           "format": "cron",
           "title": "Month-end report",
-          "description": "Uses `L`, which is not a list of days — the picker edits this field as text."
+          "description": "Uses `L`, which is not a list of days — the picker edits this field as text.",
+          "i18n": "cronExample/properties/selectedBySchema/properties/monthEndReport"
         }
       },
-      "required": ["stockSync"]
+      "required": ["stockSync"],
+      "i18n": "specCronControl.schema.properties.selectedBySchema"
     },
     "selectedByUiSchema": {
       "type": "object",
@@ -40,14 +45,17 @@
           "type": "string",
           "title": "Cache warm-up",
           "pattern": "^\\S+( \\S+){5}$",
-          "description": "A plain string. Only `pattern` validates it, and it only counts fields."
+          "description": "A plain string. Only `pattern` validates it, and it only counts fields.",
+          "i18n": "cronExample/properties/selectedByUiSchema/properties/cacheWarm"
         },
         "unset": {
           "type": "string",
           "title": "Archive sweep",
-          "description": "No schedule yet. The picker opens on nothing rather than on the placeholder."
+          "description": "No schedule yet. The picker opens on nothing rather than on the placeholder.",
+          "i18n": "cronExample/properties/selectedByUiSchema/properties/unset"
         }
-      }
+      },
+      "i18n": "specCronControl.schema.properties.selectedByUiSchema"
     },
     "rejected": {
       "type": "object",
@@ -57,16 +65,20 @@
           "type": "string",
           "format": "cron",
           "title": "Ported from crontab",
-          "description": "Five fields. Valid Unix cron, and not a schedule this dialect can run."
+          "description": "Five fields. Valid Unix cron, and not a schedule this dialect can run.",
+          "i18n": "cronExample/properties/rejected/properties/unixFiveField"
         },
         "quartzSevenField": {
           "type": "string",
           "format": "cron",
           "title": "Ported from Quartz",
-          "description": "Seven fields — Quartz adds a year."
+          "description": "Seven fields — Quartz adds a year.",
+          "i18n": "cronExample/properties/rejected/properties/quartzSevenField"
         }
-      }
+      },
+      "i18n": "specCronControl.schema.properties.rejected"
     }
   },
-  "required": ["jobName"]
+  "required": ["jobName"],
+  "i18n": "cronExample"
 }

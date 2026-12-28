@@ -98,7 +98,7 @@ is safe only with a narrow applicability predicate.
 - Free-string plus enum anyOf: editable suggested-string input, not branch tabs.
 - Referenced allOf object with an untyped branch containing a string property:
   string input for that property, not a mixed-type selector.
-- Nested object array: automatic detail presentation; explicit table overrides
+- Nested object array: automatic detail presentation; `options.variant: "table"` overrides
   it and dispatches object/array columns through composite cells.
 - Unique finite array: checkbox choices by default; applicable explicit chips
   or multi-select wins. Non-finite and duplicate-permitting schemas are tested

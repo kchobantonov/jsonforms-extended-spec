@@ -18,13 +18,15 @@
           "elements": [
             {
               "type": "Label",
-              "text": "A dropdown of branch labels. Switching branch asks first, then keeps the contact name."
+              "text": "A dropdown of branch labels. Switching branch asks first, then keeps the contact name.",
+              "i18n": "specCombinators.ui/elements/1/elements/0/elements/0"
             },
             {
               "type": "Control",
               "scope": "#/properties/contact"
             }
-          ]
+          ],
+          "i18n": "specCombinators.ui/elements/1/elements/0"
         },
         {
           "type": "Category",
@@ -33,13 +35,15 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Tabs over one value. Moving between them changes nothing and asks nothing."
+              "text": "Tabs over one value. Moving between them changes nothing and asks nothing.",
+              "i18n": "specCombinators.ui/elements/1/elements/1/elements/0"
             },
             {
               "type": "Control",
               "scope": "#/properties/location"
             }
-          ]
+          ],
+          "i18n": "specCombinators.ui/elements/1/elements/1"
         },
         {
           "type": "Category",
@@ -48,13 +52,15 @@
           "elements": [
             {
               "type": "Label",
-              "text": "No selector: the enclosing property first, then every branch in schema order."
+              "text": "No selector: the enclosing property first, then every branch in schema order.",
+              "i18n": "specCombinators.ui/elements/1/elements/2/elements/0"
             },
             {
               "type": "Control",
               "scope": "#/properties/equipment"
             }
-          ]
+          ],
+          "i18n": "specCombinators.ui/elements/1/elements/2"
         },
         {
           "type": "Category",
@@ -63,7 +69,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Composition that describes one scalar editor gets one input, not a branch selector."
+              "text": "Composition that describes one scalar editor gets one input, not a branch selector.",
+              "i18n": "specCombinators.ui/elements/1/elements/3/elements/0"
             },
             {
               "type": "Control",
@@ -71,7 +78,8 @@
             },
             {
               "type": "Label",
-              "text": "Up to 12 people, or 50 and over. Enter 30 to see the alternative-match failure."
+              "text": "Up to 12 people, or 50 and over. Enter 30 to see the alternative-match failure.",
+              "i18n": "specCombinators.ui/elements/1/elements/3/elements/2"
             },
             {
               "type": "Control",
@@ -79,9 +87,11 @@
             },
             {
               "type": "Label",
-              "text": "Multiples of three or of five, but not both: 6 and 10 pass, 15 does not."
+              "text": "Multiples of three or of five, but not both: 6 and 10 pass, 15 does not.",
+              "i18n": "specCombinators.ui/elements/1/elements/3/elements/4"
             }
-          ]
+          ],
+          "i18n": "specCombinators.ui/elements/1/elements/3"
         },
         {
           "type": "Category",
@@ -90,7 +100,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "The schema's if/then makes the date required. Only the UI rule hides it."
+              "text": "The schema's if/then makes the date required. Only the UI rule hides it.",
+              "i18n": "specCombinators.ui/elements/1/elements/4/elements/0"
             },
             {
               "type": "Control",
@@ -114,7 +125,8 @@
                     }
                   }
                 }
-              ]
+              ],
+              "i18n": "specCombinators.ui.elements.1.elements.4.elements.2"
             },
             {
               "type": "Group",
@@ -122,16 +134,19 @@
               "elements": [
                 {
                   "type": "Label",
-                  "text": "The same property, no rule. It stays on screen whatever the schema condition says."
+                  "text": "The same property, no rule. It stays on screen whatever the schema condition says.",
+                  "i18n": "specCombinators.ui/elements/1/elements/4/elements/3/elements/0"
                 },
                 {
                   "type": "Control",
                   "scope": "#/properties/neededBy",
                   "i18n": "neededByUnruled"
                 }
-              ]
+              ],
+              "i18n": "specCombinators.ui.elements.1.elements.4.elements.3"
             }
-          ]
+          ],
+          "i18n": "specCombinators.ui/elements/1/elements/4"
         },
         {
           "type": "Category",
@@ -140,7 +155,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Change the method. Different fields appear - decided by the schema alone, with no UI rule anywhere."
+              "text": "Change the method. Different fields appear - decided by the schema alone, with no UI rule anywhere.",
+              "i18n": "specCombinators.ui/elements/1/elements/5/elements/0"
             },
             {
               "type": "Control",
@@ -148,9 +164,11 @@
             },
             {
               "type": "Label",
-              "text": "Collect asks for a collection point, Post asks for an address, Do not send asks for nothing."
+              "text": "Collect asks for a collection point, Post asks for an address, Do not send asks for nothing.",
+              "i18n": "specCombinators.ui/elements/1/elements/5/elements/2"
             }
-          ]
+          ],
+          "i18n": "specCombinators.ui/elements/1/elements/5"
         }
       ]
     }

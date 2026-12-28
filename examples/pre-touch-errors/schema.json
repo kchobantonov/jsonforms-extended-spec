@@ -52,5 +52,6 @@
         }
       }
     }
-  }
+  },
+  "i18n": "specPreTouch.schema"
 }

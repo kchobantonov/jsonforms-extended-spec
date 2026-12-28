@@ -11,7 +11,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "A null control records \"explicitly nothing\". Absent, null and \"\" are three different values."
+              "text": "A null control records \"explicitly nothing\". Absent, null and \"\" are three different values.",
+              "i18n": "specNullControl.ui.elements.0.elements.0.elements.0"
             },
             {
               "type": "Control",
@@ -34,7 +35,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "What null is not"
+              "text": "What null is not",
+              "i18n": "specNullControl.ui.elements.0.elements.1.elements.0"
             },
             {
               "type": "Control",

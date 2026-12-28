@@ -8,7 +8,7 @@ Audited on 2026-09-27 against the local `jsonforms-react-renderers` checkout at
 This is a historical snapshot, not a current renderer inventory. Counts, source
 comparisons and core-version observations below apply to the audited revision.
 Later authoring contracts and their validation boundary are maintained in
-[spec §29](spec.md#29-json-schema-artifacts-and-validation-boundary); current
+[spec §29](../docs/spec.md#29-json-schema-artifacts-and-validation-boundary); current
 adapter verification belongs in renderer projects.
 
 ## Result
@@ -104,7 +104,7 @@ is a specialized Control, not a separate UI element type. The portable sizing vo
 Renderer-specific audit findings and the configuration reader inventory are
 maintained in the [React gap report](https://github.com/kchobantonov/jsonforms-react-renderers/blob/master/docs/jsonforms-react-antd-implementation-gaps.md).
 Schema validation does not certify adapter support. Vendor settings remain open,
-and portable proposals remain in [the design backlog](todo.md).
+and portable proposals remain in [the design backlog](../docs/todo.md).
 
 ## Assessment of the older schema attempt
 
@@ -142,10 +142,10 @@ use bundled schemas and require neither source checkout nor a network request.
 
 ## Documentation ownership
 
-The portable contract lives in [the specification](spec.md). Generic selection
-roles are in [renderer selection](renderer-selection.md), and detailed host,
+The portable contract lives in [the specification](../docs/spec.md). Generic selection
+roles are in [renderer selection](../docs/renderer-selection.md), and detailed host,
 layout, editor, settings and acceptance requirements are in the
-[renderer/demo guide](renderer-and-demo.md). TypeScript authoring is documented in
+[renderer/demo guide](../docs/renderer-and-demo.md). TypeScript authoring is documented in
 [its language guide](../typescript/README.md).
 
 The original model, consolidated model, adjustments, and container-indicator

@@ -40,17 +40,20 @@
       "properties": {
         "host": {
           "type": "string",
-          "description": "Hostname or address the server listens on."
+          "description": "Hostname or address the server listens on.",
+          "i18n": "specCodeEditor.schema.definitions.serverConfiguration.properties.host"
         },
         "port": {
           "type": "integer",
           "description": "TCP port the server listens on.",
           "minimum": 1,
-          "maximum": 65535
+          "maximum": 65535,
+          "i18n": "specCodeEditor.schema.definitions.serverConfiguration.properties.port"
         }
       },
       "required": ["host", "port"],
       "additionalProperties": false
     }
-  }
+  },
+  "i18n": "specCodeEditor.schema"
 }

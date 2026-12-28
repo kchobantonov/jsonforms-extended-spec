@@ -122,7 +122,7 @@ from the overlay resolver and does not grant CEL or trusted-function activation.
 | Feature | Work needed | Published schemas |
 | --- | --- | --- |
 | Timezone conversion and selectors | Settle source/display/save zone semantics, daylight-saving ambiguity, time-only reference dates and draft lifecycle, then implement. | No `timezone`, `saveTimezone`, `showTimezoneSelector` or `timezoneChangeMode` definitions. |
-| Layout `start` hint | Define explicit placement and its interaction with wrapping. | Reserved. Container breakpoint sizing is specified in [§6.7](spec.md#67-container-breakpoints). |
+| Explicit grid placement | Identify a use case, then define how explicit positions interact with wrapping. | Container breakpoint sizing is specified in [§6.7](spec.md#67-container-breakpoints). |
 | Markdown images and raw HTML | Decide whether these capabilities are wanted and define separate security profiles before implementation. | No enabling options; both supported Markdown profiles exclude these features. |
 
 ## Proposed authoring features awaiting design or implementation
@@ -217,7 +217,9 @@ with a live draft, the read-only and accepted images survived theme switches,
 configured paper appeared in the PNG, and imported text showed preview
 feedback. The two React and four Svelte standalone Web Components also kept
 an open draft and its accepted PNG through a light-to-dark switch in Chromium.
-The local Vue renderer sets do not yet register signature capture.
+The Vue Ant Design, shadcn and Vuetify source Web Components also passed
+Chromium checks for capture, resize, theme changes, reload and blocked
+previews with saved-data preservation.
 
 The remaining `signature-capture-session` checks include touch input, host
 replacement during capture, and the host's accessible alternative.

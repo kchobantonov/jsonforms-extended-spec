@@ -226,6 +226,66 @@ the same layout track as the widget can move only the invalid row's checkbox.
 
 **Behavior:** Follow the spec's i18n prefixes and error lookup order, preserving localized validator messages as fallback. Resolve literal dotted catalog keys before nested paths. Document the namespace so applications know which keys are reserved. Do not translate stored data.
 
+Verify parameterized validation messages in the standalone element as well as
+the demo. The catalog translator receives AJV parameters under `error.params`.
+Resolve `{limit}` and similar tokens from the current error, including a zero
+limit. Keep `${...}` Label expressions available to the Label renderer. In the
+Categorization example, Contact name displays the minimum length of 3 in both
+English and Bulgarian.
+
+Use independent markers for validation and data presence in category headers.
+An error-free category can contain data, and an empty required field can
+produce an error without indicating data. Verify the markers before opening
+each category and after changing or clearing a descendant value.
+
+Check the labels inside the mounted library widget as well. A paginator can
+display a localized tooltip while the accessibility tree still names its
+button after the arrow icon. Run the same fixture in a standalone host and
+the demo so the demo's own catalog cannot mask a missing renderer fallback.
+Check localized section headings, generated position labels, and button names
+alongside authored field labels. An example catalog can translate every
+authored field while the renderer still uses English for these controls.
+
+Use the renderer family's standard pagination components and page-size
+presentation. A library can name the size changer with text inside the
+control or a visible caption beside it. Verify the compact layout and the
+accessible name separately. Change the page size and then navigate to the
+next page to catch adapters that handle a size change as a second page change.
+Check the smallest supported viewport. A library's responsive stylesheet can
+hide the size changer even while the form has multiple meaningful choices.
+Keep the local footer in place when the collection is empty or fits on one
+page. Disable navigation at the boundaries and keep the size selector usable
+when the user has a choice. Rendering just the size selector or omitting the
+footer until a second page appears makes the layout shift as items change.
+
+Check the editable table in its standalone host. A checkbox can be focusable
+and present in the accessibility tree while its unchecked outline is invisible.
+Compare the unchecked row and page selectors with the focus and checked states.
+Use the same bulk Delete action after selecting one row or several. Preview and
+open the row-detail action separately from the checkbox. Validation for an
+inline editor belongs on the cell indicator in both ordinary tables and grids,
+including when the editor's own library supports displaying help below it.
+
+Apply authored width limits to the column layout. An HTML table may allocate
+extra width to that column. Applying the limit again to the nested editor leaves
+a gap even when the editor uses `width: 100%`. Measure the visible field against
+the cell's content box, including when the table is resized. Omit an empty
+feedback track when it would leave unused space beside the editor.
+
+Check collection and item headers separately. A collection toolbar combines
+the section toggle with collection actions. On an expandable item, keep Delete
+before the chevron when the two share the trailing edge. Match the visual order
+without nesting a Delete button inside a disclosure button when the library
+provides separate controls. Review the complete array frame, from its toolbar
+through its content and footer, in the standalone element.
+
+Bind authored field and action labels in the published example or provide the
+path-derived messages that the standalone form resolves. A catalog can contain
+a perfectly translated string that the mounted form never looks up. Check the
+selected value and open menu for choices, including branches with different
+stored values. The choice label should translate while the stored value remains
+the same.
+
 **Check:** Override a reviewers contains message with a lead-reviewer explanation, switch locale, and check both local and container feedback. In the Job application, resolve `static-text.English` and category labels from nested entries in both locales.
 
 ## P10 — Object and collection boundaries convey ownership
@@ -276,6 +336,12 @@ Focus recovery must recognize that unavailable owned target, rather than relying
 only on focus falling back to the document body. Read focus from the owning
 Shadow Root where applicable. If the user has moved focus to another available
 control, preserve that newer ownership instead of reclaiming it.
+
+For a Clear action that disappears, focus the surviving editor or choice
+group when the action owns focus. In a Web Component, the document's active
+element may be the host while the Clear button is focused inside its shadow
+root. Check the active element in the control's own root. Tab to Clear, press
+Enter and check the surviving editor's focus in both host modes.
 
 Native controls can synchronously update framework state from blur handlers.
 Release a retiring header's focus at a safe lifecycle boundary before hiding or
@@ -536,6 +602,20 @@ When a branch selector already sets a const-valued discriminator, an authored br
 
 A remembered oneOf selection must not leave a phantom branch editor after the bound node is removed by external data replacement. Clear the selector and branch fields for a missing node, or an empty object matching no branch. Do not erase legitimate scalar values or invalid nonempty data merely because validation fails. Test replacement after a branch was previously displayed, as well as a fresh empty mount.
 
+## Group border and title placement are independent
+
+Check the computed outer stroke of the rendered Group. A component can draw
+its outline with a ring, so checking for a CSS border class alone misses both
+absent borders and outlines that survive `showBorder: false`. A native
+fieldset can also place its legend on the border by default. Use the authored
+placement and keep a single accessible title.
+
+Compare the four combinations in the [Group layout example](../examples/group-layout/README.md#border-and-title-placement).
+Repeat with a generated object Group in [Additional errors](../examples/additional-errors/README.md)
+and with a visible cover or authored header. Toggle the presentation on a
+mounted collapsible Group and verify that focused fields, error feedback and
+the user's expansion state survive.
+
 ## Group regions share one collapsible card
 
 Group regions are direct `elements` children with `slot: "cover"`,
@@ -780,21 +860,29 @@ registry. Check that Monaco suggests `TableLayout`, accepts a valid spanning
 cell, flags a zero span inside a registered UI schema, and validates numeric
 responsive breakpoints. Keep registrations scoped to their document models.
 
-JSON Forms 3.9.0-alpha.2 infers schemas for absent data, explicit null, arrays,
+JSON Forms 3.9.0 infers schemas for absent data, explicit null, arrays,
 objects and scalar roots. Pass an omitted schema directly to JSON Forms React so
-inference follows replacement data, including a change of root type. Earlier
-3.9.0-alpha.1 installations needed a demo adapter that inferred a wrapped
-property for non-object roots; remove that adapter when upgrading. The Monaco
-stale-schema cleanup remains independent.
+inference follows replacement data, including a change of root type. Remove
+older demo adapters that wrapped non-object roots when inferring schemas.
+Manage Monaco stale-schema cleanup independently.
 
 Acceptance example: render `json-inference` with no authored schema and absent
 data, then replace data with an object, array, string, number, boolean, and
 null. Each root must render without a stale schema or an inapplicable renderer.
 Record the core version used when executing this sequence in a renderer project.
 
+## Editor meta-schemas can contain boolean subschemas
+
+The Draft-07 meta-schema uses `properties.default: true` to allow any JSON
+value as a default. At the Monaco registration boundary, use a type that
+accepts the imported schema as authored. JSON Forms types may require object
+subschemas in those positions. Check that the demo builds with the original
+meta-schema and that its schema editor accepts `{"default": [1, null]}`
+and still flags `{"required": 1}`.
+
 ## Unrestricted array items need a control fallback
 
-With JSON Schema `items: true`, JSON Forms 3.9.0-alpha.2 resolves the item
+With JSON Schema `items: true`, JSON Forms 3.9.0 resolves the item
 schema to the boolean `true`. Generating a default VerticalLayout from that
 schema yields no controls. An array renderer must fall back to a Control scoped
 at `#` for the item so a nested mixed value still exposes its type selector
@@ -1251,7 +1339,10 @@ suffix text and icons when clear appears. On regular passwords and segmented
 verification codes, compare the input-to-reveal gap with Clear visible and
 hidden. The gap should never include a slot for Clear. Test both a native select arrow and
 a separately positioned combobox trigger with an end adornment; the text,
-arrow, clear action, and adornment need distinct hit areas. On date,
+arrow, clear action, and adornment need distinct hit areas. Check that a
+closed custom Select shows its indicator at rest, including when Clear is
+hidden. A headless trigger may supply the combobox role and keyboard
+interaction while relying on the styled wrapper to supply the chevron. On date,
 date-time, and time controls whose clear is normally conditional, verify that
 it is hidden at rest, appears on hover or focus, and remains keyboard
 accessible. Check picker and clear tooltips in both supported locales and
@@ -1302,6 +1393,12 @@ list usable across successive choices and preserve unrelated expression fields.
 An accessible name alone does not explain an unlabeled raw expression box to a
 sighted user. Native library styling may differ, but the row labels, selected
 summary, clear meaning, and draft behavior should agree across renderers.
+
+When a color field combines a swatch trigger and a text editor, use a shared
+field boundary. A trigger positioned against the label or help wrapper can
+drift below the input. A compact theme can also make the field shorter than
+the trigger. Check the trigger fits within the field, including on narrow
+screens, and reserve text padding when positioning the trigger over the input.
 
 A color picker should expose a labeled Clear value action at the bottom of
 its app-owned panel when a value is present and clearing is allowed. It must
@@ -1995,6 +2092,11 @@ vertically. Keep the frame height stable and fit the draft and its accepted
 preview uniformly inside it. Check that an edge stroke keeps the same placement
 on acceptance. Compare with a width-limited field in the same example.
 
+Run newly accepted and imported PNGs through the same preview policy.
+A denied preview leaves the committed value in place and shows accessible
+feedback. The preview permission governs display independently of the
+permission to capture or replace a signature.
+
 Check a saved value through Sign again, draw, Clear, and Cancel. The saved
 string survives byte for byte. Then accept a new draft and reopen the committed
 preview. See the [signature contract](spec.md#18188-signature-capture) and
@@ -2322,9 +2424,31 @@ silently place the entire collection inside a single grid cell. Expand
 individual occurrences before sizing the surrounding layout. Group body
 children accept a sequence, while the effective cover, header and footer
 regions each accept one child. Resolve ordinary Group placement rules before
-choosing the runtime region. If a required Slot becomes invisible, recover
-through the default shell with its ordinary collection actions.
+choosing the runtime region.
 
+Validate required placement before visibility filtering. Otherwise hiding the
+required items Slot can replace the authored shell with default editors and
+actions. Hide items and all their pagers together, even if the pager occupies
+another visible region. Test a genuinely malformed shell separately. The
+[customer cards example](../examples/composed-array/README.md#hide-and-restore-the-item-region)
+checks that authored Add remains reachable and the previous page returns.
+
+## Nested ordinary arrays stop scoped array commands
+
+An ordinary array may render a row detail without exposing scoped actions.
+That row detail still belongs to the inner array. Disable and diagnose a
+reserved array command that the inner presentation cannot handle. For example,
+place an `array.remove` Button in the ordinary table row detail inside a
+composed item. The button must be disabled and the composed item must remain.
+
+## Remote collection declarations need a host compatibility check
+
+Passing `options.dataSource` directly to a registry that ignores the option can
+expose an editable local array. Check the selected registry and presentation
+before mounting the dependent form. A registered provider makes the source
+available to a supporting renderer. It gives no indication that the registry
+supports that presentation. Repeat with a registered detail resolved after
+mount and confirm the unsupported collection is blocked before dispatch.
 
 ## Equal-valued host replacements and pending collection commands
 
@@ -2475,6 +2599,13 @@ adapter bypasses the automatic expandable layout for nested records. Compare
 the same schema and control with and without `dataSource`, including a nested
 array with no explicit presentation and a nested array with an explicit table.
 
+Use the dispatch winner for the projected page when checking remote
+compatibility. A lower-ranked compatible renderer cannot authorize a
+higher-ranked renderer to receive the page. Test a registered provider
+against a legacy registry and check that the host makes zero requests.
+Repeat while changing the registry and UI schema together so intermediate
+rendering state cannot start an obsolete request.
+
 An edit form can display a server-owned ID even when the create form omits
 it. Resolve the form by operation and load the complete record by its
 provider ID. Using the row index or the editable draft as the update target
@@ -2515,7 +2646,20 @@ When a control has a border color but no visible border, inspect its computed
 width and style inside the shadow root. A utility can specify a color while
 its border shorthand fails because the style variable is missing. Supply the
 missing style default in that root and let the renderer keep its theme, focus,
-and validation colors. Check a text field and a select on the actual host page.
+and validation colors. CSS property registrations from a component stylesheet
+can behave differently inside a shadow root. Test the packaged element in a
+page without a global utility stylesheet so document-level defaults cannot
+mask the issue. Check computed borders on a text field, a select, and an
+outlined action button at rest. An outlined button may look like plain text
+until hover even when its action and accessible name work correctly.
+For a color field, also compare the swatch trigger's vertical midpoint with
+the textbox midpoint and verify that the trigger fits in the leading text
+padding. Measuring containment alone can miss a visibly off-center swatch.
+For a multi-select, inspect the visible boundary of the dropdown field. A
+Skeleton field can draw its edge with an inset ring, and the
+Sketch theme uses a drawn outline on the field itself. Check the ring or the
+drawn outline in the packaged renderer and verify the field still opens and
+closes from the keyboard.
 
 ## Dynamic property and tuple item actions share their placement
 
@@ -2524,13 +2668,30 @@ actions with the label and keep the editor full width. With an integrated
 label, keep the actions in a compact column at the trailing edge of the
 control. Additional properties can be renamed, while tuple items use
 positional labels and offer Delete alone. Match Delete button size and icon
-weight across both rows in the same family.
+weight across both rows in the same family. Let the label row reserve the
+action button's height so its focus ring and hit area stay above the editor.
+Put a property-name validation indicator immediately after the name in that
+same row. The indicator belongs to the name and should never introduce a
+leading gutter or change the width of the value editor.
 
 **Check** Compare both rows in the same renderer and theme. Exercise long labels,
 keyboard focus and narrow layouts. The label should wrap before the actions and
-the editor should keep its available width.
+the editor should keep its available width. Compare a fixed tuple field and
+the first additional item in the standalone pagination example at desktop
+and narrow widths. Check for borders introduced by native or library styles
+on the positional label row.
 
 ## Authored table cell position
+
+In the release-readiness [TableLayout example](../examples/table-layout/README.md),
+compare the rollout status picker and deployment note in the framework-native
+view and in a standalone Web Component hosted on a plain page. Use the same
+theme and control variant in both. Check that the library's typography and
+field sizing resolve, that the picker indicator fits inside the field with room
+for the value, and that the fields remain usable in light and dark mode.
+For a shadow root, check computed styles on the controls: a library's
+document-root defaults can be out of scope even when its utility classes and
+theme stylesheet are present.
 
 In [TableLayout](spec.md#136-tablelayout), a cell owns its position even
 when it contains `null` or its child has a hiding rule. The table does not
@@ -2538,20 +2699,47 @@ introduce a data path segment for the row or column. Verify that hiding a
 bound control leaves adjacent content under the original header and that
 editing the control writes to its original scope.
 
-Structural walkers must visit table headers and body cells as well as ordinary
+Structural walkers must visit the caption, headers and body cells as well as ordinary
 `elements`. On an object branch change, keep the original body cell or column
 header when its child is omitted. Check a dynamic heading update and a
 conditional cell in the same table to catch projections that drop either
 element's authored position.
 
+Apply the caption's visibility rule before creating its native wrapper. A
+caption has no grid position to preserve.
+
 Spans belong to their origin cell. A covered `null` produces no cell, while
 an uncovered `null` still produces an empty cell. Keep the native span
 attributes when a rule or conditional projection hides the origin's child.
+When a direct child owns `options.layout.colSpan` or `rowSpan`, preserve its
+footprint before conditional omission removes that child. A numeric column
+count has the same semantics and geometry as that many empty definitions.
+
+A renderer skin can decorate table dividers without replacing the native
+table. Use the actual cell edges, so a divider stops at a spanned cell and
+realigns when the cell geometry changes. Keep decorative strokes out of the
+accessibility tree and pointer hit testing.
+
+### Recover editors when table geometry is invalid
+
+A bad row or span can make the table grid impossible to render. Keep the
+layout diagnostic and derive recovery children from the authored caption,
+headers and rows. A partially resolved grid may have already dropped an editor that
+occupies a covered position. Recover that editor in its authored order and
+dispatch each descriptor's child once without its span. Verify that the
+result has no table semantics, and that keyboard users can reach the
+recovered controls and correct invalid data. See
+[`table-layout-malformed-recovery`](../conformance/behavior.json).
 
 ## Responsive layout bounds and identity
 
 Viewport queries cannot detect changes made by a split pane or sidebar
 at a fixed window size. Use the row's logical content box for breakpoints.
+When a breakpoint supplies a new main-axis sizing mode, clear the inherited
+mode before resolving conflicts. Exercise a base fixed width followed by a
+span and then a weight, with an inherited minimum across all three states.
+Check misspelled breakpoint names in the authoring tool and preserve base
+sizing when an unknown name is the child's only override.
 Change the sizing of each retained child wrapper without rebuilding its
 renderer. Test the inclusive boundary with a focused editor and leave
 the viewport unchanged while resizing the row.

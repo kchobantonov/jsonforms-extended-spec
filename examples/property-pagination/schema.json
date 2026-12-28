@@ -2,13 +2,15 @@
   "type": "object",
   "properties": {
     "bookingReference": {
-      "type": "string"
+      "type": "string",
+      "i18n": "detailExample.bookingReference"
     },
     "references": {
       "type": "object",
       "additionalProperties": {
         "type": "string"
-      }
+      },
+      "i18n": "detailExample.references"
     }
   }
 }

@@ -21,7 +21,13 @@
     "Vertical splitter: needs a definite height": "Vertical splitter: needs a definite height",
     "resizable: false keeps the boundary, drops the dragging": "resizable: false keeps the boundary, drops the dragging",
     "A hidden pane leaves layout, separator and all": "A hidden pane leaves layout, separator and all",
-    "Three panes at 1 : 2 : 1, and a toggle that removes the middle": "Three panes at 1 : 2 : 1, and a toggle that removes the middle"
+    "Three panes at 1 : 2 : 1, and a toggle that removes the middle": "Three panes at 1 : 2 : 1, and a toggle that removes the middle",
+    "specSplitLayout.schema.label": "Project board",
+    "specSplitLayout.ui.elements.0.elements.0.elements.0.text": "Horizontal splitter: the layout type is the direction",
+    "specSplitLayout.ui.elements.0.elements.1.elements.0.text": "Vertical splitter: needs a definite height",
+    "specSplitLayout.ui.elements.0.elements.2.elements.0.text": "resizable: false keeps the boundary, drops the dragging",
+    "specSplitLayout.ui.elements.0.elements.3.elements.0.text": "A hidden pane leaves layout, separator and all",
+    "specSplitLayout.ui.elements.0.elements.4.elements.0.text": "Three panes at 1 : 2 : 1, and a toggle that removes the middle"
   },
   "bg": {
     "control.clearValue": "Изчистване на стойността",
@@ -45,6 +51,12 @@
     "Vertical splitter: needs a definite height": "Вертикален разделител: необходима е определена височина",
     "resizable: false keeps the boundary, drops the dragging": "resizable: false запазва границата и изключва преоразмеряването",
     "A hidden pane leaves layout, separator and all": "Скритият панел се премахва от оформлението заедно с разделителя",
-    "Three panes at 1 : 2 : 1, and a toggle that removes the middle": "Три панела в съотношение 1 : 2 : 1 и превключвател за скриване на средния"
+    "Three panes at 1 : 2 : 1, and a toggle that removes the middle": "Три панела в съотношение 1 : 2 : 1 и превключвател за скриване на средния",
+    "specSplitLayout.schema.label": "Табло на проекта",
+    "specSplitLayout.ui.elements.0.elements.0.elements.0.text": "Хоризонтален разделител: типът на оформлението определя посоката",
+    "specSplitLayout.ui.elements.0.elements.1.elements.0.text": "Вертикален разделител: необходима е определена височина",
+    "specSplitLayout.ui.elements.0.elements.2.elements.0.text": "resizable: false запазва границата и изключва преоразмеряването",
+    "specSplitLayout.ui.elements.0.elements.3.elements.0.text": "Скритият панел се премахва от оформлението заедно с разделителя",
+    "specSplitLayout.ui.elements.0.elements.4.elements.0.text": "Три панела в съотношение 1 : 2 : 1 и превключвател за скриване на средния"
   }
 }

@@ -14,7 +14,8 @@
           "color": "secondary",
           "params": {
             "lang": "en"
-          }
+          },
+          "i18n": "specJobApplication.ui.elements.0.elements.0"
         },
         {
           "type": "Button",
@@ -24,7 +25,8 @@
           "color": "secondary",
           "params": {
             "lang": "bg"
-          }
+          },
+          "i18n": "specJobApplication.ui.elements.0.elements.1"
         },
         {
           "type": "Button",
@@ -32,7 +34,8 @@
           "label": "static-text.actions.toggle-theme",
           "action": "toggleMode",
           "color": "alternative",
-          "icon": "◐"
+          "icon": "◐",
+          "i18n": "specJobApplication.ui.elements.0.elements.2"
         }
       ]
     },
@@ -55,7 +58,8 @@
               "type": "Template",
               "name": "applicantAddress"
             }
-          ]
+          ],
+          "i18n": "specJobApplication.ui.elements.1.elements.0"
         },
         {
           "type": "Category",
@@ -65,7 +69,8 @@
               "type": "Template",
               "name": "jobDetails"
             }
-          ]
+          ],
+          "i18n": "specJobApplication.ui.elements.1.elements.1"
         },
         {
           "type": "Category",
@@ -75,7 +80,8 @@
               "type": "Control",
               "scope": "#/properties/skills"
             }
-          ]
+          ],
+          "i18n": "specJobApplication.ui.elements.1.elements.2"
         },
         {
           "type": "Category",
@@ -120,7 +126,8 @@
                 }
               }
             }
-          ]
+          ],
+          "i18n": "specJobApplication.ui.elements.1.elements.3"
         },
         {
           "type": "Category",
@@ -148,7 +155,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "i18n": "specJobApplication.ui.elements.1.elements.4"
         },
         {
           "type": "Category",
@@ -167,7 +175,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "i18n": "specJobApplication.ui.elements.1.elements.5"
         },
         {
           "type": "Category",
@@ -181,7 +190,8 @@
                 "formatMaximum": "512000"
               }
             }
-          ]
+          ],
+          "i18n": "specJobApplication.ui.elements.1.elements.6"
         },
         {
           "type": "Category",
@@ -210,7 +220,8 @@
                 }
               }
             }
-          ]
+          ],
+          "i18n": "specJobApplication.ui.elements.1.elements.7"
         }
       ]
     }

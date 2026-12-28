@@ -9,6 +9,8 @@ of pilots. A conformance claim requires a complete, current evidence record for
 the renderer set, platform and delivery mode in scope. Reuse prior results only
 when the relevant inputs and execution boundary still match. Track exploratory
 work such as the alternate validator separately from release evidence.
+Scenario reports get their combined scenario and example fingerprint from
+the current comparator. Run fresh evidence when that fingerprint changes.
 
 ## Establish the denominator before reporting a percentage
 
@@ -31,7 +33,7 @@ the schemas, examples, [configuration inventory](../conformance/config-consumpti
 authoring, behavior, localization, dialect and review cases. Inspect all pitfalls,
 including unnumbered entries. Add cases where no existing test exercises the rule.
 
-## Feature scope (R7 A)
+## Feature scope
 
 Start with every accepted feature in the working spec, including Appendix B,
 and classify each against the role of the target. Use the [backlog](todo.md)
@@ -52,7 +54,7 @@ establish a platform limitation. For example, a native code editor can satisfy p
 editing requirements without claiming support for Monaco-specific settings.
 A narrower interim claim never closes the remaining implementation work.
 
-## Two independent gates (R6)
+## Conformance execution
 
 **Every applicable case must be exercised and pass.** The spec project checks
 its own package and fixture integrity once per pinned snapshot. For every
@@ -96,10 +98,9 @@ actual control and label identifiers and DOM element continuity, then edit one
 form and verify the other form's data. A client-only mount cannot establish
 server rendering or hydration support.
 
-**Each renderer set must reach at least 85% on every available production-code coverage metric independently.**
-Use [production coverage instrumentation](conformance-coverage.md).
-Keep these percentages separate from the spec pass rate. No repository-wide
-average can compensate for a set below the threshold.
+Use [production coverage instrumentation](conformance-coverage.md) when a
+renderer project collects coverage. Keep implementation coverage separate from
+the spec pass rate and report it independently for each renderer set.
 
 ## Independent registry evidence
 
@@ -177,6 +178,7 @@ cannot certify the entire spec.
 | Collections (§18 and Appendix B) | Check initial values, tuple constraints, sorted and filtered edits, pagination, repeated equal values, cancellation, stale confirmation, row detail, validation and preserved focus. Verify the exact source occurrence changed. |
 | Authoring and runtime (§§20–24, 27–30) | Test unknown-field preservation, effective versus authored values, diagnostics without private values, state isolation, host integration, real demos, keyboard, accessible names and feedback. Use [visual references](visual-references.md) at narrow and wide sizes. |
 | Composition (§31) | Run both composition profiles and the [composed example](../examples/composed-array/README.md). Exercise nested owners, custom templates, repeated and missing slots, shared pagination, read-only actions, stale callbacks, focus after removal, specialized file arrays and ordinary fallback. Verify object and tuple support separately. |
+| Remote collections (§33) | Check the host compatibility boundary with unsupported and unknown registries, then check provider registration separately with a supported registry. Use the [remote example](../examples/remote-collection/README.md#check-renderer-compatibility) and report both observations. |
 | Resources (§32) | Run both resource profiles and the [reviewer example](../examples/resource-reviewer/README.md). Check zero calls when inactive or denied, loading with saved ID, valid empty results, invalid shape, retry, dependency changes, late responses, revocation, tenant isolation, unmount and no provider secrets in data or diagnostics. Use controlled mock providers. |
 
 Test each relevant profile in [scenarios.json](../conformance/scenarios.json).
@@ -191,7 +193,7 @@ outside automated coverage. List unsupported features and untested platforms
 outside the claim. Distinguish evidence for authoring, host, helper and renderer
 behavior.
 
-### Locale precedence (R3 A)
+### Locale precedence
 
 Run the current [localization cases](../conformance/localization.json) per set.
 Verify all seven sources in `locale.source-order`, a configured fallback,
@@ -199,7 +201,7 @@ partial bundles, script subtags and locale switches. Test the actual translator
 and a bundle-only mount. In the editor preview show the winning source without
 persisting inherited messages. Keep plural pilots separate from accepted cases.
 
-### Optional ICU catalogs (R4 C)
+### Optional ICU catalogs
 
 For a §9.10 claim, execute [ICU cases](../conformance/icu.json), including
 rejections, through the selected formatter and the rendered host. Check

@@ -17,7 +17,8 @@
         }
       ],
       "minItems": 2,
-      "additionalItems": false
+      "additionalItems": false,
+      "i18n": "tupleExample.schema.properties.coordinates"
     },
     "dimensions": {
       "type": "array",
@@ -27,7 +28,8 @@
         "minimum": 0
       },
       "minItems": 3,
-      "maxItems": 3
+      "maxItems": 3,
+      "i18n": "tupleExample.schema.properties.dimensions"
     },
     "survey": {
       "type": "array",
@@ -36,19 +38,23 @@
       "items": [
         {
           "type": "number",
-          "title": "Latitude"
+          "title": "Latitude",
+          "i18n": "tupleExample.schema.properties.survey.items.0"
         },
         {
           "type": "number",
-          "title": "Longitude"
+          "title": "Longitude",
+          "i18n": "tupleExample.schema.properties.survey.items.1"
         },
         {
           "type": "number",
-          "title": "Elevation (m)"
+          "title": "Elevation (m)",
+          "i18n": "tupleExample.schema.properties.survey.items.2"
         }
       ],
       "minItems": 3,
-      "additionalItems": false
+      "additionalItems": false,
+      "i18n": "tupleExample.schema.properties.survey"
     },
     "orderLine": {
       "type": "array",
@@ -56,15 +62,18 @@
       "items": [
         {
           "type": "string",
-          "title": "Product code"
+          "title": "Product code",
+          "i18n": "tupleExample.schema.properties.orderLine.items.0"
         },
         {
           "type": "integer",
           "title": "Quantity",
-          "minimum": 1
+          "minimum": 1,
+          "i18n": "tupleExample.schema.properties.orderLine.items.1"
         }
       ],
-      "additionalItems": false
+      "additionalItems": false,
+      "i18n": "tupleExample.schema.properties.orderLine"
     },
     "inspection": {
       "type": "array",
@@ -73,19 +82,23 @@
         {
           "type": "string",
           "title": "Inspector",
-          "default": "Unassigned"
+          "default": "Unassigned",
+          "i18n": "tupleExample.schema.properties.inspection.items.0"
         },
         {
           "type": "boolean",
-          "title": "Approved"
+          "title": "Approved",
+          "i18n": "tupleExample.schema.properties.inspection.items.1"
         }
       ],
       "additionalItems": {
         "type": "string",
-        "title": "Note"
+        "title": "Note",
+        "i18n": "tupleExample.schema.properties.inspection.additionalItems"
       },
       "minItems": 2,
-      "maxItems": 4
+      "maxItems": 4,
+      "i18n": "tupleExample.schema.properties.inspection"
     },
     "flexible": {
       "type": "array",
@@ -93,11 +106,13 @@
       "items": [
         {
           "type": "string",
-          "title": "Supplier"
+          "title": "Supplier",
+          "i18n": "tupleExample.schema.properties.flexible.items.0"
         }
       ],
       "additionalItems": true,
-      "maxItems": 3
+      "maxItems": 3,
+      "i18n": "tupleExample.schema.properties.flexible"
     },
     "projectContact": {
       "type": "array",
@@ -109,24 +124,29 @@
           "properties": {
             "street": {
               "type": "string",
-              "title": "Street"
+              "title": "Street",
+              "i18n": "tupleExample.schema.properties.projectContact.items.0.properties.street"
             },
             "city": {
               "type": "string",
               "title": "City",
-              "default": "Portland"
+              "default": "Portland",
+              "i18n": "tupleExample.schema.properties.projectContact.items.0.properties.city"
             }
-          }
+          },
+          "i18n": "tupleExample.schema.properties.projectContact.items.0"
         },
         {
           "type": "array",
           "title": "Phone numbers",
           "items": {
             "type": "string"
-          }
+          },
+          "i18n": "tupleExample.schema.properties.projectContact.items.1"
         }
       ],
-      "additionalItems": false
+      "additionalItems": false,
+      "i18n": "tupleExample.schema.properties.projectContact"
     },
     "handoffContacts": {
       "type": "array",
@@ -139,13 +159,16 @@
           "properties": {
             "name": {
               "type": "string",
-              "title": "Name"
+              "title": "Name",
+              "i18n": "specTupleControl.schema.properties.handoffContacts.items.0.properties.name"
             },
             "desk": {
               "type": "string",
-              "title": "Desk"
+              "title": "Desk",
+              "i18n": "specTupleControl.schema.properties.handoffContacts.items.0.properties.desk"
             }
-          }
+          },
+          "i18n": "tupleExample.schema.properties.handoffContacts.items.0"
         },
         {
           "type": "object",
@@ -153,13 +176,16 @@
           "properties": {
             "name": {
               "type": "string",
-              "title": "Name"
+              "title": "Name",
+              "i18n": "specTupleControl.schema.properties.handoffContacts.items.1.properties.name"
             },
             "desk": {
               "type": "string",
-              "title": "Desk"
+              "title": "Desk",
+              "i18n": "specTupleControl.schema.properties.handoffContacts.items.1.properties.desk"
             }
-          }
+          },
+          "i18n": "tupleExample.schema.properties.handoffContacts.items.1"
         },
         {
           "type": "object",
@@ -167,13 +193,16 @@
           "properties": {
             "name": {
               "type": "string",
-              "title": "Name"
+              "title": "Name",
+              "i18n": "specTupleControl.schema.properties.handoffContacts.items.2.properties.name"
             },
             "desk": {
               "type": "string",
-              "title": "Desk"
+              "title": "Desk",
+              "i18n": "specTupleControl.schema.properties.handoffContacts.items.2.properties.desk"
             }
-          }
+          },
+          "i18n": "tupleExample.schema.properties.handoffContacts.items.2"
         },
         {
           "type": "object",
@@ -181,16 +210,20 @@
           "properties": {
             "name": {
               "type": "string",
-              "title": "Name"
+              "title": "Name",
+              "i18n": "specTupleControl.schema.properties.handoffContacts.items.3.properties.name"
             },
             "desk": {
               "type": "string",
-              "title": "Desk"
+              "title": "Desk",
+              "i18n": "specTupleControl.schema.properties.handoffContacts.items.3.properties.desk"
             }
-          }
+          },
+          "i18n": "tupleExample.schema.properties.handoffContacts.items.3"
         }
       ],
-      "additionalItems": false
+      "additionalItems": false,
+      "i18n": "tupleExample.schema.properties.handoffContacts"
     },
     "legacyAssignment": {
       "type": "array",
@@ -198,21 +231,25 @@
       "items": [
         {
           "type": "string",
-          "title": "Leg code"
+          "title": "Leg code",
+          "i18n": "tupleExample.schema.properties.legacyAssignment.items.0"
         },
         {
           "type": "integer",
-          "title": "Sequence"
+          "title": "Sequence",
+          "i18n": "tupleExample.schema.properties.legacyAssignment.items.1"
         }
       ],
-      "additionalItems": false
+      "additionalItems": false,
+      "i18n": "tupleExample.schema.properties.legacyAssignment"
     },
     "misconfigured": {
       "type": "array",
       "title": "Asked for a tuple it cannot be",
       "items": {
         "type": "number"
-      }
+      },
+      "i18n": "tupleExample.schema.properties.misconfigured"
     }
   }
 }

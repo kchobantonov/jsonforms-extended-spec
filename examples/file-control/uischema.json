@@ -110,7 +110,7 @@
                       "scope": "#/properties/attachments",
                       "i18n": "attachments",
                       "options": {
-                        "table": true,
+                        "variant": "table",
                         "pagination": {
                           "pageSize": 3
                         },
@@ -131,7 +131,6 @@
                       "scope": "#/properties/attachments",
                       "i18n": "attachments",
                       "options": {
-                        "table": true,
                         "pagination": {
                           "pageSize": 3
                         },

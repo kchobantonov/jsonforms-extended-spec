@@ -61,6 +61,7 @@ JSON numbers by their value, including signed representations of zero.
 | localFeedback | Local operation message severity (warning, error, none). Exclude feedback about accepted invalid values. |
 | additionalPaths, submittable | Sorted JSON pointers of additional errors, retaining duplicates. Separately probe submission eligibility including schema validity, additional errors and pending work. |
 | visible, required, focused, editorText | Per field observe visibility, required indication, keyboard focus ownership including nested hosts, or current edit buffer. |
+| actionVisible | Observe whether the named action is presented to the user. A visible disabled action still counts as visible. |
 | confirmation | Is an actionable destructive-change confirmation pending? |
 | fieldError, cellError, descendantNotice | Respectively check invalid state with readable associated field feedback below the editor, accessible compact cell feedback, or the collection's descendant-error notice. Use normal validation and reveal all errors, including untouched fields. |
 | twoColumns | Measure the two allocated card slots in a real layout engine. Require positive equal widths, equal top positions, no overlap and containment in the row within one logical unit of rounding. |
@@ -75,3 +76,8 @@ Retain the applicable case IDs, exact spec revision, platform and toolchain,
 failed assertions and the test report. Link each case to the exact tests that
 prove its outcomes. Record the mapping alongside the report from the target's
 own test tools.
+
+Use `suiteSha256` from `conformance/check.mjs` when writing scenario evidence.
+It fingerprints the scenario document, referenced example catalog entries,
+and their JSON assets. A change to a referenced example invalidates the old
+fingerprint even when no scenario step changes.

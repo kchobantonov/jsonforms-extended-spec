@@ -86,8 +86,3 @@ Keep local validation results immutable and avoid mutating shared validator erro
 ## Porting to other platforms
 
 Map logical placements to native components: field error below the editor, cell feedback associated with its cell, object errors at the object boundary. Document unavailable platform capabilities and the alternative experience. Browser-specific choices such as an AG Grid valueGetter, CSS overflow or React context are implementation details; their observable behavior is what a port must preserve.
-
-## Example provenance
-
-The job-application adaptation and source inspiration are recorded in the
-[source audit](audit.md#job-application-example-provenance).

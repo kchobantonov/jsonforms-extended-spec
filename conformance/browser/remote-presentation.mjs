@@ -29,7 +29,7 @@ export async function testRemotePresentation(page, host, vector, options = {}) {
               ...fixture.uischema,
               options: {
                 ...fixture.uischema.options,
-                ...(fixture.table ? { table: true } : {}),
+                ...(fixture.table ? { variant: 'table' } : {}),
                 ...(fixture.remote ? { dataSource: fixture.source } : {}),
               },
             },

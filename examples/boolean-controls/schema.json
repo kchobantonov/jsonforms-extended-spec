@@ -55,7 +55,8 @@
           "Email",
           "SMS",
           "Push"
-        ]
+        ],
+        "i18n": "specBooleanControls.schema.properties.channels.items"
       },
       "description": "Checkboxes driven by array membership, not by a boolean value."
     },
@@ -90,9 +91,11 @@
           "Email",
           "SMS",
           "Push"
-        ]
+        ],
+        "i18n": "specBooleanControls.schema.properties.escalation.items"
       },
       "description": "The same checkbox group stacked vertically."
     }
-  }
+  },
+  "i18n": "specBooleanControls.schema"
 }

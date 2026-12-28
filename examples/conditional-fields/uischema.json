@@ -12,7 +12,8 @@
             "detail": "GENERATE"
           }
         }
-      ]
+      ],
+      "i18n": "Generated fields"
     },
     {
       "type": "Category",
@@ -46,7 +47,8 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "i18n": "Identity"
                 },
                 {
                   "type": "Group",
@@ -64,13 +66,15 @@
                       "type": "Control",
                       "scope": "#/properties/billingAddress"
                     }
-                  ]
+                  ],
+                  "i18n": "Billing"
                 }
               ]
             }
           }
         }
-      ]
+      ],
+      "i18n": "Authored placement"
     },
     {
       "type": "Category",
@@ -100,7 +104,8 @@
                     }
                   ]
                 }
-              ]
+              ],
+              "i18n": "Identity"
             },
             {
               "type": "Group",
@@ -118,11 +123,13 @@
                   "type": "Control",
                   "scope": "#/properties/billingAddress"
                 }
-              ]
+              ],
+              "i18n": "Billing"
             }
           ]
         }
-      ]
+      ],
+      "i18n": "Direct layout"
     }
   ],
   "options": {

@@ -6,7 +6,8 @@
   "elements": [
     {
       "type": "Label",
-      "text": "Edit these; whichever engine is on screen reacts to every keystroke."
+      "text": "Edit these; whichever engine is on screen reacts to every keystroke.",
+      "i18n": "specTemplateLayout.ui.elements.0"
     },
     {
       "type": "Control",
@@ -26,7 +27,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "JavaScript expressions, compiled with Sucrase."
+              "text": "JavaScript expressions, compiled with Sucrase.",
+              "i18n": "specTemplateLayout.ui.elements.3.elements.0.elements.0"
             },
             {
               "type": "TemplateLayout",
@@ -42,7 +44,8 @@
             },
             {
               "type": "Label",
-              "text": "elements is also an ordered list: {elements} mounts every child, in order."
+              "text": "elements is also an ordered list: {elements} mounts every child, in order.",
+              "i18n": "specTemplateLayout.ui.elements.3.elements.0.elements.2"
             },
             {
               "type": "TemplateLayout",
@@ -65,7 +68,8 @@
               "lang": "jsx",
               "template": "<ul aria-label=\"Validation errors\">{errors.map((error, index) => <li key={index}>{error.message}</li>)}</ul>"
             }
-          ]
+          ],
+          "i18n": "specTemplateLayout.ui.elements.3.elements.0"
         },
         {
           "type": "Category",
@@ -74,7 +78,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "The portable default profile: no function literals, surgical updates."
+              "text": "The portable default profile: no function literals, surgical updates.",
+              "i18n": "specTemplateLayout.ui.elements.3.elements.1.elements.0"
             },
             {
               "type": "TemplateLayout",
@@ -88,7 +93,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "i18n": "specTemplateLayout.ui.elements.3.elements.1"
         },
         {
           "type": "Category",
@@ -97,7 +103,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "No lang: config.jsonformsExtended.defaultTemplateLang decides (here, ractive)."
+              "text": "No lang: config.jsonformsExtended.defaultTemplateLang decides (here, ractive).",
+              "i18n": "specTemplateLayout.ui.elements.3.elements.2.elements.0"
             },
             {
               "type": "TemplateLayout",
@@ -105,14 +112,16 @@
             },
             {
               "type": "Label",
-              "text": "An unknown language is diagnosed, never guessed."
+              "text": "An unknown language is diagnosed, never guessed.",
+              "i18n": "specTemplateLayout.ui.elements.3.elements.2.elements.2"
             },
             {
               "type": "TemplateLayout",
               "lang": "handlebars",
               "template": "<p>never rendered</p>"
             }
-          ]
+          ],
+          "i18n": "specTemplateLayout.ui.elements.3.elements.2"
         },
         {
           "type": "Category",

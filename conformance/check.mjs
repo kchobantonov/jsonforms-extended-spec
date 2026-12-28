@@ -7,7 +7,26 @@ import assert from 'node:assert/strict';
 const read = file => readFileSync(new URL(file, import.meta.url));
 const bytes = read('scenarios.json');
 export const suite = JSON.parse(bytes);
-export const suiteSha256 = createHash('sha256').update(bytes).digest('hex');
+export function fingerprintSuite(scenarioBytes, catalog, readFixture) {
+  const scenario = JSON.parse(scenarioBytes);
+  const ids = [...new Set(scenario.cases.map(test => test.fixture.example).filter(Boolean))].sort();
+  const hash = createHash('sha256').update(scenarioBytes);
+  for (const id of ids) {
+    const entry = catalog.find(example => example.id === id);
+    assert.ok(entry, 'Missing example fixture: ' + id);
+    hash.update('\n' + JSON.stringify(entry));
+    for (const filename of entry.files.filter(file => file.endsWith('.json')).sort()) {
+      hash.update('\n' + JSON.stringify([id, filename, readFixture(id, filename).toString('utf8')]));
+    }
+  }
+  return hash.digest('hex');
+}
+
+export const suiteSha256 = fingerprintSuite(
+  bytes,
+  JSON.parse(read('../examples/catalog.json')),
+  (id, filename) => read(`../examples/${id}/${filename}`),
+);
 const schema = JSON.parse(read('evidence.schema.json'));
 const profiles = new Set(suite.cases.map(c => c.profile));
 
@@ -41,7 +60,7 @@ function checkFields(value, shape) {
 export function compare(evidence, specRevision, selected = []) {
   checkFields(evidence, schema);
   assert.equal(evidence.protocol, suite.protocol);
-  assert.equal(evidence.suiteSha256, suiteSha256, 'Wrong scenario digest');
+  assert.equal(evidence.suiteSha256, suiteSha256, 'Wrong scenario and fixture digest');
   assert.equal(evidence.specRevision, specRevision, 'Wrong spec revision');
   // Date.parse alone accepts impossible dates by rolling into the next month.
   const day = evidence.timestamp.slice(0, 10);

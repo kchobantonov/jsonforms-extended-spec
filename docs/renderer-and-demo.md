@@ -2,7 +2,6 @@
 
 This is the maintained renderer and demo acceptance guide. It complements
 [spec.md](spec.md), especially §30, and the [renderer selection guide](renderer-selection.md).
-The [authoring-schema audit](audit.md#documentation-ownership) explains the archived sources.
 Portable data and option semantics are governed by spec.md when wording differs.
 
 For per-application renderer registrations, see the
@@ -313,6 +312,9 @@ algorithm.
 - These settings MUST use the UI library's supported provider or token API.
 - They MUST affect Framework-native and Web Component views equivalently.
 - Defaults MUST produce a recognizable standard theme for that library.
+- The Web Component MUST resolve the library's control styles and theme tokens
+  in its own rendering context, including when the embedding page loads no
+  library stylesheet.
 - Customization MUST not alter schema semantics or data.
 
 ### 8.3 Settings persistence

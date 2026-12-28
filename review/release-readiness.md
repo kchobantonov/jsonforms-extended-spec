@@ -1,33 +1,47 @@
 # Specification and shared TypeScript release review
 
-## Current five-project release rehearsal
+## December 28 closeout rehearsal
 
-Changesets proposes spec **1.4.0** and shared core **0.1.0**. The current
-spec package check passed 332 Node tests, 91 TypeScript tests, 59 example
-pages and the isolated consumer with 10 offline schemas. The shared core
-passed its full check with 447 tests, coverage thresholds, ESM and CommonJS
-package checks and zero Fallow clone groups.
+The Changesets plans resolve to spec **1.4.0** and shared core **0.1.0**.
+The spec passed `pnpm check` with 422 Node tests, 94 TypeScript tests, 62
+examples, 303 subject docs and 10 schemas in the isolated package. Shared
+core passed `pnpm check` with 472 tests, type declarations, coverage, packed
+ESM and CommonJS delivery, and the Fallow thresholds.
 
-React, Svelte and Vue each completed a frozen local install against spec
-revision `eb706f8`, which has 53 ordered scenarios and 164 behavior vectors.
-The spec archive is `chobantonov-jsonforms-extended-spec-1.3.0-release-review.tgz`
-and its SHA-256 is `6eb6da186156975118fc35fedfd95cc1376d30542a18a91c38152b4e00441d1e`.
-All three installs used the shared core archive
-`chobantonov-jsonforms-extended-core-0.0.0-boolean-constant.tgz` with SHA-256
-`e32ecd56392794b986cd2b8df7a8fe5809c9a9242b50b0f7f427f0569b3a84da`.
+React, Svelte and Vue each completed a frozen install with the same local
+spec and core candidates. The active archives are
+`chobantonov-jsonforms-extended-spec-1.3.0-closeout-final.tgz` and
+`chobantonov-jsonforms-extended-core-0.0.0-closeout-final.tgz`. Changesets
+assigns the release versions when the packages are prepared for publication.
 
-| Project | Fresh renderer evidence on the shared snapshot |
-| --- | --- |
-| React | Ant Design and shadcn each passed 52 extended ordered scenarios and 18 overlapping base checks. Both passed the handbook checkbox, invalid Boolean feedback and compact OTP browser cases. Eight release archives passed validation, and both packed registration modes and standalone delivery passed. |
-| Svelte | Flowbite, Skeleton, shadcn and Sketch each passed 52 ordered scenarios in native Chromium. All four passed the Boolean feedback and narrow OTP checks. Fourteen release archives passed validation, and the packed and standalone Web Components passed. |
-| Vue | Ant Design Vue, shadcn-vue and Vuetify each passed 52 ordered scenarios in mounted source, standalone and packed delivery. The mounted adapters passed the Boolean and OTP cases. Ten archives passed export validation, and an isolated consumer verified declarations, ESM and CommonJS. The ten planned 2.0.0 manifests also passed archive entry validation. |
+The nine standalone React, Svelte and Vue registries passed the
+[responsive mode probe](probe-responsive-mode.cjs). It exercises fixed
+width, span, weight and restored width while retaining editor focus and
+selection. The [closeout checklist](spec-review-assessment.md#review-closeout)
+tracks outstanding renderer evidence for this candidate.
+
+The React native and Web Component production demos passed the remote
+collection checks in Ant Design and shadcn. All 28 Svelte production demo
+checks passed across Flowbite, Skeleton, shadcn and Sketch, including native
+and Web Component hosts and the English and Bulgarian paging cases. Vue
+passed the mounted source remote collection and Group border checks in all
+three registries. The unsupported dialect checks passed in mounted React and
+Svelte hosts and all three mounted Vue registries. Mounted tests in the three
+ports also passed reserved-action, reserved-Slot and tuple diagnostic cases.
+The React and Vue Group option suites passed, as did the Svelte Group demo
+in shadcn and Skeleton native and Web Component hosts.
+
+In the Skeleton TableLayout example, the rollout status and deployment note
+controls measured 32 CSS pixels high and the status chevron measured 16 CSS
+pixels in both host modes.
+
+## Release workflow
 
 Generate comparator reports from the installed spec and keep them in ignored
 output or CI artifacts. The repositories retain test sources and current status
 summaries. The validator checks still report the single deferred Ajv failure.
-The latest renderer runs cover ordered scenarios, focused behavior and delivery.
-Physical OS IME delivery and full renderer production coverage were not
-reverified for this snapshot.
+Physical OS IME delivery and the full renderer coverage gates remain outside
+this rehearsal.
 
 Publish the spec and core through their Changesets workflows before
 switching renderer projects to the published dependency versions. The

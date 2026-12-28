@@ -24,7 +24,9 @@
     "rowDetails.experience.label": "Experience",
     "applicants.applicantSummary.label": "Applicant summary",
     "applicants.applicantSummary.text": "{name} — {email}",
-    "applicants.fullName.label": "Full name"
+    "applicants.fullName.label": "Full name",
+    "specTableRowDetails.schema.properties.applicants.items.properties.contact.label": "Contact",
+    "specTableRowDetails.schema.properties.applicants.items.properties.experience.label": "Experience"
   },
   "bg": {
     "detailExample.applicants.label": "Кандидати",
@@ -51,6 +53,8 @@
     "rowDetails.experience.label": "Опит",
     "applicants.applicantSummary.label": "Обобщение за кандидата",
     "applicants.applicantSummary.text": "{email} — {name}",
-    "applicants.fullName.label": "Пълно име"
+    "applicants.fullName.label": "Пълно име",
+    "specTableRowDetails.schema.properties.applicants.items.properties.contact.label": "Контакт",
+    "specTableRowDetails.schema.properties.applicants.items.properties.experience.label": "Опит"
   }
 }

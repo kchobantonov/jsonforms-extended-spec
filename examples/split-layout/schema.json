@@ -46,5 +46,6 @@
       "type": "string",
       "title": "Approved by"
     }
-  }
+  },
+  "i18n": "specSplitLayout.schema"
 }

@@ -14,7 +14,8 @@
               "options": {
                 "width": 192,
                 "height": 192
-              }
+              },
+              "i18n": "specJobApplication.registry.0.elements.0.elements.0"
             },
             {
               "type": "Control",

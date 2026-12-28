@@ -48,7 +48,7 @@
     "access": "public"
   },
   "scripts": {
-    "test": "pnpm run generate:examples && node --test test/*.test.mjs && pnpm run test:typescript",
+    "test": "node --test test/*.test.mjs && pnpm run test:typescript",
     "validate": "node scripts/validate.mjs",
     "build": "pnpm run generate:examples && pnpm run build:typescript && pnpm run validate && node scripts/build-site.mjs",
     "check": "pnpm run test && pnpm run build && pnpm run test:packed",
@@ -64,7 +64,7 @@
   },
   "devDependencies": {
     "@changesets/cli": "2.30.0",
-    "@jsonforms/core": "3.9.0-alpha.4",
+    "@jsonforms/core": "3.9.0",
     "@types/node": "^18.19.130",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
@@ -86,7 +86,7 @@
     }
   },
   "peerDependencies": {
-    "@jsonforms/core": "^3.9.0-alpha.2"
+    "@jsonforms/core": "^3.9.0"
   },
   "peerDependenciesMeta": {
     "@jsonforms/core": {

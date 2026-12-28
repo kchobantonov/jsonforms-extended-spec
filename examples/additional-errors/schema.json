@@ -4,11 +4,13 @@
   "properties": {
     "policy": {
       "type": "string",
-      "title": "Access policy (JSON)"
+      "title": "Access policy (JSON)",
+      "i18n": "specAdditionalErrors.schema.properties.policy"
     },
     "quiet": {
       "type": "string",
-      "title": "Draft policy (JSON, not reported)"
+      "title": "Draft policy (JSON, not reported)",
+      "i18n": "specAdditionalErrors.schema.properties.quiet"
     },
     "language": {
       "type": "string",
@@ -16,26 +18,32 @@
       "oneOf": [
         {
           "const": "json",
-          "title": "JSON"
+          "title": "JSON",
+          "i18n": "specAdditionalErrors.schema.properties.language.oneOf.0.label"
         },
         {
           "const": "javascript",
-          "title": "JavaScript"
+          "title": "JavaScript",
+          "i18n": "specAdditionalErrors.schema.properties.language.oneOf.1.label"
         },
         {
           "const": "markdown",
-          "title": "Markdown (no validator)"
+          "title": "Markdown (no validator)",
+          "i18n": "specAdditionalErrors.schema.properties.language.oneOf.2.label"
         }
-      ]
+      ],
+      "i18n": "specAdditionalErrors.schema.properties.language"
     },
     "snippet": {
       "type": "string",
-      "title": "Snippet"
+      "title": "Snippet",
+      "i18n": "specAdditionalErrors.schema.properties.snippet"
     },
     "summary": {
       "type": "string",
       "title": "Summary",
-      "minLength": 5
+      "minLength": 5,
+      "i18n": "specAdditionalErrors.schema.properties.summary"
     },
     "contact": {
       "type": "object",
@@ -43,14 +51,18 @@
       "properties": {
         "email": {
           "type": "string",
-          "title": "Email"
+          "title": "Email",
+          "i18n": "specAdditionalErrors.schema.properties.contact.properties.email"
         },
         "phone": {
           "type": "string",
-          "title": "Phone"
+          "title": "Phone",
+          "i18n": "specAdditionalErrors.schema.properties.contact.properties.phone"
         }
-      }
+      },
+      "i18n": "specAdditionalErrors.schema.properties.contact"
     }
   },
-  "required": ["summary"]
+  "required": ["summary"],
+  "i18n": "specAdditionalErrors.schema"
 }

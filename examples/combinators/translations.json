@@ -85,7 +85,12 @@
     "By post": "By post",
     "Postcode": "Postcode",
     "Address": "Address",
-    "Do not send": "Do not send"
+    "Do not send": "Do not send",
+    "specCombinators.schema/properties/appointment/properties/method.collect": "collect",
+    "specCombinators.schema/properties/appointment/properties/method.post": "post",
+    "specCombinators.schema/properties/appointment/properties/method.none": "none",
+    "specCombinators.ui.elements.1.elements.4.elements.2.label": "With a UI rule",
+    "specCombinators.ui.elements.1.elements.4.elements.3.label": "Without a UI rule"
   },
   "bg": {
     "confirm.branchChange.title": "Смяна на начина за връзка?",
@@ -173,6 +178,11 @@
     "By post": "По пощата",
     "Postcode": "Пощенски код",
     "Address": "Адрес",
-    "Do not send": "Без изпращане"
+    "Do not send": "Без изпращане",
+    "specCombinators.schema/properties/appointment/properties/method.collect": "Вземане на място",
+    "specCombinators.schema/properties/appointment/properties/method.post": "Поща",
+    "specCombinators.schema/properties/appointment/properties/method.none": "Без избор",
+    "specCombinators.ui.elements.1.elements.4.elements.2.label": "С правило за интерфейса",
+    "specCombinators.ui.elements.1.elements.4.elements.3.label": "Без правило за интерфейса"
   }
 }

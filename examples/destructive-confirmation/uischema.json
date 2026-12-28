@@ -11,7 +11,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "One policy, every renderer. Config sets it; an element may override it."
+              "text": "One policy, every renderer. Config sets it; an element may override it.",
+              "i18n": "specDestructiveConfirmation.ui.elements.0.elements.0.elements.0"
             },
             {
               "type": "Control",
@@ -39,7 +40,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "The same delete, in the other array renderers"
+              "text": "The same delete, in the other array renderers",
+              "i18n": "specDestructiveConfirmation.ui.elements.0.elements.1.elements.0"
             },
             {
               "type": "Control",
@@ -65,7 +67,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Type changes: complex asks only for a nonempty container. Tree Delete always asks."
+              "text": "Type changes: complex asks only for a nonempty container. Tree Delete always asks.",
+              "i18n": "specDestructiveConfirmation.ui.elements.0.elements.2.elements.0"
             },
             {
               "type": "Control",
@@ -84,7 +87,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Branch changes"
+              "text": "Branch changes",
+              "i18n": "specDestructiveConfirmation.ui.elements.0.elements.3.elements.0"
             },
             {
               "type": "Control",
@@ -94,7 +98,7 @@
               "type": "Control",
               "scope": "#/properties/compositeRows",
               "options": {
-                "table": true
+                "variant": "table"
               }
             }
           ]

@@ -6,7 +6,8 @@
   "elements": [
     {
       "type": "Label",
-      "text": "Presentation elements read nothing and write nothing."
+      "text": "Presentation elements read nothing and write nothing.",
+      "i18n": "specPresentation.ui.elements.0"
     },
     {
       "type": "Categorization",
@@ -18,7 +19,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "A static image: src and alt are top-level fields."
+              "text": "A static image: src and alt are top-level fields.",
+              "i18n": "specPresentation.ui.elements.1.elements.0.elements.0"
             },
             {
               "type": "ImageView",
@@ -35,7 +37,8 @@
               },
               "options": {
                 "width": 640
-              }
+              },
+              "i18n": "specPresentation.ui.elements.1.elements.0.elements.1"
             },
             {
               "type": "Control",
@@ -46,7 +49,8 @@
             },
             {
               "type": "Label",
-              "text": "A data-bound image: scope resolves against the form data. Clear the field and the image goes, quietly."
+              "text": "A data-bound image: scope resolves against the form data. Clear the field and the image goes, quietly.",
+              "i18n": "specPresentation.ui.elements.1.elements.0.elements.4"
             },
             {
               "type": "ImageView",
@@ -54,7 +58,8 @@
               "alt": "Course completion badge",
               "options": {
                 "width": 640
-              }
+              },
+              "i18n": "specPresentation.ui.elements.1.elements.0.elements.5"
             },
             {
               "type": "Control",
@@ -65,7 +70,8 @@
             },
             {
               "type": "Label",
-              "text": "Decorative: alt is empty on purpose, so a screen reader skips it."
+              "text": "Decorative: alt is empty on purpose, so a screen reader skips it.",
+              "i18n": "specPresentation.ui.elements.1.elements.0.elements.8"
             },
             {
               "type": "ImageView",
@@ -73,9 +79,11 @@
               "alt": "",
               "options": {
                 "width": 640
-              }
+              },
+              "i18n": "specPresentation.ui.elements.1.elements.0.elements.9"
             }
-          ]
+          ],
+          "i18n": "specPresentation.ui.elements.1.elements.0"
         },
         {
           "type": "Category",
@@ -84,36 +92,43 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Navigation. A Button invokes a command; a Link goes somewhere."
+              "text": "Navigation. A Button invokes a command; a Link goes somewhere.",
+              "i18n": "specPresentation.ui.elements.1.elements.1.elements.0"
             },
             {
               "type": "Link",
               "label": "Course catalogue",
-              "href": "https://example.com/courses"
+              "href": "https://example.com/courses",
+              "i18n": "specPresentation.ui.elements.1.elements.1.elements.1"
             },
             {
               "type": "Link",
               "label": "Opens in a new tab",
               "href": "https://example.com/courses",
-              "target": "_blank"
+              "target": "_blank",
+              "i18n": "specPresentation.ui.elements.1.elements.1.elements.2"
             },
             {
               "type": "Label",
-              "text": "An empty href renders plain text rather than inventing a destination."
+              "text": "An empty href renders plain text rather than inventing a destination.",
+              "i18n": "specPresentation.ui.elements.1.elements.1.elements.3"
             },
             {
               "type": "Link",
               "label": "Not yet published",
-              "href": ""
+              "href": "",
+              "i18n": "specPresentation.ui.elements.1.elements.1.elements.4"
             },
             {
               "type": "Label",
-              "text": "A scheme the URL policy refuses stays readable and stays inert."
+              "text": "A scheme the URL policy refuses stays readable and stays inert.",
+              "i18n": "specPresentation.ui.elements.1.elements.1.elements.5"
             },
             {
               "type": "Link",
               "label": "Refused by policy",
-              "href": "javascript:alert(1)"
+              "href": "javascript:alert(1)",
+              "i18n": "specPresentation.ui.elements.1.elements.1.elements.6"
             },
             {
               "type": "Link",
@@ -137,9 +152,11 @@
             {
               "type": "Link",
               "label": "Untranslated link",
-              "href": "/untranslated"
+              "href": "/untranslated",
+              "i18n": "specPresentation.ui.elements.1.elements.1.elements.10"
             }
-          ]
+          ],
+          "i18n": "specPresentation.ui.elements.1.elements.1"
         },
         {
           "type": "Category",
@@ -148,7 +165,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Above this control: the default 32 pixel Spacer."
+              "text": "Above this control: the default 32 pixel Spacer.",
+              "i18n": "specPresentation.ui.elements.1.elements.2.elements.0"
             },
             {
               "type": "Spacer"
@@ -163,14 +181,16 @@
             },
             {
               "type": "Label",
-              "text": "Above this label: a 64 pixel Spacer, set by the top-level size field."
+              "text": "Above this label: a 64 pixel Spacer, set by the top-level size field.",
+              "i18n": "specPresentation.ui.elements.1.elements.2.elements.4"
             },
             {
               "type": "Separator"
             },
             {
               "type": "Label",
-              "text": "A horizontal Separator sits above. Below, a vertical one divides a row."
+              "text": "A horizontal Separator sits above. Below, a vertical one divides a row.",
+              "i18n": "specPresentation.ui.elements.1.elements.2.elements.6"
             },
             {
               "type": "HorizontalLayout",
@@ -202,7 +222,8 @@
               "type": "Spacer",
               "size": 0
             }
-          ]
+          ],
+          "i18n": "specPresentation.ui.elements.1.elements.2"
         }
       ]
     }

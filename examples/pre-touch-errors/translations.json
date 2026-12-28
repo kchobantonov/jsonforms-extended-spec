@@ -30,7 +30,8 @@
     "specPreTouch.ui.elements.0.elements.0.elements.0.text": "Every error below is visible. Turn on Enable Filter Errors Before Touch to hide only the required ones.",
     "specPreTouch.ui.elements.0.elements.1.elements.0.text": "This one opts out, so its required error stays visible either way.",
     "specPreTouch.ui.elements.0.elements.2.elements.0.text": "Errors that are not required errors",
-    "specPreTouch.ui.elements.0.elements.3.elements.0.text": "A summary over children that can be touched"
+    "specPreTouch.ui.elements.0.elements.3.elements.0.text": "A summary over children that can be touched",
+    "specPreTouch.schema.label": "Supplier onboarding"
   },
   "bg": {
     "error.required": "Полето е задължително.",
@@ -63,6 +64,7 @@
     "specPreTouch.ui.elements.0.elements.0.elements.0.text": "Всички грешки по-долу са видими. Включете филтрирането на грешки преди посещение на полето, за да скриете само тези за задължителни полета.",
     "specPreTouch.ui.elements.0.elements.1.elements.0.text": "За това поле филтрирането е изключено, затова грешката за задължително поле остава видима.",
     "specPreTouch.ui.elements.0.elements.2.elements.0.text": "Грешки, които не са за задължителни полета",
-    "specPreTouch.ui.elements.0.elements.3.elements.0.text": "Обобщение на вложени полета, които могат да бъдат посетени"
+    "specPreTouch.ui.elements.0.elements.3.elements.0.text": "Обобщение на вложени полета, които могат да бъдат посетени",
+    "specPreTouch.schema.label": "Въвеждане на доставчик"
   }
 }

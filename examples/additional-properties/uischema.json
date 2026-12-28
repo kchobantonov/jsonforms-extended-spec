@@ -14,7 +14,8 @@
               "elements": [
                 {
                   "type": "Label",
-                  "text": "Dynamic properties: what a key may be called, and how each one is edited."
+                  "text": "Dynamic properties: what a key may be called, and how each one is edited.",
+                  "i18n": "specAdditionalProperties.ui.elements.0.elements.0.elements.0.elements.0"
                 },
                 {
                   "type": "Control",
@@ -45,7 +46,8 @@
               "elements": [
                 {
                   "type": "Label",
-                  "text": "Keys that arrived from elsewhere"
+                  "text": "Keys that arrived from elsewhere",
+                  "i18n": "specAdditionalProperties.ui.elements.0.elements.1.elements.0.elements.0"
                 },
                 {
                   "type": "Control",
@@ -65,7 +67,8 @@
               "elements": [
                 {
                   "type": "Label",
-                  "text": "An element option overriding the global default"
+                  "text": "An element option overriding the global default",
+                  "i18n": "specAdditionalProperties.ui.elements.0.elements.2.elements.0.elements.0"
                 },
                 {
                   "type": "Control",
@@ -88,7 +91,8 @@
               "elements": [
                 {
                   "type": "Label",
-                  "text": "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed."
+                  "text": "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed.",
+                  "i18n": "specAdditionalProperties.ui.elements.0.elements.3.elements.0.elements.0"
                 },
                 {
                   "type": "Control",

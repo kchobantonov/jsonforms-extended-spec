@@ -3,6 +3,9 @@ import extended from '../schemas/jsonforms-extended-uischema.schema.json' with {
 import dynamic from '../schemas/jsonforms-dynamic-uischema.schema.json' with { type: 'json' };
 import rule from '../schemas/jsonforms-rule.schema.json' with { type: 'json' };
 import scoped from '../schemas/jsonforms-scoped-uischema.schema.json' with { type: 'json' };
+import commonConfig from '../schemas/jsonforms-config.schema.json' with { type: 'json' };
+import extendedConfig from '../schemas/jsonforms-extended-config.schema.json' with { type: 'json' };
+export { uiSchemaWarnings } from './diagnostics.js';
 
 const sources = {
   'jsonforms-uischema.schema.json': common,
@@ -10,6 +13,8 @@ const sources = {
   'jsonforms-dynamic-uischema.schema.json': dynamic,
   'jsonforms-rule.schema.json': rule,
   'jsonforms-scoped-uischema.schema.json': scoped,
+  'jsonforms-config.schema.json': commonConfig,
+  'jsonforms-extended-config.schema.json': extendedConfig,
 };
 
 function bundleReference(reference, owner) {
@@ -53,6 +58,13 @@ export const uiSchemaEditorSchema = {
   title: extended.title,
   definitions,
   allOf: [{ $ref: elementReference }],
+};
+
+export const configEditorSchema = {
+  $schema: draft,
+  title: extendedConfig.title,
+  definitions,
+  allOf: [{ $ref: '#/definitions/jsonforms-extended-config.schema.json' }],
 };
 
 export const uiSchemaRegistryEditorSchema = {

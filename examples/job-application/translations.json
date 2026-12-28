@@ -190,7 +190,27 @@
         "references": "References"
       }
     },
-    "Job Application": "Job Application"
+    "Job Application": "Job Application",
+    "specJobApplication.schema.label": "Job Application",
+    "specJobApplication.schema.description": "A schema for a job application form capturing personal details, job preferences, experience, and other necessary information.",
+    "applicant.gender.male": "Male",
+    "applicant.gender.female": "Female",
+    "applicant.gender.prefer_not_to_say": "Prefer not to say",
+    "specJobApplication.schema.properties.preferences.properties.workType.FULL_TIME": "Full time",
+    "specJobApplication.schema.properties.preferences.properties.workType.PART_TIME": "Part time",
+    "specJobApplication.schema.properties.preferences.properties.workType.CONTRACT": "Contract",
+    "specJobApplication.ui.elements.0.elements.0.label": "English",
+    "specJobApplication.ui.elements.0.elements.1.label": "Български",
+    "specJobApplication.ui.elements.0.elements.2.label": "Toggle Theme",
+    "specJobApplication.ui.elements.1.elements.0.label": "Personal Information",
+    "specJobApplication.ui.elements.1.elements.1.label": "Position Information",
+    "specJobApplication.ui.elements.1.elements.2.label": "Skills",
+    "specJobApplication.ui.elements.1.elements.3.label": "Experience",
+    "specJobApplication.ui.elements.1.elements.4.label": "Job Preferences",
+    "specJobApplication.ui.elements.1.elements.5.label": "Agreements",
+    "specJobApplication.ui.elements.1.elements.6.label": "Resume",
+    "specJobApplication.ui.elements.1.elements.7.label": "References",
+    "specJobApplication.registry.0.elements.0.elements.0.alt": "Profile Picture"
   },
   "bg": {
     "applicant": {
@@ -383,6 +403,26 @@
         "resume": "Автобиография",
         "references": "Препоръки"
       }
-    }
+    },
+    "specJobApplication.schema.label": "Кандидатстване за работа",
+    "specJobApplication.schema.description": "Схема на формуляр за кандидатстване за работа с лични данни, предпочитания, опит и друга необходима информация.",
+    "applicant.gender.male": "Мъж",
+    "applicant.gender.female": "Жена",
+    "applicant.gender.prefer_not_to_say": "Предпочитам да не казвам",
+    "specJobApplication.schema.properties.preferences.properties.workType.FULL_TIME": "Пълно работно време",
+    "specJobApplication.schema.properties.preferences.properties.workType.PART_TIME": "Частично работно време",
+    "specJobApplication.schema.properties.preferences.properties.workType.CONTRACT": "Договор",
+    "specJobApplication.ui.elements.0.elements.0.label": "English",
+    "specJobApplication.ui.elements.0.elements.1.label": "Български",
+    "specJobApplication.ui.elements.0.elements.2.label": "Смени тема",
+    "specJobApplication.ui.elements.1.elements.0.label": "Лична информация",
+    "specJobApplication.ui.elements.1.elements.1.label": "Информация за позицията",
+    "specJobApplication.ui.elements.1.elements.2.label": "Умения",
+    "specJobApplication.ui.elements.1.elements.3.label": "Опит",
+    "specJobApplication.ui.elements.1.elements.4.label": "Предпочитания за работа",
+    "specJobApplication.ui.elements.1.elements.5.label": "Съгласия",
+    "specJobApplication.ui.elements.1.elements.6.label": "Автобиография",
+    "specJobApplication.ui.elements.1.elements.7.label": "Препоръки",
+    "specJobApplication.registry.0.elements.0.elements.0.alt": "Профилна снимка"
   }
 }

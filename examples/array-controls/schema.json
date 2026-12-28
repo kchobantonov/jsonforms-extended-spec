@@ -14,7 +14,8 @@
           "title": {
             "type": "string",
             "title": "Title",
-            "minLength": 3
+            "minLength": 3,
+            "i18n": "specArrayControls.schema.properties.sessions.items.properties.title"
           },
           "track": {
             "type": "string",
@@ -22,23 +23,28 @@
             "oneOf": [
               {
                 "const": "eng",
-                "title": "Engineering"
+                "title": "Engineering",
+                "i18n": "specArrayControls.schema.properties.sessions.items.properties.track.oneOf.0.label"
               },
               {
                 "const": "des",
-                "title": "Design"
+                "title": "Design",
+                "i18n": "specArrayControls.schema.properties.sessions.items.properties.track.oneOf.1.label"
               },
               {
                 "const": "ops",
-                "title": "Operations"
+                "title": "Operations",
+                "i18n": "specArrayControls.schema.properties.sessions.items.properties.track.oneOf.2.label"
               }
-            ]
+            ],
+            "i18n": "specArrayControls.schema.properties.sessions.items.properties.track"
           },
           "minutes": {
             "type": "integer",
             "title": "Minutes",
             "minimum": 15,
-            "maximum": 120
+            "maximum": 120,
+            "i18n": "specArrayControls.schema.properties.sessions.items.properties.minutes"
           },
           "room": {
             "type": "object",
@@ -46,16 +52,20 @@
             "properties": {
               "name": {
                 "type": "string",
-                "title": "Name"
+                "title": "Name",
+                "i18n": "specArrayControls.schema.properties.sessions.items.properties.room.properties.name"
               },
               "floor": {
                 "type": "integer",
-                "title": "Floor"
+                "title": "Floor",
+                "i18n": "specArrayControls.schema.properties.sessions.items.properties.room.properties.floor"
               }
-            }
+            },
+            "i18n": "specArrayControls.schema.properties.sessions.items.properties.room"
           }
         }
-      }
+      },
+      "i18n": "specArrayControls.schema.properties.sessions"
     },
     "speakers": {
       "type": "array",
@@ -69,7 +79,8 @@
           "name": {
             "type": "string",
             "title": "Name",
-            "minLength": 2
+            "minLength": 2,
+            "i18n": "specArrayControls.schema.properties.speakers.items.properties.name"
           },
           "track": {
             "type": "string",
@@ -77,31 +88,38 @@
             "oneOf": [
               {
                 "const": "eng",
-                "title": "Engineering"
+                "title": "Engineering",
+                "i18n": "specArrayControls.schema.properties.speakers.items.properties.track.oneOf.0.label"
               },
               {
                 "const": "des",
-                "title": "Design"
+                "title": "Design",
+                "i18n": "specArrayControls.schema.properties.speakers.items.properties.track.oneOf.1.label"
               },
               {
                 "const": "ops",
-                "title": "Operations"
+                "title": "Operations",
+                "i18n": "specArrayControls.schema.properties.speakers.items.properties.track.oneOf.2.label"
               }
-            ]
+            ],
+            "i18n": "specArrayControls.schema.properties.speakers.items.properties.track"
           },
           "bio": {
             "type": "string",
-            "title": "Biography"
+            "title": "Biography",
+            "i18n": "specArrayControls.schema.properties.speakers.items.properties.bio"
           },
           "links": {
             "type": "array",
             "title": "Links",
             "items": {
               "type": "string"
-            }
+            },
+            "i18n": "specArrayControls.schema.properties.speakers.items.properties.links"
           }
         }
-      }
+      },
+      "i18n": "specArrayControls.schema.properties.speakers"
     },
     "announcements": {
       "type": "array",
@@ -111,7 +129,8 @@
         "properties": {
           "text": {
             "type": "string",
-            "title": "Text"
+            "title": "Text",
+            "i18n": "specArrayControls.schema.properties.announcements.items.properties.text"
           },
           "audience": {
             "type": "object",
@@ -119,16 +138,20 @@
             "properties": {
               "role": {
                 "type": "string",
-                "title": "Role"
+                "title": "Role",
+                "i18n": "specArrayControls.schema.properties.announcements.items.properties.audience.properties.role"
               },
               "region": {
                 "type": "string",
-                "title": "Region"
+                "title": "Region",
+                "i18n": "specArrayControls.schema.properties.announcements.items.properties.audience.properties.region"
               }
-            }
+            },
+            "i18n": "specArrayControls.schema.properties.announcements.items.properties.audience"
           }
         }
-      }
+      },
+      "i18n": "specArrayControls.schema.properties.announcements"
     },
     "sponsors": {
       "type": "array",
@@ -142,7 +165,8 @@
           "name": {
             "type": "string",
             "title": "Name",
-            "minLength": 2
+            "minLength": 2,
+            "i18n": "specArrayControls.schema.properties.sponsors.items.properties.name"
           },
           "tier": {
             "type": "string",
@@ -150,20 +174,25 @@
             "oneOf": [
               {
                 "const": "gold",
-                "title": "Gold"
+                "title": "Gold",
+                "i18n": "specArrayControls.schema.properties.sponsors.items.properties.tier.oneOf.0.label"
               },
               {
                 "const": "silver",
-                "title": "Silver"
+                "title": "Silver",
+                "i18n": "specArrayControls.schema.properties.sponsors.items.properties.tier.oneOf.1.label"
               }
-            ]
+            ],
+            "i18n": "specArrayControls.schema.properties.sponsors.items.properties.tier"
           },
           "notes": {
             "type": "string",
-            "title": "Notes"
+            "title": "Notes",
+            "i18n": "specArrayControls.schema.properties.sponsors.items.properties.notes"
           }
         }
-      }
+      },
+      "i18n": "specArrayControls.schema.properties.sponsors"
     },
     "tickets": {
       "type": "array",
@@ -173,12 +202,14 @@
         "properties": {
           "code": {
             "type": "string",
-            "title": "Code"
+            "title": "Code",
+            "i18n": "specArrayControls.schema.properties.tickets.items.properties.code"
           },
           "price": {
             "type": "number",
             "title": "Price",
-            "minimum": 0
+            "minimum": 0,
+            "i18n": "specArrayControls.schema.properties.tickets.items.properties.price"
           },
           "holder": {
             "type": "object",
@@ -186,16 +217,20 @@
             "properties": {
               "name": {
                 "type": "string",
-                "title": "Name"
+                "title": "Name",
+                "i18n": "specArrayControls.schema.properties.tickets.items.properties.holder.properties.name"
               },
               "email": {
                 "type": "string",
-                "title": "Email"
+                "title": "Email",
+                "i18n": "specArrayControls.schema.properties.tickets.items.properties.holder.properties.email"
               }
-            }
+            },
+            "i18n": "specArrayControls.schema.properties.tickets.items.properties.holder"
           }
         }
-      }
+      },
+      "i18n": "specArrayControls.schema.properties.tickets"
     },
     "rounds": {
       "type": "array",
@@ -211,12 +246,14 @@
           "name": {
             "type": "string",
             "title": "Name",
-            "minLength": 1
+            "minLength": 1,
+            "i18n": "specArrayControls.schema.properties.rounds.items.properties.name"
           },
           "active": {
             "type": "boolean",
             "title": "Active",
-            "default": true
+            "default": true,
+            "i18n": "specArrayControls.schema.properties.rounds.items.properties.active"
           },
           "window": {
             "type": "object",
@@ -224,16 +261,20 @@
             "properties": {
               "opens": {
                 "type": "string",
-                "title": "Opens"
+                "title": "Opens",
+                "i18n": "specArrayControls.schema.properties.rounds.items.properties.window.properties.opens"
               },
               "closes": {
                 "type": "string",
-                "title": "Closes"
+                "title": "Closes",
+                "i18n": "specArrayControls.schema.properties.rounds.items.properties.window.properties.closes"
               }
-            }
+            },
+            "i18n": "specArrayControls.schema.properties.rounds.items.properties.window"
           }
         }
-      }
+      },
+      "i18n": "specArrayControls.schema.properties.rounds"
     },
     "checklist": {
       "type": "array",
@@ -243,14 +284,17 @@
         "properties": {
           "step": {
             "type": "string",
-            "title": "Step"
+            "title": "Step",
+            "i18n": "specArrayControls.schema.properties.checklist.items.properties.step"
           },
           "done": {
             "type": "boolean",
-            "title": "Done"
+            "title": "Done",
+            "i18n": "specArrayControls.schema.properties.checklist.items.properties.done"
           }
         }
-      }
+      },
+      "i18n": "specArrayControls.schema.properties.checklist"
     },
     "reviewers": {
       "type": "array",
@@ -260,11 +304,13 @@
         "properties": {
           "name": {
             "type": "string",
-            "title": "Name"
+            "title": "Name",
+            "i18n": "specArrayControls.schema.properties.reviewers.items.properties.name"
           },
           "lead": {
             "type": "boolean",
-            "title": "Lead"
+            "title": "Lead",
+            "i18n": "specArrayControls.schema.properties.reviewers.items.properties.lead"
           }
         }
       },
@@ -278,7 +324,8 @@
             "const": true
           }
         }
-      }
+      },
+      "i18n": "specArrayControls.schema.properties.reviewers"
     },
     "staff": {
       "type": "array",
@@ -291,12 +338,14 @@
         "properties": {
           "name": {
             "type": "string",
-            "title": "Name"
+            "title": "Name",
+            "i18n": "specArrayControls.schema.properties.staff.items.properties.name"
           },
           "age": {
             "type": "integer",
             "title": "Age",
-            "minimum": 0
+            "minimum": 0,
+            "i18n": "specArrayControls.schema.properties.staff.items.properties.age"
           },
           "role": {
             "type": "string",
@@ -304,37 +353,44 @@
             "enum": [
               "Coordinator",
               "Technician"
-            ]
+            ],
+            "i18n": "specArrayControls.schema.properties.staff.items.properties.role"
           },
           "badge": {
             "type": "string",
             "title": "Badge color",
             "format": "color",
-            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+            "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+            "i18n": "specArrayControls.schema.properties.staff.items.properties.badge"
           },
           "tenure": {
             "type": "string",
             "title": "Tenure",
-            "format": "duration"
+            "format": "duration",
+            "i18n": "specArrayControls.schema.properties.staff.items.properties.tenure"
           },
           "date": {
             "type": "string",
             "title": "Arrival date",
-            "format": "date"
+            "format": "date",
+            "i18n": "specArrayControls.schema.properties.staff.items.properties.date"
           },
           "time": {
             "type": "string",
             "title": "Start time",
-            "format": "time"
+            "format": "time",
+            "i18n": "specArrayControls.schema.properties.staff.items.properties.time"
           },
           "dateTime": {
             "type": "string",
             "title": "Briefing",
-            "format": "date-time"
+            "format": "date-time",
+            "i18n": "specArrayControls.schema.properties.staff.items.properties.dateTime"
           },
           "active": {
             "type": "boolean",
-            "title": "Active"
+            "title": "Active",
+            "i18n": "specArrayControls.schema.properties.staff.items.properties.active"
           },
           "address": {
             "type": "object",
@@ -342,11 +398,13 @@
             "properties": {
               "street": {
                 "type": "string",
-                "title": "Street"
+                "title": "Street",
+                "i18n": "specArrayControls.schema.properties.staff.items.properties.address.properties.street"
               },
               "city": {
                 "type": "string",
-                "title": "City"
+                "title": "City",
+                "i18n": "specArrayControls.schema.properties.staff.items.properties.address.properties.city"
               },
               "postalCode": {
                 "type": "string",
@@ -358,17 +416,21 @@
                 "title": "Country",
                 "i18n": "staffCountry"
               }
-            }
+            },
+            "i18n": "specArrayControls.schema.properties.staff.items.properties.address"
           },
           "phoneNumbers": {
             "type": "array",
             "title": "Phone numbers",
             "items": {
               "type": "string"
-            }
+            },
+            "i18n": "specArrayControls.schema.properties.staff.items.properties.phoneNumbers"
           }
         }
-      }
+      },
+      "i18n": "specArrayControls.schema.properties.staff"
     }
-  }
+  },
+  "i18n": "specArrayControls.schema"
 }

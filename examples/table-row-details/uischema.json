@@ -9,7 +9,7 @@
           "type": "Control",
           "scope": "#/properties/applicants",
           "options": {
-            "table": true,
+            "variant": "table",
             "rowDetail": {
               "presentation": "dialog",
               "detail": {
@@ -219,7 +219,8 @@
       ],
       "options": {
         "showValidationIndicator": true
-      }
+      },
+      "i18n": "rowDetails.dialog"
     },
     {
       "type": "Category",
@@ -229,7 +230,7 @@
           "type": "Control",
           "scope": "#/properties/applicants",
           "options": {
-            "table": true,
+            "variant": "table",
             "rowDetail": {
               "presentation": "panel",
               "detail": {
@@ -433,7 +434,8 @@
       ],
       "options": {
         "showValidationIndicator": true
-      }
+      },
+      "i18n": "rowDetails.side_panel"
     },
     {
       "type": "Category",
@@ -443,7 +445,7 @@
           "type": "Control",
           "scope": "#/properties/applicants",
           "options": {
-            "table": true,
+            "variant": "table",
             "rowDetail": {
               "presentation": "panel",
               "placement": "bottom",
@@ -648,7 +650,8 @@
       ],
       "options": {
         "showValidationIndicator": true
-      }
+      },
+      "i18n": "rowDetails.bottom_panel"
     },
     {
       "type": "Category",
@@ -868,7 +871,8 @@
       ],
       "options": {
         "showValidationIndicator": true
-      }
+      },
+      "i18n": "rowDetails.ag_grid_dialog"
     },
     {
       "type": "Category",
@@ -1082,7 +1086,8 @@
       ],
       "options": {
         "showValidationIndicator": true
-      }
+      },
+      "i18n": "rowDetails.ag_grid_side_panel"
     },
     {
       "type": "Category",
@@ -1297,7 +1302,8 @@
       ],
       "options": {
         "showValidationIndicator": true
-      }
+      },
+      "i18n": "rowDetails.ag_grid_bottom_panel"
     }
   ]
 }

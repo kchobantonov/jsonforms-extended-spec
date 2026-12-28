@@ -29,7 +29,8 @@
         },
         "gender": {
           "type": "string",
-          "enum": ["male", "female", "prefer_not_to_say"]
+          "enum": ["male", "female", "prefer_not_to_say"],
+          "i18n": "applicant.gender"
         },
         "dateOfBirth": {
           "type": "string",
@@ -147,7 +148,8 @@
         },
         "workType": {
           "type": "string",
-          "enum": ["FULL_TIME", "PART_TIME", "CONTRACT"]
+          "enum": ["FULL_TIME", "PART_TIME", "CONTRACT"],
+          "i18n": "specJobApplication.schema.properties.preferences.properties.workType"
         }
       },
       "required": ["workType"]
@@ -157,7 +159,8 @@
       "properties": {
         "termsAccepted": {
           "type": "boolean",
-          "enum": [true]
+          "enum": [true],
+          "i18n": "specJobApplication.schema.properties.agreements.properties.termsAccepted"
         },
         "subscribeNewsletter": {
           "type": "boolean"
@@ -190,5 +193,6 @@
       "maxItems": 20
     }
   },
-  "required": ["applicant", "jobDetails", "skills", "experience", "preferences", "agreements"]
+  "required": ["applicant", "jobDetails", "skills", "experience", "preferences", "agreements"],
+  "i18n": "specJobApplication.schema"
 }

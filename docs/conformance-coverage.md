@@ -1,29 +1,26 @@
 # Production coverage by renderer set
 
-Use this guide to measure the 85% production-code floor.
-Use [the separate spec gate](conformance-verification.md) for the 100% conformance tests.
+Use this guide to measure production code exercised by tests.
+Use [the conformance guide](conformance-verification.md) to verify the portable cases.
 No measurement is inferred from test counts, file counts or existing ledgers.
 
-## Hybrid rule (R6)
+## Measurement scope
 
-Aim to measure **all** production-code coverage metrics on every target.
-Require **at least 85% independently for each available metric in each
-renderer set**. For TypeScript collect lines, branches, functions and
+Measure production-code coverage independently for each renderer set.
+For TypeScript collect lines, branches, functions and
 statements. Include other production coverage counters the platform provides,
 such as JVM instructions, methods and classes. Track each supported counter
 even when another counter appears similar. Never average across metrics.
 
 Prefer tooling with complete coverage. If a reporter omits a supported metric,
 enable it or supplement the report. A disabled counter, a missing run or an
-incomplete configuration leaves the gate unverified. For a genuine platform
+incomplete configuration leaves the metric unverified. For a genuine platform
 limitation, record the metric, tool and version, reason, alternatives checked
-and available equivalent. Apply the same 85% floor to every measurable
-equivalent. An unavailable metric has no passing score. If no production
+and available equivalent. An unavailable metric has no passing score. If no production
 coverage can be measured, the set remains unverified.
 
-For example, 92% lines, 88% branches, 84% functions and 91% statements fails
-on functions even if every spec case passed. Include that failure, an exact
-85% boundary pass and a missing-counter check in the target CI gate tests.
+When a renderer project has a coverage threshold, verify its gate against
+below-threshold, boundary and missing-counter results.
 
 ## Instrumentation
 

@@ -1,14 +1,14 @@
 # Translation portability review
 
 **Decision R4 C.** Preserve JSON Forms keys, callbacks and CEL catalogs.
-The [optional ICU profile](spec.md#910-optional-icu-messageformat-catalog-profile)
+The [optional ICU profile](../docs/spec.md#910-optional-icu-messageformat-catalog-profile)
 has [portable fixtures](../conformance/icu.json). Pilot one count message
 through a real translator and rendered control.
 Start with the error count on a closed Group. It needs an accessible localized
 sentence even when the UI shows only a number. A second useful case is the
 number of matching reviewers after a directory search.
 
-This review distinguishes the [current contract](spec.md#98-renderer-owned-strings)
+This review distinguishes the [current contract](../docs/spec.md#98-renderer-owned-strings)
 from proposals. The [localization cases](../conformance/localization.json)
 separate those tracks. Baseline rendering remains independent of ICU support.
 
@@ -16,7 +16,7 @@ separate those tracks. Baseline rendering remains independent of ICU support.
 
 | Entry point | Current contract | Verification |
 | --- | --- | --- |
-| Authored, interpolated Label | Resolve the translated template, then use [§9.1](spec.md#91-one-expression-language-and-two-scopes). Only authored parameter expressions see permitted ambient values. The message sees declared parameters, including existing conditional expressions. | Reorder parameters in translation, repeat and omit them, change locale, preserve braces in values. Avoid a first formatting pass in the catalog translator. |
+| Authored, interpolated Label | Resolve the translated template, then use [§9.1](../docs/spec.md#91-one-expression-language-and-two-scopes). Only authored parameter expressions see permitted ambient values. The message sees declared parameters, including existing conditional expressions. | Reorder parameters in translation, repeat and omit them, change locale, preserve braces in values. Avoid a first formatting pass in the catalog translator. |
 | Renderer-owned tooltip, action, empty state or accessible name | Pass the localized bundle value as the translator's default, falling back to the documented default. The host translator owns placeholder handling. | Use an incomplete form catalog. Check both the visible action and accessible name, including icon-only controls. |
 | Validation | Keep control-specific overrides, keyword fallback and validator text separate. A missing probe with no default must remain missing. A resolved empty string does not make data valid. | Exercise a field-specific hit, fallback to a global keyword, and an untranslated validator error after locale replacement. Refresh existing validator text through the host lifecycle. |
 
@@ -58,7 +58,7 @@ region or script. Keep a separate formatting locale so the selected bundle
 does not erase region or numbering preferences. At each locale try the form override
 and then the renderer bundle before trying the next locale. After the
 requested hierarchy, use the configured fallback hierarchy (default `en`)
-and finally the documented message. See [§9.9](spec.md#99-a-missing-translation-falls-back-to-the-locale-then-to-the-default).
+and finally the documented message. See [§9.9](../docs/spec.md#99-a-missing-translation-falls-back-to-the-locale-then-to-the-default).
 Compare partial-catalog results during migration, recording the source and
 locale for each hit. Keep that information outside the authored document.
 CLDR inheritance for formatting is separate from catalog lookup.

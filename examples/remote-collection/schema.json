@@ -5,11 +5,13 @@
     "properties": {
       "name": {
         "type": "string",
-        "title": "Name"
+        "title": "Name",
+        "i18n": "specRemoteCollection.schema.items.properties.name"
       },
       "country": {
         "type": "string",
-        "title": "Country"
+        "title": "Country",
+        "i18n": "specRemoteCollection.schema.items.properties.country"
       }
     }
   }

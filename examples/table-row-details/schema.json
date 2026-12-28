@@ -7,27 +7,33 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.name"
           },
           "email": {
             "type": "string",
-            "format": "email"
+            "format": "email",
+            "i18n": "detailExample.email"
           },
           "notes": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "i18n": "detailExample.notes"
           },
           "contact": {
             "type": "object",
             "title": "Contact",
             "properties": {
               "city": {
-                "type": "string"
+                "type": "string",
+                "i18n": "detailExample.city"
               },
               "phone": {
-                "type": "string"
+                "type": "string",
+                "i18n": "detailExample.phone"
               }
-            }
+            },
+            "i18n": "specTableRowDetails.schema.properties.applicants.items.properties.contact"
           },
           "experience": {
             "type": "array",
@@ -36,26 +42,33 @@
               "type": "object",
               "properties": {
                 "company": {
-                  "type": "string"
+                  "type": "string",
+                  "i18n": "detailExample.company"
                 },
                 "role": {
-                  "type": "string"
+                  "type": "string",
+                  "i18n": "detailExample.role"
                 },
                 "years": {
                   "type": "integer",
-                  "minimum": 0
+                  "minimum": 0,
+                  "i18n": "detailExample.years"
                 }
               }
-            }
+            },
+            "i18n": "specTableRowDetails.schema.properties.applicants.items.properties.experience"
           },
           "firstName": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.firstName"
           },
           "lastName": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.lastName"
           }
         }
-      }
+      },
+      "i18n": "detailExample.applicants"
     }
   }
 }

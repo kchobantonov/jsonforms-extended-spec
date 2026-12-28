@@ -21,6 +21,27 @@ export function dataSchemaValidator(schema, config) {
   return valid;
 }
 
+export function compileDataSchema(schema, config, { dataReferences = false } = {}) {
+  const uri = schema?.$schema ?? config?.jsonformsExtended?.defaultSchemaDialect;
+  const Validator = uri === draft2020Uri || uri === draft2020Uri + '#' ? Ajv2020 : Ajv;
+  const ajv = addFormats(new Validator({
+    allErrors: true,
+    strict: false,
+    addUsedSchema: false,
+    $data: dataReferences,
+    logger: false,
+  }), { keywords: dataReferences });
+  return ajv.compile(schema);
+}
+
+export function validateExampleData(schema, config, profile, data, expectedErrors = []) {
+  const validate = compileDataSchema(schema, config, profile);
+  validate(data);
+  const errors = (validate.errors ?? []).map(({ instancePath, keyword }) => [instancePath, keyword]);
+  const fingerprint = pairs => pairs.map(pair => JSON.stringify(pair)).sort().join('\n');
+  return { matches: fingerprint(errors) === fingerprint(expectedErrors), errors };
+}
+
 export const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
 export async function validators(root) {
   const ajv = new Ajv({ allErrors: true, strict: false, $data: true, validateFormats: false });
@@ -54,12 +75,20 @@ export async function validateProject(root) {
   const checks = await validators(root);
   const catalog = await readJson(join(root, 'examples/catalog.json'));
   const invalid = await readJson(join(root, 'conformance/expected-invalid.json'));
+  const dataExpectations = new Map(
+    (await readJson(join(root, 'conformance/expected-example-data-errors.json')))
+      .map(({ file, errors }) => [file, errors]),
+  );
+  const uncheckedExpectations = new Set(dataExpectations.keys());
   const failures = [];
   let checked = 0;
   for (const entry of catalog) {
     if (checks['example.schema.json'] && !checks['example.schema.json'](entry)) failures.push(`${entry.id}: invalid catalog entry`);
     const config = entry.files.includes('config.json')
       ? await readJson(join(root, 'examples', entry.id, 'config.json'))
+      : undefined;
+    const schema = entry.files.includes('schema.json')
+      ? await readJson(join(root, 'examples', entry.id, 'schema.json'))
       : undefined;
     const exampleValidators = {
       'schema.json': dataSchemaValidator,
@@ -68,7 +97,23 @@ export async function validateProject(root) {
       'config.json': checks['jsonforms-extended-config.schema.json'],
     };
     for (const file of entry.files) {
-      const data = file === 'config.json' ? config : await readJson(join(root, 'examples', entry.id, file));
+      const data = file === 'config.json' ? config
+        : file === 'schema.json' ? schema
+        : await readJson(join(root, 'examples', entry.id, file));
+      if (schema !== undefined && (file === 'data.json' || file.endsWith('-data.json'))) {
+        const key = `${entry.id}/${file}`;
+        const expected = dataExpectations.get(key) ?? [];
+        uncheckedExpectations.delete(key);
+        try {
+          const result = validateExampleData(schema, config, entry.dataValidation, data, expected);
+          if (!result.matches) {
+            failures.push(`${key}: expected validation errors ${JSON.stringify(expected)}, received ${JSON.stringify(result.errors)}`);
+          }
+        } catch (error) {
+          failures.push(`${key}: could not validate example data: ${error.message}`);
+        }
+        checked++;
+      }
       if (Object.hasOwn(exampleValidators, file)) {
         const validate = exampleValidators[file];
         const validateDocument = () => file === 'schema.json' ? validate(data, config) : validate(data);
@@ -106,6 +151,7 @@ export async function validateProject(root) {
     }
     try { await readFile(join(root, 'examples', entry.id, 'README.md')); } catch { failures.push(`${entry.id}: missing walkthrough`); }
   }
+  for (const key of uncheckedExpectations) failures.push(`${key}: unused example data expectation`);
   if (failures.length) throw new Error(failures.join('\n'));
   return { examples: catalog.length, documents: checked, schemas: Object.keys(checks).length };
 }

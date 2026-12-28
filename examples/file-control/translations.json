@@ -19,7 +19,9 @@
     "featureNavigation.section1.label": "Multiple files",
     "featureNavigation.section2.label": "Single-file encodings",
     "featureNavigation.section3.label": "File-size limits",
-    "featureNavigation.section4.label": "Table cells"
+    "featureNavigation.section4.label": "Table cells",
+    "specFileControl.schema.label": "Supplier attachments",
+    "attachments.file.description": "Select one local document for this row."
   },
   "bg": {
     "intro.text": "Прикачете локални файлове и разгледайте записаната стойност. Основните прикачени файлове са ограничени до 1 MiB; малкият текстов файл трябва да съдържа 1–1023 байта.",
@@ -41,6 +43,8 @@
     "featureNavigation.section1.label": "Няколко файла",
     "featureNavigation.section2.label": "Кодиране на единичен файл",
     "featureNavigation.section3.label": "Ограничения за размер",
-    "featureNavigation.section4.label": "Клетки в таблица"
+    "featureNavigation.section4.label": "Клетки в таблица",
+    "specFileControl.schema.label": "Приложения от доставчика",
+    "attachments.file.description": "Изберете един локален документ за този ред."
   }
 }

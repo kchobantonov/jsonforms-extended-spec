@@ -7,10 +7,12 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.name"
           },
           "note": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.note"
           }
         }
       }
@@ -21,10 +23,12 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.name"
           },
           "note": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.note"
           }
         }
       }
@@ -35,10 +39,12 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.name"
           },
           "note": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.note"
           }
         }
       }
@@ -49,10 +55,12 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.name"
           },
           "note": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.note"
           }
         }
       }
@@ -63,10 +71,12 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.name"
           },
           "note": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.note"
           }
         }
       }
@@ -77,10 +87,12 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.name"
           },
           "note": {
-            "type": "string"
+            "type": "string",
+            "i18n": "detailExample.note"
           }
         }
       }

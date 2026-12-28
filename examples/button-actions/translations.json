@@ -26,7 +26,9 @@
     "nativeAsync.label": "Async function",
     "fullName.label": "Full name",
     "email.label": "Email",
-    "newsletter.label": "Newsletter"
+    "newsletter.label": "Newsletter",
+    "specButtonActions.ui.elements.4.elements.0.elements.1.elements.0.label": "English",
+    "specButtonActions.ui.elements.4.elements.0.elements.1.elements.1.label": "Български"
   },
   "bg": {
     "intro.text": "Бутонът изпълнява команда. Той не знае какво означава тя - подава я на приложението и изчаква.",
@@ -55,6 +57,8 @@
     "nativeAsync.label": "Асинхронна функция",
     "fullName.label": "Пълно име",
     "email.label": "Имейл",
-    "newsletter.label": "Бюлетин"
+    "newsletter.label": "Бюлетин",
+    "specButtonActions.ui.elements.4.elements.0.elements.1.elements.0.label": "Английски",
+    "specButtonActions.ui.elements.4.elements.0.elements.1.elements.1.label": "Български"
   }
 }

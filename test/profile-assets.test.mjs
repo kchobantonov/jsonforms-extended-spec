@@ -3,8 +3,32 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import Ajv from 'ajv';
 import Ajv2020 from 'ajv/dist/2020.js';
-import { readJson, validators } from '../scripts/validation.mjs';
+import ajvPackage from 'ajv/package.json' with { type: 'json' };
+import addFormats from 'ajv-formats';
+import { defaultErrorTranslator } from '@jsonforms/core';
+import { compileDataSchema, readJson, validators } from '../scripts/validation.mjs';
 import { suite } from '../conformance/check.mjs';
+
+test('the example catalog documents non-default validator requirements', async () => {
+  const catalog = await readJson('examples/catalog.json');
+  const compile = async (id, validator) =>
+    validator.compile(await readJson(`examples/${id}/schema.json`));
+  const formatValidator = options =>
+    addFormats(new Ajv({ strict: false, ...options }), { keywords: true });
+  for (const id of ['job-application', 'temporal-controls']) {
+    await assert.rejects(compile(id, formatValidator()), /format(?:Maximum|Minimum)/);
+    assert.equal(typeof await compile(id, formatValidator({ $data: true })), 'function');
+    assert.match(catalog.find(entry => entry.id === id).hostRequirements.join(' '), /\$data/);
+  }
+  await assert.rejects(compile('draft-07-metaschema', new Ajv({ strict: false })), /already exists/);
+  assert.equal(typeof await compile('draft-07-metaschema', new Ajv({ strict: false, addUsedSchema: false })), 'function');
+  assert.match(catalog.find(entry => entry.id === 'draft-07-metaschema').hostRequirements.join(' '), /schema ID/);
+  const id = 'default-schema-dialect';
+  const config = await readJson(`examples/${id}/config.json`);
+  assert.match(config.jsonformsExtended.defaultSchemaDialect, /2020-12/);
+  assert.equal(typeof await compile(id, new Ajv2020({ strict: false })), 'function');
+  assert.match(catalog.find(entry => entry.id === id).hostRequirements.join(' '), /2020-12/);
+});
 
 test('gallery states link to portable cases and actual drawing headings', async () => {
   const {document, references} = await readJson('conformance/visuals.json');
@@ -45,15 +69,105 @@ test('2020-12 samples preserve standard expectations independently of validator 
     const validate = ajv.compile(schema);
     for (const sample of samples) {
       const result = validate(sample.data);
-      if (id === 'dialect.contains-tail' && JSON.stringify(sample.data) === '[1,"label",2]') {
-        assert.equal(sample.valid, false, 'Draft 2020-12 rejects the unevaluated index');
-        if (result) {
-          t.diagnostic('Deferred Ajv discrepancy (ajv-validator/ajv#2720): unevaluated tail accepted.');
-          continue;
-        }
+      const gap = sample.knownValidatorGap;
+      if (gap) assert.notEqual(sample.valid, gap.observedValid, id);
+      if (result !== sample.valid && gap?.validator === 'Ajv' && gap.version === ajvPackage.version) {
+        assert.equal(result, gap.observedValid, id);
+        t.diagnostic(`${id}: deferred discrepancy in Ajv ${gap.version} (${gap.issue})`);
+        continue;
       }
       assert.equal(result, sample.valid, id);
     }
+  }
+});
+
+function* layoutControls(ui) {
+  if (!ui || typeof ui !== 'object') return;
+  if (['Control', 'ListWithDetail'].includes(ui.type)) yield ui;
+  for (const child of ui.elements ?? []) yield* layoutControls(child);
+  if (ui.type !== 'TableLayout') return;
+  yield* layoutControls(ui.caption);
+  if (Array.isArray(ui.columns)) {
+    for (const column of ui.columns) yield* layoutControls(column.header);
+  }
+  for (const row of ui.rows ?? []) {
+    for (const cell of row) yield* layoutControls(cell?.element ?? cell);
+  }
+}
+
+function scopeExists(schema, scope) {
+  const pointerParts = pointer => pointer.split('/').slice(1)
+    .map(part => part.replaceAll('~1', '/').replaceAll('~0', '~'));
+  const segments = pointerParts(scope);
+  function localReference(ref) {
+    if (typeof ref !== 'string' || !ref.startsWith('#/')) return undefined;
+    return pointerParts(ref).reduce((node, key) => node?.[key], schema);
+  }
+  function locate(node, position, ancestors = new Set()) {
+    if (position === segments.length) return node !== undefined;
+    if (!node || typeof node !== 'object' || ancestors.has(node)) return false;
+    const key = segments[position];
+    if (Object.hasOwn(node, key) && locate(node[key], position + 1)) return true;
+    const branches = [
+      localReference(node.$ref), node.then, node.else,
+      ...['allOf', 'anyOf', 'oneOf'].flatMap(name => node[name] ?? []),
+    ];
+    const trail = new Set(ancestors).add(node);
+    return branches.some(branch => locate(branch, position, trail));
+  }
+  return (scope === '#' || scope.startsWith('#/')) && locate(schema, 0);
+}
+
+test('scope checks preserve literal keys and inspect conditional branches', () => {
+  const schema = {
+    properties: {
+      '': { then: { properties: { 'a/b~c': { type: 'string' } } } },
+    },
+  };
+  assert.equal(scopeExists(schema, '#/properties//properties/a~1b~0c'), true);
+  assert.equal(scopeExists(schema, '#/properties//properties/typo'), false);
+});
+
+test('inline behavior documents conform to their authoring schemas', async () => {
+  const checks = await validators('.');
+  const vectors = await readJson('conformance/behavior.json');
+  for (const { id, input } of vectors) {
+    for (const field of ['uischema', 'config']) {
+      if (!Object.hasOwn(input, field)) continue;
+      const validate = checks[`jsonforms-extended-${field}.schema.json`];
+      assert.ok(validate(input[field]), `${id}/${field}: ${JSON.stringify(validate.errors)}`);
+    }
+    if (!Object.hasOwn(input, 'schema')) continue;
+    const schemas = id === 'conditional-discovery-reference-context'
+      ? input.roots.map(root => ({ ...root, allOf: [input.schema] }))
+      : [input.schema];
+    for (const schema of schemas) {
+      assert.doesNotThrow(() => compileDataSchema(schema, input.config), `${id}/schema`);
+    }
+    for (const control of layoutControls(input.uischema)) {
+      assert.ok(scopeExists(input.schema, control.scope), `${id} has an unresolved scope ${control.scope}`);
+    }
+  }
+});
+
+test('malformed table fixtures preserve valid authoring shapes and scope order', async () => {
+  const vectors = await readJson('conformance/behavior.json');
+  const { input, expected } = vectors.find(({ id }) => id === 'table-layout-malformed-recovery');
+  const checks = await validators('.');
+  const validateUi = checks['jsonforms-extended-uischema.schema.json'];
+  const validateData = new Ajv().compile(input.schema);
+  assert.equal(validateData(input.data), false);
+  assert.deepEqual(validateData.errors.map(error => error.instancePath), [expected.initialFieldError]);
+  assert.equal(validateData(expected.dataAfterEditing), true);
+
+  for (const { kind, rows } of input.cases) {
+    const ui = { type: 'TableLayout', columns: input.columns, rows };
+    assert.ok(validateUi(ui), `${kind}: ${JSON.stringify(validateUi.errors)}`);
+    const authoredChildren = [
+      ...input.columns.map(column => column.header).filter(Boolean),
+      ...rows.flat().filter(Boolean).map(cell => cell.element ?? cell),
+    ];
+    assert.deepEqual(authoredChildren.map(child => child.scope), expected.recoveredScopesInOrder, kind);
   }
 });
 
@@ -230,9 +344,24 @@ test('a remote array Control accepts a named source and rejects transport config
   }
   assert.equal(view.type, 'Control');
   assert.equal(view.scope, '#');
-  assert.equal(view.options.table, undefined);
+  assert.equal(view.options.variant, undefined);
   assert.equal((await readJson('examples/remote-collection/schema.json')).type, 'array');
-  assert.ok(validate({ ...view, options: { table: true } }));
+  assert.ok(validate({ ...view, options: { variant: 'table' } }));
+});
+
+test('remote compatibility fixture uses one source across presentations and supports the local comparison', async () => {
+  const vectors = await readJson('conformance/behavior.json');
+  const { input } = vectors.find(({ id }) => id === 'remote-collection-requires-host-capability-check');
+  const catalog = await readJson('examples/catalog.json');
+  const example = await readJson(`examples/${input.example}/uischema.json`);
+  const validate = (await validators('.'))['jsonforms-extended-uischema.schema.json'];
+  assert.match(catalog.find(({ id }) => id === input.example).hostRequirements.join(' '), /registry that supports/);
+  for (const view of example.elements.flatMap(category => category.elements)) {
+    assert.equal(view.options.dataSource, input.trustedSourceRegistration);
+    const options = { ...view.options };
+    delete options.dataSource;
+    assert.ok(validate({ ...view, options }), JSON.stringify(validate.errors));
+  }
 });
 
 test('default schema dialect example and config encode the standard dialect URIs', async () => {
@@ -251,4 +380,41 @@ test('default schema dialect example and config encode the standard dialect URIs
   assert.equal(validator.validate(schema, data), false);
   assert.equal(validator.errors[0].keyword, 'dependentRequired');
   assert.equal(validator.validate(schema, {...data, backupEmail: 'backup@example.org'}), true);
+});
+
+test('the collection pagination catalog covers the table and all authored columns', async () => {
+  const schema = await readJson('examples/collection-pagination/schema.json');
+  const catalogs = await readJson('examples/collection-pagination/translations.json');
+  const collection = schema.properties.applicants;
+  const fields = [collection, ...Object.values(collection.items.properties)];
+  for (const field of fields) {
+    assert.equal(typeof field.i18n, 'string', 'Set an explicit catalog prefix for the table or column');
+    for (const catalog of Object.values(catalogs)) {
+      assert.equal(typeof catalog[field.i18n + '.label'], 'string', field.i18n);
+    }
+  }
+});
+
+test('Additional errors binds the server-tab copy in the standalone fixture', async () => {
+  const [{properties}, ui, {en, bg}] = await Promise.all(
+    ['schema', 'uischema', 'translations'].map(file => readJson(`examples/additional-errors/${file}.json`)),
+  );
+  const [submit, clear] = ui.elements[1].elements[0].elements[1].elements;
+  const contact = properties.contact;
+  const labels = [
+    [submit, 'Submit (rejected)', 'Изпрати (отхвърлено)'],
+    [clear, 'Clear them', 'Изчисти грешките'],
+    [contact, 'Contact', 'Контакт'],
+    [contact.properties.email, 'Email', 'Имейл'],
+    [contact.properties.phone, 'Phone', 'Телефон'],
+  ];
+  for (const [node, english, bulgarian] of labels) {
+    assert.equal(en[node.i18n + '.label'], english);
+    assert.equal(bg[node.i18n + '.label'], bulgarian);
+  }
+  const messages = ['Този адрес вече е регистриран.', 'Не успяхме да се свържем с този номер.'];
+  for (const [index, error] of submit.params.errors.entries()) {
+    assert.equal(defaultErrorTranslator(error, (key, fallback) => en[key] ?? fallback), error.message);
+    assert.equal(defaultErrorTranslator(error, (key, fallback) => bg[key] ?? fallback), messages[index]);
+  }
 });

@@ -57,5 +57,6 @@
       "description": "Came from an upstream system in a syntax this profile does not support."
     }
   },
-  "required": ["brandPrimary", "legacyBadge"]
+  "required": ["brandPrimary", "legacyBadge"],
+  "i18n": "specColorControl.schema"
 }

@@ -2,12 +2,36 @@
 
 ## Existing forms
 
+- **JSON Forms core.** TypeScript consumers need JSON Forms core 3.9.0 or a
+  compatible stable release.
 - **Clear actions.** Checkboxes, toggles, radio groups, finite-choice checkbox groups and
   choice cards now keep the extra Clear action off by default. Use
   `options.clearable: true` for an individual control or a Boolean
   `config.clearable` form default. A Boolean local option takes precedence.
   An unavailable saved choice stays visible with its original value until
   the user explicitly edits it.
+- **Boolean options.** Replace string values such as `"true"` with JSON
+  booleans. Strict flags use their normal fallback when the authored value
+  has the wrong type.
+- **Group presentation.** The portable default is a visible border with the
+  title inside. Use `options.showBorder: false` for a borderless Group or
+  `options.labelPlacement: "legend"` for an eligible Group title on the
+  border. These options apply to the Group UI schema, including a Group
+  authored as an object Control's detail.
+- **Composed arrays.** A visibility rule on the items region keeps the authored
+  shell and hides its items and pagers. Malformed shells still use default-shell
+  recovery.
+- **Malformed tables.** A structural layout error shows a diagnostic and
+  recovers valid `TableLayout` children in authored order. Those controls
+  retain their normal data bindings and permissions.
+- **Responsive sizing.** A breakpoint that supplies a valid width, span or
+  weight replaces the inherited sizing mode. Keep a fixed width in the
+  breakpoint override if it should continue to apply there.
+- **Array selection.** Migrate `options.table: true` or `options.format: "table"`
+  to `options.variant: "table"`. Migrate `options.table: false` to
+  `options.variant: "expandable"`. When the form already supplies the intended
+  variant, remove the old selector. With no variant, the renderer selects the
+  presentation from the schema and detail options as usual.
 - **Accordions.** If the host collapses and then reopens the same mounted
   accordion, it restores its previous visible category when possible.
   Initial mounting still honors `options.initial`.
@@ -17,7 +41,10 @@
   formerly won over a more specific renderer translation, supply the form
   override for that more specific locale to preserve the wording.
 - **Scopes and resources.** Check uses of names beginning with
-  `jsonformsExtended.` before opting into scoped composition or resources.
+  `jsonformsExtended.` in every form. Move application-owned action IDs and
+  named Slots to an application prefix such as `myApp.`. Update both the
+  registration and all authored references, including scripts and Button name
+  fallbacks. Optional profile settings do not release the reserved prefix.
   The scoped schema also checks resource declarations inside nested UI
   authoring positions. Correct malformed nested aliases, sources or commands
   where the schema now reports them.

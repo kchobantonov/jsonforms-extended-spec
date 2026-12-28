@@ -11,7 +11,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Every error below is visible. Turn on Enable Filter Errors Before Touch to hide only the required ones."
+              "text": "Every error below is visible. Turn on Enable Filter Errors Before Touch to hide only the required ones.",
+              "i18n": "specPreTouch.ui.elements.0.elements.0.elements.0"
             },
             {
               "type": "Control",
@@ -34,7 +35,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "This one opts out, so its required error stays visible either way."
+              "text": "This one opts out, so its required error stays visible either way.",
+              "i18n": "specPreTouch.ui.elements.0.elements.1.elements.0"
             },
             {
               "type": "Control",
@@ -52,7 +54,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Errors that are not required errors"
+              "text": "Errors that are not required errors",
+              "i18n": "specPreTouch.ui.elements.0.elements.2.elements.0"
             },
             {
               "type": "Control",
@@ -71,7 +74,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "A summary over children that can be touched"
+              "text": "A summary over children that can be touched",
+              "i18n": "specPreTouch.ui.elements.0.elements.3.elements.0"
             },
             {
               "type": "Control",

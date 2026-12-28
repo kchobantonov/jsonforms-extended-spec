@@ -9,7 +9,8 @@
     "uischema": {
       "type": "Control",
       "scope": "#/properties/name",
-      "label": "Registered name"
+      "label": "Registered name",
+      "i18n": "detailExample.registeredName"
     }
   }
 ]

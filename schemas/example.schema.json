@@ -32,6 +32,16 @@
       "uniqueItems": true,
       "items": { "enum": ["scoped"] }
     },
+    "dataValidation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dataReferences": {
+          "type": "boolean",
+          "description": "Enable Ajv $data references and the format comparison keywords for fixture validation."
+        }
+      }
+    },
     "hostRequirements": {
       "type": "array",
       "items": {

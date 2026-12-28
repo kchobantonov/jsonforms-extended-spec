@@ -37,13 +37,28 @@ Supplier record
 
 ### A plain group is just a section
 
-**Identity** has no options at all. It draws a labelled section with no
-disclosure control, and its contents are always present. Its default visual
-treatment "belongs to the renderer family and does not require a variant" —
-there is no `variant: "card"` to author.
+**Identity** has no options at all. It draws a bordered section with its title
+inside the border and stays open. The border and title use the renderer family's
+theme.
 
 Note it also contains a `HorizontalLayout`, so a group composes with the
 sizing model rather than replacing it.
+
+### Border and title placement
+
+Open the **Border and title** tab to compare four Groups in the same form:
+
+| Group | Options | Expected appearance |
+| --- | --- | --- |
+| Border with inside title | Defaults | Visible border with the title inside, above the field. |
+| Border with legend | `showBorder: true`, `labelPlacement: "legend"` | Visible border with the title crossing its top edge. |
+| No border with inside title | `showBorder: false`, `labelPlacement: "inside"` | Heading above the field without an outer border. |
+| Legend request without a border | `showBorder: false`, `labelPlacement: "legend"` | The title uses the normal heading area because the border is hidden. |
+
+Each Group has one accessible title and its field remains editable. Switch the
+locale to see the Group titles update in both placements. To check expansion,
+enable `collapsible` on the legend Group and operate the disclosure using the
+keyboard. The title remains visible when the field hides.
 
 ### `collapsible` adds a disclosure control
 
@@ -85,7 +100,7 @@ the inner.
 
 | Situation | Result |
 | --- | --- |
-| No options | A labelled section, always open, with no disclosure control. |
+| No options | An open, bordered section with its title inside the frame. |
 | `collapsible: true`, no `collapsed` | Collapsible, open. |
 | `collapsed: true` without `collapsible` | Ignored. |
 | `collapsed` set to a non-boolean | Diagnose the invalid value and use the applicable fallback without coercion. |
@@ -165,7 +180,10 @@ required by this package.
 
 ## Feature navigation
 
-Explore one feature at a time using the tabs: **Identity group**, **Contact group**, **Insurance group**, **Audit group**, **False and zero**, **Card regions**, and **Region bindings**. Tab titles are localized in English and Bulgarian. The tabs share the existing form data.
+Explore one feature at a time using the **Identity group**, **Contact group**,
+**Insurance group**, **Audit group**, **False and zero**, **Card regions**,
+**Region bindings**, and **Border and title** tabs. Tab titles are localized in
+English and Bulgarian. The tabs share the existing form data.
 
 ## Consolidated demo coverage
 

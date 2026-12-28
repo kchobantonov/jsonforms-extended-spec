@@ -5,12 +5,15 @@
       "type": "object",
       "properties": {
         "name": {
-          "type": "string"
+          "type": "string",
+          "i18n": "detailExample.name"
         },
         "note": {
-          "type": "string"
+          "type": "string",
+          "i18n": "detailExample.note"
         }
-      }
+      },
+      "i18n": "detailExample.object"
     },
     "mixed": {
       "type": [
@@ -19,12 +22,15 @@
       ],
       "properties": {
         "name": {
-          "type": "string"
+          "type": "string",
+          "i18n": "detailExample.name"
         },
         "note": {
-          "type": "string"
+          "type": "string",
+          "i18n": "detailExample.note"
         }
-      }
+      },
+      "i18n": "detailExample.mixed"
     },
     "rows": {
       "type": "array",
@@ -35,15 +41,19 @@
             "type": "object",
             "properties": {
               "name": {
-                "type": "string"
+                "type": "string",
+                "i18n": "detailExample.name"
               },
               "note": {
-                "type": "string"
+                "type": "string",
+                "i18n": "detailExample.note"
               }
-            }
+            },
+            "i18n": "detailExample.value"
           }
         }
-      }
+      },
+      "i18n": "detailExample.rows"
     }
   }
 }

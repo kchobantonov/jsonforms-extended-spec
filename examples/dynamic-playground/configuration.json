@@ -14,7 +14,8 @@
         "enum": [
           "automatic",
           "radio"
-        ]
+        ],
+        "i18n": "specDynamicPlayground.configuration.schema.properties.presentation"
       },
       "compact": {
         "type": "boolean"

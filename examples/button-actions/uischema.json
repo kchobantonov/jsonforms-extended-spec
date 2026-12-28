@@ -53,7 +53,8 @@
                       "span": 6
                     },
                     "fullWidth": true
-                  }
+                  },
+                  "i18n": "specButtonActions.ui.elements.4.elements.0.elements.1.elements.0"
                 },
                 {
                   "type": "Button",
@@ -68,7 +69,8 @@
                       "span": 6
                     },
                     "fullWidth": true
-                  }
+                  },
+                  "i18n": "specButtonActions.ui.elements.4.elements.0.elements.1.elements.1"
                 }
               ]
             },
@@ -118,7 +120,8 @@
               "action": "submit",
               "options": {
                 "disabled": true
-              }
+              },
+              "i18n": "unavailable"
             },
             {
               "type": "Label",
@@ -128,7 +131,8 @@
               "type": "Button",
               "label": "Submit slowly",
               "action": "slowExample",
-              "color": "primary"
+              "color": "primary",
+              "i18n": "slowButton"
             },
             {
               "type": "Label",
@@ -137,7 +141,8 @@
             {
               "type": "Button",
               "label": "Declares neither",
-              "color": "secondary"
+              "color": "secondary",
+              "i18n": "neitherButton"
             }
           ]
         },
@@ -155,7 +160,8 @@
               "type": "Button",
               "label": "Log the form data",
               "color": "alternative",
-              "script": "console.log(this.context.core.data);"
+              "script": "console.log(this.context.core.data);",
+              "i18n": "logButton"
             },
             {
               "type": "Separator"
@@ -169,7 +175,8 @@
               "label": "Declares both",
               "action": "submit",
               "script": "console.log('never runs');",
-              "color": "warning"
+              "color": "warning",
+              "i18n": "bothButton"
             }
           ]
         }

@@ -2,6 +2,14 @@
 
 Twelve applicants demonstrate the same portable collection options in normal tables and AG Grid.
 
+On Normal table, check the first two applicants and use the toolbar Delete
+action. The header checkbox selects only the visible page. Move keyboard focus
+to an Edit details icon to check its localized label and tooltip. Enter an
+invalid Email in both Normal table and AG Grid to verify that its validation
+icon exposes the error without adding a message below the editor.
+Compare Name, Email, and Years of experience in the normal table. Each editor
+uses the cell width inside its padding, while Contact displays a text summary.
+
 | Tab | What to try |
 | --- | --- |
 | Normal table / AG Grid: portable | Compare identical columns, three rows per page from portable options, and the same custom row form. Only renderer selection differs. |

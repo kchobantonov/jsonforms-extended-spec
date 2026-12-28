@@ -63,6 +63,10 @@ interpret, and **no error is reported for it**.
 
 ## Expected behaviour
 
+**Compare the four storage fields.** The swatch sits inside each text field's
+boundary. Use the keyboard to open the picker from the swatch, then check that
+the stored text is unchanged on close. The picker-only example has no textbox.
+
 **Pick the same color in three fields and read the Data tab.** Brand primary,
 Accent and Chart series store three different strings for one color.
 `colorSaveFormat` decides serialization; it does not decide which control is

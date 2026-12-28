@@ -3,7 +3,22 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { atPointer, validators, readJson, validateProject, dataSchemaValidator } from '../scripts/validation.mjs';
+import { atPointer, validators, readJson, validateProject, dataSchemaValidator, validateExampleData } from '../scripts/validation.mjs';
+
+test('example data checks require the exact expected validation errors', () => {
+  const schema = {
+    type: 'object',
+    properties: { title: { type: 'string', minLength: 2 }, count: { type: 'number' } },
+  };
+  const expected = [['/title', 'minLength']];
+  assert.equal(validateExampleData(schema, undefined, undefined, { title: 'x' }, expected).matches, true);
+  assert.equal(validateExampleData(schema, undefined, undefined, { title: 'xy' }, expected).matches, false);
+  assert.equal(
+    validateExampleData(schema, undefined, undefined, { title: 'x', count: '1' }, expected).matches,
+    false,
+  );
+  assert.equal(validateExampleData(schema, undefined, undefined, { title: 'x' }).matches, false);
+});
 import { examples } from '../examples/index.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const checks = await validators(root);
@@ -70,11 +85,11 @@ test('the portable suite indexes all fixture documents and resolves each case', 
     }
   }
 });
-test('spec and walkthroughs stay independent of component libraries', async () => {
+test('spec, catalog and walkthroughs stay independent of component libraries', async () => {
   const catalog = await readJson(join(root,'examples/catalog.json'));
-  for (const path of ['docs/spec.md',...catalog.map(x=>`examples/${x.id}/README.md`)]) {
+  for (const path of ['docs/spec.md','examples/catalog.json',...catalog.map(x=>`examples/${x.id}/README.md`)]) {
     const text = await readFile(join(root,path),'utf8');
-    assert.doesNotMatch(text,/\b(?:antd|primereact|shadcn|mui|vuetify|svelte|vue)\b/i,path);
+    assert.doesNotMatch(text,/\b(?:ant design|antd|primereact|shadcn|mui|vuetify|svelte|vue)\b/i,path);
   }
 });
 

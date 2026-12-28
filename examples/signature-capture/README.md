@@ -25,6 +25,11 @@ data URL previews through the host's image URL policy.
    preview feedback and lets the user sign again to replace the value. Widen
    the form to compare its 640 CSS pixel layout limit with the full-width
    **New signature** above.
+5. Set `jsonformsExtended.security.urlPolicy.allowImageDataUrls` to `false`.
+   Check for accessible feedback on saved PNGs. Draw and accept a new signature
+   and verify that its PNG string is committed even while its preview is
+   unavailable. Re-enable the option and check that both previews return
+   with the same saved values.
 
 Check that the frame and feedback follow the theme, that transparent images
 stay readable, and that the saved PNG survives a theme change byte for byte.

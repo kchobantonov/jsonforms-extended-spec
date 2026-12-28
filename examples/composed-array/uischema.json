@@ -32,6 +32,20 @@
       "elements": [
         {
           "type": "HorizontalLayout",
+          "rule": {
+            "effect": "HIDE",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "required": ["name"],
+                  "properties": { "name": { "const": "Hide cards" } }
+                }
+              }
+            }
+          },
           "options": {
             "gridColumns": 12,
             "wrap": true

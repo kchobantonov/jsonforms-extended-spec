@@ -27,7 +27,9 @@
     "specAdditionalErrors.schema.properties.contact.properties.phone.label": "Phone",
     "specAdditionalErrors.ui.elements.1.elements.0.elements.1.elements.0.label": "Submit (rejected)",
     "specAdditionalErrors.ui.elements.1.elements.0.elements.1.elements.1.label": "Clear them",
+    "contact.email.error.server": "That address is already registered.",
     "specAdditionalErrors.server.email": "That address is already registered.",
+    "contact.phone.error.server": "We could not reach this number.",
     "specAdditionalErrors.server.phone": "We could not reach this number."
   },
   "bg": {
@@ -42,8 +44,8 @@
     "summary.label": "Обобщение",
     "error.minLength": "Напишете поне пет знака.",
     "serverTab.label": "От сървъра",
-    "server.text": "Натиснете Изпращане. Нищо не се изпраща - двете грешки по-долу заместват отговор на сървър - но всичко след това е истинско: публикуват се като additionalErrors на посочените пътища и JSON Forms ги показва под тези полета.",
-    "serverClear.text": "Сега редактирайте едно от двете полета. Изчезва само грешката на това поле; другата остава, докато не се промени нейното поле или докато Изчистване не оттегли и двете.",
+    "server.text": "Натиснете „Изпрати (отхвърлено)“. Нищо не се изпраща - двете грешки по-долу заместват отговор на сървър - но всичко след това е истинско: публикуват се като additionalErrors на посочените пътища и JSON Forms ги показва под тези полета.",
+    "serverClear.text": "Сега редактирайте едно от двете полета. Изчезва само грешката на това поле; другата остава, докато не се промени нейното поле или докато не натиснете „Изчисти грешките“.",
     "specAdditionalErrors.schema.label": "Бележки за внедряване",
     "specAdditionalErrors.schema.properties.policy.label": "Политика за достъп (JSON)",
     "specAdditionalErrors.schema.properties.quiet.label": "Чернова на политика (JSON, без съобщаване)",
@@ -58,7 +60,9 @@
     "specAdditionalErrors.schema.properties.contact.properties.phone.label": "Телефон",
     "specAdditionalErrors.ui.elements.1.elements.0.elements.1.elements.0.label": "Изпрати (отхвърлено)",
     "specAdditionalErrors.ui.elements.1.elements.0.elements.1.elements.1.label": "Изчисти грешките",
+    "contact.email.error.server": "Този адрес вече е регистриран.",
     "specAdditionalErrors.server.email": "Този адрес вече е регистриран.",
+    "contact.phone.error.server": "Не успяхме да се свържем с този номер.",
     "specAdditionalErrors.server.phone": "Не успяхме да се свържем с този номер."
   }
 }

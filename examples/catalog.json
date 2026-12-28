@@ -5,6 +5,7 @@
     "files": [
       "data.json",
       "schema.json",
+      "translations.json",
       "uischema.json"
     ],
     "hostRequirements": []
@@ -16,6 +17,7 @@
       "config.json",
       "data.json",
       "schema.json",
+      "translations.json",
       "uischema.json"
     ],
     "hostRequirements": []
@@ -80,7 +82,7 @@
       "uischema.json"
     ],
     "hostRequirements": [
-      "Register AG Grid and composite cells from the extended renderer set. Use Ant Design or shadcn for the row-detail presentations."
+      "Register AG Grid and composite cells from the extended renderer set. Use a renderer set that supports dialog and panel row details."
     ]
   },
   {
@@ -323,9 +325,12 @@
       "config.json",
       "data.json",
       "schema.json",
+      "translations.json",
       "uischema.json"
     ],
-    "hostRequirements": []
+    "hostRequirements": [
+      "Use a Draft 2020-12 validator selected by the configured default dialect."
+    ]
   },
   {
     "id": "draft-07-metaschema",
@@ -337,7 +342,9 @@
       "translations.json",
       "uischema.json"
     ],
-    "hostRequirements": []
+    "hostRequirements": [
+      "Use Draft-07 and compile this form schema without registering its duplicate schema ID. With Ajv, set addUsedSchema to false or reuse the registered Draft-07 validator."
+    ]
   },
   {
     "id": "dynamic-playground",
@@ -408,6 +415,7 @@
   {
     "id": "job-application",
     "title": "Job application",
+    "dataValidation": { "dataReferences": true },
     "files": [
       "config.json",
       "data.json",
@@ -417,7 +425,8 @@
       "uischemas.json"
     ],
     "hostRequirements": [
-      "Register host actions changeLang (params.lang: en or bg) and toggleMode; both affect only the form, not the application chrome."
+      "Register host actions changeLang (params.lang: en or bg) and toggleMode; both affect only the form, not the application chrome.",
+      "Enable $data references and the ajv-formats comparison keywords, or provide equivalent cross-field format validation."
     ]
   },
   {
@@ -618,9 +627,11 @@
     "files": [
       "data.json",
       "schema.json",
+      "translations.json",
       "uischema.json"
     ],
     "hostRequirements": [
+      "Use a registry that supports the requested remote collection presentation.",
       "Register an authorized companies collection provider with ordered pages of two rows. The browse rows stay outside form data."
     ]
   },
@@ -739,13 +750,16 @@
   {
     "id": "temporal-controls",
     "title": "Temporal controls",
+    "dataValidation": { "dataReferences": true },
     "files": [
       "data.json",
       "schema.json",
       "translations.json",
       "uischema.json"
     ],
-    "hostRequirements": []
+    "hostRequirements": [
+      "Enable $data references and the ajv-formats comparison keywords, or provide equivalent cross-field format validation."
+    ]
   },
   {
     "id": "tree-max-depth",
@@ -794,6 +808,7 @@
     "title": "Custom fonts in a form",
     "files": [
       "schema.json",
+      "translations.json",
       "uischema.json"
     ],
     "hostRequirements": [

@@ -5,23 +5,27 @@
     "fullName": {
       "type": "string",
       "title": "Full name",
-      "minLength": 3
+      "minLength": 3,
+      "i18n": "specValidatorProfile.schema.properties.fullName"
     },
     "email": {
       "type": "string",
       "title": "Email",
-      "format": "email"
+      "format": "email",
+      "i18n": "specValidatorProfile.schema.properties.email"
     },
     "seats": {
       "type": "integer",
       "title": "Seats",
       "minimum": 1,
-      "maximum": 4
+      "maximum": 4,
+      "i18n": "specValidatorProfile.schema.properties.seats"
     },
     "reference": {
       "type": "string",
       "title": "Reference",
-      "pattern": "^[A-Z]{2}-[0-9]{4}$"
+      "pattern": "^[A-Z]{2}-[0-9]{4}$",
+      "i18n": "specValidatorProfile.schema.properties.reference"
     },
     "tidy": {
       "type": "object",
@@ -30,25 +34,30 @@
         "code": {
           "type": "string",
           "title": "Code (trimmed, upper-cased)",
-          "transform": ["trim", "toUpperCase"]
+          "transform": ["trim", "toUpperCase"],
+          "i18n": "specValidatorProfile.schema.properties.tidy.properties.code"
         },
         "town": {
           "type": "string",
           "title": "Town (start case)",
-          "transform": ["trim", "startCase"]
+          "transform": ["trim", "startCase"],
+          "i18n": "specValidatorProfile.schema.properties.tidy.properties.town"
         },
         "note": {
           "type": "string",
           "title": "Note (capitalized)",
-          "transform": ["trim", "capitalize"]
+          "transform": ["trim", "capitalize"],
+          "i18n": "specValidatorProfile.schema.properties.tidy.properties.note"
         },
         "level": {
           "type": "string",
           "title": "Level (matched to a choice)",
           "transform": ["trim", "toEnumCase"],
-          "enum": ["Beginner", "Intermediate", "Advanced"]
+          "enum": ["Beginner", "Intermediate", "Advanced"],
+          "i18n": "specValidatorProfile.schema.properties.tidy.properties.level"
         }
-      }
+      },
+      "i18n": "specValidatorProfile.schema.properties.tidy"
     },
     "defaults": {
       "type": "object",
@@ -58,33 +67,50 @@
         "currency": {
           "type": "string",
           "title": "Currency (a plain default)",
-          "default": "EUR"
+          "default": "EUR",
+          "i18n": "specValidatorProfile.schema.properties.defaults.properties.currency"
         },
         "confirmed": {
           "type": "boolean",
           "title": "Confirmed (a false default, preserved)",
-          "default": false
+          "default": false,
+          "i18n": "specValidatorProfile.schema.properties.defaults.properties.confirmed"
         },
-        "opensOn": { "type": "string", "title": "Opens (today)" },
-        "closesOn": { "type": "string", "title": "Closes (in two weeks)" },
-        "requestedAt": { "type": "string", "title": "Requested at" },
-        "year": { "type": "integer", "title": "Year" }
+        "opensOn": { "type": "string", "title": "Opens (today)",
+          "i18n": "specValidatorProfile.schema.properties.defaults.properties.opensOn"
+        },
+        "closesOn": { "type": "string", "title": "Closes (in two weeks)",
+          "i18n": "specValidatorProfile.schema.properties.defaults.properties.closesOn"
+        },
+        "requestedAt": { "type": "string", "title": "Requested at",
+          "i18n": "specValidatorProfile.schema.properties.defaults.properties.requestedAt"
+        },
+        "year": { "type": "integer", "title": "Year",
+          "i18n": "specValidatorProfile.schema.properties.defaults.properties.year"
+        }
       },
       "dynamicDefaults": {
         "opensOn": { "func": "date", "args": {} },
         "closesOn": { "func": "date", "args": { "duration": "P14D" } },
         "requestedAt": { "func": "datetime", "args": {} },
         "year": { "func": "dateUnit", "args": { "unit": "year" } }
-      }
+      },
+      "i18n": "specValidatorProfile.schema.properties.defaults"
     },
     "request": {
       "type": "object",
       "title": "Taken from the page address",
       "default": {},
       "properties": {
-        "ref": { "type": "string", "title": "ref" },
-        "campaign": { "type": "string", "title": "campaign" },
-        "source": { "type": "string", "title": "source" }
+        "ref": { "type": "string", "title": "ref",
+          "i18n": "specValidatorProfile.schema.properties.request.properties.ref"
+        },
+        "campaign": { "type": "string", "title": "campaign",
+          "i18n": "specValidatorProfile.schema.properties.request.properties.campaign"
+        },
+        "source": { "type": "string", "title": "source",
+          "i18n": "specValidatorProfile.schema.properties.request.properties.source"
+        }
       },
       "dynamicDefaults": {
         "ref": { "func": "searchParams", "args": { "param": "ref" } },
@@ -93,14 +119,17 @@
           "args": { "param": "campaign" }
         },
         "source": { "func": "searchParams", "args": { "param": "source" } }
-      }
+      },
+      "i18n": "specValidatorProfile.schema.properties.request"
     },
     "computed": {
       "type": "object",
       "title": "Computed by a function in the schema",
       "default": {},
       "properties": {
-        "greeting": { "type": "string", "title": "Greeting" }
+        "greeting": { "type": "string", "title": "Greeting",
+          "i18n": "specValidatorProfile.schema.properties.computed.properties.greeting"
+        }
       },
       "dynamicDefaults": {
         "greeting": {
@@ -110,18 +139,24 @@
             "func": "(args) => `Welcome, ${args.who}.`"
           }
         }
-      }
+      },
+      "i18n": "specValidatorProfile.schema.properties.computed"
     },
     "spoken": {
       "type": "object",
       "title": "Messages written into the schema",
       "properties": {
-        "nickname": { "type": "string", "title": "Nickname", "minLength": 2 },
-        "age": { "type": "integer", "title": "Age", "minimum": 16 },
+        "nickname": { "type": "string", "title": "Nickname", "minLength": 2,
+          "i18n": "specValidatorProfile.schema.properties.spoken.properties.nickname"
+        },
+        "age": { "type": "integer", "title": "Age", "minimum": 16,
+          "i18n": "specValidatorProfile.schema.properties.spoken.properties.age"
+        },
         "postcode": {
           "type": "string",
           "title": "Postcode",
-          "pattern": "^[0-9]{4}$"
+          "pattern": "^[0-9]{4}$",
+          "i18n": "specValidatorProfile.schema.properties.spoken.properties.postcode"
         }
       },
       "required": ["nickname"],
@@ -132,8 +167,10 @@
           "age": "tooYoung",
           "postcode": "A postcode is four digits, like 1010."
         }
-      }
+      },
+      "i18n": "specValidatorProfile.schema.properties.spoken"
     }
   },
-  "required": ["fullName"]
+  "required": ["fullName"],
+  "i18n": "specValidatorProfile.schema"
 }

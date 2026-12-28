@@ -3,7 +3,8 @@
   "properties": {
     "reference": {
       "type": "string",
-      "title": "Request number"
+      "title": "Request number",
+      "i18n": "specCombinators.schema/properties/reference"
     },
     "contact": {
       "type": "object",
@@ -11,7 +12,8 @@
       "properties": {
         "name": {
           "type": "string",
-          "title": "Contact name"
+          "title": "Contact name",
+          "i18n": "specCombinators.schema/properties/contact/properties/name"
         }
       },
       "oneOf": [
@@ -24,13 +26,15 @@
             },
             "email": {
               "type": "string",
-              "title": "Email address"
+              "title": "Email address",
+              "i18n": "specCombinators.schema/properties/contact/oneOf/0/properties/email"
             }
           },
           "required": [
             "kind",
             "email"
-          ]
+          ],
+          "i18n": "specCombinators.schema/properties/contact/oneOf/0"
         },
         {
           "title": "Phone contact",
@@ -42,15 +46,18 @@
             "phone": {
               "type": "string",
               "title": "Phone number",
-              "default": ""
+              "default": "",
+              "i18n": "specCombinators.schema/properties/contact/oneOf/1/properties/phone"
             }
           },
           "required": [
             "kind",
             "phone"
-          ]
+          ],
+          "i18n": "specCombinators.schema/properties/contact/oneOf/1"
         }
-      ]
+      ],
+      "i18n": "specCombinators.schema/properties/contact"
     },
     "location": {
       "type": "object",
@@ -61,30 +68,36 @@
           "properties": {
             "room": {
               "type": "string",
-              "title": "Room"
+              "title": "Room",
+              "i18n": "specCombinators.schema/properties/location/anyOf/0/properties/room"
             }
           },
           "required": [
             "room"
-          ]
+          ],
+          "i18n": "specCombinators.schema/properties/location/anyOf/0"
         },
         {
           "title": "Online",
           "properties": {
             "platform": {
               "type": "string",
-              "title": "Platform"
+              "title": "Platform",
+              "i18n": "specCombinators.schema/properties/location/anyOf/1/properties/platform"
             },
             "joinUrl": {
               "type": "string",
-              "title": "Joining link"
+              "title": "Joining link",
+              "i18n": "specCombinators.schema/properties/location/anyOf/1/properties/joinUrl"
             }
           },
           "required": [
             "platform"
-          ]
+          ],
+          "i18n": "specCombinators.schema/properties/location/anyOf/1"
         }
-      ]
+      ],
+      "i18n": "specCombinators.schema/properties/location"
     },
     "equipment": {
       "type": "object",
@@ -92,7 +105,8 @@
       "properties": {
         "name": {
           "type": "string",
-          "title": "Item"
+          "title": "Item",
+          "i18n": "specCombinators.schema/properties/equipment/properties/name"
         }
       },
       "allOf": [
@@ -103,20 +117,25 @@
               "type": "string",
               "title": "Asset tag",
               "minLength": 6,
-              "maxLength": 6
+              "maxLength": 6,
+              "i18n": "specCombinators.schema/properties/equipment/allOf/0/properties/assetTag"
             }
-          }
+          },
+          "i18n": "specCombinators.schema/properties/equipment/allOf/0"
         },
         {
           "title": "Condition",
           "properties": {
             "working": {
               "type": "boolean",
-              "title": "In working order"
+              "title": "In working order",
+              "i18n": "specCombinators.schema/properties/equipment/allOf/1/properties/working"
             }
-          }
+          },
+          "i18n": "specCombinators.schema/properties/equipment/allOf/1"
         }
-      ]
+      ],
+      "i18n": "specCombinators.schema/properties/equipment"
     },
     "attendees": {
       "type": "integer",
@@ -128,7 +147,8 @@
         {
           "minimum": 50
         }
-      ]
+      ],
+      "i18n": "specCombinators.schema/properties/attendees"
     },
     "seatsPerTable": {
       "type": "integer",
@@ -140,16 +160,19 @@
         {
           "multipleOf": 5
         }
-      ]
+      ],
+      "i18n": "specCombinators.schema/properties/seatsPerTable"
     },
     "urgent": {
       "type": "boolean",
-      "title": "Urgent request"
+      "title": "Urgent request",
+      "i18n": "specCombinators.schema/properties/urgent"
     },
     "neededBy": {
       "type": "string",
       "title": "Needed by",
-      "minLength": 1
+      "minLength": 1,
+      "i18n": "specCombinators.schema/properties/neededBy"
     },
     "appointment": {
       "type": "object",
@@ -162,7 +185,8 @@
             "collect",
             "post",
             "none"
-          ]
+          ],
+          "i18n": "specCombinators.schema/properties/appointment/properties/method"
         }
       },
       "oneOf": [
@@ -174,12 +198,14 @@
             },
             "collectionPoint": {
               "type": "string",
-              "title": "Collection point"
+              "title": "Collection point",
+              "i18n": "specCombinators.schema/properties/appointment/oneOf/0/properties/collectionPoint"
             }
           },
           "required": [
             "method"
-          ]
+          ],
+          "i18n": "specCombinators.schema/properties/appointment/oneOf/0"
         },
         {
           "title": "By post",
@@ -189,16 +215,19 @@
             },
             "postcode": {
               "type": "string",
-              "title": "Postcode"
+              "title": "Postcode",
+              "i18n": "specCombinators.schema/properties/appointment/oneOf/1/properties/postcode"
             },
             "addressLine": {
               "type": "string",
-              "title": "Address"
+              "title": "Address",
+              "i18n": "specCombinators.schema/properties/appointment/oneOf/1/properties/addressLine"
             }
           },
           "required": [
             "method"
-          ]
+          ],
+          "i18n": "specCombinators.schema/properties/appointment/oneOf/1"
         },
         {
           "title": "Do not send",
@@ -209,9 +238,11 @@
           },
           "required": [
             "method"
-          ]
+          ],
+          "i18n": "specCombinators.schema/properties/appointment/oneOf/2"
         }
-      ]
+      ],
+      "i18n": "specCombinators.schema/properties/appointment"
     }
   },
   "if": {

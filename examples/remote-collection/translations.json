@@ -1,0 +1,22 @@
+{
+  "en": {
+    "specRemoteCollection.schema.items.properties.name.label": "Name",
+    "specRemoteCollection.schema.items.properties.country.label": "Country",
+    "specRemoteCollection.ui.elements.0.label": "Table",
+    "specRemoteCollection.ui.elements.0.elements.0.label": "Companies",
+    "specRemoteCollection.ui.elements.1.label": "Expandable",
+    "specRemoteCollection.ui.elements.2.label": "List with detail",
+    "specRemoteCollection.ui.elements.3.label": "Composed",
+    "specRemoteCollection.ui.elements.4.label": "AG Grid"
+  },
+  "bg": {
+    "specRemoteCollection.schema.items.properties.name.label": "Име",
+    "specRemoteCollection.schema.items.properties.country.label": "Държава",
+    "specRemoteCollection.ui.elements.0.label": "Таблица",
+    "specRemoteCollection.ui.elements.0.elements.0.label": "Фирми",
+    "specRemoteCollection.ui.elements.1.label": "Разгъваем списък",
+    "specRemoteCollection.ui.elements.2.label": "Списък с подробности",
+    "specRemoteCollection.ui.elements.3.label": "Съставен изглед",
+    "specRemoteCollection.ui.elements.4.label": "AG Grid"
+  }
+}

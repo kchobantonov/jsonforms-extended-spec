@@ -36,7 +36,10 @@
     "cronExample/properties/rejected/properties/unixFiveField.label": "Ported from crontab",
     "cronExample/properties/rejected/properties/unixFiveField.description": "Five fields. Valid Unix cron, and not a schedule this dialect can run.",
     "cronExample/properties/rejected/properties/quartzSevenField.label": "Ported from Quartz",
-    "cronExample/properties/rejected/properties/quartzSevenField.description": "Seven fields — Quartz adds a year."
+    "cronExample/properties/rejected/properties/quartzSevenField.description": "Seven fields — Quartz adds a year.",
+    "specCronControl.schema.properties.selectedBySchema.label": "Selected by the schema",
+    "specCronControl.schema.properties.selectedByUiSchema.label": "Selected by the UI schema",
+    "specCronControl.schema.properties.rejected.label": "Not this dialect"
   },
   "bg": {
     "group.selectedBySchema.label": "Избрано от схемата",
@@ -75,6 +78,9 @@
     "cronExample/properties/rejected/properties/unixFiveField.label": "Пренесено от crontab",
     "cronExample/properties/rejected/properties/unixFiveField.description": "Пет полета. Валиден Unix cron, който този диалект не поддържа.",
     "cronExample/properties/rejected/properties/quartzSevenField.label": "Пренесено от Quartz",
-    "cronExample/properties/rejected/properties/quartzSevenField.description": "Седем полета — Quartz добавя година."
+    "cronExample/properties/rejected/properties/quartzSevenField.description": "Седем полета — Quartz добавя година.",
+    "specCronControl.schema.properties.selectedBySchema.label": "Избрано от схемата",
+    "specCronControl.schema.properties.selectedByUiSchema.label": "Избрано от UI схемата",
+    "specCronControl.schema.properties.rejected.label": "Друг диалект"
   }
 }

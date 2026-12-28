@@ -11,6 +11,7 @@
     { "file": "config-consumption.json", "pointer": "/properties", "kind": "configuration", "idField": "path" },
     { "file": "dialects.json", "pointer": "", "kind": "dialect", "idField": "id" },
     { "file": "expected-invalid.json", "pointer": "", "kind": "invalid-examples" },
+    { "file": "expected-example-data-errors.json", "pointer": "", "kind": "example-data-expectations", "idField": "file" },
     { "file": "localization.json", "pointer": "/current", "kind": "localization", "idField": "id" },
     { "file": "localization.json", "pointer": "/proposed", "kind": "localization", "idField": "id", "proposed": true },
     { "file": "icu.json", "pointer": "/cases", "kind": "icu", "idField": "id" },

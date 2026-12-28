@@ -566,7 +566,7 @@
           "type": "object",
           "properties": {
             "assert": {
-              "const": "actionEnabled"
+              "enum": ["actionEnabled", "actionVisible"]
             },
             "expected": {
               "type": "boolean"

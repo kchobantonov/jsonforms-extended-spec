@@ -33,5 +33,6 @@
       "format": "uri",
       "contentMediaType": "image/png"
     }
-  }
+  },
+  "i18n": "specSignatureCapture.schema"
 }

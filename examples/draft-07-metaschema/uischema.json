@@ -3,12 +3,14 @@
   "elements": [
     {
       "type": "Label",
-      "text": "Edit a JSON Schema document. The form schema is the unmodified official Draft-07 metaschema; the data is the schema you are authoring."
+      "text": "Edit a JSON Schema document. The form schema is the unmodified official Draft-07 metaschema; the data is the schema you are authoring.",
+      "i18n": "specDraft07Metaschema.ui.elements.0"
     },
     {
       "type": "Control",
       "scope": "#",
-      "label": "Schema document"
+      "label": "Schema document",
+      "i18n": "specDraft07Metaschema.ui.elements.1"
     }
   ]
 }

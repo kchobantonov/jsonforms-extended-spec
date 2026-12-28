@@ -135,6 +135,23 @@ checked both native span attributes and retained the origin cell while its
 conditional content was omitted. See the
 [span example](../examples/table-layout-spans/README.md).
 
+## TL3 · Recover children from invalid table geometry
+
+Approved option A on December 28, 2026 (finding 4 in the December 27 review).
+Show the layout diagnostic and recover valid header and body elements as a
+vertical sequence in authored order, with their original scopes. A malformed
+span must not hide a valid authored element in a covered position.
+
+The [spec](../docs/spec.md#136-tablelayout) and examples now describe recovery.
+The short-row [scenario](../conformance/scenarios.json) checks that a missing
+required value can be corrected through its recovered editor. The behavior
+vector `table-layout-malformed-recovery` covers the four geometry failures.
+The shared resolver exercises the four geometry failures. The ordered
+short-row recovery scenario passed in React Ant Design and shadcn, Svelte
+Flowbite, Skeleton and shadcn, and Vue Ant Design, shadcn and Vuetify. The
+remaining geometry cases have shared-core coverage, with per-registry
+execution still pending.
+
 ## Demo examples
 
 Release readiness uses authored headers and editable rollout fields. Sales
@@ -142,3 +159,33 @@ dashboard omits all column headers and combines cards, report images, and an
 activity panel using both spans. Both examples rendered in the React Ant
 Design, Vue Ant Design, and Svelte Shadcn demos. The demos share the
 UI schemas and use each host's theme for the visual treatment.
+
+## TL4 · Column counts and direct child spans
+
+Approved on December 28, 2026. Keep `TableLayout` as the existing semantic
+layout and defer a layout-only mode until there is a concrete need for spans
+in a non-tabular form.
+
+Accept a positive column count as shorthand for empty column definitions.
+Keep the array shape for authored headers. Use `options.layout.colSpan` and
+`options.layout.rowSpan` for direct children of a TableLayout body, following
+the existing layout-item option placement and the names of the HTML DOM
+properties. Keep `options.layout.span` for HorizontalLayout sizing.
+
+A descriptor carries its existing geometry, including span defaults.
+Preserve descriptors for existing forms and intentionally spanned empty cells.
+Preserve the origin's geometry when conditional projection removes its child.
+The [spec](../docs/spec.md#136-tablelayout), editor schema and
+[`table-layout-column-count-and-child-spans`](../conformance/behavior.json)
+define the contract. Mounted React, Svelte and Vue tests cover numeric
+columns and direct child spans.
+
+## TL5 · Caption and column metadata
+
+Approved on December 28, 2026 (finding 8). Set `caption` on the TableLayout
+and put `rowHeader: true`, `width`, and logical `align` on column
+definitions. Keep the numeric shorthand for tables without column
+metadata. The shared core resolves these values and the mounted React,
+Svelte and Vue tests check native captions, row headers, track widths and
+alignment. The [release readiness example](../examples/table-layout/README.md)
+demonstrates all four options.

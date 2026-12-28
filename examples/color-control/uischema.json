@@ -11,7 +11,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "One color, four stored representations. Pick a color, then read the Data tab."
+              "text": "One color, four stored representations. Pick a color, then read the Data tab.",
+              "i18n": "colorIntro0"
             },
             {
               "type": "Control",
@@ -44,7 +45,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Transparency"
+              "text": "Transparency",
+              "i18n": "colorIntro1"
             },
             {
               "type": "Control",
@@ -66,7 +68,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Selection by UI option, and the picker on its own"
+              "text": "Selection by UI option, and the picker on its own",
+              "i18n": "colorIntro2"
             },
             {
               "type": "Control",
@@ -92,7 +95,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "A value this profile does not recognize"
+              "text": "A value this profile does not recognize",
+              "i18n": "colorIntro3"
             },
             {
               "type": "Control",

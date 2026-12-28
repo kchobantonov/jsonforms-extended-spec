@@ -11,7 +11,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "A mixed value carries its own type. The selector says which, the editor beside it says what."
+              "text": "A mixed value carries its own type. The selector says which, the editor beside it says what.",
+              "i18n": "mixedExampleUI/elements/0/elements/0/elements/0"
             },
             {
               "type": "Control",
@@ -30,7 +31,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Null, absent, and a value the schema refuses"
+              "text": "Null, absent, and a value the schema refuses",
+              "i18n": "mixedExampleUI/elements/0/elements/1/elements/0"
             },
             {
               "type": "Control",
@@ -53,7 +55,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Compare nested fields and tree navigation below. Both editors update the same payload."
+              "text": "Compare nested fields and tree navigation below. Both editors update the same payload.",
+              "i18n": "mixedExampleUI/elements/0/elements/2/elements/0"
             },
             {
               "type": "Control",
@@ -62,7 +65,8 @@
               "options": {
                 "structuredLayout": "nested",
                 "collapsed": false
-              }
+              },
+              "i18n": "mixedExampleUI/elements/0/elements/2/elements/1"
             },
             {
               "type": "Control",
@@ -71,7 +75,8 @@
               "options": {
                 "structuredLayout": "tree",
                 "collapsed": false
-              }
+              },
+              "i18n": "mixedExampleUI/elements/0/elements/2/elements/2"
             },
             {
               "type": "Control",
@@ -84,7 +89,8 @@
               "options": {
                 "structuredLayout": "code",
                 "height": 280
-              }
+              },
+              "i18n": "mixedExampleUI/elements/0/elements/2/elements/4"
             }
           ]
         },
@@ -95,7 +101,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Mixed values inside an array"
+              "text": "Mixed values inside an array",
+              "i18n": "mixedExampleUI/elements/0/elements/3/elements/0"
             },
             {
               "type": "Control",
@@ -156,7 +163,7 @@
                     "pagination": {
                       "pageSize": 10
                     },
-                    "table": true
+                    "variant": "table"
                   }
                 }
               ]

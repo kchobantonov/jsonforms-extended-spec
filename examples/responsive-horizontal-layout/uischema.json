@@ -35,7 +35,8 @@
           "type": "Control",
           "scope": "#/properties/orderNotes"
         }
-      ]
+      ],
+      "i18n": "specResponsiveHorizontalLayout.ui.elements.0"
     },
     {
       "type": "Group",
@@ -62,7 +63,8 @@
           "type": "Control",
           "scope": "#/properties/deliveryNotes"
         }
-      ]
+      ],
+      "i18n": "specResponsiveHorizontalLayout.ui.elements.1"
     }
   ]
 }

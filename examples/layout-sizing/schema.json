@@ -4,55 +4,69 @@
   "properties": {
     "reference": {
       "type": "string",
-      "title": "Reference"
+      "title": "Reference",
+      "i18n": "specLayoutSizing.schema.properties.reference"
     },
     "supplier": {
       "type": "string",
-      "title": "Supplier"
+      "title": "Supplier",
+      "i18n": "specLayoutSizing.schema.properties.supplier"
     },
     "weightKg": {
       "type": "number",
-      "title": "Weight (kg)"
+      "title": "Weight (kg)",
+      "i18n": "specLayoutSizing.schema.properties.weightKg"
     },
     "author": {
       "type": "string",
-      "title": "Author"
+      "title": "Author",
+      "i18n": "specLayoutSizing.schema.properties.author"
     },
     "reviewer": {
       "type": "string",
-      "title": "Reviewer"
+      "title": "Reviewer",
+      "i18n": "specLayoutSizing.schema.properties.reviewer"
     },
     "priority": {
       "type": "string",
-      "title": "Priority"
+      "title": "Priority",
+      "i18n": "specLayoutSizing.schema.properties.priority"
     },
     "notes": {
       "type": "string",
-      "title": "Notes"
+      "title": "Notes",
+      "i18n": "specLayoutSizing.schema.properties.notes"
     },
     "needsApproval": {
       "type": "boolean",
-      "title": "Needs approval"
+      "title": "Needs approval",
+      "i18n": "specLayoutSizing.schema.properties.needsApproval"
     },
     "approvalCode": {
       "type": "string",
-      "title": "Approval code"
+      "title": "Approval code",
+      "i18n": "specLayoutSizing.schema.properties.approvalCode"
     },
     "showTeam": {
       "type": "boolean",
-      "title": "Show team"
+      "title": "Show team",
+      "i18n": "specLayoutSizing.schema.properties.showTeam"
     },
     "bookedBy": {
       "type": "string",
-      "title": "Booked by"
+      "title": "Booked by",
+      "i18n": "specLayoutSizing.schema.properties.bookedBy"
     },
     "teamName": {
       "type": "string",
-      "title": "Team"
+      "title": "Team",
+      "i18n": "specLayoutSizing.schema.properties.teamName"
     },
     "approvedBy": {
       "type": "string",
-      "title": "Approved by"
+      "title": "Approved by",
+      "i18n": "specLayoutSizing.schema.properties.approvedBy"
     }
-  }
+  },
+  "i18n": "specLayoutSizing.schema"
 }

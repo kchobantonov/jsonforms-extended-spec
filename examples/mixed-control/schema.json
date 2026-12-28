@@ -10,7 +10,8 @@
         "null"
       ],
       "title": "Label",
-      "description": "The selector starts on the type the value already has."
+      "description": "The selector starts on the type the value already has.",
+      "i18n": "mixedExample/properties/label"
     },
     "quantity": {
       "type": [
@@ -20,7 +21,8 @@
         "null"
       ],
       "title": "Quantity",
-      "description": "An integer is admissible under number."
+      "description": "An integer is admissible under number.",
+      "i18n": "mixedExample/properties/quantity"
     },
     "surcharge": {
       "type": [
@@ -30,7 +32,8 @@
         "null"
       ],
       "title": "Surcharge",
-      "description": "Explicit JSON null, which is not the same as no selection."
+      "description": "Explicit JSON null, which is not the same as no selection.",
+      "i18n": "mixedExample/properties/surcharge"
     },
     "reference": {
       "type": [
@@ -39,7 +42,8 @@
         "null"
       ],
       "title": "Reference",
-      "description": "Absent: no type is selected and no value editor is shown."
+      "description": "Absent: no type is selected and no value editor is shown.",
+      "i18n": "mixedExample/properties/reference"
     },
     "priority": {
       "type": [
@@ -47,7 +51,8 @@
         "number"
       ],
       "title": "Priority",
-      "description": "Holds a value the schema does not admit."
+      "description": "Holds a value the schema does not admit.",
+      "i18n": "mixedExample/properties/priority"
     },
     "payload": {
       "type": [
@@ -67,11 +72,13 @@
           "array",
           "null"
         ]
-      }
+      },
+      "i18n": "mixedExample/properties/payload"
     },
     "anything": {
       "title": "Anything",
-      "description": "An unconstrained schema: every JSON type is offered."
+      "description": "An unconstrained schema: every JSON type is offered.",
+      "i18n": "mixedExample/properties/anything"
     },
     "assignment": {
       "type": "array",
@@ -80,10 +87,12 @@
       "items": [
         {
           "type": "string",
-          "title": "Phase"
+          "title": "Phase",
+          "i18n": "mixedExample/properties/assignment/items/0"
         }
       ],
-      "additionalItems": true
+      "additionalItems": true,
+      "i18n": "mixedExample/properties/assignment"
     },
     "composedScalar": {
       "type": [
@@ -104,7 +113,8 @@
           "minimum": 10,
           "i18n": "mixedComposition.integerBranch"
         }
-      ]
+      ],
+      "i18n": "specMixedControl.schema.properties.composedScalar"
     },
     "composedObject": {
       "type": [
@@ -125,7 +135,8 @@
             "name"
           ]
         }
-      ]
+      ],
+      "i18n": "specMixedControl.schema.properties.composedObject"
     },
     "overlappingChoice": {
       "type": [
@@ -151,7 +162,8 @@
           "title": "Integer",
           "i18n": "mixedComposition.numberBranch"
         }
-      ]
+      ],
+      "i18n": "specMixedControl.schema.properties.overlappingChoice"
     },
     "mixedRows": {
       "type": "array",
@@ -199,7 +211,8 @@
           },
           "required": [
             "text"
-          ]
+          ],
+          "i18n": "specMixedControl.schema.properties.branchFeedback.anyOf.0"
         },
         {
           "type": "object",
@@ -212,10 +225,12 @@
           },
           "required": [
             "text"
-          ]
+          ],
+          "i18n": "specMixedControl.schema.properties.branchFeedback.anyOf.1"
         }
       ],
-      "type": "object"
+      "type": "object",
+      "i18n": "specMixedControl.schema.properties.branchFeedback"
     }
   }
 }

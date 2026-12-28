@@ -45,14 +45,20 @@ See [§29](spec.md#default-data-schema-dialect).
 | Element | Expected relationship |
 | --- | --- |
 | Ordinary control | One field label associated with the editor; description/help follows the control's documented visibility policy. Errors take precedence over ordinary help. |
+| Color with text entry | Keep the swatch trigger inside the themed text field. Verify the trigger and text stay distinct and usable in a narrow field. |
 | Input adornment | Apply to supported input-like variants, including time, duration, cron and password where they expose a coherent text-entry surface. By default, start sits before native leading icons and end after native trailing icons. When actions share the trailing edge, keep persistent actions next to the input and any space for conditional Clear after them. Translated content stays accessible without entering the value or obscuring built-in actions. |
 | Verification code | Test the allocated field width with all boxes and actions present. Let the boxes compact before scrolling. For the Kitchen Sink example, all six boxes fit in the 220 px field when Clear appears. |
 | Invalid ordinary control | Native invalid styling, accessible state and the applicable error indicator; readable error text below the control. Tooltip-only feedback is insufficient. |
-| Table cell | Column header supplies the label. Compact local feedback belongs beside/in the cell; error text is available through the accessible indicator/tooltip instead of expanding every row. |
+| Group frame | Default to a themed outer border with the title inside. Honor `showBorder: false` and `labelPlacement: "legend"`, preserving the accessible name, content, disclosure and indicators. |
+| Table cell | Column header supplies the label. In ordinary array tables, inline fields fill the space inside the cell padding and show their themed field boundary. Leave space beside them for visible feedback and actions. The error text is available through the accessible indicator without expanding the row. |
 | Authored TableLayout cell | Dispatch the authored element with its original schema and data path. Retain the cell when its content is empty or hidden. |
+| Malformed TableLayout | Show the layout diagnostic and recover valid authored children as a vertical sequence. Check row order, editable bindings and ordinary visibility and validation. |
 | Boolean table cell | Keep the widget at the same position in valid and invalid rows. Position the error and clear actions independently and check they remain distinct targets. |
 | Table validation | Keep the error indicator beside the table title and place the descendant notice after the rows, before pagination. Give the jump icon a localized tooltip and accessible name. Hover previews details. Keyboard and touch users can also reveal them. Only an explicit navigation action jumps to the first error. |
+| Editable array table | Keep row checkboxes and the page checkbox visible in the table. Put Collapse or Expand before Delete and Add, and Delete before Add, in the toolbar and tab order. Give the whole-row edit icon a localized tooltip and accessible name. Keep cell editors visually identifiable using the host theme. |
+| Expandable array item | When Delete and the item disclosure icon share the trailing edge, put Delete before the disclosure icon. A native leading disclosure icon keeps its own position. |
 | Container | Direct errors stay at the container boundary; descendant summaries follow the container-specific contract and do not replace field-level feedback. Object direct-error feedback excludes a child-error notice. |
+| Category header | Put the localized data-presence marker after the validation marker when both are visible. Show it for populated categories with no errors as well. |
 | Dynamic property | One property-name label. Name error indicator stays beside it, with edit/delete actions aligned separately. |
 | Object | The resolved Group identifies the object boundary. Do not replace it with a VerticalLayout merely because the title is absent. Omit empty static sections and redundant internal frames. |
 | Collection | Pagination remains inside the collection boundary, below its content. |
@@ -66,6 +72,10 @@ read `--jsonforms-table-layout-cell-padding`,
 `--jsonforms-table-layout-divider`, and `--jsonforms-table-layout-gap`.
 The last property controls spacing in headerless tables. The table structure,
 cell contents and spans are authored in the UI schema.
+Normalize a numeric column count as headerless columns. Read a direct
+body child's `options.layout.colSpan` and `options.layout.rowSpan` before
+conditional omission can remove the child. A cell descriptor retains ownership
+of its own span geometry.
 
 Observe the responsive horizontal layout's own content-box inline size.
 Use sizing overrides only on the existing child wrappers. Pass the
@@ -133,7 +143,14 @@ adapter results separately from the example's acceptance instructions.
 ## Remote collection browsing
 
 Use the [paged browsing profile](spec.md#331-paged-browsing-profile) for
-registered sources. Keep request state at the collection occurrence. Verify
+registered sources. Check the selected registry before mounting a form that
+requires remote collections. Exercise this with a registry that would otherwise
+render the same declaration as an editable local array. Verify that no editor
+mounts, no provider is queried, and no form update is emitted. Check late
+resolved details before dispatch. Report the registry compatibility check
+separately from a supported registry's provider registration and access checks.
+
+Keep request state at the collection occurrence. Verify
 that adding `options.dataSource` preserves the selected presentation for both
 flat and nested arrays, including when no presentation option is authored.
 Compare the same visible rows in local read-only and remote browsing modes.
@@ -163,6 +180,16 @@ and [editor-details example](../examples/editor-details/README.md). Check that
 registry-bypass intent survives fallback dispatch, inline scopes remain relative
 to the edited value, and mixed root-specific details do not leak to descendants.
 Keep tuple position layouts distinct from item editor layouts.
+
+## Composed array visibility
+
+Validate the resolved authored shell before visibility filtering. When the
+items Slot or its ancestor is hidden, keep the authored shell and suppress
+item editors and collection pagers. Apply the authored rules to other content,
+and retain the page when the item region returns if that page still exists.
+Use [the composed-array example](../examples/composed-array/README.md#hide-and-restore-the-item-region)
+to verify the hidden region separately from whole-array visibility and
+malformed-shell recovery.
 
 ## Named templates are separate from ranked detail lookup
 
@@ -203,6 +230,16 @@ occurrence identity separate from filtered indices and data-binding scope. Cache
 immutable discovery and reuse unchanged projections without caching away current
 condition evaluation. See [editor continuity](implementation-pitfalls.md#conditional-filtering-must-preserve-retained-editing-sessions)
 and [bounded static work](implementation-pitfalls.md#conditional-presentation-needs-a-bounded-static-path).
+
+## Dynamic presentation in dispatcher registries
+
+Install the [§11 overlay profile](spec.md#116-integration-and-reactivity) before
+renderer and cell selection. The Vue resolved form host installs an aspect in
+both registries. It resolves structural children before conditional projection
+and preserves the authored identities for subsequent template and category
+lookups. When a registered detail is reused, resolve it in its actual dispatch
+context. Verify real registry selection, bound cell values, focus handoff and
+draft cancellation through the supported hosts before counting overlay coverage.
 
 ## Choice-card branch details
 
@@ -385,6 +422,16 @@ Verify explicit file selection through array mode, cell dispatch, adornment
 capability and grid filename filtering, not just scalar tester ranking. See the
 [adapter-boundary pitfall](implementation-pitfalls.md#file-presentation-options-must-reach-every-adapter-boundary).
 
+## Remote collection registry compatibility
+
+Resolve the projected collection Control and match it using the registry's
+normal ranking and tie order before starting the provider. Verify that the
+winning entry declares support for the requested remote presentation. Keep
+the registry and active form revision coherent when the host replaces either.
+Exercise late-resolved details and verify that an incompatible registry
+reports the unavailable state without a local editor, requests, or writes.
+Provider registration remains a separate check. See [§33](spec.md#33-remote-collections).
+
 ## Signature capture sessions
 
 Follow the [signature contract](spec.md#18188-signature-capture) and exercise
@@ -394,6 +441,11 @@ as a read path. An adapter that loads drawing code on demand should verify that
 preview-only forms do not load it and that cancelled loading or export cannot
 mutate data. Check resize and focus through the real input surface. Record
 platform limits separately from the portable behavior.
+
+Test the shared image URL policy with a saved PNG and a newly accepted draft.
+When the host blocks data URLs, verify accessible preview feedback and keep
+the committed PNG string. Enable previews and verify the same value displays
+without a write.
 
 Exercise the idle activation button, the highlighted drawing area, and the
 saved preview with its re-sign action. Switch between light and dark while a
@@ -436,4 +488,5 @@ copying either. Ask the owner only about materially different outcomes the
 contract leaves open, with a recommended choice and its compatibility cost.
 Record the decision once in the spec, pitfalls and shared regression suite.
 
-See [the localization review](localization-review.md) before selecting a message engine.
+See the [optional ICU catalog profile](spec.md#910-optional-icu-messageformat-catalog-profile)
+before selecting a message engine.

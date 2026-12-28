@@ -4,6 +4,17 @@
 This document records intent and proposed work. It makes no renderer support
 or test execution claims. The published contract remains in [the spec](../docs/spec.md).
 
+## Host compatibility decision
+
+Approved option A on December 28, 2026 (finding 3 in the December 27 review).
+Maintain support for applicable remote collection presentations in the project's
+renderer sets and check the active registry before mounting a dependent form.
+An unsupported or unknown registry produces an unavailable state before it can
+render or edit a local array. Third-party renderers invoked outside that host
+boundary are outside this guarantee. Provider registration remains independent
+and no serialized opt-in is required. The host compatibility acceptance case
+still needs execution. [Rule](../docs/spec.md#331-paged-browsing-profile)
+
 ## Implementation checkpoint
 
 The first slice covers explicit paged browsing with a registered host provider,

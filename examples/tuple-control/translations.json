@@ -67,7 +67,15 @@
     "tupleExample.ui.elements.0.elements.0.elements.0.text": "Positional arrays. Each position is its own editor; the array is one value.",
     "tupleExample.ui.elements.0.elements.0.elements.3.options.detail.elements.0.label": "Ground position",
     "tupleExample.ui.elements.0.elements.1.elements.0.text": "Missing positions, and trailing values",
-    "tupleExample.ui.elements.0.elements.2.elements.0.text": "Complex positions, and values that do not fit"
+    "tupleExample.ui.elements.0.elements.2.elements.0.text": "Complex positions, and values that do not fit",
+    "specTupleControl.schema.properties.handoffContacts.items.0.properties.name.label": "Name",
+    "specTupleControl.schema.properties.handoffContacts.items.0.properties.desk.label": "Desk",
+    "specTupleControl.schema.properties.handoffContacts.items.1.properties.name.label": "Name",
+    "specTupleControl.schema.properties.handoffContacts.items.1.properties.desk.label": "Desk",
+    "specTupleControl.schema.properties.handoffContacts.items.2.properties.name.label": "Name",
+    "specTupleControl.schema.properties.handoffContacts.items.2.properties.desk.label": "Desk",
+    "specTupleControl.schema.properties.handoffContacts.items.3.properties.name.label": "Name",
+    "specTupleControl.schema.properties.handoffContacts.items.3.properties.desk.label": "Desk"
   },
   "bg": {
     "coordinates.x.label": "Източна координата",
@@ -137,6 +145,14 @@
     "tupleExample.ui.elements.0.elements.0.elements.0.text": "Позиционни масиви. Всяка позиция има собствен редактор, а масивът е една стойност.",
     "tupleExample.ui.elements.0.elements.0.elements.3.options.detail.elements.0.label": "Наземна позиция",
     "tupleExample.ui.elements.0.elements.1.elements.0.text": "Липсващи позиции и допълнителни стойности",
-    "tupleExample.ui.elements.0.elements.2.elements.0.text": "Съставни позиции и несъответстващи стойности"
+    "tupleExample.ui.elements.0.elements.2.elements.0.text": "Съставни позиции и несъответстващи стойности",
+    "specTupleControl.schema.properties.handoffContacts.items.0.properties.name.label": "Име",
+    "specTupleControl.schema.properties.handoffContacts.items.0.properties.desk.label": "Отдел",
+    "specTupleControl.schema.properties.handoffContacts.items.1.properties.name.label": "Име",
+    "specTupleControl.schema.properties.handoffContacts.items.1.properties.desk.label": "Отдел",
+    "specTupleControl.schema.properties.handoffContacts.items.2.properties.name.label": "Име",
+    "specTupleControl.schema.properties.handoffContacts.items.2.properties.desk.label": "Отдел",
+    "specTupleControl.schema.properties.handoffContacts.items.3.properties.name.label": "Име",
+    "specTupleControl.schema.properties.handoffContacts.items.3.properties.desk.label": "Отдел"
   }
 }

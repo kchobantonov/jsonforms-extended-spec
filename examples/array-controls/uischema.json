@@ -25,7 +25,7 @@
               "type": "Control",
               "scope": "#/properties/sessions",
               "options": {
-                "table": true,
+                "variant": "table",
                 "showSortButtons": true,
                 "cells": {
                   "room": {
@@ -222,7 +222,7 @@
               "type": "Control",
               "scope": "#/properties/staff",
               "options": {
-                "table": true,
+                "variant": "table",
                 "showSortButtons": true,
                 "cells": {
                   "address": {
@@ -452,7 +452,7 @@
               "type": "Control",
               "scope": "#/properties/sessions",
               "options": {
-                "table": true,
+                "variant": "table",
                 "showSortButtons": true,
                 "cells": {
                   "room": {
@@ -536,7 +536,7 @@
               "type": "Control",
               "scope": "#/properties/sessions",
               "options": {
-                "table": true,
+                "variant": "table",
                 "showSortButtons": true,
                 "cells": {
                   "room": {
@@ -615,7 +615,7 @@
               "type": "Control",
               "scope": "#/properties/sessions",
               "options": {
-                "table": true,
+                "variant": "table",
                 "showSortButtons": true,
                 "cells": {
                   "room": {

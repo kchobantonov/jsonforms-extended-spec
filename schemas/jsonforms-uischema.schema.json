@@ -377,7 +377,13 @@
             },
             "showBorder": {
               "type": "boolean",
-              "default": true
+              "default": true,
+              "description": "Show the themed outer Group border. False preserves the Group and its internal dividers."
+            },
+            "labelPlacement": {
+              "enum": ["inside", "legend"],
+              "default": "inside",
+              "description": "Place the Group label in its heading or across its top border. Legend requires a visible border and label, with no visible cover or authored header."
             }
           }
         }
@@ -575,10 +581,6 @@
           "type": "boolean",
           "default": false,
           "description": "Hides the child-error summary only. Validation is unaffected, and the array's own error explanation remains."
-        },
-        "table": {
-          "type": "boolean",
-          "description": "Forces the table renderer for an array whose items nest, which the detail renderer would otherwise outrank."
         },
         "cells": {
           "type": "object",
@@ -1254,7 +1256,19 @@
         "span": {
           "type": "integer",
           "minimum": 1,
-          "description": "Columns of the parent's grid this child occupies."
+          "description": "Tracks of the parent HorizontalLayout that this child occupies."
+        },
+        "colSpan": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Columns occupied by a direct TableLayout body cell."
+        },
+        "rowSpan": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65534,
+          "description": "Rows occupied by a direct TableLayout body cell."
         },
         "weight": {
           "type": "number",

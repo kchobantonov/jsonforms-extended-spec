@@ -11,7 +11,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Strings the plain text control already handles."
+              "text": "Strings the plain text control already handles.",
+              "i18n": "stringIntro0"
             },
             {
               "type": "Control",
@@ -48,7 +49,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Masked strings. How a value is typed and how it is stored are separate decisions."
+              "text": "Masked strings. How a value is typed and how it is stored are separate decisions.",
+              "i18n": "stringIntro1"
             },
             {
               "type": "Control",
@@ -85,7 +87,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Custom tokens, and eager separators."
+              "text": "Custom tokens, and eager separators.",
+              "i18n": "stringIntro2"
             },
             {
               "type": "Control",
@@ -124,7 +127,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "A value the mask cannot carry, and a mask option that is not a mask."
+              "text": "A value the mask cannot carry, and a mask option that is not a mask.",
+              "i18n": "stringIntro3"
             },
             {
               "type": "Control",

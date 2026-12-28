@@ -61,7 +61,8 @@
                       "type": "Control",
                       "scope": "#/properties/startsOn"
                     }
-                  ]
+                  ],
+                  "i18n": "specObjectControl.ui.elements.1.elements.2.options.detail.elements.0"
                 },
                 {
                   "type": "Category",
@@ -71,7 +72,8 @@
                       "type": "Control",
                       "scope": "#/properties/appointment"
                     }
-                  ]
+                  ],
+                  "i18n": "specObjectControl.ui.elements.1.elements.2.options.detail.elements.1"
                 }
               ]
             }
@@ -146,9 +148,11 @@
                       "type": "Control",
                       "scope": "#/properties/permit"
                     }
-                  ]
+                  ],
+                  "i18n": "specObjectControl.ui.elements.3.elements.1.options.detail.elements.0"
                 }
-              ]
+              ],
+              "i18n": "specObjectControl.ui.elements.3.elements.1.options.detail"
             }
           }
         }

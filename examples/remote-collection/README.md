@@ -19,9 +19,9 @@ powers Expandable, List with detail, Composed, and AG Grid.
 
 In the Schema tab, add an `offices` property of type array with string items
 to the company schema. Keep the Table tab's control free of a `table`
-option. Both local and remote controls now select expandable records.
+variant. Both local and remote controls now select expandable records.
 To compare the local view, remove `dataSource` and put the same company
-records in the Data tab. Set `table: true` in both views to select the table
+records in the Data tab. Set `variant: "table"` in both views to select the table
 again.
 
 The demo offers read-only browsing. Mutation buttons and selection used for
@@ -30,3 +30,13 @@ inspecting a record.
 
 A host can reproduce the sequence with static page documents or a test
 provider. The provider is registered by the application under `companies`.
+
+## Check renderer compatibility
+
+Open the same example through the host with a registry that lacks remote
+collection support. Expect an unavailable message, no local collection editor,
+no provider request and no form-data change. Switch to a registry that supports
+the selected remote presentation and retain the `companies` registration.
+The first page should load normally. Then remove the provider registration to
+verify the separate source-unavailable state. Removing `dataSource` from the
+control lets the host open it as an ordinary local array again.

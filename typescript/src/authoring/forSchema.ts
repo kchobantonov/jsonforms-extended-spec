@@ -35,8 +35,10 @@ interface LayoutItemSizing {
 }
 
 interface LayoutItemOptions extends LayoutItemSizing {
-  /** Reserved by the specification; accepted and ignored. */
-  start?: number;
+  /** Columns occupied by a TableLayout body cell. */
+  colSpan?: number;
+  /** Rows occupied by a TableLayout body cell. */
+  rowSpan?: number;
   /** Overrides grouped by breakpoint name on the immediate horizontal parent. */
   responsive?: Record<string, LayoutItemSizing>;
 }
@@ -152,12 +154,11 @@ export type OptionsFor<Sub> = CommonControlOptions &
     ? {
         collapsible?: boolean;
         collapsed?: boolean;
-        table?: boolean;
         columnDefs?: { field: string; scope?: '#'; headerName?: string; width?: number; minWidth?: number; maxWidth?: number }[];
         pagination?: PaginationOptions;
         additionalItems?: { pagination?: PaginationOptions };
         rowDetail?: RowDetailOptions;
-        variant?: 'ag-grid' | 'tuple' | 'chips' | 'multi-select' | 'composed';
+        variant?: 'table' | 'expandable' | 'ag-grid' | 'tuple' | 'chips' | 'multi-select' | 'composed';
         layoutTemplate?: RawElement;
         emptyDetail?: RawElement;
         showSortButtons?: boolean;
@@ -274,6 +275,10 @@ export interface TypedLayout<S> extends ResourceFields {
     gridColumns?: number;
     /** Horizontal layouts only. Minimum inline sizes in CSS pixels. */
     breakpoints?: Record<string, number>;
+    /** Group only. Show the outer border. Defaults to true. */
+    showBorder?: boolean;
+    /** Group only. Place the label inside the frame or across its border. */
+    labelPlacement?: 'inside' | 'legend';
     collapsible?: boolean;
     collapsed?: boolean;
     showDataIndicator?: boolean;

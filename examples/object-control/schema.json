@@ -8,13 +8,16 @@
       "properties": {
         "lat": {
           "type": "number",
-          "title": "Latitude"
+          "title": "Latitude",
+          "i18n": "specObjectControl.schema.definitions.geo.properties.lat"
         },
         "lng": {
           "type": "number",
-          "title": "Longitude"
+          "title": "Longitude",
+          "i18n": "specObjectControl.schema.definitions.geo.properties.lng"
         }
-      }
+      },
+      "i18n": "specObjectControl.schema.definitions.geo"
     }
   },
   "properties": {
@@ -28,13 +31,16 @@
       "properties": {
         "legalName": {
           "type": "string",
-          "title": "Legal name"
+          "title": "Legal name",
+          "i18n": "specObjectControl.schema.properties.identity.properties.legalName"
         },
         "tradingName": {
           "type": "string",
-          "title": "Trading name"
+          "title": "Trading name",
+          "i18n": "specObjectControl.schema.properties.identity.properties.tradingName"
         }
-      }
+      },
+      "i18n": "specObjectControl.schema.properties.identity"
     },
     "contact": {
       "type": "object",
@@ -44,13 +50,16 @@
         "email": {
           "type": "string",
           "format": "email",
-          "title": "Email"
+          "title": "Email",
+          "i18n": "specObjectControl.schema.properties.contact.properties.email"
         },
         "phone": {
           "type": "string",
-          "title": "Phone"
+          "title": "Phone",
+          "i18n": "specObjectControl.schema.properties.contact.properties.phone"
         }
-      }
+      },
+      "i18n": "specObjectControl.schema.properties.contact"
     },
     "address": {
       "type": "object",
@@ -62,20 +71,24 @@
       "properties": {
         "line1": {
           "type": "string",
-          "title": "Street"
+          "title": "Street",
+          "i18n": "specObjectControl.schema.properties.address.properties.line1"
         },
         "city": {
           "type": "string",
-          "title": "City"
+          "title": "City",
+          "i18n": "specObjectControl.schema.properties.address.properties.city"
         },
         "postcode": {
           "type": "string",
-          "title": "Postcode"
+          "title": "Postcode",
+          "i18n": "specObjectControl.schema.properties.address.properties.postcode"
         },
         "geo": {
           "$ref": "#/definitions/geo"
         }
-      }
+      },
+      "i18n": "specObjectControl.schema.properties.address"
     },
     "handover": {
       "type": "object",
@@ -84,17 +97,21 @@
       "properties": {
         "contactName": {
           "type": "string",
-          "title": "Contact name"
+          "title": "Contact name",
+          "i18n": "specObjectControl.schema.properties.handover.properties.contactName"
         },
         "window": {
           "type": "string",
-          "title": "Window"
+          "title": "Window",
+          "i18n": "specObjectControl.schema.properties.handover.properties.window"
         },
         "gateCode": {
           "type": "string",
-          "title": "Gate code"
+          "title": "Gate code",
+          "i18n": "specObjectControl.schema.properties.handover.properties.gateCode"
         }
-      }
+      },
+      "i18n": "specObjectControl.schema.properties.handover"
     },
     "schedule": {
       "type": "object",
@@ -103,13 +120,16 @@
       "properties": {
         "startsOn": {
           "type": "string",
-          "title": "Starts on"
+          "title": "Starts on",
+          "i18n": "specObjectControl.schema.properties.schedule.properties.startsOn"
         },
         "appointment": {
           "type": "string",
-          "title": "Appointment"
+          "title": "Appointment",
+          "i18n": "specObjectControl.schema.properties.schedule.properties.appointment"
         }
-      }
+      },
+      "i18n": "specObjectControl.schema.properties.schedule"
     },
     "notes": {
       "type": "object",
@@ -118,13 +138,16 @@
       "properties": {
         "forCoordinator": {
           "type": "string",
-          "title": "For coordinator"
+          "title": "For coordinator",
+          "i18n": "specObjectControl.schema.properties.notes.properties.forCoordinator"
         },
         "forOffice": {
           "type": "string",
-          "title": "For office"
+          "title": "For office",
+          "i18n": "specObjectControl.schema.properties.notes.properties.forOffice"
         }
-      }
+      },
+      "i18n": "specObjectControl.schema.properties.notes"
     },
     "compliance": {
       "type": "object",
@@ -133,13 +156,16 @@
       "properties": {
         "needsApproval": {
           "type": "string",
-          "title": "Approval status"
+          "title": "Approval status",
+          "i18n": "specObjectControl.schema.properties.compliance.properties.needsApproval"
         },
         "permit": {
           "type": "string",
-          "title": "Permit"
+          "title": "Permit",
+          "i18n": "specObjectControl.schema.properties.compliance.properties.permit"
         }
-      }
+      },
+      "i18n": "specObjectControl.schema.properties.compliance"
     },
     "preferences": {
       "type": "object",
@@ -149,13 +175,16 @@
       "properties": {
         "language": {
           "type": "string",
-          "title": "Language"
+          "title": "Language",
+          "i18n": "specObjectControl.schema.properties.preferences.properties.language"
         },
         "timezone": {
           "type": "string",
-          "title": "Timezone"
+          "title": "Timezone",
+          "i18n": "specObjectControl.schema.properties.preferences.properties.timezone"
         }
-      }
+      },
+      "i18n": "specObjectControl.schema.properties.preferences"
     },
     "routing": {
       "type": "object",
@@ -165,9 +194,11 @@
       "properties": {
         "office": {
           "type": "string",
-          "title": "Office"
+          "title": "Office",
+          "i18n": "specObjectControl.schema.properties.routing.properties.office"
         }
-      }
+      },
+      "i18n": "specObjectControl.schema.properties.routing"
     },
     "billing": {
       "type": "object",
@@ -181,13 +212,16 @@
       "properties": {
         "purchaseOrder": {
           "type": "string",
-          "title": "Purchase order"
+          "title": "Purchase order",
+          "i18n": "specObjectControl.schema.properties.billing.properties.purchaseOrder"
         },
         "costCentre": {
           "type": "string",
-          "title": "Cost centre"
+          "title": "Cost centre",
+          "i18n": "specObjectControl.schema.properties.billing.properties.costCentre"
         }
-      }
+      },
+      "i18n": "specObjectControl.schema.properties.billing"
     },
     "staticTitled": {
       "type": "object",
@@ -195,17 +229,20 @@
       "properties": {
         "reference": {
           "type": "string",
-          "title": "Reference"
+          "title": "Reference",
+          "i18n": "specObjectControl.schema.properties.staticTitled.properties.reference"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "i18n": "specObjectControl.schema.properties.staticTitled"
     },
     "staticUntitled": {
       "type": "object",
       "properties": {
         "reference": {
           "type": "string",
-          "title": "Reference"
+          "title": "Reference",
+          "i18n": "specObjectControl.schema.properties.staticUntitled.properties.reference"
         }
       },
       "additionalProperties": false
@@ -215,7 +252,8 @@
       "title": "Dynamic fields",
       "additionalProperties": {
         "type": "string"
-      }
+      },
+      "i18n": "specObjectControl.schema.properties.dynamicTitled"
     },
     "dynamicUntitled": {
       "type": "object",
@@ -229,24 +267,28 @@
       "properties": {
         "reference": {
           "type": "string",
-          "title": "Reference"
+          "title": "Reference",
+          "i18n": "specObjectControl.schema.properties.mixedTitled.properties.reference"
         }
       },
       "additionalProperties": {
         "type": "string"
-      }
+      },
+      "i18n": "specObjectControl.schema.properties.mixedTitled"
     },
     "mixedUntitled": {
       "type": "object",
       "properties": {
         "reference": {
           "type": "string",
-          "title": "Reference"
+          "title": "Reference",
+          "i18n": "specObjectControl.schema.properties.mixedUntitled.properties.reference"
         }
       },
       "additionalProperties": {
         "type": "string"
       }
     }
-  }
+  },
+  "i18n": "specObjectControl.schema"
 }

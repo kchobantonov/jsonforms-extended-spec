@@ -22,7 +22,7 @@ when you do.
 
 | Tab | Array | Chosen because |
 | --- | --- | --- |
-| **Table** | `sessions` | It nests a `room`, which would normally win the detail renderer — `options.table` overrides that. |
+| **Table** | `sessions` | It nests a `room`, so `options.variant: "table"` explicitly selects the table. |
 | **Expandable** | `speakers`, `announcements` | The items nest. **No option asks for this**; the shape decides. |
 | **List with detail** | `sponsors` | `type: "ListWithDetail"`. An element type, not a Control option. |
 | **AG Grid** | `tickets` | `options.variant: "ag-grid"`, naming the renderer outright. |
@@ -40,12 +40,15 @@ when you do.
 
 ## Table: an explicit request beats the ranking
 
+Select a session to enable Delete and confirm that Tab moves from Collapse
+to Delete and then Add. The toolbar follows the same order visually.
+
 `sessions` items contain a nested `room` object. Ordinary selection prefers the
 **expandable** presentation for that shape, so a table has to be asked for:
 
 ```json
 { "type": "Control", "scope": "#/properties/sessions",
-  "options": { "table": true, "cells": { "room": { "summary": …, "detail": … } } } }
+  "options": { "variant": "table", "cells": { "room": { "summary": …, "detail": … } } } }
 ```
 
 The nested property stays a **column**. It is not flattened and it is not

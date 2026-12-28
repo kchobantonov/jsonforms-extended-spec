@@ -11,7 +11,9 @@
     "retry.label": "Retry",
     "loadMore.label": "Load more",
     "previous.label": "Previous page",
-    "next.label": "Next page"
+    "next.label": "Next page",
+    "specResourceInteractions.schema.properties.team.research": "Research",
+    "specResourceInteractions.schema.properties.team.design": "Design"
   },
   "bg": {
     "team.label": "Екип",
@@ -25,6 +27,8 @@
     "retry.label": "Повторен опит",
     "loadMore.label": "Зареждане на още",
     "previous.label": "Предишна страница",
-    "next.label": "Следваща страница"
+    "next.label": "Следваща страница",
+    "specResourceInteractions.schema.properties.team.research": "Изследвания",
+    "specResourceInteractions.schema.properties.team.design": "Дизайн"
   }
 }

@@ -75,7 +75,13 @@
     "mixedExampleUI/elements/0/elements/2/elements/1.label": "Nested fields",
     "mixedExampleUI/elements/0/elements/2/elements/2.label": "Tree navigation",
     "mixedExampleUI/elements/0/elements/2/elements/4.label": "JSON code",
-    "mixedExampleUI/elements/0/elements/3/elements/0.text": "Mixed values inside an array"
+    "mixedExampleUI/elements/0/elements/3/elements/0.text": "Mixed values inside an array",
+    "specMixedControl.schema.properties.composedScalar.label": "Composed scalar",
+    "specMixedControl.schema.properties.composedObject.label": "Composed object",
+    "specMixedControl.schema.properties.overlappingChoice.label": "Overlapping alternatives",
+    "specMixedControl.schema.properties.branchFeedback.label": "Branch feedback",
+    "specMixedControl.schema.properties.branchFeedback.anyOf.0.label": "Short text",
+    "specMixedControl.schema.properties.branchFeedback.anyOf.1.label": "Long text"
   },
   "bg": {
     "mixed.typeLabel": "Тип на стойността",
@@ -153,6 +159,12 @@
     "mixedExampleUI/elements/0/elements/2/elements/1.label": "Вложени полета",
     "mixedExampleUI/elements/0/elements/2/elements/2.label": "Дървовидна навигация",
     "mixedExampleUI/elements/0/elements/2/elements/4.label": "JSON код",
-    "mixedExampleUI/elements/0/elements/3/elements/0.text": "Смесени стойности в масив"
+    "mixedExampleUI/elements/0/elements/3/elements/0.text": "Смесени стойности в масив",
+    "specMixedControl.schema.properties.composedScalar.label": "Скаларна композиция",
+    "specMixedControl.schema.properties.composedObject.label": "Обектна композиция",
+    "specMixedControl.schema.properties.overlappingChoice.label": "Припокриващи се алтернативи",
+    "specMixedControl.schema.properties.branchFeedback.label": "Обратна връзка за клона",
+    "specMixedControl.schema.properties.branchFeedback.anyOf.0.label": "Кратък текст",
+    "specMixedControl.schema.properties.branchFeedback.anyOf.1.label": "Дълъг текст"
   }
 }

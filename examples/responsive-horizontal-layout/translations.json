@@ -1,0 +1,18 @@
+{
+  "en": {
+    "specResponsiveHorizontalLayout.schema.properties.reference.label": "Order reference",
+    "specResponsiveHorizontalLayout.schema.properties.orderNotes.label": "Order notes",
+    "specResponsiveHorizontalLayout.schema.properties.deliveryCity.label": "Delivery city",
+    "specResponsiveHorizontalLayout.schema.properties.deliveryNotes.label": "Delivery notes",
+    "specResponsiveHorizontalLayout.ui.elements.0.label": "Order details",
+    "specResponsiveHorizontalLayout.ui.elements.1.label": "Delivery"
+  },
+  "bg": {
+    "specResponsiveHorizontalLayout.schema.properties.reference.label": "Референтен номер на поръчката",
+    "specResponsiveHorizontalLayout.schema.properties.orderNotes.label": "Бележки към поръчката",
+    "specResponsiveHorizontalLayout.schema.properties.deliveryCity.label": "Град за доставка",
+    "specResponsiveHorizontalLayout.schema.properties.deliveryNotes.label": "Бележки за доставката",
+    "specResponsiveHorizontalLayout.ui.elements.0.label": "Данни за поръчката",
+    "specResponsiveHorizontalLayout.ui.elements.1.label": "Доставка"
+  }
+}

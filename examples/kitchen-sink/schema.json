@@ -562,7 +562,8 @@
           "bg",
           "de",
           "fr"
-        ]
+        ],
+        "i18n": "specKitchenSink.schema.properties.languages.items"
       },
       "title": "Working languages"
     },
@@ -575,7 +576,8 @@
           "mentoring",
           "conferences",
           "courses"
-        ]
+        ],
+        "i18n": "specKitchenSink.schema.properties.learningTopics.items"
       },
       "title": "Development interests"
     },
@@ -619,7 +621,8 @@
       "enum": [
         "email",
         "phone"
-      ]
+      ],
+      "i18n": "specKitchenSink.schema.properties.reviewChannel"
     },
     "notifyReviewer": {
       "type": "boolean"

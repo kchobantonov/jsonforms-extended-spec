@@ -36,7 +36,11 @@
     "Dynamic properties: what a key may be called, and how each one is edited.": "Dynamic properties: what a key may be called, and how each one is edited.",
     "Keys that arrived from elsewhere": "Keys that arrived from elsewhere",
     "An element option overriding the global default": "An element option overriding the global default",
-    "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed.": "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed."
+    "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed.": "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed.",
+    "specAdditionalProperties.ui.elements.0.elements.0.elements.0.elements.0.text": "Dynamic properties: what a key may be called, and how each one is edited.",
+    "specAdditionalProperties.ui.elements.0.elements.1.elements.0.elements.0.text": "Keys that arrived from elsewhere",
+    "specAdditionalProperties.ui.elements.0.elements.2.elements.0.elements.0.text": "An element option overriding the global default",
+    "specAdditionalProperties.ui.elements.0.elements.3.elements.0.elements.0.text": "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed."
   },
   "bg": {
     "additionalProperties.title": "Допълнителни свойства",
@@ -75,6 +79,10 @@
     "Dynamic properties: what a key may be called, and how each one is edited.": "Динамични свойства: допустими имена и редактиране на стойностите.",
     "Keys that arrived from elsewhere": "Имена, получени от външна система",
     "An element option overriding the global default": "Настройка на елемента, която заменя общата стойност по подразбиране",
-    "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed.": "Референцията и количеството са зададени в схемата. Галерията и техниката са допълнителни свойства, които могат да бъдат преименувани или изтрити."
+    "Reference and quantity are defined in the schema. Gallery and medium are additional properties that can be renamed or removed.": "Референцията и количеството са зададени в схемата. Галерията и техниката са допълнителни свойства, които могат да бъдат преименувани или изтрити.",
+    "specAdditionalProperties.ui.elements.0.elements.0.elements.0.elements.0.text": "Динамични свойства: допустими имена и редактиране на стойностите.",
+    "specAdditionalProperties.ui.elements.0.elements.1.elements.0.elements.0.text": "Имена, получени от външна система",
+    "specAdditionalProperties.ui.elements.0.elements.2.elements.0.elements.0.text": "Настройка на елемента, която заменя общата стойност по подразбиране",
+    "specAdditionalProperties.ui.elements.0.elements.3.elements.0.elements.0.text": "Референцията и количеството са зададени в схемата. Галерията и техниката са допълнителни свойства, които могат да бъдат преименувани или изтрити."
   }
 }

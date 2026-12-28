@@ -14,7 +14,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Horizontal splitter: the layout type is the direction"
+              "text": "Horizontal splitter: the layout type is the direction",
+              "i18n": "specSplitLayout.ui.elements.0.elements.0.elements.0"
             },
             {
               "type": "HorizontalLayout",
@@ -47,7 +48,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Vertical splitter: needs a definite height"
+              "text": "Vertical splitter: needs a definite height",
+              "i18n": "specSplitLayout.ui.elements.0.elements.1.elements.0"
             },
             {
               "type": "VerticalLayout",
@@ -75,7 +77,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "resizable: false keeps the boundary, drops the dragging"
+              "text": "resizable: false keeps the boundary, drops the dragging",
+              "i18n": "specSplitLayout.ui.elements.0.elements.2.elements.0"
             },
             {
               "type": "HorizontalLayout",
@@ -104,7 +107,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "A hidden pane leaves layout, separator and all"
+              "text": "A hidden pane leaves layout, separator and all",
+              "i18n": "specSplitLayout.ui.elements.0.elements.3.elements.0"
             },
             {
               "type": "Control",
@@ -145,7 +149,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Three panes at 1 : 2 : 1, and a toggle that removes the middle"
+              "text": "Three panes at 1 : 2 : 1, and a toggle that removes the middle",
+              "i18n": "specSplitLayout.ui.elements.0.elements.4.elements.0"
             },
             {
               "type": "Control",

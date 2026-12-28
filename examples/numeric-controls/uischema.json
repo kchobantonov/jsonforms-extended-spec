@@ -11,7 +11,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Integer entry"
+              "text": "Integer entry",
+              "i18n": "specNumericControls.ui.elements.0.elements.0.elements.0"
             },
             {
               "type": "Control",
@@ -33,7 +34,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Number entry"
+              "text": "Number entry",
+              "i18n": "specNumericControls.ui.elements.0.elements.1.elements.0"
             },
             {
               "type": "Control",
@@ -60,7 +62,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "The same number as a slider"
+              "text": "The same number as a slider",
+              "i18n": "specNumericControls.ui.elements.0.elements.2.elements.0"
             },
             {
               "type": "Control",

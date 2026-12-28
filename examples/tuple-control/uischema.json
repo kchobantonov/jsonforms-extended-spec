@@ -11,7 +11,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Positional arrays. Each position is its own editor; the array is one value."
+              "text": "Positional arrays. Each position is its own editor; the array is one value.",
+              "i18n": "tupleExample.ui.elements.0.elements.0.elements.0"
             },
             {
               "type": "Control",
@@ -52,7 +53,8 @@
                             }
                           ]
                         }
-                      ]
+                      ],
+                      "i18n": "tupleExample.ui.elements.0.elements.0.elements.3.options.detail.elements.0"
                     },
                     {
                       "type": "Control",
@@ -71,7 +73,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Missing positions, and trailing values"
+              "text": "Missing positions, and trailing values",
+              "i18n": "tupleExample.ui.elements.0.elements.1.elements.0"
             },
             {
               "type": "Control",
@@ -94,7 +97,8 @@
           "elements": [
             {
               "type": "Label",
-              "text": "Complex positions, and values that do not fit"
+              "text": "Complex positions, and values that do not fit",
+              "i18n": "tupleExample.ui.elements.0.elements.2.elements.0"
             },
             {
               "type": "Control",

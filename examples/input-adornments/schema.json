@@ -6,20 +6,24 @@
     "price": {
       "type": "number",
       "title": "Number — Start only",
-      "minimum": 0
+      "minimum": 0,
+      "i18n": "specInputAdornments.schema.properties.price"
     },
     "weight": {
       "type": "number",
       "title": "Number — End only",
-      "minimum": 0
+      "minimum": 0,
+      "i18n": "specInputAdornments.schema.properties.weight"
     },
     "accountNumber": {
       "type": "string",
-      "title": "String — End only"
+      "title": "String — End only",
+      "i18n": "specInputAdornments.schema.properties.accountNumber"
     },
     "reference": {
       "type": "string",
-      "title": "String — Start only"
+      "title": "String — Start only",
+      "i18n": "specInputAdornments.schema.properties.reference"
     },
     "category": {
       "type": "string",
@@ -27,78 +31,94 @@
       "enum": [
         "standard",
         "premium"
-      ]
+      ],
+      "i18n": "specInputAdornments.schema.properties.category"
     },
     "dueDate": {
       "type": "string",
       "format": "date",
-      "title": "Date — Start only"
+      "title": "Date — Start only",
+      "i18n": "specInputAdornments.schema.properties.dueDate"
     },
     "appointment": {
       "type": "string",
       "format": "date-time",
-      "title": "Date-time — Start only"
+      "title": "Date-time — Start only",
+      "i18n": "specInputAdornments.schema.properties.appointment"
     },
     "highlight": {
       "type": "string",
       "format": "color",
-      "title": "Color — Start only"
+      "title": "Color — Start only",
+      "i18n": "specInputAdornments.schema.properties.highlight"
     },
     "startTime": {
       "type": "string",
       "format": "time",
-      "title": "Time — Start only"
+      "title": "Time — Start only",
+      "i18n": "specInputAdornments.schema.properties.startTime"
     },
     "runSchedule": {
       "type": "string",
       "format": "cron",
-      "title": "Cron — Both"
+      "title": "Cron — Both",
+      "i18n": "specInputAdornments.schema.properties.runSchedule"
     },
     "retention": {
       "type": "string",
       "format": "duration",
-      "title": "Duration — Both"
+      "title": "Duration — Both",
+      "i18n": "specInputAdornments.schema.properties.retention"
     },
     "secret": {
       "type": "string",
       "format": "password",
-      "title": "Password — Both"
+      "title": "Password — Both",
+      "i18n": "specInputAdornments.schema.properties.secret"
     },
     "stringBoth": {
       "type": "string",
-      "title": "String — Both"
+      "title": "String — Both",
+      "i18n": "specInputAdornments.schema.properties.stringBoth"
     },
     "multilineStart": {
       "type": "string",
-      "title": "Multiline — Start only"
+      "title": "Multiline — Start only",
+      "i18n": "specInputAdornments.schema.properties.multilineStart"
     },
     "multilineEnd": {
       "type": "string",
-      "title": "Multiline — End only"
+      "title": "Multiline — End only",
+      "i18n": "specInputAdornments.schema.properties.multilineEnd"
     },
     "multilineBoth": {
       "type": "string",
-      "title": "Multiline — Both"
+      "title": "Multiline — Both",
+      "i18n": "specInputAdornments.schema.properties.multilineBoth"
     },
     "numberBoth": {
       "type": "number",
       "title": "Number — Both",
-      "minimum": 0
+      "minimum": 0,
+      "i18n": "specInputAdornments.schema.properties.numberBoth"
     },
     "integerStart": {
       "type": "integer",
       "title": "Integer — Start only",
-      "minimum": 0
+      "minimum": 0,
+      "i18n": "specInputAdornments.schema.properties.integerStart"
     },
     "integerEnd": {
       "type": "integer",
       "title": "Integer — End only",
-      "minimum": 0
+      "minimum": 0,
+      "i18n": "specInputAdornments.schema.properties.integerEnd"
     },
     "integerBoth": {
       "type": "integer",
       "title": "Integer — Both",
-      "minimum": 0
+      "minimum": 0,
+      "i18n": "specInputAdornments.schema.properties.integerBoth"
     },
     "choiceStart": {
       "type": "string",
@@ -106,7 +126,8 @@
       "enum": [
         "standard",
         "premium"
-      ]
+      ],
+      "i18n": "specInputAdornments.schema.properties.choiceStart"
     },
     "choiceBoth": {
       "type": "string",
@@ -114,94 +135,113 @@
       "enum": [
         "standard",
         "premium"
-      ]
+      ],
+      "i18n": "specInputAdornments.schema.properties.choiceBoth"
     },
     "passwordStart": {
       "type": "string",
       "format": "password",
-      "title": "Password — Start only"
+      "title": "Password — Start only",
+      "i18n": "specInputAdornments.schema.properties.passwordStart"
     },
     "passwordEnd": {
       "type": "string",
       "format": "password",
-      "title": "Password — End only"
+      "title": "Password — End only",
+      "i18n": "specInputAdornments.schema.properties.passwordEnd"
     },
     "dateEnd": {
       "type": "string",
       "format": "date",
-      "title": "Date — End only"
+      "title": "Date — End only",
+      "i18n": "specInputAdornments.schema.properties.dateEnd"
     },
     "dateBoth": {
       "type": "string",
       "format": "date",
-      "title": "Date — Both"
+      "title": "Date — Both",
+      "i18n": "specInputAdornments.schema.properties.dateBoth"
     },
     "dateTimeEnd": {
       "type": "string",
       "format": "date-time",
-      "title": "Date-time — End only"
+      "title": "Date-time — End only",
+      "i18n": "specInputAdornments.schema.properties.dateTimeEnd"
     },
     "dateTimeBoth": {
       "type": "string",
       "format": "date-time",
-      "title": "Date-time — Both"
+      "title": "Date-time — Both",
+      "i18n": "specInputAdornments.schema.properties.dateTimeBoth"
     },
     "timeEnd": {
       "type": "string",
       "format": "time",
-      "title": "Time — End only"
+      "title": "Time — End only",
+      "i18n": "specInputAdornments.schema.properties.timeEnd"
     },
     "timeBoth": {
       "type": "string",
       "format": "time",
-      "title": "Time — Both"
+      "title": "Time — Both",
+      "i18n": "specInputAdornments.schema.properties.timeBoth"
     },
     "durationStart": {
       "type": "string",
       "format": "duration",
-      "title": "Duration — Start only"
+      "title": "Duration — Start only",
+      "i18n": "specInputAdornments.schema.properties.durationStart"
     },
     "durationEnd": {
       "type": "string",
       "format": "duration",
-      "title": "Duration — End only"
+      "title": "Duration — End only",
+      "i18n": "specInputAdornments.schema.properties.durationEnd"
     },
     "cronStart": {
       "type": "string",
       "format": "cron",
-      "title": "Cron — Start only"
+      "title": "Cron — Start only",
+      "i18n": "specInputAdornments.schema.properties.cronStart"
     },
     "cronEnd": {
       "type": "string",
       "format": "cron",
-      "title": "Cron — End only"
+      "title": "Cron — End only",
+      "i18n": "specInputAdornments.schema.properties.cronEnd"
     },
     "colorEnd": {
       "type": "string",
       "format": "color",
-      "title": "Color — End only"
+      "title": "Color — End only",
+      "i18n": "specInputAdornments.schema.properties.colorEnd"
     },
     "colorBoth": {
       "type": "string",
       "format": "color",
-      "title": "Color — Both"
+      "title": "Color — Both",
+      "i18n": "specInputAdornments.schema.properties.colorBoth"
     },
     "maskedStart": {
       "type": "string",
-      "title": "Masked — Start only"
+      "title": "Masked — Start only",
+      "i18n": "specInputAdornments.schema.properties.maskedStart"
     },
     "maskedEnd": {
       "type": "string",
-      "title": "Masked — End only"
+      "title": "Masked — End only",
+      "i18n": "specInputAdornments.schema.properties.maskedEnd"
     },
     "maskedBoth": {
       "type": "string",
-      "title": "Masked — Both"
+      "title": "Masked — Both",
+      "i18n": "specInputAdornments.schema.properties.maskedBoth"
     }
   },
   "required": [
     "price",
     "weight",
     "accountNumber"
-  ]
+  ],
+  "i18n": "specInputAdornments.schema"
 }

@@ -2,7 +2,7 @@
   "type": "Control",
   "scope": "#/properties/applicants",
   "options": {
-    "table": true,
+    "variant": "table",
     "pagination": {
       "pageSize": 5,
       "pageSizeOptions": [

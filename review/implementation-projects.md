@@ -16,7 +16,9 @@ and [evidence template](../docs/conformance-report-template.md).
 | Shared TypeScript core | [Plan](../../jsonforms-extended-core/docs/conformance/implementation-plan.md) · [Status](../../jsonforms-extended-core/docs/conformance/status.md) |
 | Camunda | [Status](../../camunda-jsonforms-plugin/docs/conformance/status.md) |
 
-Prioritize Svelte, React and the editor. Continue Kotlin before Lit.
+Target full support for the applicable spec in React, Svelte and Vue, including
+the opt-in `$dynamic` profile. Track gaps until each renderer set verifies the
+relevant behavior through its own registry. Kotlin and Lit follow this phase.
 Track the [validator pilot](validator-pilot/README.md) separately.
 
 ## Active release preparation
@@ -68,3 +70,27 @@ The individual React and Svelte Fallow clone checks passed. React's
 dead-code scan passed. Svelte's scan flags `RadioClearFrame`, which Flowbite,
 Skeleton and shadcn render through the common package export. Both projects
 have Fallow health advisories.
+
+## Group border and title placement
+
+The spec and authoring assets define the [Group presentation options](../docs/spec.md#81-group).
+React Ant Design and shadcn have mounted tests for the legend and preserved
+field identity and focus. Svelte Flowbite, Skeleton and shadcn and Vue Ant
+Design, shadcn and Vuetify passed browser cases that change Group presentation
+with the field focused. The Vue cases also measure the stroke in all four
+combinations. Before the changes, the existing builds were audited with the Contact object in
+**Additional errors**, with the server tab selected before submit, in light
+mode on a plain page in Chromium. This audit measures the existing default.
+
+| Existing standalone build | Observed Contact frame |
+| --- | --- |
+| React Ant Design and shadcn | Visible border with the title inside |
+| Svelte Flowbite and Skeleton | Visible border with the title inside |
+| Svelte shadcn | Title inside, card ring computes to no shadow and border width is zero |
+| Svelte shadcn Sketch | Title inside, card border computes transparent and shadow computes to none |
+| Vue Ant Design and Vuetify | Visible border with the title inside |
+| Vue shadcn | Visible border with a native legend |
+
+Verify the Sketch stroke and the generated Contact object through packaged
+standalone builds. Lit and Kotlin lack execution evidence for the new Group
+options.

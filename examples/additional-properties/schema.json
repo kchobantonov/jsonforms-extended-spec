@@ -8,7 +8,8 @@
       "additionalProperties": {
         "type": "string"
       },
-      "maxProperties": 8
+      "maxProperties": 8,
+      "i18n": "detailExample.labels"
     },
     "telemetry": {
       "type": "object",
@@ -20,7 +21,8 @@
       "propertyNames": {
         "pattern": "^sensor-",
         "minLength": 9
-      }
+      },
+      "i18n": "detailExample.telemetry"
     },
     "headers": {
       "type": "object",
@@ -34,7 +36,8 @@
         "^x-trace-": {
           "type": "string"
         }
-      }
+      },
+      "i18n": "detailExample.headers"
     },
     "annotations": {
       "type": "object",
@@ -42,7 +45,8 @@
       "description": "Keys as the upstream system wrote them.",
       "additionalProperties": {
         "type": "string"
-      }
+      },
+      "i18n": "detailExample.annotations"
     },
     "quota": {
       "type": "object",
@@ -51,7 +55,8 @@
       "additionalProperties": {
         "type": "integer"
       },
-      "minProperties": 2
+      "minProperties": 2,
+      "i18n": "detailExample.quota"
     },
     "inventory": {
       "type": "object",
@@ -59,12 +64,14 @@
       "properties": {
         "reference": {
           "type": "string",
-          "title": "Reference"
+          "title": "Reference",
+          "i18n": "detailExample.reference"
         },
         "quantity": {
           "type": "integer",
           "title": "Quantity",
-          "minimum": 0
+          "minimum": 0,
+          "i18n": "detailExample.quantity"
         }
       },
       "required": [
@@ -72,7 +79,8 @@
       ],
       "additionalProperties": {
         "type": "string"
-      }
+      },
+      "i18n": "detailExample.inventory"
     }
   }
 }

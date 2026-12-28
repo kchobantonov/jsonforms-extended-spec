@@ -10,12 +10,14 @@
       "type": "string",
       "minLength": 1,
       "title": "Full name",
-      "description": "Name as it appears on the employment contract."
+      "description": "Name as it appears on the employment contract.",
+      "i18n": "specContainerValidation.schema.properties.fullName"
     },
     "startDate": {
       "type": "string",
       "format": "date",
-      "title": "Start date"
+      "title": "Start date",
+      "i18n": "specContainerValidation.schema.properties.startDate"
     },
     "emergencyContact": {
       "type": "object",
@@ -28,7 +30,8 @@
         "name": {
           "type": "string",
           "minLength": 1,
-          "title": "Contact name"
+          "title": "Contact name",
+          "i18n": "specContainerValidation.schema.properties.emergencyContact.properties.name"
         },
         "relationship": {
           "type": "string",
@@ -38,15 +41,18 @@
             "Parent",
             "Sibling",
             "Friend"
-          ]
+          ],
+          "i18n": "specContainerValidation.schema.properties.emergencyContact.properties.relationship"
         },
         "phone": {
           "type": "string",
           "minLength": 7,
           "title": "Phone number",
-          "description": "Include the country code, for example +359 2 000 0000."
+          "description": "Include the country code, for example +359 2 000 0000.",
+          "i18n": "specContainerValidation.schema.properties.emergencyContact.properties.phone"
         }
-      }
+      },
+      "i18n": "specContainerValidation.schema.properties.emergencyContact"
     },
     "certifications": {
       "type": "array",
@@ -65,15 +71,18 @@
             "title": "Certificate",
             "errorMessage": {
               "minLength": "certificateNameRequired"
-            }
+            },
+            "i18n": "specContainerValidation.schema.properties.certifications.items.properties.name"
           },
           "expiresOn": {
             "type": "string",
             "format": "date",
-            "title": "Expires on"
+            "title": "Expires on",
+            "i18n": "specContainerValidation.schema.properties.certifications.items.properties.expiresOn"
           }
         }
-      }
+      },
+      "i18n": "specContainerValidation.schema.properties.certifications"
     },
     "applicants": {
       "type": "array",
@@ -83,7 +92,8 @@
         "properties": {
           "name": {
             "type": "string",
-            "title": "Name"
+            "title": "Name",
+            "i18n": "specContainerValidation.schema.properties.applicants.items.properties.name"
           },
           "contact": {
             "type": "object",
@@ -94,13 +104,16 @@
             "properties": {
               "city": {
                 "type": "string",
-                "title": "City"
+                "title": "City",
+                "i18n": "specContainerValidation.schema.properties.applicants.items.properties.contact.properties.city"
               },
               "phone": {
                 "type": "string",
-                "title": "Phone"
+                "title": "Phone",
+                "i18n": "specContainerValidation.schema.properties.applicants.items.properties.contact.properties.phone"
               }
-            }
+            },
+            "i18n": "specContainerValidation.schema.properties.applicants.items.properties.contact"
           },
           "experience": {
             "type": "array",
@@ -114,14 +127,17 @@
               "properties": {
                 "company": {
                   "type": "string",
-                  "title": "Company"
+                  "title": "Company",
+                  "i18n": "specContainerValidation.schema.properties.applicants.items.properties.experience.items.properties.company"
                 },
                 "role": {
                   "type": "string",
-                  "title": "Role"
+                  "title": "Role",
+                  "i18n": "specContainerValidation.schema.properties.applicants.items.properties.experience.items.properties.role"
                 }
               }
-            }
+            },
+            "i18n": "specContainerValidation.schema.properties.applicants.items.properties.experience"
           },
           "oneOfContact": {
             "type": "object",
@@ -138,7 +154,8 @@
                     "minLength": 3
                   }
                 },
-                "type": "object"
+                "type": "object",
+                "i18n": "specContainerValidation.schema.properties.applicants.items.properties.oneOfContact.oneOf.0"
               },
               {
                 "title": "Phone contact",
@@ -151,9 +168,11 @@
                     "minLength": 7
                   }
                 },
-                "type": "object"
+                "type": "object",
+                "i18n": "specContainerValidation.schema.properties.applicants.items.properties.oneOfContact.oneOf.1"
               }
-            ]
+            ],
+            "i18n": "specContainerValidation.schema.properties.applicants.items.properties.oneOfContact"
           },
           "anyOfContact": {
             "type": "object",
@@ -170,7 +189,8 @@
                     "type": "string",
                     "minLength": 3
                   }
-                }
+                },
+                "i18n": "specContainerValidation.schema.properties.applicants.items.properties.anyOfContact.anyOf.0"
               },
               {
                 "title": "Phone available",
@@ -183,9 +203,11 @@
                     "type": "string",
                     "minLength": 7
                   }
-                }
+                },
+                "i18n": "specContainerValidation.schema.properties.applicants.items.properties.anyOfContact.anyOf.1"
               }
-            ]
+            ],
+            "i18n": "specContainerValidation.schema.properties.applicants.items.properties.anyOfContact"
           },
           "allOfContact": {
             "type": "object",
@@ -213,10 +235,12 @@
                   }
                 }
               }
-            ]
+            ],
+            "i18n": "specContainerValidation.schema.properties.applicants.items.properties.allOfContact"
           }
         }
-      }
+      },
+      "i18n": "specContainerValidation.schema.properties.applicants"
     }
   }
 }

@@ -65,8 +65,8 @@ example:
 Both UI profiles reference this same schema.
 Nested AND/OR conditions are checked recursively, including embedded draft-07
 schemas. Empty AND and OR lists are valid core conditions (true and false,
-respectively). READONLY and WRITABLE reflect the audited core 3.9.0-alpha.1;
-hosts using an older core must check effect support.
+respectively). The schema includes the READONLY and WRITABLE effects
+supported by JSON Forms core 3.9.0.
 
 Core's `validate` condition requires a JavaScript function. A string containing
 function source is not a portable JSON rule and is rejected. The [portable registries](../examples/README.md#loading-and-validation)

@@ -35,7 +35,7 @@ and Svelte's `markdown.ts`. Both converted `&copy;` to © and parsed
 literal-content defect in that combination. The probe omitted renderer
 dispatch, spans, and downstream policy checks. It establishes neither
 script execution nor an adapter test pass. The grammar references are
-linked from [§10](spec.md#10-markdown-policy).
+linked from [§10](../docs/spec.md#10-markdown-policy).
 
 React Ant Design's `categorizationAccordion.test.tsx` covers manual closure,
 visibility changes and accessibility. Keep those cases alongside explicit

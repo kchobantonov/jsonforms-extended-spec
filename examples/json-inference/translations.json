@@ -1,10 +1,24 @@
 {
   "en": {
     "json-inference.intro.text": "No schema or initial data is supplied. Paste valid JSON into the Data editor, then click Apply data changes to generate a form from its inferred schema. Try an object, array, string, number, boolean, or null. The Schema tab stays blank: inference happens in JSON Forms.",
-    "json-inference.value.label": "JSON value"
+    "json-inference.value.label": "JSON value",
+    "name.label": "Name",
+    "active.label": "Active",
+    "count.label": "Count",
+    "tags.label": "Tags",
+    "address.label": "Address",
+    "address.city.label": "City",
+    "note.label": "Note"
   },
   "bg": {
     "json-inference.intro.text": "Не са зададени схема и начални данни. Поставете валиден JSON в редактора Data и приложете промените, за да се създаде формуляр според данните. Разделът Schema остава празен.",
-    "json-inference.value.label": "JSON стойност"
+    "json-inference.value.label": "JSON стойност",
+    "name.label": "Име",
+    "active.label": "Активен",
+    "count.label": "Брой",
+    "tags.label": "Етикети",
+    "address.label": "Адрес",
+    "address.city.label": "Град",
+    "note.label": "Бележка"
   }
 }

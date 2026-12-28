@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { validators } from '../scripts/validation.mjs';
 const read = async path => JSON.parse(await readFile(new URL('../' + path, import.meta.url), 'utf8'));
 
 // Authoring/fixture checks only. Behavior vectors still require real renderer adapters.
@@ -34,6 +35,31 @@ test('both authoring profiles declare slot metadata and retire Group child field
       assert.equal(Object.hasOwn(schema.$defs.group.properties, key), false);
     }
   }
+});
+
+test('Group frame options validate in both authoring profiles and match the example', async () => {
+  const ui = await read('examples/group-layout/uischema.json');
+  const category = ui.elements[0].elements.find(category => category.i18n === 'groupFrame.tab');
+  const vectors = await read('conformance/behavior.json');
+  const { input } = vectors.find(vector => vector.id === 'group-border-and-label-placement');
+  assert.deepEqual(category.elements.map(group => group.options ?? {}), input.cases.map(({ options }) => options));
+
+  const checks = await validators('.');
+  for (const profile of ['jsonforms-uischema.schema.json', 'jsonforms-extended-uischema.schema.json']) {
+    const validate = checks[profile];
+    for (const { options } of input.cases) {
+      assert.ok(validate({ ...input.uischema, options }), JSON.stringify(validate.errors));
+    }
+    for (const [key, value] of [['showBorder', 'false'], ['labelPlacement', 'outside'], ['labelPlacement', true]]) {
+      assert.equal(validate({ ...input.uischema, options: { [key]: value } }), false);
+      assert.ok(validate.errors.some(error => error.instancePath === `/options/${key}`));
+    }
+  }
+
+  const schema = await read('schemas/jsonforms-uischema.schema.json');
+  const groupOptions = schema.$defs.group.properties.options.properties;
+  assert.equal(groupOptions.showBorder.default, true);
+  assert.equal(groupOptions.labelPlacement.default, 'inside');
 });
 
 test('all-region indicator acceptance includes footer-only fields and unknown body slots', async () => {

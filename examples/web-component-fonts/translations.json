@@ -1,0 +1,8 @@
+{
+  "en": {
+    "specWebComponentFonts.schema.properties.name.label": "Your name"
+  },
+  "bg": {
+    "specWebComponentFonts.schema.properties.name.label": "Вашето име"
+  }
+}
