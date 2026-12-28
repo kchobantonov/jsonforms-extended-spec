@@ -1,5 +1,223 @@
 [
   {
+    "id": "table-layout-missing-span-content",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "TableLayout",
+      "columns": [
+        {}
+      ],
+      "rows": [
+        [
+          {
+            "rowSpan": 1
+          }
+        ]
+      ]
+    },
+    "valid": false,
+    "section": "13.6"
+  },
+  {
+    "id": "table-layout-zero-span",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "TableLayout",
+      "columns": [
+        {}
+      ],
+      "rows": [
+        [
+          {
+            "element": null,
+            "colSpan": 0
+          }
+        ]
+      ]
+    },
+    "valid": false,
+    "section": "13.6"
+  },
+  {
+    "id": "table-layout-spanning-cell",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "TableLayout",
+      "columns": [
+        {
+          "header": {
+            "type": "Label",
+            "text": "Company"
+          }
+        },
+        {
+          "header": {
+            "type": "Label",
+            "text": "Region"
+          }
+        },
+        {
+          "header": {
+            "type": "Label",
+            "text": "Status"
+          }
+        }
+      ],
+      "rows": [
+        [
+          {
+            "element": {
+              "type": "Label",
+              "text": "Acme",
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#/properties/showCompany",
+                  "schema": {
+                    "const": true
+                  }
+                }
+              }
+            },
+            "colSpan": 2,
+            "rowSpan": 2
+          },
+          null,
+          {
+            "type": "Control",
+            "scope": "#/properties/status"
+          }
+        ],
+        [
+          null,
+          null,
+          {
+            "type": "Control",
+            "scope": "#/properties/showCompany"
+          }
+        ],
+        [
+          {
+            "type": "Label",
+            "text": "Example"
+          },
+          null,
+          {
+            "type": "Label",
+            "text": "Pending"
+          }
+        ]
+      ]
+    },
+    "valid": true,
+    "section": "13.6"
+  },
+  {
+    "id": "table-layout-authored-cells",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "TableLayout",
+      "columns": [
+        {
+          "header": {
+            "type": "Label",
+            "text": "Field",
+            "i18n": "field"
+          }
+        },
+        {
+          "header": {
+            "type": "Label",
+            "text": "Value",
+            "i18n": "value"
+          }
+        }
+      ],
+      "rows": [
+        [
+          {
+            "type": "Label",
+            "text": "Name",
+            "i18n": "nameHeading"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/name",
+            "rule": {
+              "effect": "SHOW",
+              "condition": {
+                "scope": "#/properties/showName",
+                "schema": {
+                  "const": true
+                }
+              }
+            }
+          }
+        ],
+        [
+          {
+            "type": "Control",
+            "scope": "#/properties/showName"
+          },
+          {
+            "type": "HorizontalLayout",
+            "elements": [
+              {
+                "type": "Label",
+                "text": "More",
+                "i18n": "more"
+              },
+              {
+                "type": "Link",
+                "label": "Help",
+                "i18n": "help",
+                "href": "#table-help"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "Label",
+            "text": "Reserved",
+            "i18n": "reserved"
+          },
+          null
+        ]
+      ]
+    },
+    "valid": true,
+    "section": "13.6"
+  },
+  {
+    "id": "table-layout-invalid-column",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "TableLayout",
+      "columns": [],
+      "rows": []
+    },
+    "valid": false,
+    "section": "13.6"
+  },
+  {
+    "id": "table-layout-invalid-cell",
+    "schema": "jsonforms-extended-uischema.schema.json",
+    "value": {
+      "type": "TableLayout",
+      "columns": [
+        {}
+      ],
+      "rows": [
+        [
+          "literal"
+        ]
+      ]
+    },
+    "valid": false,
+    "section": "13.6"
+  },
+  {
     "id": "nested-sizing",
     "schema": "jsonforms-extended-uischema.schema.json",
     "value": {

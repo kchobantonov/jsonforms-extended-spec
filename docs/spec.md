@@ -2867,6 +2867,48 @@ treated as permission to execute templates.** Profiles MUST document their
 expression, event, raw-HTML and data-write capabilities, and engine two-way
 binding MUST NOT bypass read-only, `restrict`, or normal change dispatch.
 
+### 13.6 TableLayout
+
+`TableLayout` lays out authored UI schema elements as a semantic table.
+`columns` MUST be a nonempty array of column definitions. Each definition
+may supply a `header` UI schema element. `rows` MUST be an array of positional
+rows. Each row MUST contain exactly one entry per column. An entry is a UI
+schema element, `null`, or a spanning cell descriptor. To put several
+children in one cell, use an ordinary layout as the cell element.
+
+A spanning descriptor contains `element` (a UI schema element or `null`),
+and optional `colSpan` and `rowSpan`. A span defaults to 1. Use integers
+from 1 to 1000 for `colSpan` and from 1 to 65534 for `rowSpan`, within the
+remaining columns and body rows. All positions covered by the span other
+than its upper-left origin MUST contain `null`. An uncovered `null` is an
+ordinary empty cell. A covered `null` produces no separate cell. Diagnose
+overlap, out-of-bounds spans and occupied covered positions before
+dispatching the table. Apply spans to body cells and use native `colspan`
+and `rowspan` on the origin on the web. Header positions remain one per
+column. [HTML table span limits](https://html.spec.whatwg.org/multipage/tables.html#attributes-common-to-td-and-th-elements)
+
+Render native table semantics on the web. Use a column header for each
+authored header and reserve the remaining header positions when a header row
+is present. Omit the header row when every column omits its header. Dispatch
+each header and body element with the enclosing schema and data path, normal
+renderer selection, i18n, enabled and read-only state, rules, and validation.
+When a rule hides a child, its cell retains its position. Table-level rules
+apply to the whole table. The layout does not derive rows from array data or
+introduce an array item scope.
+
+Conditional field projection at the enclosing object boundary visits table
+headers and cells in the same object context. A projected-out body element
+leaves an empty cell. A projected-out header leaves an empty column header,
+including when it was the table's only authored header. Dynamic presentation
+visits headers and cells at the enclosing data path and carries unchanged
+cell positions forward when content updates. A spanning cell retains its
+footprint while its content is hidden or projected out.
+
+The authoring schema checks the structure. Implementations MUST diagnose a
+row length that differs from the column count without dispatching its
+malformed table. See the examples for [authored cells](../examples/table-layout/README.md)
+and [spanning cells](../examples/table-layout-spans/README.md).
+
 ## 14. Button, actions and script
 
 ```ts
@@ -9734,7 +9776,7 @@ See the editor-details example.
 
 See [conditional field presentation and graphical authoring](conditional-fields.md).
 Use `options.conditionalFields: true` on an object Control or an object-context
-layout entry (VerticalLayout, HorizontalLayout, Group, Categorization, TemplateLayout, Template or Slot), or use
+layout entry (VerticalLayout, HorizontalLayout, Group, Categorization, TableLayout, TemplateLayout, Template or Slot), or use
 `config.jsonformsExtended.conditionalFields` as the default. Local false opts out.
 The entry owns the projection for descendant layouts and Categories at that
 object boundary; their local options are ignored in both directions. Group

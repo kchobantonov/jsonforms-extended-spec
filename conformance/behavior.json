@@ -1,5 +1,79 @@
 [
   {
+    "id": "table-layout-spanning-cells",
+    "section": "13.6",
+    "input": {
+      "example": "table-layout-spans",
+      "actions": [
+        "Mount the dashboard with three metrics and no column headers.",
+        "Set showRevenueTrend to false in form data.",
+        "Put a Label in a position covered by the Revenue trend cell."
+      ]
+    },
+    "expected": {
+      "coveredPositionsHaveNoCells": true,
+      "hiddenSpanKeepsItsFootprint": true,
+      "occupiedCoveredPositionRejected": true,
+      "trendColumnSpan": 2,
+      "orderStatusRowSpan": 2,
+      "omittedHeaderRow": true
+    }
+  },
+  {
+    "id": "table-layout-projects-structural-children",
+    "section": "13.6",
+    "input": {
+      "columns": [
+        "branch-only control header",
+        "dynamic label header"
+      ],
+      "rows": [
+        [
+          "branch-only control",
+          "always-visible control"
+        ]
+      ],
+      "actions": [
+        "Mount with the branch active and the external heading set to Current.",
+        "Disable the branch and change the external heading to Updated.",
+        "Restore the branch."
+      ]
+    },
+    "expected": {
+      "firstHeaderRetainsColumnSemantics": true,
+      "firstBodyCellRetainsPosition": true,
+      "visibleControlKeepsIdentity": true,
+      "restoredControlKeepsStoredValue": true,
+      "dynamicHeading": "Updated"
+    }
+  },
+  {
+    "id": "table-layout-stable-cells",
+    "section": "13.6",
+    "input": {
+      "example": "table-layout",
+      "actions": [
+        "Mount in English and switch to Bulgarian.",
+        "Edit Deployment note to one character, then toggle Show deployment note off.",
+        "Supply a row with fewer cells than columns."
+      ]
+    },
+    "expected": {
+      "translatedHeaders": [
+        "Направление",
+        "Екип",
+        "Състояние",
+        "Доказателства"
+      ],
+      "dataPath": "releaseNote",
+      "validationKeyword": "minLength",
+      "hiddenChildRetainsCell": true,
+      "explicitNullRetainsCell": true,
+      "nestedLayoutDelegatesChildren": true,
+      "malformedRowRejected": true
+    }
+  },
+  {
     "id": "default-schema-dialect",
     "section": "29",
     "input": {

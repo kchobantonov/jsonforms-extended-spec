@@ -9,6 +9,8 @@ See the [remote collections implementation handoff](remote-collections.md) for
 the 17 feature decisions, project tasks, acceptance scenarios and open questions.
 See the [model-driven workspace proposal](admin-workspace.md) for the pending
 admin design and editor host integration.
+See the [TableLayout decision](table-layout.md) for portable tables with
+authored rows and cells.
 
 **R1–R12 are resolved.** The remaining [human reviews](#human-review-when-evidence-is-available)
 and [release decisions](#release-decisions) are open. Ask one question at a time,

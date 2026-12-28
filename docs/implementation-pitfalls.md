@@ -2521,3 +2521,21 @@ weight across both rows in the same family.
 **Check** Compare both rows in the same renderer and theme. Exercise long labels,
 keyboard focus and narrow layouts. The label should wrap before the actions and
 the editor should keep its available width.
+
+## Authored table cell position
+
+In [TableLayout](spec.md#136-tablelayout), a cell owns its position even
+when it contains `null` or its child has a hiding rule. The table does not
+introduce a data path segment for the row or column. Verify that hiding a
+bound control leaves adjacent content under the original header and that
+editing the control writes to its original scope.
+
+Structural walkers must visit table headers and body cells as well as ordinary
+`elements`. On an object branch change, keep the original body cell or column
+header when its child is omitted. Check a dynamic heading update and a
+conditional cell in the same table to catch projections that drop either
+element's authored position.
+
+Spans belong to their origin cell. A covered `null` produces no cell, while
+an uncovered `null` still produces an empty cell. Keep the native span
+attributes when a rule or conditional projection hides the origin's child.

@@ -1,0 +1,14 @@
+{
+  "en": {
+    "workstream.label": "Workstream",
+    "owner.label": "Owner",
+    "status.label": "Status",
+    "evidence.label": "Evidence"
+  },
+  "bg": {
+    "workstream.label": "Направление",
+    "owner.label": "Екип",
+    "status.label": "Състояние",
+    "evidence.label": "Доказателства"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "rolloutStatus": {
+      "title": "Rollout status",
+      "type": "string",
+      "enum": [
+        "Planned",
+        "Ready",
+        "Complete"
+      ]
+    },
+    "releaseNote": {
+      "title": "Deployment note",
+      "type": "string",
+      "minLength": 6
+    },
+    "showReleaseNote": {
+      "title": "Show deployment note",
+      "type": "boolean"
+    }
+  }
+}

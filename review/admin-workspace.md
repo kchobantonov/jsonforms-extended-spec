@@ -179,3 +179,35 @@ and an action column without editing or writing form data. Portable array
 tables already cover browsing scenarios where those collection controls are
 appropriate. Keep the workspace table template private while assessing
 whether another renderer host needs the same read-only presentation.
+
+## Bundled Admin workbench model
+
+REST Demo authors the Admin shell, full-width editor shell and seven screen
+layouts as JSON-serializable UI schemas. The workbench data schema describes
+command availability, and the English and Bulgarian message catalogs
+supply translations. A local adapter resolves the private UI elements to
+semantic templates, standard JSON Forms elements and REST Demo surface
+renderers. The router supplies the selected screen, live data and links.
+Host handlers continue to execute the registered commands.
+
+The implementation keeps the admin entry at `admin.html` and uses the
+existing screen layout. The bundled workbench model is distinct from the
+versioned workspace document an administrator edits to configure Records
+navigation. This slice models the existing screen-based workbench.
+
+The REST Demo UI build and Chromium checks passed against the packaged UI
+with mocked API responses. The checks covered both languages, desktop and
+mobile layout, catalog paging, bindings, workspace saves, deletion and the
+editor round trip.
+
+## Shared TableLayout
+
+The Admin catalog and Form bindings use the shared
+[`TableLayout`](../docs/spec.md#136-tablelayout) renderer. REST Demo
+materializes the current rows from loaded data and dispatches standard
+labels, links and buttons in the authored cells. The existing host handles
+catalog queries, pagination and action execution.
+
+The packaged Admin also exercises a standalone authored `TableLayout` with
+both span attributes. The catalogs and Form bindings continue to use their
+existing cell placements.

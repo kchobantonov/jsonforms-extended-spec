@@ -1,5 +1,27 @@
 [
   {
+    "id": "table-layout-spans",
+    "title": "Table layout: sales dashboard",
+    "files": [
+      "config.json",
+      "data.json",
+      "schema.json",
+      "uischema.json"
+    ],
+    "hostRequirements": []
+  },
+  {
+    "id": "table-layout",
+    "title": "Table layout: release readiness",
+    "files": [
+      "data.json",
+      "schema.json",
+      "translations.json",
+      "uischema.json"
+    ],
+    "hostRequirements": []
+  },
+  {
     "id": "additional-errors",
     "title": "Additional errors: server and editor",
     "files": [

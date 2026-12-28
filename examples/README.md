@@ -54,6 +54,8 @@ the focused examples for every remaining feature.
 | [Array detail modes: generated and registered](array-detail-modes/README.md) | [18.6](../docs/spec.md#186-shared-detail-ui-schema-selection) |
 | [Collection pagination: recruitment](collection-pagination/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |
 | [Property pagination: booking](property-pagination/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |
+| [Table layout: release readiness](table-layout/README.md) | [13.6](../docs/spec.md#136-tablelayout) |
+| [Table layout: sales dashboard](table-layout-spans/README.md) | [13.6](../docs/spec.md#136-tablelayout) |
 | [Table row details: recruitment](table-row-details/README.md) | [18.21.1](../docs/spec.md#18211-collection-pagination-and-whole-row-details) |
 | [Tuple control](tuple-control/README.md) | [18.11](../docs/spec.md#1811-tuple-control-positional-array-fields) |
 | [Combinators and schema conditions](combinators/README.md) | [18.15](../docs/spec.md#1815-combinator-controls) |

@@ -1,0 +1,5 @@
+{
+  "rolloutStatus": "Ready",
+  "releaseNote": "Deploy after the smoke test.",
+  "showReleaseNote": true
+}

@@ -1,0 +1,155 @@
+{
+  "type": "VerticalLayout",
+  "options": {
+    "gap": "0.75rem"
+  },
+  "elements": [
+    {
+      "type": "TableLayout",
+      "columns": [
+        {
+          "header": {
+            "type": "Label",
+            "text": "Workstream",
+            "i18n": "workstream"
+          }
+        },
+        {
+          "header": {
+            "type": "Label",
+            "text": "Owner",
+            "i18n": "owner"
+          }
+        },
+        {
+          "header": {
+            "type": "Label",
+            "text": "Status",
+            "i18n": "status"
+          }
+        },
+        {
+          "header": {
+            "type": "Label",
+            "text": "Evidence",
+            "i18n": "evidence"
+          }
+        }
+      ],
+      "rows": [
+        [
+          {
+            "type": "Label",
+            "text": "**API contract**",
+            "options": {
+              "markup": "markdown"
+            }
+          },
+          {
+            "type": "Label",
+            "text": "Platform"
+          },
+          {
+            "type": "Label",
+            "text": "**Passed**",
+            "options": {
+              "markup": "markdown"
+            }
+          },
+          {
+            "type": "Label",
+            "text": "Compatibility and schema checks passed."
+          }
+        ],
+        [
+          {
+            "type": "Label",
+            "text": "**UI regression**",
+            "options": {
+              "markup": "markdown"
+            }
+          },
+          {
+            "type": "Label",
+            "text": "Frontend"
+          },
+          {
+            "type": "Label",
+            "text": "**Passed**",
+            "options": {
+              "markup": "markdown"
+            }
+          },
+          {
+            "type": "VerticalLayout",
+            "options": {
+              "gap": "0.4rem"
+            },
+            "elements": [
+              {
+                "type": "Label",
+                "text": "Browser suite passed"
+              },
+              {
+                "type": "Label",
+                "text": "Light and dark themes checked"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "Label",
+            "text": "**Production rollout**",
+            "options": {
+              "markup": "markdown"
+            }
+          },
+          {
+            "type": "Label",
+            "text": "Operations"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/rolloutStatus"
+          },
+          {
+            "type": "Control",
+            "scope": "#/properties/releaseNote",
+            "rule": {
+              "effect": "SHOW",
+              "condition": {
+                "scope": "#/properties/showReleaseNote",
+                "schema": {
+                  "const": true
+                }
+              }
+            }
+          }
+        ],
+        [
+          {
+            "type": "Label",
+            "text": "**Post-release review**",
+            "options": {
+              "markup": "markdown"
+            }
+          },
+          {
+            "type": "Label",
+            "text": "Support"
+          },
+          {
+            "type": "Label",
+            "text": "Scheduled"
+          },
+          null
+        ]
+      ]
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/showReleaseNote"
+    }
+  ]
+}

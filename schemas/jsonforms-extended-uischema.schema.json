@@ -77,7 +77,7 @@
             },
             "conditionalFields": {
               "type": "boolean",
-              "description": "Opt in to conditional object presentation on an object Control or owning VerticalLayout, HorizontalLayout, Group, Categorization, TemplateLayout, Template or Slot entry. Entry-local false overrides config. Descendant layout and Category options are ignored in both directions; this option is also ignored on other element kinds. Nested object/item and independent host form boundaries resolve independently. Filter inactive branch-only field bindings in bodies and Group regions without adding controls, pruning empty containers or deleting data. Whole-value editors retain the authored schema. Template child addresses remain reserved when inactive; known inactive slots render nothing without fallback or unknown-slot warnings."
+              "description": "Opt in to conditional object presentation on an object Control or owning VerticalLayout, HorizontalLayout, Group, Categorization, TableLayout, TemplateLayout, Template or Slot entry. Entry-local false overrides config. Descendant layout and Category options are ignored in both directions; this option is also ignored on other element kinds. Nested object/item and independent host form boundaries resolve independently. Filter inactive branch-only field bindings in bodies and Group regions without adding controls, pruning empty containers or deleting data. Whole-value editors retain the authored schema. Template child addresses remain reserved when inactive; known inactive slots render nothing without fallback or unknown-slot warnings."
             }
           }
         },
@@ -310,6 +310,19 @@
           "if": {
             "properties": {
               "type": {
+                "const": "TableLayout"
+              }
+            },
+            "required": ["type"]
+          },
+          "then": {
+            "$ref": "#/$defs/tableLayout"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
                 "const": "TemplateLayout"
               }
             },
@@ -352,6 +365,47 @@
           }
         }
       ]
+    },
+    "tableLayout": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "header": { "$ref": "#/$defs/element" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "rows": {
+          "type": "array",
+          "description": "Each row must have exactly as many entries as there are columns.",
+          "items": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                { "$ref": "#/$defs/element" },
+                { "type": "null" },
+                { "$ref": "#/$defs/tableSpanningCell" }
+              ]
+            }
+          }
+        }
+      },
+      "required": ["columns", "rows"]
+    },
+    "tableSpanningCell": {
+      "type": "object",
+      "properties": {
+        "element": { "anyOf": [{ "$ref": "#/$defs/element" }, { "type": "null" }] },
+        "colSpan": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 1 },
+        "rowSpan": { "type": "integer", "minimum": 1, "maximum": 65534, "default": 1 }
+      },
+      "required": ["element"],
+      "additionalProperties": false
     },
     "layout": {
       "required": [
@@ -1040,7 +1094,7 @@
         },
         "conditionalFields": {
           "type": "boolean",
-          "description": "Opt in to conditional object presentation on an object Control or owning VerticalLayout, HorizontalLayout, Group, Categorization, TemplateLayout, Template or Slot entry. Entry-local false overrides config. Descendant layout and Category options are ignored in both directions; this option is also ignored on other element kinds. Nested object/item and independent host form boundaries resolve independently. Filter inactive branch-only field bindings in bodies and Group regions without adding controls, pruning empty containers or deleting data. Whole-value editors retain the authored schema. Template child addresses remain reserved when inactive; known inactive slots render nothing without fallback or unknown-slot warnings."
+          "description": "Opt in to conditional object presentation on an object Control or owning VerticalLayout, HorizontalLayout, Group, Categorization, TableLayout, TemplateLayout, Template or Slot entry. Entry-local false overrides config. Descendant layout and Category options are ignored in both directions; this option is also ignored on other element kinds. Nested object/item and independent host form boundaries resolve independently. Filter inactive branch-only field bindings in bodies and Group regions without adding controls, pruning empty containers or deleting data. Whole-value editors retain the authored schema. Template child addresses remain reserved when inactive; known inactive slots render nothing without fallback or unknown-slot warnings."
         },
         "choices": {
           "type": "array",

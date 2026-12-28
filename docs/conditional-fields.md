@@ -4,7 +4,7 @@
 
 Conditional presentation is opt-in: options.conditionalFields on an object
 Control or an object-context layout entry overrides
-config.jsonformsExtended.conditionalFields, default false. A root VerticalLayout, HorizontalLayout, Group, Categorization, TemplateLayout, Template or Slot can therefore activate presentation
+config.jsonformsExtended.conditionalFields, default false. A root VerticalLayout, HorizontalLayout, Group, Categorization, TableLayout, TemplateLayout, Template or Slot can therefore activate presentation
 without a wrapping Control. Categories and all nested layout variants participate
 in that presentation, including tabs, steppers and accordions. A layout does not
 create a data binding: evaluate against the current object schema and data path,

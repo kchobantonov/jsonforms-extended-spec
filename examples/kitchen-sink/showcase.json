@@ -27,6 +27,8 @@
         "categorization",
         "group-layout",
         "layout-sizing",
+        "table-layout",
+        "table-layout-spans",
         "split-layout",
         "container-validation-indicator",
         "pre-touch-errors",

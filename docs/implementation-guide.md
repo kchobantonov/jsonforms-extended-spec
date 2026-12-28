@@ -49,6 +49,7 @@ See [§29](spec.md#default-data-schema-dialect).
 | Verification code | Test the allocated field width with all boxes and actions present. Let the boxes compact before scrolling. For the Kitchen Sink example, all six boxes fit in the 220 px field when Clear appears. |
 | Invalid ordinary control | Native invalid styling, accessible state and the applicable error indicator; readable error text below the control. Tooltip-only feedback is insufficient. |
 | Table cell | Column header supplies the label. Compact local feedback belongs beside/in the cell; error text is available through the accessible indicator/tooltip instead of expanding every row. |
+| Authored TableLayout cell | Dispatch the authored element with its original schema and data path. Retain the cell when its content is empty or hidden. |
 | Boolean table cell | Keep the widget at the same position in valid and invalid rows. Position the error and clear actions independently and check they remain distinct targets. |
 | Table validation | Keep the error indicator beside the table title and place the descendant notice after the rows, before pagination. Give the jump icon a localized tooltip and accessible name. Hover previews details. Keyboard and touch users can also reveal them. Only an explicit navigation action jumps to the first error. |
 | Container | Direct errors stay at the container boundary; descendant summaries follow the container-specific contract and do not replace field-level feedback. Object direct-error feedback excludes a child-error notice. |
@@ -58,6 +59,13 @@ See [§29](spec.md#default-data-schema-dialect).
 | Composition | A sole applicable branch needs no branch navigation; several alternatives retain the relevant selector. |
 
 These are semantic locations, not fixed coordinates. Follow the detailed feature rules for exceptions, such as boolean labels or explicitly hidden labels.
+
+Use the host theme for TableLayout colors and typography. On the web, the
+current renderers expose `table[data-table-layout]` for host styling and
+read `--jsonforms-table-layout-cell-padding`,
+`--jsonforms-table-layout-divider`, and `--jsonforms-table-layout-gap`.
+The last property controls spacing in headerless tables. The table structure,
+cell contents and spans are authored in the UI schema.
 
 Browser demo toolbars expose **Import form** and **Export form**. The embedded
 `.form.json` document uses the editor keys `schema`, `uischema`, `uischemas`,
@@ -168,7 +176,7 @@ duplicate-name diagnostics and cycle protection against the normative requiremen
 
 See [conditional field presentation and graphical authoring](conditional-fields.md).
 Use `options.conditionalFields: true` on an object Control or an object-context
-layout entry (VerticalLayout, HorizontalLayout, Group, Categorization, TemplateLayout, Template or Slot), or use
+layout entry (VerticalLayout, HorizontalLayout, Group, Categorization, TableLayout, TemplateLayout, Template or Slot), or use
 `config.jsonformsExtended.conditionalFields` as the default. Local false opts out.
 The entry owns the projection for descendant layouts and Categories at that
 object boundary; their local options are ignored in either direction. Traverse every Group child through `elements`; partition direct-child `slot`
