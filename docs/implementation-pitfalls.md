@@ -2677,6 +2677,9 @@ control. Additional properties can be renamed, while tuple items use
 positional labels and offer Delete alone. Match Delete button size and icon
 weight across both rows in the same family. Let the label row reserve the
 action button's height so its focus ring and hit area stay above the editor.
+Checking just the top edges can miss an overlap when small label text shares
+a row with a taller icon button. Compare their vertical centers for a
+single-line label and the first line for a wrapped property name.
 Put a property-name validation indicator immediately after the name in that
 same row. The indicator belongs to the name and should never introduce a
 leading gutter or change the width of the value editor.

@@ -55,6 +55,9 @@ items, two pages, and back to one page. The check verifies that the footer
 stays mounted, then checks fixed-size and unpaginated configurations.
 The Additional properties check measures the invalid `sensor-x` name and
 its actions against the valid sensor row at each width.
+For all four Svelte variants, the audit also checks that Rename and Delete
+align with the property name, and that the additional item's Delete aligns
+with its positional label. It checks both locales at each width.
 The Applicants check selects and deletes two distinct rows, verifies the
 unchecked controls and Vue detail tooltips, and captures the invalid email
 in the Vuetify normal table and AG Grid under `states/applicants`.

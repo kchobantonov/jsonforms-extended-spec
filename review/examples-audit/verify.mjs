@@ -17,6 +17,22 @@ const get = async (variant, id, locale, width = 1280) => {
   return value;
 };
 
+function checkLabelActions(geometry, name, actionNames) {
+  const label = geometry.find(({ type, text, height }) =>
+    (type === 'label' || type === 'legend') && text === name && height > 1);
+  const editor = geometry.find(({ type, text }) => type === 'input' && text === name);
+  assert.ok(label && editor, `The label and editor for ${name} must be visible`);
+  const actions = actionNames.map((actionName) => {
+    const action = geometry.find(({ type, text }) => type === 'button' && text === actionName);
+    assert.ok(action, `Missing action ${actionName}`);
+    assert.ok(Math.abs(label.y + label.height / 2 - action.y - action.height / 2) <= 3.5,
+      `${actionName} must align with the label`);
+    assert.ok(action.y + action.height <= editor.y + 1, `${actionName} must sit above the editor`);
+    return action;
+  });
+  return { editor, actions };
+}
+
 let screenshots = 0;
 const failures = [];
 for (const variant of variants) {
@@ -127,6 +143,28 @@ for (const variant of variants) {
     }
   }
   for (const width of [420, 820, 1280]) {
+    if (variant.startsWith('svelte-')) {
+      for (const locale of ['en', 'bg']) {
+        try {
+          const bg = locale === 'bg';
+          const rename = bg ? 'Преименуване на' : 'Rename';
+          const remove = bg ? 'Изтриване на' : 'Delete';
+          const position = bg ? 'Елемент 2' : 'Item 2';
+          const properties = await get(variant, 'additional-properties', locale, width);
+          const items = await get(variant, 'additional-items-pagination', locale, width);
+          const [valid, invalid] = ['sensor-gallery-a', 'sensor-x'].map((name) =>
+            checkLabelActions(properties.geometry, name, [`${rename} ${name}`, `${remove} ${name}`]));
+          const tail = checkLabelActions(items.geometry, position, [`${remove} ${position}`]);
+          assert.equal(invalid.editor.width, valid.editor.width, 'A name error must preserve the editor width');
+          if (variant === 'svelte-skeleton') {
+            assert.equal(tail.actions[0].height, valid.actions[1].height, 'Both Delete buttons must have the same height');
+            assert.equal(tail.actions[0].width, valid.actions[1].width, 'Both Delete buttons must have the same width');
+          }
+        } catch (error) {
+          failures.push(`${variant}/collection label actions/${locale}/${width}: ${error.message}`);
+        }
+      }
+    }
     try {
       const { geometry } = await get(variant, 'responsive-horizontal-layout', 'en', width);
       const order = geometry.find(({ type, text }) => type === 'input' && text === 'Order reference');
