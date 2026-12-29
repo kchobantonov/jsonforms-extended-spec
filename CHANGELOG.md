@@ -1,5 +1,101 @@
 # @chobantonov/jsonforms-extended-spec
 
+## 1.4.0
+
+### Minor Changes
+
+- 9c2e96f: Clarify presentation-specific clear-action defaults and configuration precedence. Radio groups opt in to Clear, as do checkboxes, toggles and choice cards. Preserve unsupported imported selections and distinguish pending resource choices from confirmed invalid values.
+
+  Expand the kitchen sink with a Review tools step for composed arrays, external resources, an invalid imported choice, optional ICU messages and clear-action precedence. Include a grouped companion showcase covering the example catalog.
+
+- 94e6641: Specify the form-wide default data schema dialect and include a portable example and acceptance case.
+- 162b142: Specify Group border visibility and add fieldset-style label placement. Groups
+  default to a visible border with the title inside. Both authoring profiles and
+  the Group layout example expose the options.
+- 8f51509: Specify named container breakpoints and responsive child sizing for HorizontalLayout.
+  Let a breakpoint replace the inherited main-axis sizing mode while keeping
+  constraints. Report unknown breakpoint names as authoring warnings.
+- 8f51509: Export offline editor definitions generated from the portable UI schema for single documents and UI schema registries.
+- 2af062d: Define TableLayout for authored table headers and cells, including body cell spans, conditional projection and dynamic content. Add an authoring schema, examples and portable acceptance cases.
+
+  Allow a numeric column count for headerless tables and let direct cell
+  elements declare `options.layout.colSpan` and `options.layout.rowSpan`.
+
+- 94e6641: Define the portable remote collection browsing profile and provide a paged Companies example.
+- 5977ae1: Add optional scoped collection, directory binding and editor metadata profiles with portable interaction cases and an evidence checker. Check existing reserved action and Slot names before opting in. Replace links to the old resource proposal with §32.
+
+  Clarify configuration, lossless paths, expansion and translation boundaries. Keep substituted Markdown literal, including entities and autolinks. Restrict context projections in hosts that previously exposed private values. Update consumers of the course pagination, input adornment, layout sizing and categorization fixtures for renamed fields.
+
+  Restore the last active visible accordion category after host collapse and expansion. Clarify editing without renderer metadata. Include the example registry schema and expose the kitchen sink invalid data fixture in the catalog.
+
+  Resolve translations per key and locale, with form overrides ahead of renderer messages within each locale. Review partial catalogs where a broader form override previously masked a regional renderer translation.
+
+  Define the optional classic ICU MessageFormat catalog subset with typed counts and portable fixtures. Existing CEL catalogs remain supported.
+
+  Define Portable, Target-specific and Advanced authoring perspectives over one editor document. Keep target changes out of form data and document history.
+
+- 9c2e96f: Add showValidationDetails for container markers. Keep detailed summaries by default and allow a localized notice through a local or form-wide Boolean option. Direct and field-level errors remain available.
+
+### Patch Changes
+
+- eb706f8: Clarify the default Boolean presentation for properties with a Boolean constant and add a portable case for the handbook agreement.
+- eb706f8: Specify a single visible validation message for invalid Boolean controls and add a portable regression case.
+- 9c2e96f: Add portable cases for typed array flags in table and tuple editors and
+  for active resource request cancellation. Clarify recovery of the last
+  settled authorized snapshot and which commands remain available.
+- 9c2e96f: Clarify Boolean option precedence for array Add and Remove, including
+  composed arrays. Add portable cases for omitted options, malformed quoted
+  options and explicit Boolean overrides.
+- 162b142: Preserve the authored shell when a rule hides a composed array's item region.
+  Hide its pagers and retain its page while the region is hidden. Add a customer
+  cards example and conformance scenario for hiding and restoring the region.
+  Define which layout bodies can host the item sequence and exclude splitters.
+- eb706f8: Place conditional Clear after persistent trailing controls, including password reveal buttons and verification-code reveal buttons. Add a portable conformance case for action order and spacing.
+
+  Add a compact verification-code case that checks the boxes fit alongside reveal and Clear in the Kitchen Sink field width.
+
+- 9c2e96f: Clarify typed option precedence for description visibility and required
+  markers. Add an ordinary text and OTP case covering visible help,
+  accessible labeling and required state.
+- 78584fb: Preserve committed attachments when the native file chooser is dismissed or an active attachment read is cancelled. Add scalar and array conformance cases.
+- 78584fb: Resolve the full repository review across permission precedence, branch switches, dynamic URL templates, draft validity, nested schema validation, typed authoring, and walkthroughs. Add conformance cases for the affected behavior.
+- c432ef6: Publish a JSON index for the portable conformance suite. Validate example data
+  schemas under their declared or configured default dialect. Compare numbers in
+  scenario observations by value. Publish reusable browser probes for remote collections
+  and web-component fonts, and a coverage merge utility for renderer test runners.
+- 162b142: Require hosts to verify remote collection support in the selected registry
+  before mounting dependent forms. Report an unavailable state for unsupported
+  or unknown registries and check provider registration separately.
+- 6c9d207: Clarify malformed table recovery, responsive sizing, composed array visibility and variant selection, and unsupported data-dialect fallback. Update the editor warnings, examples, and conformance checks.
+- 162b142: Clarify nested array command ownership, Clear focus, signature configuration and remote collection requirements. Record the known Ajv discrepancy and verify inline authoring assets and the generated example catalog.
+
+  Apply the same host image URL policy to saved and newly accepted signature previews. Preserve the committed PNG when the preview is blocked.
+
+  Require stable JSON Forms core 3.9.0 or a compatible release for TypeScript consumers, and run the spec tests against 3.9.0.
+
+  Keep the local pagination footer mounted for empty, single-page and multi-page results. Keep size choices available when more than one size is configured.
+
+  Specify visible row selection and toolbar deletion for editable array tables, and localized tooltips and accessible names for icon-only row-detail actions.
+
+  Clarify that inline fields use the table cell's available width and retain a visible editor boundary.
+
+  Place Collapse or Expand before Delete and Add in table toolbars and keyboard navigation, with Delete before Add.
+
+  Place Delete before the disclosure icon when both appear at the trailing edge of an expandable item.
+
+  Clarify the option precedence and placement of data-presence markers in category headers.
+
+  Place the color picker trigger inside the text field boundary when both are present.
+
+- 162b142: Specify accessible recovery for malformed TableLayout geometry. After showing
+  the layout diagnostic, dispatch valid authored children in a vertical sequence
+  with their original bindings. Cover short rows and invalid spans in the
+  examples and conformance fixtures.
+- 9c2e96f: Clarify tuple validation ownership and add portable cases for a failed prefix
+  and forbidden tail under numeric keys, escaped keys and nested array items.
+- 78584fb: Require an explicit raw wrapper for unchecked children in typed layouts and support READONLY and WRITABLE effects in typed rules.
+- 78584fb: Fail workspace coverage merging when a public package report is missing and name the unverified packages.
+
 ## 1.3.0
 
 ### Minor Changes
