@@ -9697,8 +9697,11 @@ stale and unknown targets without host or ancestor fallback.
 - `setParams` patches only provider-approved interaction inputs. Never
   overwrite host or declarative inputs. Debounce search as declared by the
   provider, with latest query winning independently of Button pending state.
-- `loadMore` serializes or deduplicates appends. Reset accumulation on query
-  change. Providers own cursor, ordering and duplicate handling.
+- `loadMore` serializes or deduplicates appends. Retain the loaded choices during
+  an append. Retry a failed append at the same target page or cursor. Cancellation
+  restores the last settled cursor along with its snapshot, so a later command
+  can request the uncommitted page. Reset accumulation on query change. Providers
+  own cursor, ordering and duplicate handling.
 
 Providers may expose `hasMore`, `isLoadingMore` and nonnegative `total`
 (unknown means omitted or null). Document accumulation versus page replacement.

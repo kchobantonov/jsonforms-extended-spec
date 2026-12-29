@@ -1502,6 +1502,12 @@ editable. Repeat with an uncommitted edit, IME and permission revocation before
 claiming lifecycle support. These are adapter acceptance criteria; each
 renderer/host combination needs its own evidence. See spec §11.7–11.10.
 
+The playground's External JSON editor needs a text draft and a last valid
+object. After entering invalid JSON, change a configuration control and verify
+that the preview sees the changed settings, extra external namespaces survive,
+and the invalid draft stays available for correction. Switch examples and
+verify that returning starts a fresh session.
+
 ## Dynamic replacement and message fallback
 
 Deep merging a new discriminated object can retain an old discriminator or condition.
@@ -2648,6 +2654,28 @@ list, refresh failure and revocation against [§32](spec.md#32-external-resource
 Only the current authorized query can retain results. Keep the stored ID.
 Verify denied actions by counting transport calls and checking exposed results.
 
+A resource parameter using `bind` follows the restricted path grammar in
+§11.3. Splitting on dots can turn a quoted key into a different property and
+miss an array index. Exercise a provider parameter bound to
+`data.teams[0]['team.id']`. Reorder object members without changing their
+values, then distinguish a present null from a missing required input. Verify
+that a forbidden member or malformed path produces zero provider calls and
+leaves the saved ID visible.
+
+Inspect authored computed parameter dependencies before resolving a query.
+A resource in the inactive branch of a conditional is still a forbidden
+dependency. Check a host-approved optional parameter in three states: absent,
+explicitly null, and malformed. Omit the absent input, send explicit null,
+and reject the malformed input before any provider call. A missing optional
+declarative input still owns its name, so an interaction must not fill it.
+
+The presence of host External data is independent of permission to use it
+for resource parameters. When the host selects fields for a grant, project
+those fields before resolving descriptors. Change an unrelated host field and
+verify the query is reused. Change the approved field and verify the new query.
+Revoke the projection and verify the old choices disappear while the saved
+selection survives.
+
 A provider can cancel a read while the field stays visible. Ignoring the
 cancellation can leave the picker busy indefinitely. Retain the last settled
 snapshot independently of the pending view. Cancel the first read, a refresh
@@ -2656,6 +2684,22 @@ retained choices and the prior error respectively, then start a fresh request
 in each case. Exercise replacement, revocation and unmount separately. Late
 cancellation of a retired request cannot change the current owner's state.
 See `resource-active-cancellation` in the [behavior vectors](../conformance/behavior.json).
+
+An accumulator owns both the settled choices and their cursor. While requesting
+page two, keep page one's choices visible and prevent a duplicate append. A
+failed page-two request must retry page two. Cancelling it restores page one
+and makes page two available to request again. Use a provider whose second
+response contains both pages, and check that the final list contains the entire
+prefix exactly once. Change the search query and verify it starts at page one.
+
+A scroll-driven `endReached` event must come from the declaring picker.
+Opening the menu, measuring its height, or bringing an option into view can
+place it at the end without a user scroll. Exercise real forward scroll input,
+including a short page that fits inside the menu. Route the event through the
+same guarded command as the explicit Load more action. A read already in
+progress must absorb repeated events from either source. With an immediate
+provider, verify that the successive movement events within one swipe do not
+request multiple pages.
 
 A controlled host may recompute form props and an equivalent configuration
 after a selection. Do not dispose or recreate a resource session merely

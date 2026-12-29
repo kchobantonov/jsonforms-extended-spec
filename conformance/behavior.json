@@ -805,6 +805,133 @@
     }
   },
   {
+    "id": "resource-directory-scroll-end",
+    "section": "32.4",
+    "input": {
+      "firstPage": [{"value": "u1", "label": "Ada"}],
+      "secondResult": [{"value": "u1", "label": "Ada"}, {"value": "u2", "label": "Bea"}],
+      "savedReviewer": "u0",
+      "actions": [
+        "Open the authorized directory dropdown with a short first page",
+        "Scroll forward to the end and repeat the gesture while the next request is pending",
+        "Publish the accumulated response while the dropdown is open"
+      ]
+    },
+    "expected": {
+      "requestsOnOpen": 0,
+      "requestedPages": [1, 2],
+      "visibleChoices": ["Ada", "Bea"],
+      "savedReviewer": "u0",
+      "documentWrites": 0
+    }
+  },
+  {
+    "id": "resource-accumulated-page-cursor",
+    "section": "32.4",
+    "input": {
+      "mode": "accumulate",
+      "firstPage": [{"value": "u1", "label": "Ada"}],
+      "secondResult": [{"value": "u1", "label": "Ada"}, {"value": "u2", "label": "Bea"}],
+      "savedReviewer": "u0",
+      "actions": [
+        "Load the first page and activate Load more twice while page two is pending",
+        "Cancel the append and request the next page again",
+        "Fail that append, then retry it and publish the cumulative result",
+        "Change the search query"
+      ]
+    },
+    "expected": {
+      "requestedPages": [1, 2, 2, 2, 1],
+      "retainedChoicesDuringAppend": ["u1"],
+      "choicesAfterSuccess": ["u1", "u2"],
+      "savedReviewer": "u0",
+      "documentWrites": 0
+    }
+  },
+  {
+    "id": "resource-external-parameter-grant",
+    "section": "11.3 and 32.1",
+    "input": {
+      "source": "directory.external",
+      "external": {"team": "research", "internal": "private"},
+      "optionalParameters": ["internal"],
+      "params": {
+        "team": {"bind": "external.team"},
+        "limit": {"expression": "external.team == 'review' ? 8 : 24"},
+        "internal": {"bind": "external.internal"}
+      },
+      "data": {"reviewer": "saved"},
+      "actions": [
+        "Mount without permission to use External values for this query",
+        "Grant access to the External team field only",
+        "Change the unapproved internal field while team stays the same",
+        "Change team to review",
+        "Revoke access to External values"
+      ]
+    },
+    "expected": {
+      "providerParams": [{"team": "research", "limit": 24}, {"team": "review", "limit": 8}],
+      "requestsBeforeGrant": 0,
+      "requestsDuringUnapprovedFieldChange": 0,
+      "requestsOnRevocation": 0,
+      "choicesVisibleAfterRevocation": false,
+      "savedReviewer": "saved",
+      "documentWrites": 0
+    }
+  },
+  {
+    "id": "resource-computed-optional-parameters",
+    "section": "11.3 and 32.1",
+    "input": {
+      "source": "directory.computed",
+      "optionalParameters": ["region"],
+      "params": {
+        "limit": {"expression": "size(data.teams) > 0 ? 8 : 24"},
+        "region": {"bind": "data.region"}
+      },
+      "data": {"reviewer": "saved", "teams": ["research"]},
+      "actions": [
+        "Mount with a host grant that accepts the computed limit and marks region optional",
+        "Change the team name while the computed limit stays the same",
+        "Replace the list with an empty list and set region to explicit null",
+        "Replace the limit expression with true ? 8 : resources.other.data",
+        "Restore the original limit expression"
+      ]
+    },
+    "expected": {
+      "providerParams": [{"limit": 8}, {"limit": 24, "region": null}, {"limit": 24, "region": null}],
+      "requestsDuringEquivalentQuery": 0,
+      "requestsDuringDeniedExpression": 0,
+      "diagnosticOnDeniedExpression": true,
+      "savedReviewer": "saved",
+      "documentWrites": 0
+    }
+  },
+  {
+    "id": "resource-indexed-parameter-binding",
+    "section": "11.3 and 32.1",
+    "input": {
+      "source": "directory.indexed",
+      "parameter": "team",
+      "bind": "data.teams[0]['team.id']",
+      "data": {"reviewer": "saved", "teams": [{"team.id": "research", "constructor": "review"}]},
+      "actions": [
+        "Mount with a host grant that accepts research, review, or explicit null as team",
+        "Reorder the members of the first team object without changing their values",
+        "Replace the team ID with null, then with review",
+        "Bind to the first team's constructor member, an absent team index, a malformed path, and a resource",
+        "Restore the original binding"
+      ]
+    },
+    "expected": {
+      "parameterValues": ["research", null, "review", "review"],
+      "requestsAfterEquivalentInput": 1,
+      "requestsDuringDeniedBindings": 0,
+      "savedReviewer": "saved",
+      "documentWrites": 0
+    }
+  },
+  {
     "id": "resource-repeat-input-generation",
     "section": "32.1 and 32.2",
     "input": {
@@ -7428,6 +7555,36 @@
       "localFeedbackKeyword": "minLength",
       "documentValid": true,
       "documentWrites": 0
+    }
+  },
+  {
+    "id": "dynamic-playground-host-state",
+    "section": "11.8",
+    "input": {
+      "fixture": "dynamic-playground",
+      "actions": [
+        "Set Preview label to Custom plan",
+        "Edit the preview Name to Ada updated",
+        "Switch Preview presentation from automatic to radio and back to automatic",
+        "Add a separate metadata namespace in External JSON",
+        "Enter invalid External JSON and change Preview label to Revised plan",
+        "Toggle Replace whole member detail on and off",
+        "Enable Preview readonly and continue editing configuration",
+        "Switch to another example and return to the playground"
+      ]
+    },
+    "expected": {
+      "previewPlanLabel": "Revised plan",
+      "previewNameBeforeSwitch": "Ada updated",
+      "planSelectionSurvivesPresentationSwitch": "pro",
+      "planPresentationRestored": "automatic",
+      "configurationRemainsEditable": true,
+      "rendererConfigChanged": false,
+      "otherExternalNamespacesPreserved": true,
+      "invalidExternalDraftPreserved": true,
+      "memberGroupHeadingAfterReplacement": false,
+      "memberGroupHeadingAfterRestore": true,
+      "externalResetAfterExampleSwitch": true
     }
   },
   {
