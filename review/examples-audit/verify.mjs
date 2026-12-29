@@ -20,6 +20,21 @@ const get = async (variant, id, locale, width = 1280) => {
 let screenshots = 0;
 const failures = [];
 for (const variant of variants) {
+  if (variant === 'svelte-skeleton') {
+    for (const locale of ['en', 'bg']) {
+      try {
+        const { skeletonTableFields: { selectHeight, inputHeight, iconHeight, iconFits, iconCenterOffset, font } } =
+          await get(variant, 'table-layout', locale);
+        assert.ok(selectHeight >= 30, 'Rollout status must use the themed field height');
+        assert.ok(Math.abs(selectHeight - inputHeight) < 1, 'Deployment note and Rollout status must align');
+        assert.ok(iconFits && iconHeight > 0 && iconHeight < selectHeight, 'The chevron must fit inside Rollout status');
+        assert.ok(iconCenterOffset < 2, 'The chevron must be centered vertically');
+        assert.equal(font, 'system-ui', 'The form must use the shipped Cerberus typography on an unstyled host');
+      } catch (error) {
+        failures.push(`${variant}/table-layout/${locale}: ${error.message.split('\n')[0]}`);
+      }
+    }
+  }
   for (const example of examples) {
     for (const locale of example.translations?.bg ? ['en', 'bg'] : ['en']) {
       try {

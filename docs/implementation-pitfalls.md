@@ -2652,6 +2652,13 @@ page without a global utility stylesheet so document-level defaults cannot
 mask the issue. Check computed borders on a text field, a select, and an
 outlined action button at rest. An outlined button may look like plain text
 until hover even when its action and accessible name work correctly.
+
+Theme variables defined on the document root can also supply field sizing and
+typography. Provide those defaults on the shadow host so the component's theme
+works without a page stylesheet. Measure the settled field and its dropdown
+icon in the packaged component. If a wrapper changes how the trigger is
+centered, reset any positional transform inherited from the underlying library.
+
 For a color field, also compare the swatch trigger's vertical midpoint with
 the textbox midpoint and verify that the trigger fits in the leading text
 padding. Measuring containment alone can miss a visibly off-center swatch.

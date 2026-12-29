@@ -4,13 +4,15 @@
 
 The desktop comparison contains **1,116 screenshots** across all 62 examples
 in English and Bulgarian and nine renderer sets. The 420 px
-gallery contains **234 screenshots** across thirteen layout-sensitive examples.
+gallery contains **306 screenshots** across seventeen layout-sensitive examples.
 The 820 px responsive gallery contains **54 screenshots**. The full
 desktop capture finished without browser exceptions or capture failures.
 
 - [Desktop side-by-side gallery](../local/examples-audit/index-1280.html)
 - [420 px gallery](../local/examples-audit/index-420.html)
 - [820 px gallery](../local/examples-audit/index-820.html)
+- [Group border and title options](../local/examples-audit/states/group-frame-options/index-1280.html#group-layout-en)
+- [Previous desktop gallery](../local/examples-audit-before-second-review/index-1280.html)
 - [Collection pager before the fixes](../local/examples-audit/before-fixes/collection-pagination/bg/)
 - [Collection pager after the fixes](../local/examples-audit/index-1280.html#collection-pagination-bg)
 - [Additional errors in Bulgarian](../local/examples-audit/index-1280.html#additional-errors-bg)
@@ -38,6 +40,7 @@ Flowbite and shadcn text input border.
 | Vue shadcn put the sales dashboard titles across the top border of the cards. | Moved the titles inside the card frames for headerless tables, preserving the accessible group names. [Before](../local/examples-audit/before-fixes/vue-shadcn-sales-dashboard/1280.png) · [Updated desktop gallery](../local/examples-audit/index-1280.html#table-layout-spans-en) · [Updated narrow gallery](../local/examples-audit/index-420.html#table-layout-spans-en) |
 | Svelte shadcn Sketch used straight row borders in the release-readiness table. | Drew hand-drawn dividers along the actual cell edges, including spans, and kept native table semantics. [Before](../local/examples-audit/before-fixes/svelte-sketch-release-readiness/en.png) · [Desktop gallery](../local/examples-audit/index-1280.html#table-layout-en) |
 | Vue shadcn's Rollout status Select had no dropdown indicator. | Added a chevron to the shared Reka UI trigger and checked keyboard selection and spacing next to Clear. [Before](../local/examples-audit/before-fixes/vue-shadcn-rollout-select/en.png) · [Desktop gallery](../local/examples-audit/index-1280.html#table-layout-en) |
+| The standalone Skeleton Rollout status and Deployment note fields collapsed to 18 px on a plain host page. Once the sizing tokens were restored, the trigger's original translate transform still shifted its chevron upward. | Applied Skeleton's root defaults inside the shadow host and reset the trigger transform. The browser audit checks the theme font, both field heights, and the chevron's position in English and Bulgarian. [Before](../local/examples-audit-before-second-review/1280/table-layout/en/svelte-skeleton.png) · [Updated screenshot](../local/examples-audit/1280/table-layout/en/svelte-skeleton.png) |
 | Ant Design Vue and Vue shadcn displayed color swatches beside the text border. React shadcn and Svelte Skeleton swatches crossed the bottom border. | Moved the Vue triggers inside the fields and corrected the vertical fit in React shadcn and Svelte Skeleton. The browser compares the four text-entry color formats across all nine renderer sets. [Before](../local/examples-audit/before-fixes/color-picker-frame/en/) · [Desktop gallery](../local/examples-audit/index-1280.html#color-control-en) · [Narrow gallery](../local/examples-audit/index-420.html#color-control-en) |
 | An earlier React shadcn capture showed both missing field borders and a low swatch. | The current standalone stylesheet supplies the shadow-root border default. A blank-host Chromium regression checks text, textarea, select, checkbox and color borders, plus swatch centering and text clearance. The test fails independently when the border default or swatch centering is removed from a temporary build. [Updated color comparison](../local/examples-audit/index-1280.html#color-control-en) |
 | Additional tuple items had mismatched Delete placement in Vue shadcn, Vue Ant Design and Svelte Flowbite, and a divider under the React Ant Design label row. | Put compact Delete buttons on the label row above full-width editors, and removed the React Ant Design divider. Checked label alignment and width in Chromium at desktop and phone sizes. [Before](../local/examples-audit/before-fixes/tuple-tail-layout/1280/en/) · [Desktop gallery](../local/examples-audit/index-1280.html#additional-items-pagination-en) · [Narrow gallery](../local/examples-audit/index-420.html#additional-items-pagination-en) |

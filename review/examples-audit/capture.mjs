@@ -687,10 +687,29 @@ async function captureBundle(browser, bundle) {
           Object.assign(report, host);
           await page.evaluate(async () => { await document.fonts.ready; });
           const main = page.locator('main');
+          const skeletonTable = example.id === 'table-layout' && variant === 'svelte-skeleton';
           await main.screenshot({ path: resolve(folder, variant + '.png'), animations: 'disabled', timeout: 12000 });
           report.geometry = await collectGeometry(main);
           report.aria = await main.ariaSnapshot({ timeout: 5000 });
           report.diagnostics = await page.evaluate(() => window.auditHost.diagnostics());
+          if (skeletonTable) {
+            report.skeletonTableFields = await main.evaluate((node) => {
+              const root = node.querySelector('[data-form]').shadowRoot;
+              const select = root.querySelector('td [role="combobox"]');
+              const input = root.querySelector('td input:not([role="combobox"])');
+              const icon = root.querySelector('td [data-scope="combobox"][data-part="trigger"] svg');
+              const { top, bottom, height } = select.getBoundingClientRect();
+              const iconBounds = icon.getBoundingClientRect();
+              return {
+                selectHeight: height,
+                inputHeight: input.getBoundingClientRect().height,
+                iconHeight: iconBounds.height,
+                iconFits: iconBounds.top >= top && iconBounds.bottom <= bottom,
+                iconCenterOffset: Math.abs((iconBounds.top + iconBounds.bottom - top - bottom) / 2),
+                font: getComputedStyle(input).fontFamily,
+              };
+            });
+          }
           if (example.id === 'categorization') {
             report.categorizationValidation = await verifyCategorizationValidation(main, locale);
             report.categoryDataIndicators = await verifyCategoryDataIndicators(main, locale);

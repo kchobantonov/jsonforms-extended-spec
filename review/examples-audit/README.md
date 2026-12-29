@@ -18,7 +18,7 @@ node review/examples-audit/capture.mjs
 node review/examples-audit/compare.mjs
 node review/examples-audit/capture.mjs --width=820 --example=responsive-horizontal-layout,additional-items-pagination,additional-properties
 node review/examples-audit/compare.mjs 820
-node review/examples-audit/capture.mjs --width=420 --example=responsive-horizontal-layout,layout-sizing,group-layout,split-layout,table-layout-spans,conditional-fields,input-adornments,numeric-controls,string-controls,choice-controls,color-control,additional-items-pagination,tuple-control,additional-properties
+node review/examples-audit/capture.mjs --width=420 --example=responsive-horizontal-layout,layout-sizing,group-layout,split-layout,table-layout-spans,conditional-fields,input-adornments,numeric-controls,string-controls,choice-controls,color-control,additional-items-pagination,tuple-control,additional-properties,ag-grid,array-choices,button-actions
 node review/examples-audit/compare.mjs 420
 node review/examples-audit/verify.mjs
 ```
@@ -68,6 +68,8 @@ accordion under `states/categorization` and checks that a category can opt
 out and that clearing a field removes its category's data marker.
 The Color control check measures whether each swatch trigger fits within its
 text field. It also opens and closes the affected Vue pickers by keyboard.
+The Skeleton TableLayout check measures both rollout fields and verifies that
+the dropdown chevron fits and is centered in the standalone form.
 The React standalone browser suite checks the packaged shadcn border styles
 and swatch alignment in a blank page through automatic and manual registration.
 
