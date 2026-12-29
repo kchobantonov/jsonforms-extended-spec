@@ -1360,6 +1360,13 @@ visible, the data marker follows the validation marker in reading order.
 Apply this placement in tabs, steps, and accordion headers.
 
 Ordinary Categorization selects tabs without a variant.
+Expose the selected tab and its visible panel to assistive technology. In
+horizontal navigation, Left and Right follow visual order. In vertical
+navigation, use Up and Down. Move among visible headers only and keep
+keyboard focus reachable when the header strip scrolls. Support either
+automatic panel activation or explicit activation from the focused tab.
+On web hosts, follow the [ARIA tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
+for the tab list, sequential focus and panel relationships.
 
 | Option | Default and behaviour |
 | --- | --- |
@@ -7940,8 +7947,13 @@ the collection boundary, for tables, expandable arrays, additional items and
 additional properties. In expandable arrays, retain the expanded row when the
 user pages away and back. Reveal the page containing an accepted new item and
 apply the configured new-item expansion policy.
-Keep Add in the collection header. Use consistent end alignment and spacing
-within each renderer family. For unusually tall scrolling collections, an optional
+Keep Add in the collection header. When the title and actions cannot share
+a line at a readable width, let the actions wrap below the title within the
+header. Preserve the reading and keyboard order of the actions when they
+wrap. Use consistent end alignment and spacing within each renderer family.
+Keep the page-size picker and navigation controls
+on one line when they fit. At narrow widths allow the groups to wrap within
+the footer while keeping their keyboard order. For unusually tall scrolling collections, an optional
 second pager at the top MUST share the same page and page-size state as the footer.
 
 AG Grid controls MUST support portable `options.pagination`, `options.columnDefs`
@@ -7974,6 +7986,9 @@ An inline field editor in an ordinary array table fills the cell's content
 width, allowing for padding and visible companion actions such as validation.
 Render it with the theme's visible field boundary so users can distinguish an
 editor from a text summary.
+Automatic widths may give freeform text more room than compact editors.
+Respect authored constraints and keep header and editor widths aligned as
+the available table width changes.
 Regular table data columns support interactive resizing through a visible header
 handle. Pointer dragging and keyboard resizing must honor minWidth/maxWidth,
 work in both text directions, and preserve data, selection, and pending edits.

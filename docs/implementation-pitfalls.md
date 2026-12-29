@@ -1243,7 +1243,14 @@ Toggle true to false and omit the option; native intrinsic sizing returns.
 ## Experimental dynamic overlays: fallback is per evaluation
 
 This entry applies to the experimental [§11 profile](spec.md#11-dynamic-values-and-path-grammar),
-which does not establish cross-adapter conformance. Recompute overlays from the authored static
+which does not establish cross-adapter conformance. Share the evaluator when
+possible, but retain distinct Label and overlay result policies. A blank Label
+substitution and an explicitly null overlay value have different meanings.
+The overlay `errors` root reflects core schema validation and excludes
+additional host feedback. Drive the same guard with an invalid value and a
+corrected value that still has host feedback.
+
+Recompute overlays from the authored static
 element on each evaluation. Starting from the last effective element leaves stale
 readonly/presentation values when a condition stops matching. An invalid later
 overlay preserves an earlier valid overlay from the same evaluation, not an older
@@ -1405,7 +1412,10 @@ occurrence, either for dispatch or a parent reader using that same occurrence co
 premature resolution can freeze the parent's item into every child. Exclude such
 metadata from the parent's dependency inventory. Cells often receive an already
 resolved data path, unlike Control renderers: do not append the scope twice when
-constructing their `value` environment root. Array snapshots must reject indexed
+constructing their `value` environment root. In a typed adapter, carry a compact
+cell's authored overlay into the generated Control metadata. Leaving it in
+ordinary cell options bypasses the overlay resolver and can miss a live
+readonly update. Test two rows with different bound values and permissions. Array snapshots must reject indexed
 getters without executing them, just like object snapshots.
 
 A nonvisual aspect can resolve an element and delegate to the normal renderer,
@@ -1421,7 +1431,10 @@ or uninstantiated `options.detail`. Resolve a detail at its actual object/row pa
 never reuse an outer row's item context for a nested collection. Preserve the
 parent's filtering when dispatching that view rather than reconstructing the
 unfiltered authored tree. Keep authored category/slot lookup identities separately
-from effective presentation properties.
+from effective presentation properties. In a typed Group, update the slot-owner
+references when projecting children so header and footer Labels stay in their
+authored regions. For a hiding rule or width overlay, verify the parent
+recalculates occupied space and the unaffected editor retains focus.
 
 Proposed acceptance: move a child's scope from an absent conditional field to a
 present invalid field; the child must remain visible, its indicator must count the
@@ -2696,6 +2709,10 @@ can also mask a Canadian French renderer entry. Test the combined path with
 and its accessible name. Remove one key at a time. Check the matched locale
 and source in the test harness. Switch locale with a draft open and verify
 formatting still uses the requested region. See §9.9.
+Preserve the full host-requested tag at the renderer boundary. Reducing it to
+the language or to a built-in locale can hide a regional form entry before
+lookup starts. In a host test, supply different keys in `fr-CA`, `fr`, and
+`en` together and check that all three can resolve in one mounted form.
 Use the same case-insensitive locale lookup for validator-owned messages at
 validation time and display time. For example, `BG-bg` and
 `bg-BG-u-nu-latn` both reach the Bulgarian catalog. An unsupported locale
@@ -3178,6 +3195,19 @@ table to fill its wrapper can make the browser redistribute the extra width
 among authored columns. Verify the measured width against the resize handle's
 current value. Within a composite cell, reserve the validation indicator's
 space so adding or clearing an error preserves the preview width.
+Equal automatic columns can leave freeform text clipped while compact editors
+have spare room. In the Array controls Sessions table, check that the titles
+and their clear controls fit at desktop width. Resize Title and compare the
+neighboring column widths. At a narrow form width keep the header and body
+on the same horizontal scroll and let the page-size picker wrap above the
+navigation controls in the footer.
+
+In narrow collection headers, icons and localized action names can leave
+too little width for even one word of the title. Allow the actions to flow
+below the heading while staying inside the header. Resize Sessions with
+Collapse, Delete and Add present. Check their order and tab stops after
+reflow, then collapse and reopen the collection and verify the checked rows
+and pager state are retained.
 
 In the release-readiness [TableLayout example](../examples/table-layout/README.md),
 compare the rollout status picker and deployment note in the framework-native
@@ -3276,7 +3306,20 @@ Keep a whole interpolated URL intact until policy evaluation. When the URL has
 authored surrounding text, encode interpolated values as components before
 applying policy. Exercise both destinations even when the interpolation comes
 through a declared text parameter or a dynamic overlay.
+If a browser image loader requires an absolute URI, resolve permitted relative
+destinations against the host document base after policy checks. Verify a
+successful asset request through the mounted renderer.
 
 An invalid JSON draft can block consumption while the stored JSON is valid.
 Treat that parse error as part of the editing contract. Optional language-service
 diagnostic publication uses its own policy.
+
+## Category tabs need a keyboard and accessibility path
+
+An ordinary Categorization may draw its headers with themed buttons. Expose
+them as tabs, keep the selected state and active panel relationship current,
+and make the active tab the entry point from the browser's Tab sequence.
+Exercise horizontal navigation in both reading directions and vertical
+navigation with a middle category hidden. Verify that focus can move to the
+remaining tab while the form is readonly and no form data is written. A
+validation details action in a tab header still needs independent access.

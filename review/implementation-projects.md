@@ -503,3 +503,78 @@ state.
 [Kotlin screenshots](local/examples-audit/states/kotlin-expandable-paging/),
 [Nine web pager references](local/examples-audit/1280/collection-pagination/en/),
 and [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#expandable-array-local-pagination).
+
+## Raw localized UI-schema import in Kotlin
+
+The Material and Cupertino Web Components render the original Array controls
+UI schema with the introduction, selected Table tab, and Sessions fields.
+The 1280 px English captures are pixel-identical to their previous builds
+with literal fallbacks supplied, and the accessibility snapshots also match
+within each family. The nine archived web variants open the same Table
+state. Both Kotlin families passed a mounted language switch after removing
+the Expandable category's fallback label, with no form data writes.
+
+The 1280 px Kotlin screenshots also show clipped Session title values and a
+two-row pager. React Ant Design and Svelte shadcn fit the full titles and
+show the pager on one row. Vue Vuetify also clips the titles at this viewport.
+Keep this comparison for the table sizing and pager audit.
+
+[Web galleries](local/examples-audit/1280/array-controls/en/),
+[Kotlin captures](local/examples-audit/states/kotlin-raw-label-import/),
+and [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#raw-localized-ui-schema-import).
+
+## Kotlin category tab accessibility
+
+Material and Cupertino retain their existing 1280 px Array controls layouts.
+Each Kotlin screenshot is pixel-identical to its capture before the
+accessibility change. Ordinary category headers now expose selection and
+the current panel relationship in Chromium. Exercises cover left-to-right,
+right-to-left, and vertical navigation with a hidden middle category and a
+readonly form. Source inspection found dedicated tab widgets in the three
+web renderer projects. Their current gallery images alone do not establish
+browser keyboard behavior.
+
+Entering the form from the host page still lands on the Compose canvas.
+A subsequent Tab and arrow key reach the visible category through Compose
+focus navigation. The browser accessibility tabs also support direct focus
+and arrow navigation. Sequential exit through the canvas remains open.
+
+[Kotlin screenshots and accessibility snapshots](local/examples-audit/states/kotlin-category-tabs/),
+[web gallery references](local/examples-audit/1280/array-controls/en/),
+and [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#category-tab-accessibility).
+
+## Kotlin Sessions table and pager
+
+The Array controls comparison uses the selected Table tab in English and
+light theme at 1280 px. Eight web references show both Session titles in
+full. Vuetify clips them in its narrower Title column. All nine place the
+page-size picker and navigation on one footer row. The updated Material and
+Cupertino captures show both titles in full and place the pager controls
+on one line. The Title header and its editors share the same column.
+Authored widths remain fixed, and resizing one column preserves the measured
+widths of its neighbors.
+
+The 200 px form captures keep the pager inside the collection footer and
+wrap its size picker above the navigation controls. The body still scrolls
+horizontally. At this width the Sessions toolbar squeezes its heading onto
+several short lines.
+
+[Kotlin screenshots](local/examples-audit/states/kotlin-table-sizing/),
+[nine web references](local/examples-audit/1280/array-controls/en/),
+and [Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#sessions-column-sizing-and-pager-layout).
+
+## Kotlin collection headers at narrow widths
+
+At a 248 px browser viewport with 24 px host padding, the 200 px Sessions
+header keeps its complete title above Collapse, Delete, and Add. The pager
+still wraps within the footer. Chromium verified that a checked row survives
+the width change and the Collapse and Expand actions.
+
+At 1280 px, the Table, Expandable, and List with detail captures are
+pixel-identical before and after for both Kotlin families. The nine
+desktop references remain available. A fresh 320 px comparison requires
+the missing standalone web builds.
+
+[Kotlin before and after captures](local/examples-audit/states/kotlin-collection-header/),
+[nine desktop references](local/examples-audit/1280/array-controls/en/),
+and [Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#collection-header-reflow).

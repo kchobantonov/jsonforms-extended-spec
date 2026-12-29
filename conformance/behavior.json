@@ -7431,6 +7431,252 @@
     }
   },
   {
+    "id": "dynamic-expression-core-errors-and-fallback",
+    "section": "11.2 and 11.3",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 3
+          },
+          "kind": {
+            "type": "string"
+          }
+        }
+      },
+      "uischema": {
+        "type": "Control",
+        "scope": "#/properties/name",
+        "label": "Name",
+        "$dynamic": [
+          {
+            "when": {
+              "expression": "data.kind == 'company' && has(data.name)"
+            },
+            "overlay": {
+              "options": {
+                "readonly": {
+                  "expression": "size(errors) > 0"
+                }
+              }
+            }
+          },
+          {
+            "overlay": {
+              "label": {
+                "expression": "size(errors) > 0 && !has(config.jsonformsExtended) ? config.invalidLabel : 'Name ready'"
+              }
+            }
+          },
+          {
+            "overlay": {
+              "label": {
+                "expression": "data.missing == null ? 'Incorrect' : 'Still incorrect'"
+              }
+            }
+          }
+        ]
+      },
+      "config": {
+        "invalidLabel": "Check name",
+        "separateReadonlyFromDisabled": true,
+        "jsonformsExtended": {
+          "dynamic": {
+            "enabled": true
+          }
+        }
+      },
+      "initial": {
+        "name": "A",
+        "kind": "company"
+      },
+      "updated": {
+        "name": "Ada",
+        "kind": "company"
+      },
+      "additionalErrors": [
+        {
+          "instancePath": "/name",
+          "message": "Host feedback"
+        }
+      ],
+      "actions": [
+        "Replace the host data with the updated record while keeping additionalErrors.",
+        "Type X in the updated Name field."
+      ]
+    },
+    "expected": {
+      "initialLabel": "Check name",
+      "updatedLabel": "Name ready",
+      "initialReadonly": true,
+      "updatedReadonly": false,
+      "diagnosticsForMissingExpression": 1,
+      "writesBeforeEdit": 0,
+      "userEditWrites": 1
+    }
+  },
+  {
+    "id": "dynamic-structural-parent-presentation",
+    "section": "8.1, 8.7 and 11.7",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "first": {
+            "type": "string"
+          },
+          "middle": {
+            "type": "string"
+          },
+          "last": {
+            "type": "string"
+          },
+          "flag": {
+            "type": "boolean"
+          }
+        }
+      },
+      "uischema": {
+        "type": "Group",
+        "label": "Fallback",
+        "options": {
+          "collapsible": true
+        },
+        "elements": [
+          {
+            "type": "Label",
+            "slot": "header",
+            "text": "Original heading",
+            "$dynamic": {
+              "text": {
+                "bind": "external.heading"
+              }
+            }
+          },
+          {
+            "type": "HorizontalLayout",
+            "options": {
+              "gap": 16
+            },
+            "elements": [
+              {
+                "type": "Control",
+                "scope": "#/properties/first",
+                "options": {
+                  "layout": {
+                    "width": 96
+                  }
+                },
+                "$dynamic": {
+                  "options": {
+                    "layout": {
+                      "width": {
+                        "bind": "external.width"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Control",
+                "scope": "#/properties/middle",
+                "$dynamic": {
+                  "rule": {
+                    "effect": "HIDE",
+                    "condition": {
+                      "scope": "#/properties/flag",
+                      "expectedValue": {
+                        "bind": "external.hide"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "Control",
+                "scope": "#/properties/last"
+              }
+            ]
+          }
+        ]
+      },
+      "data": {
+        "first": "One",
+        "middle": "Two",
+        "last": "Three",
+        "flag": true
+      },
+      "initialExternal": {
+        "heading": "Live heading",
+        "width": 96,
+        "hide": false
+      },
+      "updatedExternal": {
+        "heading": "Updated heading",
+        "width": 192,
+        "hide": true
+      },
+      "actions": [
+        "Focus First before updating the external input.",
+        "Apply updatedExternal while the Group is open."
+      ]
+    },
+    "expected": {
+      "initialAccessibleHeading": "Live heading",
+      "updatedAccessibleHeading": "Updated heading",
+      "firstChildExpands": true,
+      "middleChildVisible": false,
+      "middleChildConsumesSpace": false,
+      "firstRetainsFocus": true,
+      "writes": 0
+    }
+  },
+  {
+    "id": "dynamic-control-live-overlay-fallback",
+    "section": "11.4 and 11.6",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": { "name": { "type": "string" } }
+      },
+      "uischema": {
+        "type": "Control",
+        "scope": "#/properties/name",
+        "label": "Name",
+        "$dynamic": [
+          {
+            "overlay": {
+              "label": { "bind": "external.caption" },
+              "options": { "readonly": { "bind": "external.lock" } }
+            }
+          },
+          { "overlay": { "label": { "bind": "external.nonexistent" } } }
+        ]
+      },
+      "data": { "name": "Ada" },
+      "initialExternal": { "caption": "Participant", "lock": true },
+      "updatedExternal": { "caption": "Participant name", "lock": false },
+      "actions": [
+        "Start with enabled set to the string true.",
+        "Set enabled to the boolean true.",
+        "Replace external with updatedExternal and type X in the existing editor.",
+        "Disable overlays."
+      ]
+    },
+    "expected": {
+      "inactiveLabel": "Name",
+      "activeLabel": "Participant",
+      "updatedLabel": "Participant name",
+      "activeReadonly": true,
+      "updatedReadonly": false,
+      "missingBindingDiagnosticsOnActivation": 1,
+      "userEditWrites": 1,
+      "overlayWrites": 0
+    }
+  },
+  {
     "id": "dynamic-url-template-position",
     "section": "12",
     "input": {
@@ -7726,6 +7972,69 @@
       "openingWrites": 0,
       "activatedInvalidValue": null,
       "clearedPropertyIsAbsent": true
+    }
+  },
+  {
+    "id": "collection-header-actions-reflow",
+    "section": "18.21.1",
+    "input": {
+      "fixture": "array-controls",
+      "presentation": "Table",
+      "collection": "sessions",
+      "actions": [
+        "Select a session on the current page",
+        "Narrow the form until the title and actions need separate rows",
+        "Collapse and reopen the collection"
+      ]
+    },
+    "expected": {
+      "headingRemainsReadable": true,
+      "actionsRemainInsideHeaderInReadingAndKeyboardOrder": true,
+      "selectionAndPageSurviveReflowAndDisclosure": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "array-table-column-sizing-and-pager-reflow",
+    "section": "18.21.1",
+    "input": {
+      "fixture": "array-controls",
+      "presentation": "Table",
+      "collection": "sessions",
+      "actions": [
+        "Open the Sessions table at desktop width",
+        "Resize the Title column and measure the neighboring columns",
+        "Narrow the form without changing its data or page"
+      ]
+    },
+    "expected": {
+      "headersAndEditorsShareColumnWidths": true,
+      "columnResizePreservesNeighborWidths": true,
+      "pageSizeAndNavigationShareALineWhenTheyFit": true,
+      "narrowFooterKeepsAllPagerControlsReachable": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "categorization-tab-keyboard-navigation",
+    "section": "8.6",
+    "input": {
+      "categories": ["First section", "Hidden section", "Final section"],
+      "hidden": ["Hidden section"],
+      "readonly": true,
+      "layouts": ["horizontal LTR", "horizontal RTL", "vertical"],
+      "actions": [
+        "Enter the tab list with the keyboard",
+        "Move toward the final section using the arrow key for the displayed axis",
+        "Activate the focused tab if activation is manual"
+      ]
+    },
+    "expected": {
+      "activeTabIsTheTabListEntryPointOnWeb": true,
+      "hiddenCategoryIsSkipped": true,
+      "focusReachesFinalTab": true,
+      "finalTabAndItsPanelAreExposedAsActive": true,
+      "formWrites": 0
     }
   },
   {

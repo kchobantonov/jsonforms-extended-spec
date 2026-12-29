@@ -51,6 +51,12 @@ same session is still checked. Repeat with an open speaker in Expandable and
 a selected sponsor in List with detail. The outer panel and the chosen item
 keep independent state.
 
+Resize the Title column and check that Track, Minutes and Room retain their
+widths. Narrow the form so the table scrolls horizontally and the pager
+wraps inside its footer. If the toolbar needs a second line, keep the title
+legible and put Collapse, Delete and Add below it in the same order. The
+resize and layout changes preserve the session values and the current page.
+
 `sessions` items contain a nested `room` object. Ordinary selection prefers the
 **expandable** presentation for that shape, so a table has to be asked for:
 
