@@ -15,6 +15,9 @@ Automated coverage in the two tested renderer families: mount all three tabs wit
 
 The File/Folder branch selector is labelled Kind. Registered branch UI schemas omit the const-valued kind field and lay out Name with Content or Children. The children detail reuses the Kind selector at each depth. The discriminator remains required in the JSON Schema and stored in data; branch selection sets it. Hosts must register uischemas.json alongside the example UI schema.
 
+Switch the active folder to Bulgarian and check that the selector shows
+Папка while the form keeps the selected node and its stored `kind: "folder"`.
+
 Folder children omit an array default. AJV configured with useDefaults can apply defaults while probing referenced alternatives; branch selection initializes the selected branch instead.
 
 Node unions have an explicit empty-object default. Add leaves Kind unselected; selecting File or Folder applies its whole-object default. Clearing an object-only child retains its slot as {}.
@@ -44,6 +47,24 @@ available in read-only forms; mutations remain disabled.
 The recursive-tree example includes a Tree editor tab for comparison. See the
 implementation guide for renderer coverage.
 
+In **Tree editor**, Documents initially shows its direct children and Archive
+starts closed. Open Archive to see `notes.txt`. Close the branch while the
+file is selected, then open Archive's detail and follow its child link to
+reveal the file again. Disclosure and navigation preserve the document.
+
+Set `recursiveTree.detail` to `REGISTERED` and register a detail for
+`populated.children.0`. Select `readme.txt` to see the registered layout, then
+switch to `GENERATE` to see the normal discriminator editor with generated
+fields. Try an inline control scoped to `#/properties/content` and verify
+that editing it changes only the selected file.
+
 Tree rows offer rename and delete actions. Rename changes the node's name; delete
 removes a child and its subtree after confirmation. The displayed root is not
 deletable. Read-only forms retain navigation but hide mutation actions.
+
+Add `minItems: 1` to the Folder branch's `children` schema to test both
+delete entry points. In **Tree editor**, Archive's only child must stay
+available for inspection and its delete action must be unavailable. A
+replacement document with equal data closes any open delete confirmation.
+Open a fresh confirmation to delete an eligible child. Try an empty name
+in the rename dialog and check that it preserves the saved name.

@@ -143,6 +143,13 @@ test('publishes one workspace LCOV file using public owners and available integr
     assert.match(result.report, /^DA:1,7,checksum$/m);
     assert.doesNotMatch(result.report, /packages\/private/);
     assert.equal(await readFile(join(root, 'coverage', 'lcov.info'), 'utf8'), result.report);
+    const unverified = join(root, 'packages', 'unverified');
+    await mkdir(unverified);
+    await writeFile(join(unverified, 'package.json'), JSON.stringify({ name: 'unverified' }));
+    assert.throws(
+      () => writeWorkspaceCoverage({ root, integrationReports: [], packageTestCommand: 'pnpm test:coverage' }),
+      /Missing package LCOV reports for unverified/,
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }

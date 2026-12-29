@@ -269,7 +269,7 @@ quietly if you forget it.
 
 | Schema declared as | Paths checked | Options checked | `DataOf` |
 | --- | --- | --- | --- |
-| `{ … }` | **yes** | no | `unknown` |
+| `{ … }` | **yes** | no | Known object structure can survive, with widened leaf values |
 | `{ … } as const` | yes | yes | yes |
 | `{ … } as const satisfies AuthoredSchema` | yes | yes | yes, **and the schema itself is checked** |
 
@@ -333,7 +333,7 @@ f.layout({
 ### 2. Expressible through `raw`, unchecked
 
 Anything this module does not model — an extended element (`Button`,
-`SplitLayout`, `TemplateLayout`, `ImageView`, `Separator`), a layout from
+`TemplateLayout`, `ImageView`, `Separator`), a layout from
 another family, or an option the curated map does not carry:
 
 ```ts
@@ -364,7 +364,7 @@ A combinator (`oneOf`/`anyOf`/`allOf`), a tuple array, an
 `f.control('home')` — but the types do not see inside them. Their `DataOf`
 degrades to `unknown` rather than guessing.
 
-For `$ref` and array items there is a good answer: point a second `forSchema`
+Path inference stops after six segments. For deeper paths, `$ref` and array items, point a second `forSchema`
 at the sub-schema, which restores full checking from there down. That is the
 same move the array `detail` example uses.
 

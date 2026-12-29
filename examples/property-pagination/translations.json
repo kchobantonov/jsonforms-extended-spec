@@ -1,9 +1,11 @@
 {
   "en": {
+    "control.clearValue": "Clear value",
     "detailExample.bookingReference.label": "Booking reference",
     "detailExample.references.label": "References"
   },
   "bg": {
+    "control.clearValue": "Изчисти стойността",
     "detailExample.bookingReference.label": "Номер на резервацията",
     "detailExample.references.label": "Референции"
   }

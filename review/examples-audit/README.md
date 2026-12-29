@@ -16,9 +16,9 @@ The harness uses the Vue workspace's Playwright and its installed Chromium.
 ```sh
 node review/examples-audit/capture.mjs
 node review/examples-audit/compare.mjs
-node review/examples-audit/capture.mjs --width=820 --example=responsive-horizontal-layout,additional-items-pagination,additional-properties
+node review/examples-audit/capture.mjs --width=820 --example=file-control,responsive-horizontal-layout,additional-items-pagination,additional-properties,composed-regions
 node review/examples-audit/compare.mjs 820
-node review/examples-audit/capture.mjs --width=420 --example=responsive-horizontal-layout,layout-sizing,group-layout,split-layout,table-layout-spans,conditional-fields,input-adornments,numeric-controls,string-controls,choice-controls,color-control,additional-items-pagination,tuple-control,additional-properties,ag-grid,array-choices,button-actions
+node review/examples-audit/capture.mjs --width=420 --example=property-pagination,password-control,null-control,mixed-control,kitchen-sink,job-application,file-control,responsive-horizontal-layout,layout-sizing,group-layout,split-layout,table-layout-spans,conditional-fields,input-adornments,numeric-controls,string-controls,choice-controls,color-control,cron-control,additional-items-pagination,tuple-control,additional-properties,composed-regions,container-validation-indicator,destructive-confirmation,editor-details,ag-grid,array-choices,button-actions
 node review/examples-audit/compare.mjs 420
 node review/examples-audit/verify.mjs
 ```
@@ -58,6 +58,11 @@ its actions against the valid sensor row at each width.
 For all four Svelte variants, the audit also checks that Rename and Delete
 align with the property name, and that the additional item's Delete aligns
 with its positional label. It checks both locales at each width.
+The Composed object and tuple regions example repeats these checks with the
+sections and pagers placed in separate slots. Each capture includes the
+Profile references tab and a companion `-lessons.png` for Course lessons.
+The Vuetify bundle kept Profile references active after tab activation.
+Its lesson screenshot mounts Course lessons first to verify the field layout.
 The Applicants check selects and deletes two distinct rows, verifies the
 unchecked controls and Vue detail tooltips, and captures the invalid email
 in the Vuetify normal table and AG Grid under `states/applicants`.
@@ -69,8 +74,25 @@ The Categorization check verifies that populated tabs show a localized data
 marker after any validation marker. It also captures the Vue stepper and
 accordion under `states/categorization` and checks that a category can opt
 out and that clearing a field removes its category's data marker.
+The Container validation indicator check verifies that the collapsed Emergency
+contact Group displays validation before data presence in the DOM and on the
+same visual row at desktop and phone widths.
 The Color control check measures whether each swatch trigger fits within its
 text field. It also opens and closes the affected Vue pickers by keyboard.
+The Cron control check verifies that the three schedule buttons are centered
+within their fields. In React shadcn it also opens the first picker with Enter
+and verifies that Escape closes it while preserving the expression.
+The Destructive-change confirmation example samples the startup frames of the
+populated `gate` field in the shadcn and Sketch renderers. It also checks that
+Clear stays within the field on hover and focus and hides again on blur.
+The Editor details check focuses the mixed type dropdown in React shadcn,
+Svelte shadcn, and Sketch. It measures the Clear type button against the
+dropdown frame and arrow and verifies that the button can receive a click.
+The Draft-07 metaschema check looks for the localized tree root name and
+the selected root's Title field. In React Ant Design and the three Vue
+renderers, it edits Title, checks the host data, then verifies that the edit
+survives navigation to a child node and back. The audit clock advances during
+the edit so text debounce timers can finish.
 The Skeleton TableLayout check measures both rollout fields and verifies that
 the dropdown chevron fits and is centered in the standalone form.
 The React standalone browser suite checks the packaged shadcn border styles
@@ -83,3 +105,14 @@ functions and custom host actions need their own checks. The fixture's
 in the review host stay visible.
 
 See [findings and release disposition](findings.md).
+
+The File control example checks that Vue Ant Design and Vue shadcn keep the
+picker, committed attachment and available remove actions within one field at
+both widths. It also exercises picker cancellation, appending, per-file removal
+and clearing through the packaged controls.
+
+The Input adornments example measures picker and reveal buttons inside the
+field and between the leading adornment and value. It also checks that Vuetify
+adornment text stays on one line and that Flowbite draws one arrow next to an
+end adornment. The desktop gallery links the same light-mode example before
+the fixes for comparison.

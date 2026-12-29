@@ -48,6 +48,9 @@ including children currently inactive. Unnamed child names use their authored
 decimal position. Preserve named and numeric lookup, ordered iteration and
 repeated occurrences without compacting inactive positions into another child.
 A known inactive slot renders no field, no fallback and no unknown-slot warning.
+When an adapter lays out slot fields as siblings, an inactive slot MUST NOT
+consume a field row or contribute an extra inter-field gap. Explicit template
+wrappers and authored spacing still belong to the template.
 Its delegated field renderer MUST NOT be mounted. The authored document and
 inactive data remain unchanged; rendering another branch restores the same slot.
 A genuinely unknown name retains the profile's diagnostic/fallback behavior.
@@ -125,8 +128,10 @@ Only the presentation schema is projected. Original document validation remains
 authoritative, including additionalProperties and branch constraints. Projection
 must retain overlapping property constraints rather than replace earlier ones.
 Do not flatten the original schema or save the projection as the authored schema.
-Conditions which cannot compile must show a diagnostic rather than silently
-activate else. Recursive schema traversal must terminate.
+If a condition cannot compile, diagnose it and activate neither alternative.
+Keep fields declared by independent constraints available and preserve all data,
+including stored values for inactive bindings. Original validation remains
+authoritative. Recursive schema traversal must terminate.
 
 ## Placement and reuse
 

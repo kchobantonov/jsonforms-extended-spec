@@ -32,12 +32,12 @@ own detail forms.
 
 | Operation | Catalog id | Control | Fallback |
 | --- | --- | --- | --- |
-| Dynamic property delete | `additionalProperties` | **Project notes** | `always` |
-| Array table row delete | `arrayTable` | **Order lines** | `always` |
-| Array layout item delete | `arrayLayout` | **Project milestones** | `always` |
-| List-with-detail item delete | `listWithDetail` | **Coordinators** | `always` |
-| AG Grid selected-row delete | `agGrid` | **Charges** | `always` |
-| Mixed tree node delete | `mixed` | **Payload**, in the structure tree | `always` |
+| Dynamic property delete | `additionalProperties` | **Project notes** | `complex` |
+| Array table row delete | `arrayTable` | **Order lines** | `complex` |
+| Array layout item delete | `arrayLayout` | **Project milestones** | `complex` |
+| List-with-detail item delete | `listWithDetail` | **Coordinators** | `complex` |
+| AG Grid selected-row delete | `agGrid` | **Charges** | `complex` |
+| Mixed tree node delete | `mixed` | **Payload**, in the structure tree | `complex` |
 | Mixed type change | `mixed` | **Payload** / **Reference** | `complex` |
 | `oneOf` branch change | `oneOf` | **Contact** | `always` |
 | `oneOf` clear | `oneOf` | **Contact** | `always` |
@@ -151,6 +151,10 @@ give it a property, then change its type — that is the `complex` path
 end-to-end. Add an empty one and change its type and nothing asks.
 
 ### Clearing counts
+
+In **Project notes**, the populated `gate` value has a separate inline Clear
+action in renderers that provide it. Where Clear appears on hover or focus,
+check that it stays hidden at rest and appears inside the field on interaction.
 
 **Clear Contact's branch.** It asks, because "clearing a oneOf selection follows
 branchChange". Clearing a mixed type follows `typeChange` the same way.

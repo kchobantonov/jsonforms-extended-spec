@@ -76,6 +76,9 @@ never presented as a valid true or false selection.
 
 The **Invalid values** tab shows one localized type error per field. Any
 supplemental state description is available to assistive technology.
+To check imported null, set `importedCount` to `null` in the input data and
+reopen the tab. Its switch shows the type error, and activating it replaces
+null with a Boolean.
 
 On **Table cells**, check the error indicator beside **Team** and the local
 indicator on Richard Roe's **Active** cell. The summary appears below the rows.

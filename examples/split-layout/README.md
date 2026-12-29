@@ -102,9 +102,10 @@ share of a fixed grid, weight is a share of what is present.
 
 ## Accessibility
 
-A resizable boundary should expose separator semantics, its orientation and
-current position, and support keyboard resizing. The registered adapter chooses
-the component; the authored layout and its sizing contract stay the same.
+In a browser, focus an interactive separator and check its accessible name,
+orientation, and current position. Left and Right move a vertical divider.
+Up and Down move a horizontal divider. Home and End move to the range limits.
+Fixed and disabled boundaries stay out of the tab order.
 
 ## Conformance scope
 

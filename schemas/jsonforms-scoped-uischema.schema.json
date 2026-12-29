@@ -60,6 +60,7 @@
         "null-detail": { "$ref": "#/$defs/inlineDetail" },
         "summary": { "$ref": "#/$defs/scoped" },
         "cells": { "additionalProperties": { "$ref": "#/$defs/cellOptions" } },
+        "recursiveTree": { "properties": { "detail": { "$ref": "#/$defs/inlineDetail" } } },
         "rowDetail": { "properties": { "detail": { "$ref": "#/$defs/inlineDetail" } } },
         "choices": {
           "items": {
@@ -72,10 +73,33 @@
         }
       }
     },
+    "tableLayout": {
+      "properties": {
+        "caption": { "$ref": "#/$defs/scoped" },
+        "columns": { "items": { "properties": { "header": { "$ref": "#/$defs/scoped" } } } },
+        "rows": {
+          "items": {
+            "items": {
+              "if": { "type": "object", "required": ["type"] },
+              "then": { "$ref": "#/$defs/scoped" },
+              "else": { "properties": { "element": { "$ref": "#/$defs/inlineDetail" } } }
+            }
+          }
+        }
+      }
+    },
     "scoped": {
       "type": "object",
-      "if": { "required": ["type"], "properties": { "type": { "const": "Control" } } },
-      "then": { "properties": { "options": { "$ref": "#/$defs/controlOptions" } } },
+      "allOf": [
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "Control" } } },
+          "then": { "properties": { "options": { "$ref": "#/$defs/controlOptions" } } }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "TableLayout" } } },
+          "then": { "$ref": "#/$defs/tableLayout" }
+        }
+      ],
       "properties": {
         "$resources": {
           "type": "object",

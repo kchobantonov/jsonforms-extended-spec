@@ -10,10 +10,22 @@ export function writeWorkspaceCoverage({
   integrationReports,
   packageTestCommand,
 }) {
-  const reports = publicWorkspacePackages(root).flatMap(({ sourceRoot }) => {
+  const publicPackages = publicWorkspacePackages(root);
+  const reports = [];
+  const missing = [];
+  for (const { manifest, sourceRoot } of publicPackages) {
     const filename = path.join(sourceRoot, 'coverage/lcov.info');
-    return existsSync(filename) ? [{ report: readFileSync(filename, 'utf8'), sourceRoot }] : [];
-  });
+    if (existsSync(filename)) {
+      reports.push({ report: readFileSync(filename, 'utf8'), sourceRoot });
+    } else {
+      missing.push(manifest.name);
+    }
+  }
+  assert.equal(
+    missing.length,
+    0,
+    `Missing package LCOV reports for ${missing.join(', ')}. Run ${packageTestCommand} first.`,
+  );
   assert.ok(reports.length, `No package LCOV reports found; run ${packageTestCommand} first`);
   const packages = mergePackageCoverage(reports, root);
   const supplemental = integrationReports.filter(({ file }) => existsSync(file)).map(({ file, sourceRoot }) => ({

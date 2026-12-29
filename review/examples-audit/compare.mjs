@@ -89,13 +89,40 @@ for (const { id, title } of examples) {
       name, counts: sets.map((set, index) => [entryRuns[index].variant, set.get(name) ?? 0]),
     })).filter(({ counts }) => new Set(counts.map(([, count]) => count)).size > 1);
     for (const difference of differences) candidates.push({ id, locale, ...difference });
+    const beforeFolder = {
+      'input-adornments': 'adornment-before',
+      'job-application': 'job-stepper-archived',
+      'kitchen-sink': 'kitchen-clear-archived',
+      'mixed-control': 'mixed-type-labels-before',
+      'null-control': 'null-control-before',
+      'password-control': 'password-inline-before',
+      'property-pagination': 'reference-clear-before',
+    }[id];
+    const beforeFiles = beforeFolder ? await list(resolve(output, beforeFolder, width, id, locale)) : [];
     const cards = runs.map((report) => {
       const path = [width, id, locale, report.variant].map(encodeURIComponent).join('/');
       const error = report.errors.length ? '<p class="failure">' + escape(report.errors.join(' · ')) + '</p>' : '';
       const picture = report.image ?
         `<a class="image" href="${path}.png"><img loading="lazy" alt="${escape(title)} in ${report.variant}" src="${path}.png"></a>` :
         '<p>Screenshot unavailable.</p>';
-      return `<article><h3>${report.variant}</h3>${error}${picture}<a href="${path}.json">Roles, positions and diagnostics</a>
+      const lessons = files.includes(report.variant + '-lessons.png') ?
+        `<p><a href="${path}-lessons.png">${locale === 'bg' ? 'Уроци на курса' : 'Course lessons'}</a>${report.composedTupleSetup ? ' · ' + escape(report.composedTupleSetup) : ''}</p>` : '';
+      const fileHover = id === 'file-control' && files.includes(report.variant + '-hovered.png') ?
+        `<p><a href="${path}-hovered.png">${locale === 'bg' ? 'Поле с видимо изчистване' : 'File field with Clear visible'}</a></p>` : '';
+      const firstNameHover = id === 'kitchen-sink' && files.includes(report.variant + '-hovered.png') ?
+        `<p><a href="${path}-hovered.png">${locale === 'bg' ? 'Име с видимо изчистване' : 'First name with Clear visible'}</a></p>` : '';
+      const mixedOptions = id === 'mixed-control' && files.includes(report.variant + '-options.png') ?
+        `<p><a href="${path}-options.png">${locale === 'bg' ? 'Опции за тип' : 'Type options'}</a></p>` : '';
+      const passwordFocus = id === 'password-control' && files.includes(report.variant + '-focused.png') ?
+        `<p><a href="${path}-focused.png">${locale === 'bg' ? 'Парола с видимо изчистване' : 'Password with Clear visible'}</a></p>` : '';
+      const referenceFocus = id === 'property-pagination' && files.includes(report.variant + '-focused.png') ?
+        `<p><a href="${path}-focused.png">${locale === 'bg' ? 'Референция с видимо изчистване' : 'Reference with Clear visible'}</a></p>` : '';
+      const referenceWithHeading = id === 'property-pagination' &&
+        ['react-antd', 'vue-antdv', 'vue-shadcn', 'vue-vuetify'].includes(report.variant)
+        ? `<p><a href="property-heading-before/${path}.png">${locale === 'bg' ? 'Преди промяната на заглавието' : 'Before the heading change'}</a></p>` : '';
+      const before = beforeFiles.includes(report.variant + '.png')
+        ? `<p><a href="${beforeFolder}/${path}.png">${locale === 'bg' ? 'Преди корекциите' : 'Before the fixes'}</a></p>` : '';
+      return `<article><h3>${report.variant}</h3>${error}${picture}${lessons}${fileHover}${firstNameHover}${mixedOptions}${passwordFocus}${referenceFocus}${referenceWithHeading}${before}<a href="${path}.json">Roles, positions and diagnostics</a>
         <details><summary>Accessibility tree</summary><pre>${escape(report.aria ?? '')}</pre></details></article>`;
     }).join('');
     const sample = differences.map(({ name, counts }) =>

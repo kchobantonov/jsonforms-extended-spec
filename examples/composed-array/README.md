@@ -4,6 +4,10 @@ The [composed presentation](../../docs/spec.md#31-scoped-renderer-composition)
 uses one shell for the collection and one Group per visible customer.
 Each card takes six of twelve tracks, with two items per page.
 
+To check the page-size transition, add enough customers for at least three
+pages at size four. Open page two at size four, then change the size to two.
+The customer who started the old page should still be visible.
+
 1. Edit Bea on page one. Navigate to page two and edit Chen. Check source
    index 2 and the preserved first page. No presentation state enters data.
 2. Start removing Chen, replace the array with unrelated records and confirm.

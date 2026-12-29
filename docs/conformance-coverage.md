@@ -62,6 +62,8 @@ to their respective shipped code.
    thresholds with tool settings or a CI check on raw counts per set. Compare
    covered × 100 against total × 85 before rounding. Treat a missing report,
    missing source mapping or an unexplained empty denominator as unverified.
+   The workspace LCOV merger names missing public package reports and fails
+   before publishing an aggregate.
 5. Verify the gate using a deliberately below-threshold fixture even when the
    overall workspace passes. Record the command, source manifest, environment,
    totals and artifact locations in the [report](conformance-report-template.md).

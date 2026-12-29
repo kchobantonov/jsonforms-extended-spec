@@ -149,3 +149,36 @@ it('types conditional object presentation on layout entries', () => {
  }};
  expect(invalid.type).toBe('Group');
 });
+
+it('requires an explicit raw wrapper for unchecked layout children', () => {
+  const extension = { type: 'CustomWidget', customOption: 1 };
+  const raw = f.raw(extension);
+  expect(f.layout({ type: 'VerticalLayout', elements: [raw] }).elements).toEqual([extension]);
+  expect(raw).toBe(extension);
+  f.layout({
+    type: 'VerticalLayout',
+    elements: [
+      // @ts-expect-error Inline controls must use a known scope.
+      { type: 'Control', scope: '#/properties/emial' },
+      // @ts-expect-error An unknown element type requires f.raw().
+      { type: 'Contrl', scoep: 1 },
+    ],
+  });
+});
+
+it.each(['READONLY', 'WRITABLE'] as const)('authors a %s rule', (effect) => {
+  const rule = { effect, condition: { scope: f.scope('email'), schema: {} } };
+  expect(f.control('email', { rule }).rule).toEqual(rule);
+});
+
+it('authors named categories, splitter layouts and a temporal mask opt-out', () => {
+  const category = f.category({ name: 'first', elements: [f.control('email', { name: 'field' })] });
+  expect(f.layout({
+    type: 'Categorization',
+    options: { variant: 'stepper', initial: 'first', showNavButtons: true },
+    elements: [category],
+  }).options?.initial).toBe('first');
+  expect(f.layout({ type: 'HorizontalLayout', options: { variant: 'splitter' }, elements: [] })
+    .options?.variant).toBe('splitter');
+  expect(f.control('email', { options: { format: 'date', mask: false } }).options?.mask).toBe(false);
+});

@@ -51,9 +51,30 @@ provide a general validator for the decoded size of an attachment.
 
 ## Expected behavior
 
+In **Multiple files**, both Supporting files fields show the stored
+`agreement.txt` inside the picker field. The file icon opens the chooser and
+the chip's remove button acts on that attachment. The restricted field protects
+its last required attachment. The validation-only field also offers Clear at
+the end of the field. In a narrow pane, confirm that any wrapped names and
+actions are still inside the same field.
+
 Select a small file in each field and inspect the demo's data pane. The first
 two controls store data URLs, while the next two store only the base64 payload.
 Select an image for the logo to see the schema-derived media filter.
+
+Open the chooser for the preloaded Signed contract and press Escape. Repeat
+using the chooser's Cancel button. Check that the attachment and form data
+stay the same. Repeat in Supporting files or a Related files cell to check
+that the whole list stays in order. Use the field's Clear or Remove action
+when you want to remove an attachment. If a file takes long enough to show
+progress, use Cancel there to stop the read and check that the previous
+attachment or list is still present.
+
+While replacing an attached file, apply a readonly rule on the enclosing
+layout. The pending operation ends and the previous file remains attached
+even if the host later delivers a result. Remove the rule and verify that a
+fresh replacement is accepted. Repeat in the compact File cell by applying
+the rule to the table.
 
 For the bounded text attachment, try files of 0, 1, 1023 and 1024 bytes: only
 the middle two satisfy both exclusive bounds. Main attachments accept exactly

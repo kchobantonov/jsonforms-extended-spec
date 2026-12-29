@@ -61,6 +61,12 @@ fields. Applicant summary has no detail and therefore no edit button. Neither
 virtual column offers a clear-row action. The original Name remains a separate
 field in this example.
 
+To check validation translation, give a Contact detail field and a Full name
+detail field distinct `i18n` keys. Supply a host error for each field and open
+the cell's validation marker while its detail editor is closed. Check that the
+message and field label use the detail control's translations. The Contact
+detail is relative to the contact object and Full name is relative to the row.
+
 ### Tab validation indicators
 
 Categories explicitly enable `showValidationIndicator`, including Applicant,

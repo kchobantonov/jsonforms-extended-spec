@@ -119,6 +119,9 @@ children that no longer fit move to the next line rather than shrinking past
 their minimum. Without `wrap` they would shrink to the minimum and then
 overflow.
 
+Focus the last field before narrowing the form. Keep typing after it moves to
+a new line, then widen the form and continue editing the same field.
+
 `justify` is the main axis, `align` the cross axis.
 
 ## Fallback behaviour

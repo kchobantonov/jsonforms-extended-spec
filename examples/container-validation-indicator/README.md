@@ -89,6 +89,9 @@ and composite indicators stay on the same line as their editor or summary.
 
 ## Expected behavior
 
+The collapsed Emergency contact header shows both indicators. Read the
+validation indicator first and **Section contains data** second.
+
 With `config.jsonformsExtended.showValidationIndicator` set to `true`:
 
 1. **The Group shows an indicator while collapsed.** This is the case the
@@ -103,7 +106,7 @@ With `config.jsonformsExtended.showValidationIndicator` set to `true`:
    `options.showValidationIndicator: false`. Its array-level presentation is
    unaffected: `minItems: 1` is satisfied here, but were the array emptied, the
    `minItems` message would still appear beneath the toolbar. The option never
-   suppresses a container's own errors (§3.1).
+   suppresses a container's own errors (§8.3).
 4. **The Group's data-presence dot and its error indicator are different
    things.** `showDataIndicator: true` is also set, so the group shows both.
    The dot means "there is data in here"; the error indicator means "there is

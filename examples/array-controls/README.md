@@ -38,10 +38,18 @@ when you do.
 | `config.json` | `restrict: true`, which is what turns `minItems`/`maxItems` into prevention. |
 | `translations.json` | English and Bulgarian, including the tab labels. |
 
+Some explanatory Labels in `uischema.json` supply only an i18n key. Import the
+UI schema with `translations.json` to display those messages in the active
+locale.
+
 ## Table: an explicit request beats the ranking
 
 Select a session to enable Delete and confirm that Tab moves from Collapse
 to Delete and then Add. The toolbar follows the same order visually.
+Collapse the table with a session checked, reopen it, and verify that the
+same session is still checked. Repeat with an open speaker in Expandable and
+a selected sponsor in List with detail. The outer panel and the chosen item
+keep independent state.
 
 `sessions` items contain a nested `room` object. Ordinary selection prefers the
 **expandable** presentation for that shape, so a table has to be asked for:
@@ -82,6 +90,11 @@ only described:
 
 `elementLabelProp` is an item-relative **data path**, not a JSON pointer.
 Headers read "Rosa Iqbal", not "Item 1".
+
+To exercise local paging, set `options.pagination` to `{"pageSize":1,
+"pageSizeOptions":[1,2]}` on the `speakers` control. Open Rosa's card, page to
+Tomas and return. The same card should still be open. Add a speaker and
+check that the pager reveals the new card.
 
 ## List with detail
 
@@ -152,12 +165,12 @@ empty array too, where there is no item to hang it on.
 
 One thing to expect when reading the raw validator output: Ajv also reports the
 `contains` subschema's own failures at **item** paths, so a single reviewer
-without `lead` produces three errors, not one:
+without a matching lead produces two errors for the supplied data:
 
-```
-/reviewers/0        required   must have required property 'lead'
-/reviewers          contains   must contain at least 1 valid item(s)
-```
+| Instance path | Keyword |
+| --- | --- |
+| `/reviewers` | `contains` |
+| `/reviewers/0/lead` | `const` |
 
 Those item-path entries are an artefact of how `contains` is evaluated, not a
 claim that each reviewer is required to be a lead. Presentation should not
@@ -180,7 +193,7 @@ teach something false.
 | Press Delete on the only round | Refused — the button is disabled and the handler declines. |
 | Press Add on rounds three times | Two items are added as `{"active": true}`, then Add is refused. |
 | Look at the opening checklist | No Add, no Delete, every field still editable. |
-| Clear the lead reviewer | An array-level error appears on the array, not on a row. |
+| Set a reviewer to Lead, then clear Lead | An array-level error appears on the array, not on a row. |
 
 ## Conformance scope
 

@@ -54,6 +54,11 @@ has no instance path of its own. The second is the out-of-domain value.
 
 ## Expected behaviour
 
+The checkbox label identifies the declaration, and its mark shows whether the
+value is checked, unchecked, or indeterminate. Guidance and validation
+messages appear below the field. A renderer can also make the state available
+to assistive technology through the checkbox's accessible description.
+
 **No surcharge applies is ticked, and the data holds `null`.** Untick it and the
 property becomes **absent** — not `false`, and not `""`. Tick it again and
 `null` comes back. That is the whole of the control: a two-state switch between

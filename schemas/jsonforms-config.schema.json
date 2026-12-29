@@ -376,6 +376,24 @@
       ],
       "description": "always confirms against any existing value; never skips the prompt; complex confirms only when the discarded value is a non-empty object or array."
     },
+    "rendererConfirmation": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "typeChange": {
+          "$ref": "#/$defs/confirmationPolicy",
+          "description": "Confirmation policy when changing a value's type."
+        },
+        "branchChange": {
+          "$ref": "#/$defs/confirmationPolicy",
+          "description": "Confirmation policy when switching a schema branch would discard data."
+        },
+        "delete": {
+          "$ref": "#/$defs/confirmationPolicy",
+          "description": "Confirmation policy when deleting data."
+        }
+      }
+    },
     "confirmation": {
       "type": "object",
       "additionalProperties": true,
@@ -387,23 +405,9 @@
         },
         "renderers": {
           "type": "object",
-          "additionalProperties": {
-            "type": "object",
-            "additionalProperties": true,
-            "properties": {
-              "typeChange": {
-                "$ref": "#/$defs/confirmationPolicy",
-                "description": "Confirmation policy when changing a value's type."
-              },
-              "branchChange": {
-                "$ref": "#/$defs/confirmationPolicy",
-                "description": "Confirmation policy when switching a schema branch would discard data."
-              },
-              "delete": {
-                "$ref": "#/$defs/confirmationPolicy",
-                "description": "Confirmation policy when deleting data."
-              }
-            }
+          "additionalProperties": { "$ref": "#/$defs/rendererConfirmation" },
+          "propertyNames": {
+            "examples": ["additionalItems", "additionalProperties", "agGrid", "arrayLayout", "arrayTable", "compositeCell", "listWithDetail", "mixed", "oneOf"]
           },
           "description": "Operation-specific policies keyed by renderer catalog ID. These override the default policy."
         }

@@ -71,11 +71,14 @@ Those cases stay together because they demonstrate error ownership.
 
 ## Fallback behavior
 
-Without `convertJson`, string editors store text. Without `autoGrow`, row
-sizing is fixed. Unknown initialization actions cannot be assumed to run.
-Without an editor renderer, a fallback form cannot demonstrate Monaco sizing
-or diagnostics. Schema validation modes affect displayed schema errors, not
-whether JSON can be parsed.
+For a native multiline fallback, repeat the structured-value and string
+checks with the same malformed source, such as a single opening brace.
+In **Structured document**, the draft stays visible, the stored object stays
+intact, and the parse error invalidates the form. Correcting the draft commits
+the object and retracts the parse error. In **JSON string**, the same edit
+stores the brace as a string and applies the outer schema's validation.
+Without `autoGrow`, row sizing is fixed. Formatting actions, schema
+completions and Monaco sizing require host support.
 
 ## Conformance scope
 

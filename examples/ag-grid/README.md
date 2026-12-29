@@ -27,6 +27,14 @@ uses the cell width inside its padding, while Contact displays a text summary.
 
 The fixtures use JSON configuration only and require no host callbacks. See docs/spec.md §18.21.1.
 
+Repeat on the Normal table and AG Grid portable tabs with the array
+Control's `options.readonly` and the form's
+`config.separateReadonlyFromDisabled` set to `true`. Inline values
+remain inspectable, and View details opens the row without Apply. Typing
+in the inline Name or dialog Notes leaves the stored data unchanged.
+Unlock the Control and verify editing Name writes only that field. Run
+the same check when the AG Grid request selects a native table fallback.
+
 ## Portable settings versus native overrides
 
 An AG Grid control accepts the portable settings directly:

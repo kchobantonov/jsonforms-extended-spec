@@ -84,7 +84,7 @@ export const uiSchemaRegistryEditorSchema = {
         properties: {
           rank: { type: 'integer', minimum: 0, maximum: Number.MAX_SAFE_INTEGER },
           schemaPointer: { type: 'string', pattern: '^(?:/(?:[^~]|~[01])*)?$' },
-          equals: { type: ['string', 'number', 'boolean', 'null'] },
+          equals: { description: 'JSON value matched by structural equality.' },
           exists: { type: 'boolean' },
           schemaPath: { type: 'string' },
           notSchemaPath: { type: 'string' },

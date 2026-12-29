@@ -137,7 +137,7 @@ export type OptionsFor<Sub> = CommonControlOptions &
         variant?: 'otp';
         vertical?: boolean;
         format?: string;
-        mask?: string;
+        mask?: string | boolean;
         returnMaskedValue?: boolean;
         /** Opaque hexadecimal RGB ink color for the signature renderer. */
         signaturePenColor?: string;
@@ -172,7 +172,7 @@ export type OptionsFor<Sub> = CommonControlOptions &
     ? { toggle?: boolean; slider?: never }
     : Record<string, unknown>);
 
-export type RuleEffect = 'HIDE' | 'SHOW' | 'ENABLE' | 'DISABLE';
+export type RuleEffect = 'HIDE' | 'SHOW' | 'ENABLE' | 'DISABLE' | 'READONLY' | 'WRITABLE';
 
 /** A leaf condition: one scope, one schema to test the value against. */
 export interface TypedLeafCondition<S> {
@@ -204,6 +204,7 @@ export type ControlPath<S> = (DataPath<S> & string) | '';
 
 export interface TypedControl<S, P extends ControlPath<S> = ControlPath<S>> extends ResourceFields {
   type: 'Control';
+  name?: string;
   /** Placement in the immediate parent; Group supports cover, header and footer. */
   slot?: string;
   scope: Scope<P>;
@@ -235,6 +236,7 @@ export interface TypedLabelElement<S> extends ResourceFields {
 /** One tab or step of a `Categorization`. */
 export interface TypedCategory<S> extends ResourceFields {
   type: 'Category';
+  name?: string;
   /** Placement in the immediate parent; Group supports cover, header and footer. */
   slot?: string;
   label?: string;
@@ -247,6 +249,7 @@ export interface TypedCategory<S> extends ResourceFields {
 
 export interface TypedLayout<S> extends ResourceFields {
   type: 'VerticalLayout' | 'HorizontalLayout' | 'Group' | 'Categorization';
+  name?: string;
   /** Placement in the immediate parent; Group supports cover, header and footer. */
   slot?: string;
   label?: string;
@@ -257,6 +260,11 @@ export interface TypedLayout<S> extends ResourceFields {
     layout?: LayoutItemOptions;
     /** Own conditional object presentation for this layout subtree. */
     conditionalFields?: boolean;
+    /** Splitter layouts and alternate Categorization presentations. */
+    variant?: 'splitter' | 'stepper' | 'accordion';
+    /** Name of the initial direct Category. */
+    initial?: string;
+    showNavButtons?: boolean;
     /** Host styling names on this element's slot in its parent layout. */
     part?: string;
     gap?: CssLength;
@@ -305,11 +313,14 @@ export interface RawElement {
   [key: string]: unknown;
 }
 
+declare const rawElementBrand: unique symbol;
+type ExplicitRawElement = RawElement & { readonly [rawElementBrand]: true };
+
 export type TypedElement<S> =
   | TypedControl<S>
   | TypedLayout<S>
   | TypedLabelElement<S>
-  | RawElement;
+  | ExplicitRawElement;
 
 /**
  * `address.city` -> `#/properties/address/properties/city`.
@@ -386,7 +397,8 @@ export const forSchema = <S>(_schema: S) => ({
    * does not carry, a layout from another family. Unchecked by design; see
    * `typescript/README.md`.
    */
-  raw: <T extends RawElement>(element: T): T => element,
+  raw: <T extends RawElement>(element: T): T & ExplicitRawElement =>
+    element as T & ExplicitRawElement,
 });
 
 // ------------------------------------------------------------ the boundary

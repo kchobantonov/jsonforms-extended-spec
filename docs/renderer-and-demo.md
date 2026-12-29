@@ -906,9 +906,9 @@ The tree and detail panes MUST provide the following behavior:
   It MUST preserve the value and key ordering and MUST leave the original data
   unchanged when validation fails.
 - Delete MUST respect enabled/read-only state and, when `restrict` is enabled,
-  applicable `required`, `minProperties`, and `minItems` constraints. Deleting
-  a non-empty object or array MUST require confirmation and explain that its
-  nested content will also be removed.
+  applicable `required`, `minProperties`, and `minItems` constraints. Resolve
+  confirmation through §14.3. The default `complex` policy prompts before
+  deleting a non-empty object or array and explains the loss of nested content.
 - Structural external changes MUST rebuild the tree without losing the active
   path when it remains valid. Value-only changes SHOULD preserve expansion,
   selection, and editor interaction state.
@@ -1159,6 +1159,9 @@ renderer implementation.
 - The Shadow DOM host's CSS `color-scheme` MUST explicitly match the selected
   light or dark mode so native scrollbars and other browser controls do not use
   an unrelated operating-system preference.
+- Bundled demo pages and iframe documents MUST provide a surface that matches
+  the effective form theme. For a directly embedded component, the surrounding
+  surface is the host application's responsibility.
 - Translation fallback MUST use JSON Forms defaults; untranslated internal
   keys such as `property.description` or `property.error.required` MUST NOT be
   visible.

@@ -53,10 +53,12 @@ value dirty, and the reveal state is never stored anywhere.
 Its accessible name states the action it performs: “Show password”, becoming
 “Hide password” once revealed. The tooltip uses the same wording.
 
-**Check the action order.** When reveal and Clear share the trailing edge,
-reveal is next to the password field or verification-code boxes. Tab to reveal
-before Clear. Blur the populated field to check that Clear leaves no gap
-between the input and reveal when hidden.
+**Check the action placement.** A regular password field keeps the reveal
+button inside its border, including when a validation message is visible.
+When reveal and Clear share the trailing edge, tab to reveal before Clear.
+Focus and blur a populated password field to check that Clear appears and
+disappears without shifting the reveal button. For verification codes, keep
+reveal adjacent to the boxes as Clear appears or disappears.
 
 **Length is an ordinary constraint.** `password` holds `"short"` and reports
 `minLength`. The presentation imposes no complexity rules of its own — the spec

@@ -1081,7 +1081,7 @@
           }
         },
         {
-          "assert": "additionalPaths",
+          "assert": "additionalPropertyPaths",
           "expected": [
             "/profile/ref_secondary",
             "/profile/ref_training"
@@ -1094,7 +1094,7 @@
           }
         },
         {
-          "assert": "additionalPaths",
+          "assert": "additionalPropertyPaths",
           "expected": [
             "/profile/notes"
           ]
@@ -1830,6 +1830,143 @@
         {
           "assert": "submittable",
           "expected": true
+        }
+      ]
+    },
+    {
+      "id": "file.cancel-chooser-scalar",
+      "section": "18.18.4",
+      "profile": "file-feedback",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "file"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "format": "byte"
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/file",
+          "options": {
+            "restrict": true
+          }
+        },
+        "data": {
+          "file": "YQ=="
+        }
+      },
+      "steps": [
+        {
+          "action": "cancelFileChooser",
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "file": "YQ=="
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": []
+        },
+        {
+          "assert": "localFeedback",
+          "expected": "none",
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "assert": "submittable",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "file.cancel-chooser-array",
+      "section": "18.18.4",
+      "profile": "file-feedback",
+      "fixture": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "file"
+          ],
+          "properties": {
+            "file": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "byte"
+              }
+            }
+          }
+        },
+        "uischema": {
+          "type": "Control",
+          "scope": "#/properties/file",
+          "options": {
+            "restrict": true
+          }
+        },
+        "data": {
+          "file": [
+            "YQ==",
+            "Yg=="
+          ]
+        }
+      },
+      "steps": [
+        {
+          "action": "cancelFileChooser",
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "file": [
+              "YQ==",
+              "Yg=="
+            ]
+          }
+        },
+        {
+          "assert": "additionalPaths",
+          "expected": []
+        },
+        {
+          "assert": "localFeedback",
+          "expected": "none",
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "assert": "submittable",
+          "expected": true
+        },
+        {
+          "action": "clearAll",
+          "target": {
+            "pointer": "/file"
+          }
+        },
+        {
+          "assert": "data",
+          "expected": {
+            "file": []
+          }
         }
       ]
     },

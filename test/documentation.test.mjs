@@ -77,3 +77,29 @@ test('maintained guides live in docs', async () => {
   const pkg = await readJson(join(root, 'package.json'));
   assert.equal(pkg.exports['./docs/*'], './docs/*');
 });
+
+test('reviewed example validation tables match the published error inventory', async () => {
+  const expected = await readJson(join(root, 'conformance/expected-example-data-errors.json'));
+  for (const id of ['array-controls', 'choice-controls', 'mixed-control']) {
+    const markdown = await readFile(join(root, 'examples', id, 'README.md'), 'utf8');
+    const inventory = expected.find(({ file }) => file === id + '/data.json').errors;
+    const tables = [...markdown.matchAll(/^\| `(\/[^\n`]*)`\s*\| `([A-Za-z]+)`\s*\|$/gm)];
+    assert.deepEqual(tables.map(([, path, keyword]) => [path, keyword]).sort(), inventory.map(([path, keyword]) => [path || '/', keyword]).sort(), id);
+  }
+});
+
+test('fixture author diagnostics name a documented reporting boundary', async () => {
+  const specification = await readFile(join(root, 'docs/spec.md'), 'utf8');
+  const diagnostics = specification.split('## 21. Diagnostics\n')[1].split('## 22. Runtime state')[0];
+  const documented = new Set([...diagnostics.matchAll(/`([a-z][a-zA-Z]+\.[a-z][a-zA-Z]+)`/g)]
+    .map(([, code]) => code));
+  const missing = [];
+  for (const file of ['behavior', 'review', 'scenarios', 'authoring']) {
+    const fixture = await readJson(join(root, 'conformance', file + '.json'));
+    walk(fixture, (node) => {
+      if (typeof node.code === 'string' && /^[a-z][a-zA-Z]+\.[a-z][a-zA-Z]+$/.test(node.code)
+        && !documented.has(node.code)) missing.push(`${file}: ${node.code}`);
+    });
+  }
+  assert.deepEqual(missing, []);
+});

@@ -26,10 +26,28 @@ function childEntries(ui) {
       });
     }
   }
-  for (const key of ['detail', 'object-detail', 'array-detail', 'layoutTemplate', 'emptyDetail']) {
+  for (const key of ['detail', 'object-detail', 'array-detail', 'string-detail', 'number-detail',
+    'integer-detail', 'boolean-detail', 'null-detail', 'summary', 'layoutTemplate', 'emptyDetail']) {
     entries.push([ui.options?.[key], '/options/' + key]);
   }
   entries.push([ui.options?.rowDetail?.detail, '/options/rowDetail/detail']);
+  entries.push([ui.options?.recursiveTree?.detail, '/options/recursiveTree/detail']);
+  function cellEntries(cells, path) {
+    for (const [key, cell] of Object.entries(cells ?? {})) {
+      if (!object(cell)) continue;
+      const location = path + '/' + escape(key);
+      entries.push([cell.detail, location + '/detail'], [cell.summary, location + '/summary']);
+      cellEntries(cell.cells, location + '/cells');
+    }
+  }
+  cellEntries(ui.options?.cells, '/options/cells');
+  if (Array.isArray(ui.options?.choices)) {
+    ui.options.choices.forEach((choice, index) => {
+      for (const key of ['content', 'selectedContent', 'detail']) {
+        entries.push([choice?.[key], `/options/choices/${index}/${key}`]);
+      }
+    });
+  }
   return entries;
 }
 

@@ -115,8 +115,9 @@ truthiness merge would silently get wrong.
 **Use the demo's own switch to see both halves.** The settings panel carries
 **Allow Empty Property Names**, which writes the global config option. It reads
 as *on* when this example loads, because the example's `config.json` sets it;
-turn it off and Inventory labels stops accepting an empty name while Required
-quota is unaffected either way — the control's own option has the last word.
+turn it off and compare controls that inherit the setting. Inventory labels
+continues accepting empty names and Required quota continues rejecting them
+because each supplies its own Boolean.
 
 ### What the schema admits
 

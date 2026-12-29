@@ -91,6 +91,415 @@ mode on a plain page in Chromium. This audit measures the existing default.
 | Vue Ant Design and Vuetify | Visible border with the title inside |
 | Vue shadcn | Visible border with a native legend |
 
-Verify the Sketch stroke and the generated Contact object through packaged
-standalone builds. Lit and Kotlin lack execution evidence for the new Group
-options.
+Material and Cupertino in Kotlin passed desktop pixel checks for the four
+presentations, visible cover and header fallbacks, a footer with a legend,
+an untitled Group, and the default generated Contact frame. Mounted
+Chromium checks retained the open disclosure, the same accessible editor
+and keyboard input across frame changes. Kotlin compared its 1280 px
+captures with the nine web galleries. Android and iOS device rendering and
+Lit execution remain unverified. Verify the Sketch stroke and generated
+Contact object through packaged standalone builds.
+
+## Responsive HorizontalLayout in Kotlin
+
+Material and Cupertino passed desktop checks for resizing a form container
+while the Delivery editor is focused, switching sizing modes, and warning
+on an unknown breakpoint. Both Web Component families passed mounted
+Chromium resize and keyboard checks at a fixed viewport. The native
+420 px and 1280 px captures match the nine web variants' stacked and
+8:4 layouts in the initial English example. These checks cover the
+[responsive layout cases](../conformance/behavior.json). The Kotlin
+[status](../../jsonforms-kotlin/docs/conformance/status.md) records the target limits.
+
+## Container validation feedback in Kotlin
+
+The Material and Cupertino desktop and Web Component adapters exercise the
+validation marker separately from the Group or category trigger. Desktop
+cases cover local and inherited notice settings, malformed local options,
+optional counts and preservation of array and field errors. The initial
+English captures at 420 px and 1280 px were compared with the nine web
+variants. The Emergency contact validation marker precedes the data marker
+in both Kotlin families. See the
+[Kotlin conformance status](../../jsonforms-kotlin/docs/conformance/status.md).
+
+The refreshed Kotlin captures also show the authored Full name help text.
+The demo now applies a session setting only after an explicit change.
+
+The `composite-cell-validation-detail-translation` behavior case checks
+closed table cell editors. React's shared cell path resolves authored detail
+paths and formats messages through the form summary context. Svelte and Vue
+also select errors by detail path, with cell-level translation in their
+Label summary paths. Reproduce the portable case in these families to check
+whether their detail-specific field translation survives summary formatting.
+
+## Choice groups in Kotlin
+
+The initial English **Choice controls** capture shows Standard, Express and
+Overnight in order across the nine 1280 px web galleries. The current
+Skeleton capture shows Express as a readable selected segment. The Kotlin
+Material and Cupertino captures show all three labels and the selected Express radio.
+The light-theme captures are pixel-identical before and after the accessibility
+fix in each Kotlin family. Chromium now exposes a named radio group with the
+displayed orientation and correct checked choice. It also exposes a named
+array checkbox group and the name and checked state of each checkbox.
+[Web gallery captures](local/examples-audit/1280/choice-controls/en/)
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#choice-group-accessibility)
+
+## Draft-07 metaschema tree in Kotlin
+
+The nine 1280 px web references show the selected schema document's
+Id, Schema, Title and Description editors in the detail pane, including the
+three Vue variants. The current React Ant Design capture shows the
+**Schema document** root name. Kotlin Material and Cupertino both show that
+tree row and the **Inventory item** title in the detail pane. Their initial
+light-theme captures match pixel for pixel before and after the Kotlin tree
+change.
+
+The Kotlin checks also exercised named disclosure, full-path search and
+restoration of the collapsed branch after clearing the search. The selected
+editor remains open throughout and these navigation actions make no data
+writes.
+[Web gallery captures](local/examples-audit/1280/draft-07-metaschema/en/)
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#draft-07-metaschema-tree)
+
+## Current portable scenarios in Kotlin
+
+Material and Cupertino each passed all 56 renderer scenarios from the
+working spec on Compose JVM. The editor-only scenario remains outside
+this run. The composed Items rule was the difference from the first run.
+The Kotlin adapters now hide both the item region and its navigation,
+keep Add available, and restore the previous page when the rule clears.
+The [Kotlin status](../../jsonforms-kotlin/docs/conformance/status.md)
+records the suite digest and replay command.
+
+## Readonly combinator delegation
+
+The Combinators example was mounted from the nine packaged web renderers in
+Chromium at 1280 px. Each of the three scoped Controls had `options.readonly`
+set to `true`, with `separateReadonlyFromDisabled: true` on the form. The
+keyboard probe focused Contact name, pressed End, and typed `x`. All three Vue
+variants preserved both the displayed and stored name. React Ant Design and
+shadcn changed the displayed name while preserving the stored value during the
+observation. All four Svelte variants changed the stored value. The React and
+Svelte results require their own fixes and adapter tests. Check enclosing
+fields and branch fields in the three presentations in both readonly modes.
+[Captures and JSON observations](local/examples-audit/states/combinator-readonly/1280/combinators/en/)
+
+## Readonly object fields
+
+The nine packaged web renderers were also checked with the Object controls
+example's **Static and dynamic fields** object, adding the literal key
+`gate.note` and enabling separate readonly mode. All three Vue variants kept
+the declared, ordinary additional, and literal-key values inspectable and
+unchanged. React Ant Design and shadcn accepted visible edits to Reference
+and department while preserving the stored values during the observation.
+Both preserved the literal-key value. All four Svelte variants committed
+the Reference edit and disabled the additional fields. The React and Svelte
+results need adapter fixes and regression checks for both readonly modes.
+[Kotlin and web captures with keyboard observations](local/examples-audit/states/object-readonly/1280/object-control/en/index.html)
+
+## Readonly table cells
+
+The Normal table in the AG Grid example was mounted in all nine packaged web
+renderers in Chromium at 1280 px. The table used `options.readonly: true` and
+the form used `separateReadonlyFromDisabled: true`. A keyboard probe attempted
+to append `x` to the first applicant's name. All three Vue variants presented
+a readonly input and preserved both the displayed and stored name. React
+Ant Design and all four Svelte variants displayed the edit while the stored
+value remained unchanged during the observation. React shadcn preserved both
+values with a disabled input. Those React and Svelte cases need separate
+readonly-mode checks in their adapters.
+[Captures and JSON observations](local/examples-audit/states/table-readonly/1280/ag-grid/en/)
+
+## Readonly color text
+
+The English Brand primary color from the gallery was mounted with a readonly
+rule on its enclosing layout and `separateReadonlyFromDisabled: true` in all
+nine packaged web renderers. Chromium at 1280 px attempted to append `x`.
+Vue Ant Design, shadcn, and Vuetify preserved both the displayed and stored
+text and exposed a readonly editor. Both React and all four Svelte variants
+accepted the displayed edit while preserving the stored value during the
+observation. Those adapters need checks for inherited readonly on the text
+editor as well as on the picker action.
+[Captures and JSON observations](local/examples-audit/states/color-readonly/1280/color-control/en/)
+
+## Readonly category content
+
+Chromium mounted the full English Categorization example at 1280 px with a
+readonly rule on the Contact Category inside the Tabs presentation and
+`separateReadonlyFromDisabled: true`. All three Vue variants exposed a
+readonly name editor and preserved both the displayed and stored value.
+React Ant Design, React shadcn, and all four Svelte variants displayed the
+attempted keystroke while the stored value stayed unchanged during the
+observation. Those adapters need Category permission checks through their
+own mounted navigation paths.
+The first Kotlin captures exposed an unresolved `{limit}` and missing
+Cupertino marker glyphs. The updated Material and Cupertino captures show
+the minimum of three in English and Bulgarian, matching the nine web
+references. The Cupertino markers show validation before data presence.
+The data-presence dot takes the selected header's foreground color.
+With the Contact editor still mounted, Chromium switched to Bulgarian and
+opened the translated summary by clicking the visible validation dot in
+both Kotlin families. The summary showed the minimum of three and closing
+it preserved the selected section and data. The Cupertino summary now
+uses the form's text color. Chromium sampled readable foreground and
+surface pixels in light and dark modes.
+[Kotlin and web captures with JSON observations](local/examples-audit/states/category-readonly/1280/categorization/en/)
+
+## Readonly mixed values
+
+The Scalar types example was captured in English and Bulgarian at 1280 pixels
+with a readonly rule on the enclosing layout and
+`separateReadonlyFromDisabled: true`. In all three Vue renderers, the value
+editor was readonly and preserved the displayed and stored text. In both React
+and all four Svelte renderers the editor accepted a keystroke in the displayed
+text while the stored value remained `Priority handling` during the check.
+Kotlin Material and Cupertino also show a single label above the selector
+and editor, with translated type names and the unchanged text. Chromium
+verified that both selectors were disabled while each value editor stayed
+enabled and readonly through the change to Bulgarian.
+[Kotlin and web captures with observations](local/examples-audit/states/mixed-readonly/1280/mixed-control/)
+
+## Recursive tree row actions in Kotlin
+
+The Tree editor fixture adds a minimum of one child to each folder. The
+1280-pixel comparison covers all nine web renderers and both Kotlin families
+in English and Bulgarian. Kotlin keeps Archive's only child visible for
+inspection and omits its delete action. The packaged browser tests exercise
+deletion before and after an equal-valued document replacement. The JVM
+adapter also exercises literal child keys, readonly propagation, and rename
+validation. Sidebar labels align to their depth as row actions appear or
+disappear. The Bulgarian branch selector shows Папка, matching the nine
+web captures. The initial Kotlin capture used generated branch detail. The
+updated capture uses the fixture's registered branch detail for the web
+comparison. The web sidebars start with Archive collapsed. Kotlin now uses
+the same initial disclosure state. Opening Archive reveals its child, while
+closing it preserves the selected detail. The narrow Kotlin layout puts
+the editor below the tree so the actions and labels remain usable.
+The Vue Vuetify capture mounts Tree editor as its initial tab.
+[Kotlin disclosure captures](local/examples-audit/states/recursive-disclosure/)
+and [earlier Kotlin and web reference captures](local/examples-audit/states/recursive-policy/1280/recursive-tree/).
+
+## Recursive tree detail modes in Kotlin
+
+The registered-detail comparison selects `readme.txt` in the Recursive tree
+example. The host supplies a layout bound to the selected file's
+`#/properties/content` field. Both Kotlin families show the registered
+heading and the stored text. The prior Kotlin build presented the default
+branch editor for this request.
+
+The four Svelte captures show the heading and `Welcome` in both languages,
+with an extra Content combobox. React shadcn shows the heading and an empty
+combobox. The three Vue captures show only the heading. React Ant Design
+reports a renderer exception. These findings remain open in the web
+renderer projects.
+[Registered-detail captures and browser reports](local/examples-audit/states/recursive-detail/1280/recursive-tree/)
+
+## Nested array command ownership in Kotlin
+
+The comparison opens an ordinary table's row detail inside a composed array.
+Both Kotlin families and all nine web references disable the authored Nested
+remove and Nested next buttons. The old Kotlin bundle enabled both buttons
+because the table inherited the enclosing array's commands. The fixed Kotlin
+component reports the unavailable action at the inner row. Its outer pager
+still advances, and the blocked buttons emit zero data writes or host actions.
+[Kotlin before and after](local/examples-audit/states/nested-array-boundary/1280/en/)
+and [nine web references](local/examples-audit/states/nested-array-boundary-web/1280/composed-array/en/).
+
+## Mixed structured layouts in Kotlin
+
+The Structured values tab now renders nested fields, a tree, and a native
+multiline JSON editor in the Kotlin Material and Cupertino galleries. The
+two property editors share the same payload. The unconstrained Anything
+tree uses the mixed collapse default. Chromium kept a malformed draft active
+through a Bulgarian locale switch, displayed the translated parse error,
+and then committed explicit JSON null.
+
+The comparison used the same fixture in English and Bulgarian across the
+nine web renderers. Vuetify needed Structured values mounted first for its
+panel capture. Vue Ant Design displayed a renderer diagnostic for the
+unconstrained field in the captured state.
+[Kotlin and web captures](local/examples-audit/states/mixed-structured/1280/mixed-control/)
+
+In the Tree navigation control, the paired light-theme captures use the same
+keyboard-focused milestones row in each Kotlin family. Rename and Delete
+now appear on that row and stay visible while keyboard focus remains inside
+it. Cupertino's icons fill their intended space inside the existing buttons.
+The nine earlier web captures provide the Structured values layout
+reference. Their initial expansion states vary. The new keyboard observations
+come from the Kotlin adapters.
+[Kotlin focus captures](local/examples-audit/states/mixed-tree-keyboard-actions/1280/mixed-control/en/)
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#mixed-tree-keyboard-actions)
+
+The same Kotlin before-and-after capture includes the inline Rename state.
+The input now has a caret after opening from the keyboard. Escape returns
+focus to milestones and reopening shows its saved name.
+[Rename focus evidence](../../jsonforms-kotlin/docs/conformance/status.md#mixed-tree-rename-focus)
+
+The rejected-Rename captures use the same Tree navigation example with a
+property-name pattern added to the payload schema. The Kotlin detail pane
+keeps the original value. The left tree now retains the rejected draft and
+shows the explanation under its name input.
+[Rejected Rename evidence](../../jsonforms-kotlin/docs/conformance/status.md#mixed-tree-name-validation)
+
+## Structured JSON source in Kotlin
+
+At 1280 pixels in English, the Structured document tab in the Code editor
+example renders a single Deployment settings source editor in the nine web
+variants. In Vuetify the tab click left Script active, so the audit also
+mounted Structured document first to capture the intended panel. Before the
+Kotlin change, Material and Cupertino displayed individual object fields.
+Both now use one multiline source editor. The Chromium check edited the
+actual example in both Kotlin families and distinguished parse errors, schema
+errors, and malformed source stored as a string.
+[Kotlin and web captures](local/examples-audit/states/code-structured/1280/code-editor/en/)
+
+## Null control in Kotlin
+
+The 420 px and 1280 px English captures were compared with all nine web
+variants. The current Kotlin Material and Cupertino forms use the field
+label next to the checkbox, with help and validation below. Both render an
+indeterminate mark for the imported invalid value. The web capture metadata
+reports checked, unchecked, and mixed for all nine variants. The mounted
+Kotlin Chromium case also verifies keyboard activation and the resulting
+document changes. See `null-checkbox-presentation` in the
+[behavior suite](../conformance/behavior.json).
+
+## Conditional template slots in Kotlin
+
+The nine web captures show Customer type followed by Notes in the English
+Personal state. Their label positions and control padding vary. The Kotlin
+gallery uses native registered Template and Slot layouts for the same schema,
+translation catalog and data. Both Kotlin families now place Notes with
+normal field spacing where the VAT row would begin. Switching to Business
+restores VAT above Notes and shows both required markers. Returning to
+Personal restores the original spacing and retains both stored values.
+The 1280 px light captures include the original unavailable-engine state,
+the extra gap in the initial native layout, and the corrected Personal and
+Business layouts.
+
+[Web references](local/examples-audit/1280/conditional-template-slots/en/),
+[Kotlin captures](local/examples-audit/states/native-conditional-slots/1280/conditional-template-slots/en/),
+and [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#conditional-template-slot-spacing).
+
+## Booking property-name label in Kotlin
+
+The nine web references show a Property name label and an adjacent Add action
+inside References at 420 and 1280 px. Both Kotlin families omit the redundant
+Additional Properties heading for the default booking. Material already
+showed a floating label while editing. Cupertino now keeps its separate label
+visible once the draft contains text and aligns Add beside the input. The
+paired desktop tests also submit a duplicate, retain the draft and show its
+feedback before correcting the name and adding it once.
+
+[420 px web references](local/examples-audit/420/property-pagination/en/),
+[1280 px web references](local/examples-audit/1280/property-pagination/en/),
+and [Kotlin captures](local/examples-audit/states/booking-name-label/).
+
+## Saved property row actions in Kotlin
+
+The booking and Profile references comparisons use the nine web galleries at
+420 and 1280 px. Cupertino previously placed the row actions beside the
+combined label and editor, which left the field narrower and put the buttons
+below the label’s center. Its stock text-input rows now give the value editor
+the row width and put Rename and Delete beside the name. The existing
+tuple-tail row places Delete in the same position for the corresponding item.
+Material continues to present integrated input labels.
+
+[Booking references](local/examples-audit/1280/property-pagination/en/),
+[Composed-region references](local/examples-audit/1280/composed-regions/en/),
+[Kotlin before and after](local/examples-audit/states/property-row-actions/),
+and [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#saved-property-row-actions).
+
+## Input adornment spacing in Kotlin
+
+The 1280 px English gallery comparison covers Material, Cupertino and all nine
+web variants. In the earlier Kotlin captures some prefixes ran into the value,
+including ID and Choice. The updated captures show a visible gap inside the
+field. The native labels, buttons and picker slots provide the field context.
+Compact and right-to-left spacing have separate renderer tests.
+
+[Web references](local/examples-audit/1280/input-adornments/en/),
+[Kotlin captures and measurements](local/examples-audit/states/kotlin-input-adornments/),
+and [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#input-adornment-spacing).
+
+## Temporal picker cancellation in Kotlin
+
+The 1280 px English Temporal controls comparison covers both Kotlin families
+and all nine web galleries. The date trigger remains within the field in the
+Kotlin gallery. The separate 420 px light captures show the staged Date picker
+and its reopened state with the original month selected. A cancelled opening’s
+queued actions can no longer update or dismiss the new picker, and advancing
+from Date to Time retires the Date callbacks.
+
+[Nine web references](local/examples-audit/1280/temporal-controls/en/),
+[Kotlin gallery and matched picker captures](local/examples-audit/states/temporal-picker-reopen/),
+and [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#temporal-picker-cancellation-and-reopening).
+
+## Cron and Duration picker cancellation in Kotlin
+
+The comparison uses both Kotlin families and the nine matching web references
+for Cron control and Temporal controls at 1280 px in English light mode.
+The measured Kotlin input and picker trigger bounds match before and after
+the fix. The separate 420 px captures show staged changes and the saved
+values after reopening. The retired action regressions run in the mounted
+JVM adapters, where tests can retain callbacks across an opening.
+
+[Cron web references](local/examples-audit/1280/cron-control/en/),
+[Temporal web references](local/examples-audit/1280/temporal-controls/en/),
+[Kotlin screenshots and geometry](local/examples-audit/states/extended-picker-cancel/),
+and [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#cron-and-duration-picker-cancellation).
+
+## Color picker ownership in Kotlin
+
+The nine 1280 px English Color control galleries place the swatch before the
+value. The Kotlin Material gallery does the same and Cupertino places the
+swatch after the value. Both keep all four swatches within their field bounds.
+The matched before-and-after screenshots are identical for the 1280 px fields
+and 420 px open pickers. The mounted Kotlin tests exercise stale actions that
+may arrive after a picker closes or the form stops allowing edits.
+
+[Nine web references](local/examples-audit/1280/color-control/en/),
+[Kotlin screenshots and measurements](local/examples-audit/states/kotlin-color-picker/),
+and [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#color-picker-opening-ownership).
+
+## Boolean switch feedback in Kotlin
+
+The nine archived 1280 px English Boolean controls galleries and both Kotlin
+captures show the unchecked handbook checkbox with its localized validation
+message. In the matched Kotlin Invalid values captures, the imported-null
+switch now shows one localized type error. Its previous “Not set” text
+occupied a second visible position beside the switch. The archived web
+captures show the default tab. A fresh pass for the imported-null state needs
+rebuilt web bundles.
+
+[Nine default web references](local/examples-audit/1280/boolean-controls/en/),
+[Kotlin screenshots and accessibility snapshots](local/examples-audit/states/boolean-imported-null/),
+and [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#boolean-switch-feedback-for-imported-null).
+
+## Composed array pagination in Kotlin
+
+The nine archived English desktop galleries start with Alex and Bea on the
+first page and expose Previous and Next. The matched Kotlin captures use the
+same default fixture. A second comparison extends that fixture to nine rows
+and changes page size from four to two. The original Kotlin pager showed
+Customer 3 after the change. Both fixed renderers keep Customer 5 visible.
+Separate mounted tests cover a draft that blocks the standard pager, size
+selector, and authored Next action.
+
+[Nine default web references](local/examples-audit/1280/composed-array/en/),
+[Kotlin screenshots and accessibility snapshots](local/examples-audit/states/kotlin-composed-paging/),
+and [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#composed-pager-page-size-and-drafts).
+
+## Expandable array pagination in Kotlin
+
+The Kotlin comparison uses the Expandable tab of the shipped Array controls
+demo. The default view still shows both speaker cards. An opt-in page size of
+one shows Rosa on page one and Tomas on page two. The nine archived web
+Collection pagination views provide a footer reference. The Array controls
+archive shows the Table tab, so it does not provide a matched expandable
+state.
+
+[Kotlin screenshots](local/examples-audit/states/kotlin-expandable-paging/),
+[Nine web pager references](local/examples-audit/1280/collection-pagination/en/),
+and [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#expandable-array-local-pagination).

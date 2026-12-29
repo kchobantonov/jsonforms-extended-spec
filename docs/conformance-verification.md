@@ -88,10 +88,10 @@ mount may bypass the event and property forwarding that loses acknowledgement
 provenance. Exercise both synchronous acknowledgement and independent equal
 replacement with the same queued edit and command.
 For `file-read-progress-settlement`, exercise the normal file adapter with a
-deterministic asynchronous read. A platform may omit a visual progress dialog;
-the read, feedback, value and pending-validity expectations still apply.
-Where progress UI is offered, observe its settled visibility after platform
-notifications and user cancellation.
+deterministic asynchronous read. Exercise the accessible Cancel action in the
+dialog or inline progress UI. Check for zero data writes, retained attachments,
+settled pending validity and no late progress reopen or commit. Exercise chooser
+dismissal separately, before a file read starts.
 For the optional `server-control-association` behavior vector, server-render
 the published repeated-scope forms and hydrate the same markup. Compare the
 actual control and label identifiers and DOM element continuity, then edit one

@@ -36,6 +36,108 @@ function checkLabelActions(geometry, name, actionNames) {
 let screenshots = 0;
 const failures = [];
 for (const variant of variants) {
+  for (const width of [420, 1280]) {
+    for (const locale of ['en', 'bg']) {
+      try {
+        const { propertyHeadings, referenceClear, referenceClearStartup } = await get(variant, 'property-pagination', locale, width);
+        assert.deepEqual(propertyHeadings, { defaultHeading: false, authoredTitle: true, rejectionHeading: true });
+        assert.ok(referenceClear?.field && referenceClear.action);
+        await access(resolve(dataRoot, String(width), 'property-pagination', locale, variant + '-focused.png'));
+        if (['react-shadcn', 'svelte-shadcn', 'svelte-shadcn-sketch'].includes(variant)) {
+          assert.ok(referenceClear.hovered && referenceClearStartup?.frames >= 12);
+          assert.equal(referenceClearStartup.visibleFrames, 0);
+          assert.equal(referenceClearStartup.outsideFrames, 0);
+        }
+      } catch (error) {
+        failures.push(`${variant}/property-pagination/${locale}/${width}: ${error.message.split('\n')[0]}`);
+      }
+    }
+  }
+  for (const width of [420, 1280]) {
+    for (const locale of ['en', 'bg']) {
+      try {
+        const { passwordReveal } = await get(variant, 'password-control', locale, width);
+        assert.equal(passwordReveal, true);
+        if (variant === 'vue-shadcn') {
+          await access(resolve(dataRoot, String(width), 'password-control', locale, variant + '-focused.png'));
+        }
+      } catch (error) {
+        failures.push(`${variant}/password-control/${locale}/${width}: ${error.message.split('\n')[0]}`);
+      }
+    }
+  }
+  for (const width of [420, 1280]) {
+    for (const locale of ['en', 'bg']) {
+      try {
+        const { nullCheckboxes } = await get(variant, 'null-control', locale, width);
+        assert.deepEqual(nullCheckboxes, ['checked', 'unchecked', 'mixed']);
+      } catch (error) {
+        failures.push(`${variant}/null-control/${locale}/${width}: ${error.message.split('\n')[0]}`);
+      }
+    }
+  }
+  for (const width of [420, 1280]) {
+    for (const locale of ['en', 'bg']) {
+      try {
+        const { mixedTypeLabels } = await get(variant, 'mixed-control', locale, width);
+        assert.deepEqual(mixedTypeLabels, { selected: 3, options: 9, liveLocale: true });
+      } catch (error) {
+        failures.push(`${variant}/mixed-control/${locale}/${width}: ${error.message.split('\n')[0]}`);
+      }
+    }
+  }
+  if (['react-shadcn', 'svelte-shadcn', 'svelte-shadcn-sketch'].includes(variant)) {
+    for (const width of [420, 1280]) {
+      for (const locale of ['en', 'bg']) {
+        try {
+          const { firstNameClearStartup, firstNameClear } = await get(variant, 'kitchen-sink', locale, width);
+          assert.ok(firstNameClearStartup?.frames >= 12, 'First name Clear must be observed from mount');
+          assert.equal(firstNameClearStartup.visibleFrames, 0, 'First name Clear must stay hidden at startup');
+          assert.equal(firstNameClearStartup.outsideFrames, 0, 'First name Clear must stay centered on mount');
+          assert.ok(firstNameClear?.hovered && firstNameClear?.action, 'Check the First name Clear button on hover and focus');
+        } catch (error) {
+          failures.push(`${variant}/kitchen-sink/${locale}/${width}: ${error.message.split('\n')[0]}`);
+        }
+      }
+    }
+  }
+  for (const width of [420, 1280]) {
+    for (const locale of ['en', 'bg']) {
+      try {
+        const { jobStepper } = await get(variant, 'job-application', locale, width);
+        assert.equal(jobStepper.navigation, true, 'Next and Previous must navigate the Job Application');
+        if (['svelte-shadcn', 'svelte-shadcn-sketch'].includes(variant)) {
+          assert.equal(jobStepper.firstStepFits, true, 'The first step number and label must fit');
+        }
+        if (['react-antd', 'vue-antdv'].includes(variant)) {
+          assert.ok(jobStepper.gap >= 8, 'Previous and Next need a visible gap');
+        }
+      } catch (error) {
+        failures.push(`${variant}/job-application/${locale}/${width}: ${error.message.split('\n')[0]}`);
+      }
+    }
+  }
+  if (['react-shadcn', 'svelte-flowbite', 'svelte-shadcn', 'svelte-shadcn-sketch',
+    'svelte-skeleton', 'vue-vuetify'].includes(variant)) {
+    for (const width of [420, 1280]) {
+      for (const locale of ['en', 'bg']) {
+        try {
+          const { adornedPickers, adornmentText, adornedNativeSelects } =
+            await get(variant, 'input-adornments', locale, width);
+          if (variant === 'vue-vuetify') {
+            assert.ok(adornmentText >= 30, 'Text adornments must occupy one line in their native slots');
+          } else if (variant === 'svelte-flowbite') {
+            assert.equal(adornedNativeSelects, 2, 'Each adorned select must display one arrow');
+          } else {
+            assert.equal(adornedPickers, variant === 'react-shadcn' ? 18 : 21,
+              'Picker and reveal buttons must fit between the prefix and the value');
+          }
+        } catch (error) {
+          failures.push(`${variant}/input-adornments/${locale}/${width}: ${error.message.split('\n')[0]}`);
+        }
+      }
+    }
+  }
   if (variant === 'svelte-skeleton') {
     for (const locale of ['en', 'bg']) {
       try {
@@ -79,6 +181,32 @@ for (const variant of variants) {
       } catch (error) {
         failures.push(`${variant}/color-control/${locale}/${width}: ${error.message.split('\n')[0]}`);
       }
+      try {
+        const { cronPickerFrames } = await get(variant, 'cron-control', locale, width);
+        assert.equal(cronPickerFrames, 3, 'The three schema-selected Cron pickers must be centered inside their fields');
+      } catch (error) {
+        failures.push(`${variant}/cron-control/${locale}/${width}: ${error.message.split('\n')[0]}`);
+      }
+      if (['react-shadcn', 'svelte-shadcn', 'svelte-shadcn-sketch'].includes(variant)) {
+        try {
+          const { mixedTypeClear } = await get(variant, 'editor-details', locale, width);
+          assert.ok(mixedTypeClear?.field && mixedTypeClear?.action && mixedTypeClear?.arrow,
+            'Measure the focused mixed type selector, Clear button and arrow');
+        } catch (error) {
+          failures.push(`${variant}/editor-details/${locale}/${width}: ${error.message.split('\n')[0]}`);
+        }
+      }
+      if (['react-shadcn', 'svelte-shadcn', 'svelte-shadcn-sketch'].includes(variant)) {
+        try {
+          const { gateClearStartup, gateClear } = await get(variant, 'destructive-confirmation', locale, width);
+          assert.ok(gateClearStartup?.frames >= 12, 'The gate Clear button must be observed from mount');
+          assert.equal(gateClearStartup.visibleFrames, 0, 'The gate Clear button must stay hidden at startup');
+          assert.equal(gateClearStartup.outsideFrames, 0, 'The gate Clear button must stay inside the input at startup');
+          assert.ok(gateClear?.hovered && gateClear?.action, 'Capture the gate Clear button on hover and focus');
+        } catch (error) {
+          failures.push(`${variant}/destructive-confirmation/${locale}/${width}: ${error.message.split('\n')[0]}`);
+        }
+      }
     }
   }
   for (const locale of ['en', 'bg']) {
@@ -102,6 +230,18 @@ for (const variant of variants) {
         assert.equal(outlinedButtons, 4, 'Both locale buttons, Reset and the actionless button must show outlines');
       } catch (error) {
         failures.push(`${variant}/button-actions/${locale}: ${error.message.split('\n')[0]}`);
+      }
+    }
+  }
+  if (['vue-antdv', 'vue-shadcn'].includes(variant)) {
+    for (const width of [420, 1280]) {
+      for (const locale of ['en', 'bg']) {
+        try {
+          const { fileFields } = await get(variant, 'file-control', locale, width);
+          assert.equal(fileFields, 2, 'Supporting files must keep picker, attachment and actions inline');
+        } catch (error) {
+          failures.push(`${variant}/file-control/${locale}/${width}: ${error.message.split('\n')[0]}`);
+        }
       }
     }
   }
@@ -145,11 +285,11 @@ for (const variant of variants) {
   for (const width of [420, 820, 1280]) {
     if (variant.startsWith('svelte-')) {
       for (const locale of ['en', 'bg']) {
+        const bg = locale === 'bg';
+        const rename = bg ? 'Преименуване на' : 'Rename';
+        const remove = bg ? 'Изтриване на' : 'Delete';
+        const position = bg ? 'Елемент 2' : 'Item 2';
         try {
-          const bg = locale === 'bg';
-          const rename = bg ? 'Преименуване на' : 'Rename';
-          const remove = bg ? 'Изтриване на' : 'Delete';
-          const position = bg ? 'Елемент 2' : 'Item 2';
           const properties = await get(variant, 'additional-properties', locale, width);
           const items = await get(variant, 'additional-items-pagination', locale, width);
           const [valid, invalid] = ['sensor-gallery-a', 'sensor-x'].map((name) =>
@@ -162,6 +302,21 @@ for (const variant of variants) {
           }
         } catch (error) {
           failures.push(`${variant}/collection label actions/${locale}/${width}: ${error.message}`);
+        }
+        try {
+          const lesson = bg ? 'Урок' : 'Lesson';
+          const { geometry, composedTupleGeometry } = await get(variant, 'composed-regions', locale, width);
+          await access(resolve(dataRoot, String(width), 'composed-regions', locale, variant + '-lessons.png'));
+          const [secondary, training] = ['ref_secondary', 'ref_training'].map((name) =>
+            checkLabelActions(geometry, name, [`${rename} ${name}`, `${remove} ${name}`]));
+          const tail = checkLabelActions(composedTupleGeometry, lesson, [`${remove} ${position}`]);
+          assert.equal(secondary.editor.width, training.editor.width, 'Both reference editors must have equal widths');
+          if (variant === 'svelte-skeleton') {
+            assert.equal(tail.actions[0].height, secondary.actions[1].height, 'Composed Delete buttons must have equal heights');
+            assert.equal(tail.actions[0].width, secondary.actions[1].width, 'Composed Delete buttons must have equal widths');
+          }
+        } catch (error) {
+          failures.push(`${variant}/composed region label actions/${locale}/${width}: ${error.message}`);
         }
       }
     }
@@ -300,6 +455,28 @@ for (const variant of variants) {
       assert.match(aria, /Вид клиент/u, 'Missing Bulgarian discriminator label');
     } catch (error) {
       failures.push(`${variant}/${id}/bg: ${error.message.split('\n')[0]}`);
+    }
+  }
+  for (const locale of ['en', 'bg']) {
+    try {
+      const { draft07TreeLabel } = await get(variant, 'draft-07-metaschema', locale);
+      const label = locale === 'bg' ? 'Документ на схемата' : 'Schema document';
+      assert.equal(draft07TreeLabel, label, 'The Draft-07 tree must name the root and expose its selected detail');
+    } catch (error) {
+      failures.push(`${variant}/draft-07-metaschema/${locale}: ${error.message.split('\n')[0]}`);
+    }
+  }
+  for (const width of [420, 1280]) {
+    for (const locale of ['en', 'bg']) {
+      try {
+        const { groupIndicatorOrder } = await get(variant, 'container-validation-indicator', locale, width);
+        assert.ok(groupIndicatorOrder?.validationFirst, 'Validation must precede data presence in reading order');
+        const { validationRight, dataLeft, verticalCenterOffset } = groupIndicatorOrder;
+        assert.ok(validationRight <= dataLeft + 1 && verticalCenterOffset <= 4,
+          'Emergency contact must show validation before data presence on the same row');
+      } catch (error) {
+        failures.push(`${variant}/group indicator order/${locale}/${width}: ${error.message.split('\n')[0]}`);
+      }
     }
   }
   if (['vue-shadcn', 'vue-vuetify'].includes(variant)) {

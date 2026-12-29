@@ -6,6 +6,11 @@ signature capture.
 Load the matching renderer locale for built-in actions, pagination and dialogs.
 Use the demo language selector to switch locale.
 
+In Applicant and account, First name starts populated. Where Clear appears
+on hover or focus, check that it stays hidden at rest and appears centered
+inside the field on interaction. Leaving the field keeps the value. Using
+Clear empties it and returns focus to the input.
+
 ## Coverage
 
 - Identity: text, email, URI, international phone pattern, password, OTP and multiline text.

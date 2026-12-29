@@ -60,6 +60,11 @@ not repair it, because every value it could produce was invalid. See
 `duration` is here too: `PT1H30M`, ISO 8601, staged in a picker that Cancel
 discards, and `P0D` for zero.
 
+For a Date or Time field with `showActions: true`, edit its picker
+draft, cancel and reopen the field. The picker starts from the saved value
+and only the current confirmation can commit an edit. In Date-time, moving
+to the Time step retires the Date step’s actions.
+
 ### Seconds are a display decision, not a storage one
 
 The save format always carries seconds — RFC 3339 requires them — but whether
@@ -154,10 +159,8 @@ absent.
 
 Two details worth knowing:
 
-- **A date-time control applies only the time half.** Its picker always offers
-  a full date, so narrowing the calendar would leave it unable to express a
-  value it has to store. The date views in that array are accepted and
-  ignored.
+- **A date-time control applies both date and time views.** A missing half
+  uses the display-format fallback for that half.
 - **An array naming no view of a kind leaves that half to the display
   format**, rather than blanking it — so `views: ["year","month"]` on a *time*
   control changes nothing, instead of producing an empty panel.
@@ -260,23 +263,6 @@ meta-schema and validator together; do not mix its tuple keywords into draft-07.
 | Open **Same bounds, restrict off** | Every date is offered, and the error stays. |
 | Invert a booking period | `to` reports `formatMinimum`, and its calendar greys out the earlier days. |
 | Change **From** | The bound on **To** follows it. |
-
-## Not implemented
-
-From gaps §6.5 and §7.4:
-
-| Missing | Consequence |
-| --- | --- |
-| `showActions`, `okLabel`, `cancelLabel` on the pickers | Picker edits commit immediately; nothing to stage or cancel. (The duration control does have this.) |
-| `mask` | No format-aware typing mask, and therefore no `mask: false` opt-out. |
-| `pickerIcon`, `clearable`, `timezone` / `saveTimezone` | Not read. `allowClear` follows `enabled` unconditionally. |
-| Localized `L` / `LT` display defaults | Hard-coded `YYYY-MM-DD` and `HH:mm` instead of the localized token with those as fallbacks. |
-| Duration: guided text editing, partial-prefix drafts | Typing commits each partial string directly. (The field labels **are** localized now — see below.) |
-
-There is also a **second, competing renderer**: `NativeControl` matches
-`isDateControl` / `isTimeControl` at rank 2 and renders a bare
-`<input type="date">`. The pickers win at rank 4 in the default registry, but
-a consumer assembling a partial registry can get the native input unexpectedly.
 
 ### The duration picker follows the locale
 

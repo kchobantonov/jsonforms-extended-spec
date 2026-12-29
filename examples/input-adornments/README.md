@@ -53,8 +53,12 @@ and Bulgarian keys with authored English fallbacks.
    conditional clear button appears after the persistent password reveal
    button. The reveal button stays next to the input and both actions stay
    clear of the suffix.
-6. Follow a library's established slot order when it defines one; document
-   that convention. Check narrow widths and right-to-left layout.
+6. Follow the renderer's established slot order. When date, date-time or
+   time pickers are leading actions, check that they follow any start
+   adornment and precede the value. Check that the buttons are centered in
+   the field. Short prefixes and suffixes such as `ID`, `Due`, and
+   `internal` stay on one line and remain visibly separate from the value. Repeat at narrow widths and in right-to-left
+   layout.
 7. On a renderer/variant without adornment support, report the capability gap.
 8. At rest, on hover, while focused, and while editing, compare the position
    of values, adornments, picker triggers, steppers, and clear buttons. No

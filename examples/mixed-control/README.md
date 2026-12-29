@@ -15,6 +15,11 @@ value carries its own type alongside its contents: the selector says which, the
 editor beside it says what, and changing one is not the same as clearing the
 other.
 
+On **Scalar types**, Bulgarian displays `низ` for Label and `цяло число`
+for Quantity. Open Label to check its translated options, then switch between
+English and Bulgarian. The selection and the stored values `"Priority handling"`
+and `2` stay the same.
+
 ## Files
 
 | File | Role |
@@ -32,7 +37,7 @@ No `uischemas.json`: nothing here registers a detail form.
 ```text
 Product listing attributes
   Label        [string, number, boolean, null]     -> "Priority handling"
-  Quantity     [number, boolean, null]             -> 42          (integer under number)
+  Quantity     [integer, number, boolean, null]    -> 2           (integer)
   ---
   Surcharge    [string, number, boolean, null]     -> null        (explicit)
   Reference    [string, number, null]              -> absent      (no selection)
@@ -46,27 +51,37 @@ Product listing attributes
 
 ## Validation state
 
-Validated with Ajv (`allErrors`, `strict: false`), the supplied data produces
-exactly one error:
+The supplied data produces 3 errors under the demo validator.
 
-| Instance path | Keyword | Message |
-| --- | --- | --- |
-| `/priority` | `type` | must be string,number |
-
-Everything else is valid, including the explicit `null` and the absent value —
-neither is an error, and the difference between them is not a validation
-question at all.
+| Instance path | Keyword |
+| --- | --- |
+| `/mixedRows/7` | `required` |
+| `/overlappingChoice` | `oneOf` |
+| `/priority` | `type` |
 
 ## Expected behaviour
+
+In **Scalar types**, the field label sits above the type selector and value
+editor. Check the alignment with the help text visible, then add an error to
+the value editor. The selector stays level with the input. On a narrow host,
+the selector can stack above the value editor. Switch to Bulgarian and check
+that the translated field label appears once.
+
+Apply a `READONLY` rule to the enclosing layout while Label is
+`"Priority handling"`. With `separateReadonlyFromDisabled` enabled, the value
+remains readable and the selector offers no type changes. Switch to Bulgarian
+while the rule applies and check that the translated type and existing value
+remain visible. In **Structured values**, expand and inspect tree nodes while
+readonly. Apply a `WRITABLE` rule to override the mixed Control's root schema
+annotation and check that a descendant's own `readOnly` annotation still applies.
 
 ### The type comes from the value
 
 **Every selector starts on the type its value already has**, without replacing
 or coercing it. Label reads `string`, Payload reads `object`.
 
-**Quantity holds `42` and reads `number`.** the renderer contract: "an integer is also admissible
-under number." The selector does not offer `integer` separately here because the
-schema does not list it; the value is unchanged either way.
+**Quantity holds `2` and reads Integer.** The schema lists Integer and Number.
+The initial selection uses Integer for this integral value.
 
 **Choose a different type on Label.** The value is replaced by that type's
 normal initial value — `0` for number, `false` for boolean. Choosing the type it
@@ -161,4 +176,14 @@ The Branch feedback tab compares two editors for the same value. Global `validat
 
 The two labelled groups bind the same object, `branchFeedback`, whose `text` starts as `Longer text`. Each exposes Short text (maxLength 5) and Long text (minLength 3) tabs. Select Short text in both: only the enabled group shows a local length error. The document value remains valid through Long text. Switching to Long text clears local feedback. This comparison uses object branches so its navigation is visible independently of scalar editor selection.
 
-The structured payload starts collapsed using `config.jsonformsExtended.mixed.collapsed: true`, overriding the shared expanded default. Opening the frame does not change tree-node expansion or data.
+The **Anything** tree starts collapsed using
+`config.jsonformsExtended.mixed.collapsed: true`, overriding the shared
+expanded default. The authored `collapsed: false` keeps **Nested fields**
+and **Tree navigation** open. The nested panel edits fields in place and the
+tree panel selects a node to inspect. Both edit the payload.
+
+In **JSON code**, replace the payload source with an opening brace and
+switch to Bulgarian. The malformed draft stays visible, the error is
+translated, and the stored payload stays intact. Enter `null` to commit an
+explicit JSON null and clear the parse error. Apply the same code layout to
+**Anything** to check that the unconstrained schema accepts JSON source.

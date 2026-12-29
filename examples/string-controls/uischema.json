@@ -95,6 +95,7 @@
               "scope": "#/properties/shelfPosition",
               "options": {
                 "mask": "D-##",
+                "tokensReplace": false,
                 "tokens": {
                   "D": "[A-C]"
                 }

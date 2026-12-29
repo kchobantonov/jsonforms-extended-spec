@@ -2,8 +2,18 @@
 
 ## Existing forms
 
+- **File controls.** Dismissing the chooser or cancelling a pending file read
+  preserves all committed attachments. Use the explicit Clear, Clear all or
+  Remove action to change the saved attachments.
+
 - **JSON Forms core.** TypeScript consumers need JSON Forms core 3.9.0 or a
   compatible stable release.
+- **Branch switches.** An explicit `oneOf` switch writes the target branch's
+  constants, even when a discriminator is also an enclosing property. Clearing
+  a selected branch removes its active discriminator.
+- **JSON drafts.** Invalid edits to converted JSON block form consumption
+  independently of `propagateErrors`. This option still controls optional
+  language-service diagnostics.
 - **Clear actions.** Checkboxes, toggles, radio groups, finite-choice checkbox groups and
   choice cards now keep the extra Clear action off by default. Use
   `options.clearable: true` for an individual control or a Boolean

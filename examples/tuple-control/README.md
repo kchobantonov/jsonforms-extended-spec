@@ -79,8 +79,17 @@ data becomes `["", 4]` in a single update — not `[undefined, 4]`, not a sparse
 array, and not two separate writes. This is the shared Array Add-item
 initialization contract, and the renderer contract gives this exact case as its example.
 
-**Research site coordinates does the same with numbers.** Clear both, then type the
-second one: the first becomes `0`, because a number's initial value is zero.
+The portable temporal-gap case uses an empty tuple with a date followed by
+an integer. Enter a quantity first. The editor should keep it as a draft and
+ask for Item 1. Enter the date and check that the complete pair commits in
+one update. When the later position is a detail dialog, Apply retains
+the draft if the same gap prevents a write. The summary identifies the
+missing position, and reopening the dialog shows the retained edit.
+[Behavior case](../../conformance/behavior.json)
+
+**Research site coordinates does the same with numbers.** Start with an empty
+coordinates array and type the second coordinate. The first becomes `0`
+through tuple initialization.
 Zero is a real value here, not a placeholder.
 
 **Clear the product code once the order line exists.** It becomes `""` and
@@ -313,7 +322,7 @@ by a host adapter; the package validates the authored assets, not live UI behavi
 
 ## Standalone host setup
 
-- Register the trusted tester functions exported by uischemas.json.
+- Convert the declarative matches in `uischemas.json` to registry testers.
 
 Import `uischemas` from [uischemas.json](uischemas.json) and register its entries.
 

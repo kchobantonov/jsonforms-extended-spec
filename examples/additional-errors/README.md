@@ -162,7 +162,7 @@ Syntax highlighting alone does not establish that a language is validated.
 | Add a second syntax error                                            | Still one message; the count goes up.                                                |
 | Fix the JSON                                                         | The message disappears.                                                              |
 | Open **Not reported**                                                | Monaco marks the same kind of error; the form says nothing.                          |
-| Switch the language to Markdown                                      | The snippet's summary goes, with no edit to the text.                                |
+| Switch the language to Markdown                                      | Change the language with a reported syntax error present. Its JSON diagnostics clear without an edit.                                |
 | Empty **Summary**                                                    | A schema error, rendered the same way — which is the point.                          |
 | Publish a server error on a field an editor is on, then fix the code | The server's error stays: one owner retracting never removes another's.              |
 

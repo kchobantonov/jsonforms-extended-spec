@@ -34,6 +34,11 @@ decide on its own is not the thing people expect.
 | **anyOf** | `location`, two branches | Tabs. No selector, and nothing to confirm. |
 | **allOf** | `equipment`, `name` beside two branches | No selector at all: the enclosing property, then every branch in order. |
 
+Apply readonly to a combinator Control or its enclosing layout to inspect the
+saved fields. With `separateReadonlyFromDisabled` enabled, both enclosing and
+branch fields remain available for inspection. In `anyOf`, moving between
+tabs still leaves the saved value untouched.
+
 ### oneOf: switching keeps the enclosing properties
 
 Data starts as:
@@ -221,3 +226,11 @@ by a host adapter; the package validates the authored assets, not live UI behavi
 Load the JSON assets listed in [the catalog](../catalog.json) into a host
 with the relevant renderer capabilities. No framework registration module is
 required by this package.
+
+
+### An enclosing property can be the branch discriminator
+
+In **How to send the summary**, select **By post** and confirm. Check that the
+data contains `"method": "post"` and that `collectionPoint` is removed. Remount
+with that data to check that the postal branch opens. Use the selector's Clear
+action and confirm to remove the discriminator and clear the branch.

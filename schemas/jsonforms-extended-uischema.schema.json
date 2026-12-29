@@ -4,19 +4,7 @@
   "description": "Published serialized UI vocabulary. Unknown extensions remain open; acceptance of an unknown key does not imply renderer support. Design proposals and provisional features are tracked in TODO.md.",
   "$ref": "#/$defs/element",
   "$defs": {
-    "collectionSource": {
-      "oneOf": [
-        { "type": "string", "pattern": "\\S" },
-        {
-          "type": "object",
-          "required": ["source"],
-          "additionalProperties": false,
-          "properties": {
-            "source": { "type": "string", "pattern": "\\S" }
-          }
-        }
-      ]
-    },
+    "collectionSource": { "$ref": "jsonforms-uischema.schema.json#/$defs/collectionSource" },
     "uiSchema": {
       "$ref": "#/$defs/element"
     },
@@ -530,6 +518,7 @@
         "options": {
           "type": "object",
           "properties": {
+            "collapsed": { "$ref": "jsonforms-uischema.schema.json#/$defs/categorization/properties/options/properties/collapsed" },
             "variant": {
               "type": "string",
               "description": "Omit for tabs; canonical alternatives are stepper and accordion. Unknown variants require a runtime fallback."
@@ -609,6 +598,18 @@
       "additionalProperties": true,
       "description": "Options a Control may carry. Which apply depends on the schema the scope resolves to; this schema does not try to correlate the two, because the renderer chosen depends on the data schema, not on the UI schema alone.",
       "properties": {
+        "accept": { "$ref": "jsonforms-uischema.schema.json#/$defs/controlOptions/properties/accept" },
+        "rows": { "$ref": "jsonforms-uischema.schema.json#/$defs/controlOptions/properties/rows" },
+        "resizable": { "$ref": "jsonforms-uischema.schema.json#/$defs/controlOptions/properties/resizable" },
+        "structuredLayout": { "$ref": "jsonforms-uischema.schema.json#/$defs/controlOptions/properties/structuredLayout" },
+        "recursiveTree": {
+          "allOf": [
+            { "$ref": "jsonforms-uischema.schema.json#/$defs/controlOptions/properties/recursiveTree" }
+          ],
+          "properties": {
+            "detail": { "$ref": "#/$defs/detail" }
+          }
+        },
         "dataSource": {
           "description": "Selects a trusted provider for a remote array Control. The current page is query state.",
           "$ref": "#/$defs/collectionSource"
@@ -1438,12 +1439,12 @@
         "scope"
       ],
       "properties": {
-        "scope": {
-          "type": "string"
-        },
+        "scope": { "$ref": "#/$defs/control/properties/scope" },
         "options": {
           "type": "object",
           "properties": {
+            "pagination": { "$ref": "#/$defs/controlOptions/properties/pagination" },
+            "dataSource": { "$ref": "#/$defs/collectionSource" },
             "elementLabelProp": {
               "type": "string"
             },
@@ -1535,7 +1536,7 @@
           "type": "string"
         },
         "target": {
-          "type": "string"
+          "enum": ["_self", "_blank", "_parent", "_top"]
         },
         "rel": {
           "type": "string"

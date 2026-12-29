@@ -50,6 +50,13 @@ browser test created a record, opened Edit with the server ID read-only,
 canceled one edit, saved a later edit and refreshed the table. Host-supplied
 Add and Edit actions were verified in the standard remote table.
 
+The `remote-composed-navigation-commands` behavior case covers the authored
+paging Buttons as well as the pager Slot. The React and Svelte shared composed
+shells use a provider pager alongside command resolvers backed by local
+pagination. Vue's composed command resolver also uses its local pager state.
+Reproduce the case with each renderer family before updating the adapters.
+Use the provider page for both surfaces and keep mutation commands disabled.
+
 ## Start here
 
 Build a paged collection of records that can live on its own or inside another

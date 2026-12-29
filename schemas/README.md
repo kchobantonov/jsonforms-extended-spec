@@ -77,8 +77,8 @@ Known options inside cell overrides are checked as control options. This checks
 their shape, not whether every renderer is available as a cell. Monaco and grid
 vendor option bags remain open. Global declarations use traced config paths
 or an explicitly accepted optional platform contract. The config-consumption
-inventory marks the styling switch as pending verification rather than
-claiming a traced renderer implementation. Keep field-dependent `elementLabelProp`,
+inventory identifies the host and renderer configurations that consume the
+styling switch. Keep field-dependent `elementLabelProp`,
 `detail`, `summary` and `cells` on their controls; isolated merged-config readers
 do not establish a common global default.
 
@@ -99,3 +99,9 @@ Monaco and other local JSON editors can import `uiSchemaEditorSchema` and
 `@chobantonov/jsonforms-extended-spec/editor-schemas`. Both embed the
 published UI schemas and their package-local references. Associate them
 with the single UI schema document and the UI schema registry respectively.
+
+
+The `@chobantonov/jsonforms-extended-spec/editor-schemas` export includes
+`configEditorSchema` for offline config validation and
+`uiSchemaWarnings(uischema, metadata?)` for contextual authoring warnings
+with JSON Pointer paths. Use schema validation for structural errors.

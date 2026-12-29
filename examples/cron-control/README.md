@@ -51,7 +51,16 @@ Not this dialect
   Ported from Quartz  0 0 12 ? * MON 2027   seven fields
 ```
 
+Open the picker with Apply and Cancel, change the expression, and cancel.
+Reopening starts from the saved expression. Only the current opening’s Apply
+can commit an edit. A host replacement or a disabled field closes a pending
+picker even when the saved expression is unchanged.
+
 ## The two routes, and what each one validates
+
+In the Schema selection tab, verify that each schedule picker button sits
+inside its text field and is centered vertically. Repeat in a standalone
+Web Component on a plain page so page styles cannot mask positioning issues.
 
 | | Selected by the schema | Selected by the UI schema |
 | --- | --- | --- |

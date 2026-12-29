@@ -14,12 +14,18 @@
 
 ## Validation state
 
-Validated with Ajv (`allErrors`, `strict: false`), the supplied data produces
-exactly one error:
+The supplied data produces 8 errors under the demo validator.
 
-| Instance path | Keyword | Message |
-| --- | --- | --- |
-| `/supplier` | `enum` | must be equal to one of the allowed values |
+| Instance path | Keyword |
+| --- | --- |
+| `/` | `required` |
+| `/invalidCardContact` | `oneOf` |
+| `/invalidCardContact` | `required` |
+| `/invalidCardContact` | `required` |
+| `/invalidCardContact/address` | `format` |
+| `/invalidCardContact/kind` | `const` |
+| `/invalidCardDecision` | `enum` |
+| `/supplier` | `enum` |
 
 ## Orientation
 
@@ -37,6 +43,11 @@ The orientation is announced with `aria-orientation`, so assistive technology
 describes the arrangement actually on screen rather than a default.
 
 ## What to try
+
+**Express starts selected.** Check that all three Processing speed labels
+are readable and that Express is visibly selected. Use an arrow key to move
+selection and inspect the stored value. Skeleton uses radio semantics with a
+segmented presentation.
 
 **Nothing is preselected.** `region` has no value, and mounting must not choose
 the first option. Check the Data tab: the property is still absent.
@@ -104,7 +115,7 @@ value." For a field that *should* accept other values, the encoding is
 
 Load the JSON assets listed in [the catalog](../catalog.json) into a host
 with the relevant renderer capabilities. Register the trusted tester functions
-exported by `uischemas.json` for the Card detail modes tab. The generated example
+built from the declarative matches in `uischemas.json` for the Card detail modes tab. The generated example
 module includes these registrations for demo hosts.
 
 

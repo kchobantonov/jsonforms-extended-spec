@@ -257,3 +257,49 @@ test('literal sibling fixture scopes use escaped JSON Schema pointers', () => {
   assert.equal(fixture.uischema.elements[1].scope, '#/properties/a~1b~0');
   assert.equal(steps[2].target.pointer, '/a~1b~0');
 });
+
+test('every scenario action and assertion has a documented interaction', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const reference = await readFile(new URL('../docs/conformance.md', import.meta.url), 'utf8');
+  const definitions = new Set(reference.split('\n').flatMap(line =>
+    line.startsWith('|') ? line.split('|')[1].trim().split(/,\s*/) :
+      [...line.matchAll(/`([A-Za-z]+)`/g)].map(match => match[1]),
+  ));
+  const used = new Set(suite.cases.flatMap(({ steps }) => steps.map(step => step.action ?? step.assert)));
+  assert.deepEqual([...used].filter(name => !definitions.has(name)).sort(), []);
+});
+
+test('core 3.9 distinguishes raw mapper results from portable rule precedence', async () => {
+  const { coreReducer, init, isInherentlyEnabled, isInherentlyReadonly } =
+    await import('@jsonforms/core');
+  const { input, expected } = (await load('behavior.json'))
+    .find(({ id }) => id === 'readonly-rule-precedence-in-both-modes');
+  const raw = [];
+  for (const separate of input.modes) {
+    const actual = [];
+    for (const fixture of input.cases) {
+      const schema = { type: 'string', readOnly: fixture.schemaReadonly };
+      const options = { readonly: fixture.uiReadonly };
+      const uischema = { type: 'Control', scope: '#', options };
+      if (fixture.effect) {
+        uischema.rule = {
+          effect: fixture.effect,
+          condition: { scope: '#', schema: { const: fixture.matches ? 'current' : 'other' } },
+        };
+      }
+      const config = { separateReadonlyFromDisabled: separate };
+      const core = coreReducer(undefined, init('current', schema, uischema, { ajv }));
+      const state = { jsonforms: { core, config, readonly: fixture.formReadonly } };
+      const props = { path: '', enabled: fixture.ancestorEnabled };
+      const args = [state, props, uischema, schema, core.data];
+      const readonly = isInherentlyReadonly(...args, config);
+      raw.push(isInherentlyEnabled(...args, config));
+      const eligible = props.enabled !== false && isInherentlyEnabled(
+        ...args, { ...config, separateReadonlyFromDisabled: true },
+      );
+      actual.push({ enabled: eligible && (separate || !readonly), readonly });
+    }
+    assert.deepEqual(actual, expected[String(separate)]);
+  }
+  assert.deepEqual(raw.slice(0, 5), [false, true, true, true, true]);
+});

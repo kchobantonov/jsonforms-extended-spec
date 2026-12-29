@@ -24,7 +24,7 @@ separately, and that disagree more often than they look like they should.
 | `schema.json` | Eleven string properties: three plain, seven masked in different ways, one with a temporal `format`. |
 | `uischema.json` | `multi`, `suggestion`, `placeholder`, and six masks — unmasked and masked storage, alternative patterns, custom tokens, eager literals, and a boolean `mask` that must not select a mask. |
 | `data.json` | A valid value in every representation, one incomplete, and one the mask cannot carry at all. |
-| `config.json` | `showUnfocusedDescription`, `restrict` and `clearable`, all top level the specification and §11.9. |
+| `config.json` | `showUnfocusedDescription`, `restrict` and `clearable`, all top-level configuration options. |
 | `translations.json` | English and Bulgarian, including two per-property error messages. |
 
 No `uischemas.json`: nothing here nests.
@@ -95,8 +95,7 @@ grouping becomes `1234 5678`; type twelve and it becomes `1234 5678 9012`. One
 control, two shapes, one stored string.
 
 **Shelf position rejects a `D`.** Its token map narrows the first position to
-`[A-C]`; `#` and the other defaults are still there, because custom tokens are
-applied *over* the default table rather than replacing it.
+`[A-C]`; this example sets `tokensReplace: false` to merge custom definitions with the defaults
 
 **Section label accepts any alphabet.** Its token is `\p{L}`, a Unicode property
 escape, which only works because token patterns are compiled with the `u` flag

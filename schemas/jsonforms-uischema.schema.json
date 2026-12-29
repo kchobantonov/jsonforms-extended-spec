@@ -4,6 +4,19 @@
   "description": "Common element vocabulary and portable options. Use the extended profile for the complete vocabulary. Unknown options are retained; passing this schema does not assert renderer support.",
   "$ref": "#/$defs/element",
   "$defs": {
+    "collectionSource": {
+      "oneOf": [
+        { "type": "string", "pattern": "\\S" },
+        {
+          "type": "object",
+          "required": ["source"],
+          "additionalProperties": false,
+          "properties": {
+            "source": { "type": "string", "pattern": "\\S" }
+          }
+        }
+      ]
+    },
     "dimension": {
       "anyOf": [
         {
@@ -501,6 +514,9 @@
       "additionalProperties": true,
       "description": "Options a Control may carry. Which apply depends on the schema the scope resolves to; this schema does not try to correlate the two, because the renderer chosen depends on the data schema, not on the UI schema alone.",
       "properties": {
+        "accept": { "type": "string" },
+        "rows": { "type": "integer", "minimum": 1 },
+        "resizable": { "type": "boolean" },
         "format": {
           "type": "string",
           "description": "Presentation hint; never rewrites the data schema format. Unknown or unavailable formats remain valid authoring values; renderer capability determines their presentation.",
@@ -1111,12 +1127,12 @@
         "scope"
       ],
       "properties": {
-        "scope": {
-          "type": "string"
-        },
+        "scope": { "$ref": "#/$defs/control/properties/scope" },
         "options": {
           "type": "object",
           "properties": {
+            "pagination": { "$ref": "#/$defs/controlOptions/properties/pagination" },
+            "dataSource": { "$ref": "#/$defs/collectionSource" },
             "elementLabelProp": {
               "type": "string"
             },

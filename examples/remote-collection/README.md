@@ -28,6 +28,11 @@ The demo offers read-only browsing. Mutation buttons and selection used for
 bulk deletion are hidden. ListWithDetail selection remains available for
 inspecting a record.
 
+In the Composed tab, move between pages using the pager below the item
+cards. A shell with authored paging Buttons uses the same provider state.
+Try Next during a delayed request and Last with a provider that omits the
+total. Both directions should be unavailable in those respective states.
+
 A host can reproduce the sequence with static page documents or a test
 provider. The provider is registered by the application under `companies`.
 

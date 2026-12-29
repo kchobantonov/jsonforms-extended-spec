@@ -154,3 +154,46 @@ test('malformed table structures receive schema markers and unusable breakpoints
     warning.code === 'layout.unknownBreakpoint' && warning.path.endsWith('/responsive/medium'),
   ));
 });
+
+test('shared control options and collection options are checked offline', () => {
+  const bundled = uiSchemaEditorSchema.definitions;
+  const common = bundled['jsonforms-uischema.schema.json'].$defs.controlOptions.properties;
+  const extended = bundled['jsonforms-extended-uischema.schema.json'].$defs.controlOptions.properties;
+  assert.deepEqual(Object.keys(common).filter(name => !Object.hasOwn(extended, name)), []);
+  const control = { type: 'Control', scope: '#' };
+  for (const options of [
+    { structuredLayout: 'bogus' },
+    { recursiveTree: { childrenProperty: 'children' } },
+    { rows: 0 },
+    { resizable: 'false' },
+    { accept: ['.png'] },
+  ]) assert.equal(validate({ ...control, options }), false, JSON.stringify(options));
+  assert.equal(validate({ type: 'Categorization', elements: [], options: { collapsed: 'false' } }), false);
+  for (const invalid of [
+    { scope: 'invalid' },
+    { options: { dataSource: 42 } },
+    { options: { pagination: { pageSize: -1 } } },
+  ]) assert.equal(validate({ ...control, type: 'ListWithDetail', ...invalid }), false);
+});
+
+test('offline validation and authoring warnings reach nested element positions', () => {
+  const child = { type: 'Label', $resources: { users: false } };
+  const table = { type: 'TableLayout', columns: 1, rows: [[]] };
+  const control = { type: 'Control', scope: '#' };
+  for (const ui of [
+    { ...table, caption: child },
+    { ...table, columns: [{ header: child }] },
+    { ...table, rows: [[child]] },
+    { ...table, rows: [[{ element: child }]] },
+    { ...control, options: { recursiveTree: { childrenProperty: 'children', labelProperty: 'name', detail: child } } },
+  ]) assert.equal(validate(ui), false, JSON.stringify(ui));
+  for (const options of [
+    { 'string-detail': table },
+    { cells: { name: { detail: table } } },
+    { recursiveTree: { detail: table } },
+    { choices: [{ selectedContent: table }] },
+  ]) {
+    assert.equal(uiSchemaWarnings({ ...control, options })[0]?.code, 'layout.invalidTable');
+  }
+  assert.equal(validateRegistry([{ match: { rank: 1, equals: { roles: ['admin'] } }, uischema: control }]), true);
+});

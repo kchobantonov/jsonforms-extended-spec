@@ -30,6 +30,12 @@ Recommendations describe a direction for review. They do not authorize a
 release, a live integration or changes to another repository. This file is
 a workspace checklist outside the published specification.
 
+## Full repository review follow-up
+
+See the [finding-by-finding disposition](full-review-disposition.md) for the
+fixes, maintainer decisions, and verification gaps. The [original review](full-repository-review-2026-12-28.md)
+preserves the evidence from the reviewed revision.
+
 ## Container validation details decision
 
 Approved `showValidationDetails` on December 26, 2026. A local Boolean overrides

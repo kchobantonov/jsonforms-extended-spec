@@ -64,7 +64,7 @@ because it is "ignored when filtering is disabled".
 
 ### Turn on Enable Filter Errors Before Touch
 
-The three top-level **required** messages disappear. Still on screen:
+The top-level **Legal name** and **Contact email** required messages disappear. Still on screen:
 
 - **Member number** — a `pattern` error. The user typed `12ab`; that is not a
   message about something they have yet to do.

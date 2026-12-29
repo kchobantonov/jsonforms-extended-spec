@@ -171,6 +171,7 @@
             "action": {
               "enum": [
                 "clearAll",
+                "cancelFileChooser",
                 "beginSignature",
                 "stroke",
                 "clearDrawing",
@@ -654,7 +655,8 @@
                 "richText",
                 "expanded",
                 "visibleItems",
-                "additionalPaths"
+                "additionalPaths",
+                "additionalPropertyPaths"
               ]
             },
             "expected": {

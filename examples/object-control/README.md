@@ -28,9 +28,9 @@ depending on where core maps the error.
 
 | File | Role |
 | --- | --- |
-| `schema.json` | Ten objects: seven that differ in where their layout comes from, three that fail in ways no single field can explain. |
+| `schema.json` | Sixteen objects covering layout selection, sizing, and field and object errors. |
 | `uischema.json` | Five controls carry `options.detail`, in four different forms; the rest take what they are given. |
-| `uischemas.json` | Registry entries for `address` and `handover`. A **`.ts` file**, because a registry entry carries a tester function and a function is not JSON. The `handover` entry is never used, on purpose. |
+| `uischemas.json` | Registry entries for `address` and `handover`. The host turns declarative matches into registry testers. The `handover` entry is intentionally outranked by inline detail. |
 | `data.json` | Two required properties missing, one empty object, one undeclared key, one unmet dependency. The objects that demonstrate layout are all valid, so the error table stays about errors. |
 | `config.json` | `showUnfocusedDescription` and `restrict`, both top level. |
 | `translations.json` | English and Bulgarian, including messages for the three object-level failures. |
@@ -48,7 +48,7 @@ Customer profile
   Schedule      detail: Categorization  -> a detail is any layout
   Notes         detail with no "type"   -> silently ignored
   ---
-  Compliance    detail: Group(Group)    -> outer label dropped, inner kept
+  Compliance    detail: Group(Group)    -> both Group labels preserved
   ---
   Preferences   minProperties: 1, {}    -> fails on the object
   Routing       additionalProperties: false, holds "legacyZone"
@@ -115,6 +115,11 @@ A detail also need not name every property. One naming a single control renders
 that control and nothing else — the rest are simply not shown, with no error
 and no leftover.
 
+With the **Static and dynamic fields** tab selected, apply readonly to the
+object Control and enable `separateReadonlyFromDisabled`. Both declared and
+dynamic values remain inspectable. Use a disable rule to see both sets of
+fields disabled. Adding, renaming, and deleting keys require editing permission.
+
 ### A detail object with no `type` is not a detail
 
 **Notes** carries this, and it does nothing at all:
@@ -180,7 +185,7 @@ Bulgarian validation messages are provided in `translations.json`.
 | A registry entry matches | Used when the control has no usable `detail` of its own. |
 | The detail's outermost element is a `Group` | Preserved; supplies the object boundary and contains Additional Properties. |
 | A `Group` deeper inside the detail | Kept, with its label. |
-| Object nested in object | Dispatched at its own data path, with no frame of its own. |
+| Object nested in object | Dispatched at its own data path. Its resolved detail supplies its own presentation. |
 | An error core maps onto a property with a control | Displayed there. |
 | A disallowed additional property | Identified by the Additional Properties error indicator. |
 | An error at the object's own path | Shown beside the object Group title or above its unframed fields. |
@@ -193,7 +198,7 @@ by a host adapter; the package validates the authored assets, not live UI behavi
 
 ## Standalone host setup
 
-- Register the trusted tester functions exported by uischemas.json.
+- Convert the declarative matches in `uischemas.json` to registry testers.
 
 Import `uischemas` from [uischemas.json](uischemas.json) and register its entries.
 

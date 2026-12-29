@@ -19,11 +19,24 @@ depend on it.
 
 In the standalone form, Contact name displays a minimum length of 3. Switch
 between English and Bulgarian to check that the translated message includes
-the same number in both locales.
+the same number in both locales. Visit Planning and check that the
+maximum for Item count is shown as 8.
+After switching languages on Contact, open its validation marker. Check
+that the summary uses the new language and shows the same minimum of 3.
+Close it and verify Contact stays selected.
 
 Contact and Planning show separate validation and data markers. Notes shows
 only the data marker. Clear Notes to see its marker disappear. Check the same
 markers in the tabs, stepper, and accordion.
+With indicator counts off, both markers should still be visible in the
+standalone form, including on the selected header.
+
+Add a matching readonly rule to the Contact Category and set
+`config.separateReadonlyFromDisabled` to `true`. Contact name and Phone
+remain available for inspection. Navigate to Planning and edit Office city
+to verify the rule only affects Contact. Then move the rule to the
+Categorization and check that both sections can be opened for inspection.
+Repeat with tabs, steps, and accordion disclosures.
 
 ## Files
 

@@ -149,9 +149,8 @@ the form run with the permission removed, while the string one is refused.
 
 ### `action` wins when an element declares both
 
-Section 14 states the exclusivity without saying which takes precedence,
-because carrying both is an authoring mistake — so the question is which
-failure is least harmful.
+Section 14 requires a diagnostic when both fields are authored and gives the
+top-level `action` precedence.
 
 An action goes to the host's handler, where it can be logged, refused or
 authorised. A script runs arbitrary code with no such oversight, and the
@@ -241,8 +240,8 @@ attach it to the wrong parent.
 | No `action`, no `script` | The stable element `name` is used; without it the action name is empty. |
 | No host handler registered | The press is a no-op; pending still clears. |
 | Host rejects | Pending clears and the rejection propagates to the application's error handling. |
-| `options.action` / `options.label` | Still read, below the top-level fields. |
-| Both `action` and `script` | `action.conflict`, and neither runs. |
+| `options.action` | Has no portable effect. Author commands with top-level `action`. |
+| Both `action` and `script` | Report `action.conflict` and run the declared action. |
 
 ## Conformance scope
 

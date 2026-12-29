@@ -104,6 +104,49 @@
     }
   },
   {
+    "id": "splitter-layout-rules",
+    "section": "7.3",
+    "input": {
+      "layouts": ["HorizontalLayout", "VerticalLayout"],
+      "options": {"variant":"splitter","height":"280px"},
+      "fields": {"first":"Alpha","last":"Beta"},
+      "actions": [
+        "Apply a matching HIDE rule to the splitter layout and check that its children and separator are absent.",
+        "Use a matching DISABLE rule on the layout and check that both children are disabled and the separator is inert.",
+        "Change the rule condition so it no longer matches. Verify that both inputs and the keyboard resize action are available."
+      ]
+    },
+    "expected": {
+      "hideRemovesPanesAndSeparator": true,
+      "disablePropagatesToPaneControls": true,
+      "disableKeepsAnInertSeparator": true,
+      "interactionReturnsWhenEnabled": true,
+      "formWritesFromRuleChanges": 0
+    }
+  },
+  {
+    "id": "splitter-browser-separator",
+    "section": "7.3 and 18.21.1",
+    "input": {
+      "presentations": ["horizontal splitter", "vertical splitter", "ListWithDetail", "right row detail panel", "bottom row detail panel"],
+      "actions": [
+        "Inspect each handle's browser role, label, orientation and live position.",
+        "Focus each handle and use an arrow along its movement axis. At a width where a collection pane starts at its minimum, press the arrow toward the larger size once.",
+        "Use an orthogonal arrow, Home and End on the authored splitters.",
+        "Repeat the horizontal splitter check in right-to-left order."
+      ]
+    },
+    "expected": {
+      "handleHasSeparatorRole": true,
+      "orientationMatchesBoundary": true,
+      "positionChangesWithResize": true,
+      "axisArrowsMoveInPhysicalDirection": true,
+      "orthogonalArrowsLeavePosition": true,
+      "homeAndEndReachRangeBounds": true,
+      "formWrites": 0
+    }
+  },
+  {
     "id": "table-layout-spanning-cells",
     "section": "13.6",
     "input": {
@@ -122,6 +165,31 @@
       "trendColumnSpan": 2,
       "orderStatusRowSpan": 2,
       "omittedHeaderRow": true
+    }
+  },
+  {
+    "id": "table-layout-browser-accessibility",
+    "section": "13.6",
+    "input": {
+      "schema": {"type":"object","properties":{"note":{"type":"string"},"hide":{"type":"boolean"}}},
+      "data": {"note":"Retained text","hide":false},
+      "hideRule": {"effect":"HIDE","condition":{"scope":"#/properties/hide","schema":{"const":true}}},
+      "actions": [
+        "Mount an authored three-column table with a named caption, two column headers and a row-header first column. Give the caption and note Control the supplied rule. Place the Control at the origin of a two-row by two-column span.",
+        "Inspect the native roles and spans and find the live note editor under the data cell in the accessibility tree.",
+        "Set hide to true through the host. Check the caption and note disappear while the cell retains both native spans.",
+        "Restore visibility and edit the note using the keyboard. Check the form reports a write to note.",
+        "Supply an invalid row length and check the diagnostic and recovered editors. Inspect the tree for stale table semantics."
+      ]
+    },
+    "expected": {
+      "captionNamesTable": true,
+      "rowAndColumnHeadersUseNativeScopes": true,
+      "editableControlIsOwnedByItsCell": true,
+      "bothSpansSurviveHiding": true,
+      "writesFromVisibilityChanges": 0,
+      "writesToOriginalPathAfterRestore": 1,
+      "recoveryOmitsTable": true
     }
   },
   {
@@ -381,6 +449,76 @@
     }
   },
   {
+    "id": "remote-collection-inspection-identity",
+    "section": "33.1",
+    "input": {
+      "pages": [
+        [{"id":"first","data":{"name":"Same company","notes":"Same note"}}],
+        [{"id":"different","data":{"name":"Same company","notes":"Same note"}}],
+        [{"id":"different","data":{"name":"Same company","notes":"Same note"}},
+         {"id":"first","data":{"name":"Same company","notes":"Updated note"}}]
+      ],
+      "presentations": ["expandable", "ListWithDetail", "table with row detail panel"],
+      "actions": [
+        "Enable the renderer's row move option and mount the remote view. Check that local mutation actions are absent. Inspect first, start the next request, and hold its response.",
+        "Release the response and check that the identical row with a different ID has no active details.",
+        "Load the third page. If inspection state is retained across pages, check that it follows first to its new position and displays Updated note."
+      ]
+    },
+    "expected": {
+      "localMutationActionsHidden": true,
+      "pendingRequestKeepsCurrentDetails": true,
+      "differentIdDoesNotInheritInspection": true,
+      "retainedInspectionUsesCurrentDataForSameId": true,
+      "owningDocumentWrites": 0
+    }
+  },
+  {
+    "id": "remote-collection-publishes-coherent-pages",
+    "section": "33.1",
+    "input": {
+      "scope": "#/properties/companies",
+      "data": {},
+      "pages": [
+        [{"id":"a","data":{"name":"Alder"}}],
+        [{"id":"b","data":{"name":"Birch"}},{"id":"c","data":{"name":"Cedar"}}],
+        [{"id":"d","data":{"name":"Dogwood"}}]
+      ],
+      "actions": [
+        "Mount the isolated remote collection with two rows per page. Retain the page-one Next action.",
+        "Start the second request and delay its response. Record the page number, provider IDs and projected row values on each presentation update.",
+        "Release the response and check that the old page remains visible until its replacement is ready.",
+        "Invoke the retained Next action, then use the current Next action."
+      ]
+    },
+    "expected": {
+      "eachPresentationUsesOnePage": true,
+      "previousPageRemainsVisibleDuringHandoff": true,
+      "retainedActionDoesNotRequestAReplacement": true,
+      "requestPages": [0, 1, 2],
+      "owningDocumentWrites": 0
+    }
+  },
+  {
+    "id": "remote-composed-navigation-commands",
+    "section": "31.3 and 33.1",
+    "input": {
+      "example": "remote-collection",
+      "actions": [
+        "Use the composed view with an authored pager Slot and First, Previous, Next, and Last Buttons.",
+        "Load page one without a provider total and navigate with the authored Next Button. Delay the completion.",
+        "Complete page two with a provider total and navigate with Last, Previous, and First."
+      ]
+    },
+    "expected": {
+      "readOnlyRowsStillAllowNavigation": true,
+      "authoredAndStandardNavigationSharePendingState": true,
+      "lastRequiresKnownLaterPage": true,
+      "providerRequestsZeroBased": [0, 1, 2, 1, 0],
+      "owningDocumentWrites": 0
+    }
+  },
+  {
     "id": "remote-collection-opens-operation-form",
     "section": "33.1",
     "input": {
@@ -407,6 +545,23 @@
       "editCanShowReadOnlyId": true,
       "cancelDoesNotWrite": true,
       "saveTargetsOriginalIdAndRefreshesCollection": true
+    }
+  },
+  {
+    "id": "composite-cell-validation-detail-translation",
+    "section": "15 and 18.21.2",
+    "input": {
+      "actions": [
+        "Add a property-scoped composite cell and a row-scoped cell with authored detail fields that override their labels and error messages.",
+        "Supply host errors for both fields and inspect the compact markers and disclosed summaries while the detail editors are closed.",
+        "Open the detail editors separately and cancel without editing."
+      ]
+    },
+    "expected": {
+      "markerUsesEffectiveDetailErrorMessage": true,
+      "summaryUsesSameDetailLabelAndMessage": true,
+      "summaryDoesNotOpenEditor": true,
+      "owningDocumentWrites": 0
     }
   },
   {
@@ -437,6 +592,32 @@
       "arrayOwnMinItemsMessageRemains":true,
       "fieldMessagesRemain":true,
       "writesFromDisclosure":0
+    }
+  },
+  {
+    "id": "table-row-detail-summary-translations",
+    "section": "15 and 18.21.1",
+    "input": {
+      "columnDefs": [],
+      "data": {"rows":[{"name":"First record"},{"name":"Second record"}]},
+      "additionalErrors": [
+        {"instancePath":"/rows/1/name","keyword":"host","message":"Raw row error"}
+      ],
+      "cases": [
+        {"presentation":"dialog","detailSource":"per-row registration","label":"Second registered field","error":"Review the registered field"},
+        {"presentation":"panel","detailSource":"authored override","label":"Authored field","error":"Review the authored field"}
+      ],
+      "actions": [
+        "Register a different i18n prefix for each row's name Control. For the authored case, retain both registrations and supply a different prefix in rowDetail.detail.",
+        "Give each applicable prefix distinct label and error.custom translations. Open the collection summary and any row summary before selecting or opening row details.",
+        "Dismiss validation feedback and use the explicit detail action on the second row. Check the visible field label and record any writes."
+      ]
+    },
+    "expected": {
+      "summaryIdentifiesRow": 2,
+      "summaryUsesEffectiveDetailControlTranslations": true,
+      "disclosurePreservesDetailState": true,
+      "writesFromDisclosure": 0
     }
   },
   {
@@ -1728,6 +1909,31 @@
     }
   },
   {
+    "id": "adornment-value-spacing",
+    "section": "18.3a",
+    "input": {
+      "example": "input-adornments",
+      "prefix": "Ref",
+      "value": "482913",
+      "suffix": "internal",
+      "directions": [
+        "ltr",
+        "rtl"
+      ],
+      "states": [
+        "resting",
+        "focused",
+        "clear revealed"
+      ]
+    },
+    "expected": {
+      "adornmentsRemainDistinctFromValueAndActions": true,
+      "inwardSpacingFollowsDirection": true,
+      "spacingIsStableWhenClearAppears": true,
+      "spacingDoesNotEnterStoredValue": true
+    }
+  },
+  {
     "id": "adornment-library-slot-convention",
     "section": "18.3a",
     "input": {
@@ -1929,6 +2135,28 @@
       "visibleSupplementalStateMessages": 0,
       "supplementalStateDescribedByWhenPresent": true,
       "committedValue": true
+    }
+  },
+  {
+    "id": "boolean-switch-imported-null-feedback",
+    "section": "18.19",
+    "input": {
+      "example": "boolean-controls",
+      "property": "importedCount",
+      "value": null,
+      "steps": [
+        "Mount the nonnullable switch with validation visible and its saved value set to null",
+        "Activate the switch",
+        "Replace the document with the property absent"
+      ]
+    },
+    "expected": {
+      "showsOnlyLocalizedTypeError": true,
+      "mountPreservesExplicitNull": true,
+      "mountWrites": 0,
+      "committedValue": true,
+      "validationMessageAfterEdit": false,
+      "absentOptionalSwitchMayShowUnsetStatus": true
     }
   },
   {
@@ -4226,6 +4454,27 @@
     }
   },
   {
+    "id": "conditional-template-inactive-spacing",
+    "section": "Conditional fields / Template slot ownership",
+    "input": {
+      "example": "conditional-template-slots",
+      "layout": "native vertical layout with a uniform gap and no explicit slot wrappers",
+      "operations": [
+        "render Customer type and Notes with Personal selected",
+        "select Business to show VAT number before Notes",
+        "return to Personal"
+      ]
+    },
+    "expected": {
+      "knownSlotCount": 3,
+      "personalRows": ["Customer type", "Notes"],
+      "businessRows": ["Customer type", "VAT number", "Notes"],
+      "inactiveSlotAddsNoGap": true,
+      "ordinarySiblingGapPreserved": true,
+      "retainedNotesAndVatData": true
+    }
+  },
+  {
     "id": "conditional-template-missing-name",
     "section": "13.5 / Conditional fields",
     "input": {
@@ -4311,6 +4560,78 @@
       "compositionNotPrematurelyCommitted": true,
       "impossibleDateNotNormalized": true,
       "validMonthDigitsRetained": true
+    }
+  },
+  {
+    "id": "cron-duration-picker-opening-ownership",
+    "section": "18.18.2 / 18.25",
+    "input": {
+      "variants": [
+        "cron",
+        "duration"
+      ],
+      "operations": [
+        "Open a staged picker, edit a draft, cancel and reopen the same field",
+        "Deliver Apply and Cancel retained from the previous opening",
+        "Replace the document with an equal value while a draft is pending",
+        "Disable the field and deliver Apply before it repaints",
+        "Restore editing, open a new picker and apply a fresh edit"
+      ]
+    },
+    "expected": {
+      "retiredApplyWritesNothing": true,
+      "retiredCancelLeavesNewPickerOpen": true,
+      "equalValueReplacementClosesPendingPicker": true,
+      "applyUsesLiveEditPermissions": true,
+      "freshApplyCommitsTheCurrentDraft": true
+    }
+  },
+  {
+    "id": "color-picker-opening-ownership",
+    "section": "18.27",
+    "input": {
+      "color": "#112233",
+      "operations": [
+        "Dismiss and reopen the picker and deliver a swatch, clear, and close from the old opening",
+        "Leave a partial channel edit and replace the document with an equal color",
+        "Disable the field and deliver a swatch before it repaints",
+        "Restore editing, reopen, and select two swatches before the next repaint",
+        "Change one channel and alpha before another repaint",
+        "Close the picker"
+      ]
+    },
+    "expected": {
+      "retiredActionsCannotWriteOrDismiss": true,
+      "equalValueReplacementClosesPendingPicker": true,
+      "writesUseLiveEditPermissions": true,
+      "bothAcceptedEditsTakeEffectImmediately": true,
+      "successiveChannelEditsPreserveEachOther": true,
+      "dismissalPreservesLastAcceptedColor": true
+    }
+  },
+  {
+    "id": "temporal-picker-reopen-callback-ownership",
+    "section": "18.19 / Temporal editing",
+    "input": {
+      "variants": [
+        "date",
+        "time",
+        "date-time"
+      ],
+      "operations": [
+        "Open the picker with confirmation actions enabled and edit its draft",
+        "Cancel and reopen the same field before the old actions detach",
+        "Deliver the retired confirmation or dismissal",
+        "For date-time, move to Time and deliver a retired Date dismissal",
+        "Edit and confirm the current picker"
+      ]
+    },
+    "expected": {
+      "initialSavedValueRetained": true,
+      "retiredCallbacksWriteNothing": true,
+      "newOpeningRetainsItsOwnActions": true,
+      "dateDismissalDoesNotCloseTimeStep": true,
+      "freshConfirmationWritesOnce": true
     }
   },
   {
@@ -5100,7 +5421,7 @@
       "platformAbortData": "b2xk",
       "platformAbortLocalOperationError": true,
       "platformAbortDoesNotPublishSizeError": true,
-      "userCancelClearsValue": true,
+      "userCancelData": "b2xk",
       "pendingSettles": true,
       "progressRemainsClosedAfterSettlement": true
     }
@@ -6025,6 +6346,56 @@
     }
   },
   {
+    "id": "property-row-action-placement",
+    "section": "18.16 / Object controls and dynamic properties",
+    "input": {
+      "examples": [
+        "property-pagination",
+        "composed-regions"
+      ],
+      "propertyCases": [
+        "a short name",
+        "a long literal key with a dot",
+        "a saved name that fails propertyNames"
+      ],
+      "operations": [
+        "View the row at desktop and narrow widths",
+        "Rename and edit the value"
+      ]
+    },
+    "expected": {
+      "separateLabelActionsAlignWithFirstLine": true,
+      "separateLabelActionsDoNotReduceEditorWidth": true,
+      "nameWarningFollowsName": true,
+      "oneVisibleLabel": true,
+      "delegatedEditorHasAccessibleName": true,
+      "renamedValueEditorReceivesFocus": true,
+      "editWritesOriginalLiteralKey": true
+    }
+  },
+  {
+    "id": "property-name-draft-label",
+    "section": "18 / Object titles and layout boundaries",
+    "input": {
+      "example": "property-pagination",
+      "operations": [
+        "Inspect the name-entry row in References",
+        "Type the existing name guest-01 and attempt Add",
+        "Replace the duplicate with guest-13",
+        "Activate Add"
+      ]
+    },
+    "expected": {
+      "propertyNameLabelVisibleDuringEdits": true,
+      "genericSectionHeadingVisible": false,
+      "addAdjacentToInputDuringValidation": true,
+      "duplicateNameFeedbackVisible": true,
+      "duplicateNameCanBeAdded": false,
+      "writesWhileTyping": 0,
+      "explicitAddAddsOnlyGuest13": true
+    }
+  },
+  {
     "id": "typed-boolean-permissions",
     "section": "12, Empty property name policy",
     "input": {
@@ -6934,6 +7305,644 @@
           "/1/1"
         ]
       }
+    }
+  },
+  {
+    "id": "oneof-enclosing-discriminator",
+    "section": "18.15",
+    "input": {
+      "example": "combinators",
+      "pointer": "/appointment",
+      "initialData": {
+        "method": "collect",
+        "collectionPoint": "Main reception"
+      },
+      "actions": [
+        "choose By post and confirm",
+        "remount with the stored value",
+        "clear the selection and confirm"
+      ]
+    },
+    "expected": {
+      "afterSwitch": {
+        "method": "post"
+      },
+      "afterRemount": "By post",
+      "afterClear": "absent"
+    }
+  },
+  {
+    "id": "oneof-clear-referenced-discriminator",
+    "section": "18.15, 18.28",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "appointment": {
+            "type": "object",
+            "properties": { "method": { "enum": ["collect", "post"] } },
+            "oneOf": [{ "$ref": "#/definitions/collect" }, { "$ref": "#/definitions/post" }]
+          }
+        },
+        "definitions": {
+          "collect": {
+            "title": "Collect in person",
+            "type": "object",
+            "properties": { "method": { "const": "collect" } },
+            "required": ["method"]
+          },
+          "post": {
+            "title": "By post",
+            "type": "object",
+            "properties": { "method": { "const": "post" } },
+            "required": ["method"]
+          }
+        }
+      },
+      "uischema": { "type": "Control", "scope": "#/properties/appointment" },
+      "data": { "appointment": { "method": "post" } },
+      "actions": [
+        "Open Clear confirmation by keyboard",
+        "Disable Clear while confirmation is open and attempt to deliver the old acceptance",
+        "Re-enable Clear, open a new confirmation and accept it",
+        "Replace the bound value from the host with an empty object"
+      ]
+    },
+    "expected": {
+      "confirmationRequired": true,
+      "dataAfterRevocation": { "appointment": { "method": "post" } },
+      "writesAfterRevocation": 0,
+      "dataAfterClear": {},
+      "writesAfterClear": 1,
+      "focusAfterClear": "branch selector",
+      "selectionAfterEmptyReplacement": null,
+      "writesAfterEmptyReplacement": 1
+    }
+  },
+  {
+    "id": "combinator-branch-document-root-references",
+    "section": "18.15, Configuring active-branch validation",
+    "input": {
+      "schema": {
+        "type": "object",
+        "required": ["requestId"],
+        "properties": {
+          "requestId": { "type": "string" },
+          "collectionMethod": { "const": "collect" },
+          "postalMethod": { "const": "post" },
+          "strict/name~": { "type": "string", "minLength": 5 },
+          "nameConstraint": { "$ref": "#/properties/strict~1name~0" },
+          "shipment": {
+            "oneOf": [
+              { "title": "Collect in person", "type": "object", "required": ["method"], "properties": {
+                "method": { "$ref": "#/properties/collectionMethod" }, "desk": { "type": "string" }
+              } },
+              { "title": "By post", "type": "object", "required": ["method"], "properties": {
+                "method": { "$ref": "#/properties/postalMethod" }, "postcode": { "type": "string" }
+              } }
+            ]
+          },
+          "customer": {
+            "anyOf": [
+              { "title": "Strict", "type": "object", "required": ["name"], "properties": {
+                "name": { "type": "string", "allOf": [{ "$ref": "#/properties/nameConstraint" }] }
+              } },
+              { "title": "Flexible", "type": "object", "required": ["name"], "properties": {
+                "name": { "type": "string", "minLength": 2 }
+              } }
+            ]
+          }
+        }
+      },
+      "data": { "requestId": "R1", "shipment": { "method": "post", "postcode": "12345" }, "customer": { "name": "Ada" } },
+      "actions": [
+        "Mount controls for shipment and customer with active-branch feedback enabled",
+        "Select the Strict customer tab",
+        "Replace shipment through the host with a collection and a desk name"
+      ]
+    },
+    "expected": {
+      "initialShipmentBranch": "By post",
+      "replacementShipmentBranch": "Collect in person",
+      "localFeedbackPath": "/customer/name",
+      "localFeedbackKeyword": "minLength",
+      "documentValid": true,
+      "documentWrites": 0
+    }
+  },
+  {
+    "id": "dynamic-url-template-position",
+    "section": "12",
+    "input": {
+      "data": {
+        "label": "front & side",
+        "destination": "https://example.org/a?x=1",
+        "parent": ".."
+      },
+      "cases": [
+        {
+          "type": "ImageView",
+          "target": "src",
+          "template": "/assets/{data.label}.svg"
+        },
+        {
+          "type": "Link",
+          "target": "href",
+          "template": "{data.destination}"
+        },
+        {
+          "type": "ImageView",
+          "target": "src",
+          "template": "/assets/{data.parent}/preview.svg",
+          "fallback": "/assets/preview.svg"
+        }
+      ]
+    },
+    "expected": {
+      "values": [
+        "/assets/front%20%26%20side.svg",
+        "https://example.org/a?x=1",
+        "/assets/preview.svg"
+      ],
+      "diagnosticsOnCases": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "readonly-rule-precedence-in-both-modes",
+    "section": "15.1–15.2",
+    "input": {
+      "modes": [
+        false,
+        true
+      ],
+      "cases": [
+        {
+          "effect": "WRITABLE",
+          "matches": true,
+          "uiReadonly": true,
+          "schemaReadonly": true
+        },
+        {
+          "effect": "READONLY",
+          "matches": true
+        },
+        {
+          "effect": "WRITABLE",
+          "matches": false
+        },
+        {
+          "effect": "READONLY",
+          "matches": false
+        },
+        {
+          "uiReadonly": false,
+          "ancestorEnabled": false
+        },
+        {
+          "effect": "WRITABLE",
+          "matches": true,
+          "formReadonly": true
+        }
+      ]
+    },
+    "expected": {
+      "false": [
+        {
+          "enabled": true,
+          "readonly": false
+        },
+        {
+          "enabled": false,
+          "readonly": true
+        },
+        {
+          "enabled": false,
+          "readonly": true
+        },
+        {
+          "enabled": true,
+          "readonly": false
+        },
+        {
+          "enabled": false,
+          "readonly": false
+        },
+        {
+          "enabled": false,
+          "readonly": true
+        }
+      ],
+      "true": [
+        {
+          "enabled": true,
+          "readonly": false
+        },
+        {
+          "enabled": true,
+          "readonly": true
+        },
+        {
+          "enabled": true,
+          "readonly": true
+        },
+        {
+          "enabled": true,
+          "readonly": false
+        },
+        {
+          "enabled": false,
+          "readonly": false
+        },
+        {
+          "enabled": true,
+          "readonly": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "tuple-temporal-gap-requires-value",
+    "section": "18.11",
+    "input": {
+      "schema": {
+        "type": "array",
+        "items": [
+          {
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      },
+      "data": [],
+      "edit": {
+        "position": 1,
+        "value": 7
+      }
+    },
+    "expected": {
+      "data": [],
+      "missingPosition": 0,
+      "draftValue": 7,
+      "writes": 0
+    }
+  },
+  {
+    "id": "mixed-scalar-input-alignment",
+    "section": "18.20",
+    "input": {
+      "example": "mixed-control",
+      "actions": [
+        "Open the scalar example in Bulgarian with the translated field label and its help visible.",
+        "Show a validation message beneath the value editor, then narrow the viewport until the controls stack."
+      ]
+    },
+    "expected": {
+      "singleVisibleFieldLabel": true,
+      "selectorAndValueStartOnSameRowWhenSpaceAllows": true,
+      "typeBeforeValueWhenStacked": true,
+      "helpAndValidationStayWithValue": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "mixed-tree-path-search",
+    "section": "18, Mixed control object/array layout",
+    "input": {
+      "example": "draft-07-metaschema",
+      "rootLabel": "Schema document",
+      "selectedPath": "/properties/reference",
+      "queryPath": "/properties/quantity",
+      "actions": [
+        "Mount the example and select the reference node",
+        "Collapse properties with its named disclosure, keeping the reference detail visible",
+        "Enter the full data path to quantity using the renderer's path notation",
+        "Clear the search and expand properties with its named disclosure"
+      ]
+    },
+    "expected": {
+      "initialDetailTitle": "Inventory item",
+      "selectedPathThroughout": "/properties/reference",
+      "visiblePathMatches": ["", "/properties", "/properties/quantity"],
+      "propertiesCollapsedAfterClearingSearch": true,
+      "namedDisclosureActions": true,
+      "rendererDataWrites": 0
+    }
+  },
+  {
+    "id": "mixed-tree-rename-name-feedback",
+    "section": "18 and Property-name validation and rename drafts",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {"value": {
+          "type": ["object", "array"],
+          "properties": {"locked": {"type": "object", "readOnly": true}},
+          "propertyNames": {"minLength": 4, "pattern": "^[^!]*$"}
+        }}
+      },
+      "data": {"value": {"a.b": {"name": "Literal"}, "a": {"b": "Neighbor"}, "locked": {"name": "Protected"}}},
+      "oldPath": "/value/a.b",
+      "proposedNames": ["a", "locked", "!invalid", "", " x/y~ "],
+      "actions": [
+        "Open Rename for the imported invalid a.b key",
+        "Attempt each rejected name in the same editor",
+        "Change locale while the rejected draft is open",
+        "Replace the draft with the valid literal name and confirm it"
+      ]
+    },
+    "expected": {
+      "initialError": "minLength",
+      "rejectedErrors": ["duplicate", "duplicate", "pattern", "required"],
+      "retainsRejectedDraft": true,
+      "localizedNameFeedback": true,
+      "rendererDataWritesBeforeValidConfirm": 0,
+      "rendererDataWritesAfterValidConfirm": 1,
+      "finalData": {"value": {" x/y~ ": {"name": "Literal"}, "a": {"b": "Neighbor"}, "locked": {"name": "Protected"}}}
+    }
+  },
+  {
+    "id": "mixed-tree-keyboard-actions",
+    "section": "18, Mixed control object/array layout",
+    "input": {
+      "example": "mixed-control",
+      "category": "Structured values",
+      "control": "Tree navigation",
+      "rowPath": "/payload/milestones",
+      "actions": [
+        "Move the pointer away from the tree and focus the milestones row with the keyboard",
+        "Tab from the row to its first mutation action",
+        "Open Rename with the keyboard, type a different name, and press Escape",
+        "Reopen Rename, verify the saved name, and cancel with the Cancel button",
+        "Move focus back to the search field"
+      ]
+    },
+    "expected": {
+      "paintedActionsOnRowFocus": ["Rename", "Delete"],
+      "paintedActionsOnActionFocus": ["Rename", "Delete"],
+      "inlineInputFocusedOnOpen": true,
+      "cancelReturnsFocusToRow": true,
+      "reopenedDraftName": "milestones",
+      "actionsReturnToIdlePresentation": true,
+      "rendererDataWrites": 0
+    }
+  },
+  {
+    "id": "mixed-tree-splitter-reflow",
+    "section": "7.3 and 18.20",
+    "input": {
+      "actions": [
+        "Resize the tree and detail panes by keyboard and pointer.",
+        "Enter a search term, narrow the viewport until the panes stack, and widen it again."
+      ]
+    },
+    "expected": {
+      "wideSeparatorOrientation": "vertical",
+      "rowResizeMovesDivider": true,
+      "stackedResizeActionAvailable": false,
+      "searchAndEditorSurviveReflow": true,
+      "paneWidthRestored": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "null-checkbox-presentation",
+    "section": "18.18.7",
+    "input": {
+      "example": "null-control",
+      "actions": [
+        "Inspect the three checkbox marks and accessible states in the Explicit null tab.",
+        "Activate Additional approval not required and clear No surcharge applies."
+      ]
+    },
+    "expected": {
+      "checkboxStates": ["checked", "unchecked", "mixed"],
+      "visibleLabelIsTheFieldLabel": true,
+      "requiredAndTypeMessagesRemainVisible": true,
+      "openingWrites": 0,
+      "activatedInvalidValue": null,
+      "clearedPropertyIsAbsent": true
+    }
+  },
+  {
+    "id": "localized-ui-import-without-fallback",
+    "section": "9.9",
+    "input": {
+      "uischema": {
+        "type": "Categorization",
+        "elements": [{
+          "type": "Category",
+          "i18n": "details",
+          "elements": [{"type": "Label", "i18n": "intro"}]
+        }]
+      },
+      "translations": {
+        "en": {"details.label": "Details", "intro.text": "Welcome"},
+        "bg": {"details.label": "Подробности", "intro.text": "Добре дошли"}
+      },
+      "locales": ["en", "bg", "fr"],
+      "fallbackLocale": "fr"
+    },
+    "expected": {
+      "importsWithoutFallbackStrings": true,
+      "translatedTabAndTextFollowLocale": true,
+      "missingLanguageUsesEmptyFallback": true,
+      "translationKeysNotShownAsText": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "expandable-array-local-pagination",
+    "section": "18.21.1",
+    "input": {
+      "presentation": "expandable",
+      "data": ["Ada", "Bea", "Chen", "Dara"],
+      "pagination": {"pageSize": 2},
+      "errorPath": "/2",
+      "actions": [
+        "Open an item, leave its page and return",
+        "Jump to the first error and edit the item",
+        "Move the edited item across the page boundary",
+        "Add an item and delete it from the final page"
+      ]
+    },
+    "expected": {
+      "startsUnpaginatedUnlessEnabled": true,
+      "expandedItemSurvivesNavigation": true,
+      "errorsOnOtherPagesRemainReachable": true,
+      "editsAndMovesAddressOriginalIndices": true,
+      "acceptedAddRevealsNewItem": true,
+      "deletingLastPageItemClampsPage": true,
+      "viewActionsWriteNothing": true
+    }
+  },
+  {
+    "id": "composed-pager-anchor-and-pending-edit",
+    "section": "18.21.1 and 31.3",
+    "input": {
+      "presentation": "composed",
+      "itemCount": 9,
+      "pageSize": 4,
+      "pageSizeOptions": [2, 4],
+      "actions": [
+        "Open page two at size four",
+        "Change the size to two",
+        "Leave a visible row editor with an unfinished draft",
+        "Attempt navigation through the pager and an authored Next action"
+      ]
+    },
+    "expected": {
+      "firstPreviouslyVisibleItemStillVisible": true,
+      "pageAfterResize": 3,
+      "standardAndAuthoredNavigationHonorPendingEdit": true,
+      "sizeSelectorHonorsPendingEdit": true,
+      "pendingDraftPreserved": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "composed-move-without-sort-buttons",
+    "section": "31.2",
+    "input": {
+      "variant": "composed",
+      "data": [
+        "first",
+        "second"
+      ],
+      "action": "jsonformsExtended.array.moveDown",
+      "index": 0
+    },
+    "expected": {
+      "data": [
+        "first",
+        "second"
+      ],
+      "actionEnabled": false,
+      "writes": 0
+    }
+  },
+  {
+    "id": "conditional-uncompiled-branch-fallback",
+    "section": "Conditional fields",
+    "input": {
+      "conditionEvaluator": "throw while compiling the condition",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "if": {
+          "required": ["name"]
+        },
+        "then": {
+          "properties": {
+            "primary": {
+              "type": "string"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "alternate": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "data": {
+        "name": "Alex",
+        "alternate": "Saved"
+      }
+    },
+    "expected": {
+      "fields": [
+        "name"
+      ],
+      "diagnostic": "conditional.evaluationFailed",
+      "data": {
+        "name": "Alex",
+        "alternate": "Saved"
+      },
+      "writes": 0
+    }
+  },
+  {
+    "id": "stepper-reveals-selected-header",
+    "section": "8.6",
+    "input": {
+      "example": "job-application",
+      "actions": [
+        "Narrow the horizontal stepper until some headers are outside the navigation viewport.",
+        "Use Next to select an offscreen step, then use Previous to return to the first step."
+      ]
+    },
+    "expected": {
+      "selectedHeaderVisible": true,
+      "selectedLabelAndMarkerFitWhenSpaceAllows": true,
+      "surroundingFormScrollUnchangedByHeaderReveal": true,
+      "writes": 0
+    }
+  },
+  {
+    "id": "job-application-form-presentation-actions",
+    "section": "8.6, 9 and 14",
+    "input": {
+      "example": "job-application",
+      "actions": [
+        "Navigate to Experience in English with a light form theme.",
+        "Switch the form language to Bulgarian and toggle the form theme.",
+        "Toggle again and switch the form language back to English."
+      ]
+    },
+    "expected": {
+      "formHeadingAndButtonsLocalize": true,
+      "formThemeChanges": true,
+      "experienceRemainsSelected": true,
+      "surroundingApplicationSettingsUnchanged": true,
+      "writes": 0
+    }
+  },
+  {
+    "id": "job-application-applicant-reflow",
+    "section": "6.7 and 7.2",
+    "input": {
+      "example": "job-application",
+      "actions": [
+        "Focus First Name in a wide Personal Information pane.",
+        "Resize the form container to 420 pixels without changing the window.",
+        "Edit First Name and return the form container to its original width."
+      ]
+    },
+    "expected": {
+      "compactApplicantFieldsFitWithoutHorizontalScrolling": true,
+      "wideColumnLayoutRestored": true,
+      "firstNameRemainsFocused": true,
+      "resizeWrites": 0,
+      "editWrites": 1
+    }
+  },
+  {
+    "id": "ordinary-file-picker-frame",
+    "section": "18.18.4",
+    "input": {
+      "example": "file-control",
+      "actions": [
+        "Open Multiple files with the stored agreement.txt in both fields.",
+        "Open the chooser and cancel it without selecting a file.",
+        "Repeat in Single-file encodings with a stored attachment."
+      ]
+    },
+    "expected": {
+      "pickerAndCommittedAttachmentsShareField": true,
+      "allowedRemovalActionsShareField": true,
+      "committedAttachmentsRetained": true,
+      "cancelWrites": 0
     }
   }
 ]

@@ -46,7 +46,11 @@ See [§29](spec.md#default-data-schema-dialect).
 | --- | --- |
 | Ordinary control | One field label associated with the editor; description/help follows the control's documented visibility policy. Errors take precedence over ordinary help. |
 | Color with text entry | Keep the swatch trigger inside the themed text field. Verify the trigger and text stay distinct and usable in a narrow field. |
-| Input adornment | Apply to supported input-like variants, including time, duration, cron and password where they expose a coherent text-entry surface. By default, start sits before native leading icons and end after native trailing icons. When actions share the trailing edge, keep persistent actions next to the input and any space for conditional Clear after them. Translated content stays accessible without entering the value or obscuring built-in actions. |
+| Dynamic-property name entry | Keep “Property name” visible while the user types or corrects a draft. Place Add beside the input. Render a section heading for a nonempty authored title or Additional Properties rejection feedback. |
+| Saved dynamic property | With a separate label, put Rename and Delete on its row and keep the full input width. Keep saved-name feedback beside the label and return focus to the value editor after Rename. |
+| Input adornment | Apply to supported input-like variants, including time, duration, cron and password where they expose a coherent text-entry surface. By default, start sits before native leading icons and end after native trailing icons. When actions share the trailing edge, keep persistent actions next to the input and any space for conditional Clear after them. Keep visible separation between adornments and the value using layout spacing. Translated content stays accessible without entering the value or obscuring built-in actions. |
+| Temporal picker | Give each Date, Time, Date-time, Cron, and Duration picker opening its own draft lifetime. Date-time steps also retire their previous actions. Use live permissions and document ownership when an action is delivered. |
+| Color picker | Bind picker actions to the current opening and document occurrence. Commit accepted edits immediately, including consecutive slider updates, and discard unfinished channel text on dismissal. |
 | Verification code | Test the allocated field width with all boxes and actions present. Let the boxes compact before scrolling. For the Kitchen Sink example, all six boxes fit in the 220 px field when Clear appears. |
 | Invalid ordinary control | Native invalid styling, accessible state and the applicable error indicator; readable error text below the control. Tooltip-only feedback is insufficient. |
 | Group frame | Default to a themed outer border with the title inside. Honor `showBorder: false` and `labelPlacement: "legend"`, preserving the accessible name, content, disclosure and indicators. |
@@ -58,7 +62,7 @@ See [§29](spec.md#default-data-schema-dialect).
 | Editable array table | Keep row checkboxes and the page checkbox visible in the table. Put Collapse or Expand before Delete and Add, and Delete before Add, in the toolbar and tab order. Give the whole-row edit icon a localized tooltip and accessible name. Keep cell editors visually identifiable using the host theme. |
 | Expandable array item | When Delete and the item disclosure icon share the trailing edge, put Delete before the disclosure icon. A native leading disclosure icon keeps its own position. |
 | Container | Direct errors stay at the container boundary; descendant summaries follow the container-specific contract and do not replace field-level feedback. Object direct-error feedback excludes a child-error notice. |
-| Category header | Put the localized data-presence marker after the validation marker when both are visible. Show it for populated categories with no errors as well. |
+| Group or Category header | Put the localized data-presence marker after the validation marker when both are visible. Show data presence independently of validation. |
 | Dynamic property | One property-name label. Name error indicator stays beside it, with edit/delete actions aligned separately. |
 | Object | The resolved Group identifies the object boundary. Do not replace it with a VerticalLayout merely because the title is absent. Omit empty static sections and redundant internal frames. |
 | Collection | Pagination remains inside the collection boundary, below its content. |
@@ -77,6 +81,13 @@ body child's `options.layout.colSpan` and `options.layout.rowSpan` before
 conditional omission can remove the child. A cell descriptor retains ownership
 of its own span geometry.
 
+Canvas-based web hosts can project the authored geometry into the browser's
+native table accessibility markup. Keep the live editor's accessibility node
+under its cell in the browser accessibility tree. Use real caption, row and
+header elements, keep spans when their children are hidden, and remove the
+table markup during malformed-layout recovery. Verify focus and editing
+through the rendered host.
+
 Observe the responsive horizontal layout's own content-box inline size.
 Use sizing overrides only on the existing child wrappers. Pass the
 original children and data paths through renderer dispatch so resizing
@@ -88,6 +99,12 @@ Browser demo toolbars expose **Import form** and **Export form**. The embedded
 translation. Import opens a separate example and leaves the built-in catalog
 available. Stored values and the distinction between missing data and JSON
 `null` survive the round trip.
+
+Initialize demo option controls from the effective authored configuration
+and renderer defaults. Apply a session override only after an explicit
+setting change. In particular, an untouched switch must preserve authored
+`true`, while switching it off must apply an explicit `false`. Use the same
+effective configuration when changing the demo's rendering runtime.
 
 When a Boolean property has a Boolean `const`, keep its default checkbox or
 requested switch and let schema validation report a constraint failure.
@@ -139,6 +156,25 @@ child creation, ancestor permissions, confirmation after target replacement,
 root deletion prevention and parent selection after removal. Use the
 [recursive-tree example](../examples/recursive-tree/README.md); publish executed
 adapter results separately from the example's acceptance instructions.
+
+Repeat the delete check at the parent array's minimum count. Verify the
+tree row and the selected-node collection under the same restriction. Keep
+a confirmation open while the host supplies a new equal-valued document.
+The original confirmation must expire and a fresh request must target the
+new occurrence.
+
+Open and close a nested folder in the tree, including from the keyboard.
+Check that its descendants enter and leave sidebar navigation while the detail
+pane keeps its current selection. Follow a child link from that folder's
+detail to reveal the child and select it. Repeat in a read-only form and
+verify that disclosure and navigation emit zero data changes.
+
+Set `recursiveTree.detail` to `REGISTERED` and register a layout for a
+specific child path. Select that child and verify its layout. Switch to
+`GENERATE` and check that the generated fallback bypasses the registry for
+the selected editor and its branch. An inline layout containing the file's
+`#/properties/content` field must edit the selected file, including when the
+field exists only on the active branch.
 
 ## Remote collection browsing
 
@@ -194,6 +230,13 @@ and retain the page when the item region returns if that page still exists.
 Use [the composed-array example](../examples/composed-array/README.md#hide-and-restore-the-item-region)
 to verify the hidden region separately from whole-array visibility and
 malformed-shell recovery.
+
+For scoped command ownership, open an ordinary table nested inside a
+composed item. Put reserved Remove and Next commands in the inner row
+detail. Check that the inner actions are disabled, that
+`action.scopedUnavailable` points to that row, and that the outer collection's
+own commands still work. Clicking either blocked action must emit zero data
+writes and zero host action events.
 
 ## Named templates are separate from ranked detail lookup
 
@@ -321,7 +364,9 @@ conditional-layout-discovery-* behavior vectors for adapter acceptance cases.
 ### Templates inside conditional projections
 
 TemplateLayout, Template and Slot participate in object-boundary projection.
-Keep known inactive child slots addressable as empty content. Preserve authored
+Keep known inactive child slots addressable as empty content.
+Determine which native slot fields participate in the layout before allocating
+rows, columns or inter-field gaps. Preserve spacing authored by the template. Preserve authored
 numeric addresses and iteration, not just explicit name maps; dense-array fallback
 can otherwise reintroduce aliases. Distinguish known inactive slots from unknown
 names, retain genuine diagnostics, and forward the projection through registered
@@ -425,6 +470,19 @@ executed renderer tests must be recorded separately.
 Verify explicit file selection through array mode, cell dispatch, adornment
 capability and grid filename filtering, not just scalar tester ranking. See the
 [adapter-boundary pitfall](implementation-pitfalls.md#file-presentation-options-must-reach-every-adapter-boundary).
+
+Test chooser dismissal with an existing scalar attachment and with a populated
+array. Exercise native cancellation and an empty selection result. Verify
+that no file is read or written and that attachment feedback and validity are
+preserved. Hold a replacement read open and cancel it through the progress UI.
+Check that the previous attachment and its errors are retained and that a late
+completion cannot publish data. Exercise explicit Clear separately. See [P20](implementation-pitfalls.md#p20--file-operation-feedback-follows-committed-data).
+
+Pass cancellation through to the file reader. For a native reader that can
+only check cancellation between chunks, hold one chunk open, cancel, and
+release that chunk. Check that the stream closes, the reader skips subsequent
+chunks and files, and a retry owns a separate read. Report any platform calls
+that can remain blocked until the provider returns.
 
 ## Remote collection registry compatibility
 

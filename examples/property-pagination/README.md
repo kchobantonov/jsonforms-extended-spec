@@ -2,4 +2,21 @@
 
 Dynamic guest references paginate independently of the declared booking reference. Test duplicate renames against another page, Add, and Delete. Pagination defaults on. This example explicitly chooses page-size options; config or local pagination: false disables it.
 
+The **References** object title introduces the property list. The add row
+shows **Property name** and Add. Try adding the existing name `guest-01`.
+The label should remain visible alongside the editable draft and the duplicate
+feedback. Correct the name to `guest-13` and use Add to create the property.
+Set a title on `additionalProperties` to
+name that section explicitly. A schema rejection uses that title, or the
+localized **Additional properties** heading when no title is supplied.
+
+When the renderer puts each saved name above its value, check that Rename and
+Delete align with the name and leave the value field full width. Rename a
+reference, then type in its focused value editor to verify that the edit lands
+on the renamed property.
+
+Focus or hover over the populated `guest-01` field. Clear should be centered
+inside the value field. Activating it keeps the property with an empty string.
+The separate Delete action removes the property.
+
 Target contract: renderer implementations may still have gaps. See docs/spec.md §18.21.1.

@@ -4,8 +4,8 @@
 
 The desktop comparison contains **1,116 screenshots** across all 62 examples
 in English and Bulgarian and nine renderer sets. The 420 px
-gallery contains **306 screenshots** across seventeen layout-sensitive examples.
-The 820 px responsive gallery contains **54 screenshots**. The full
+gallery contains **522 screenshots** across twenty-nine layout-sensitive examples.
+The 820 px responsive gallery contains **72 screenshots**. The full
 desktop capture finished without browser exceptions or capture failures.
 
 - [Desktop side-by-side gallery](../local/examples-audit/index-1280.html)
@@ -16,6 +16,15 @@ desktop capture finished without browser exceptions or capture failures.
 - [Collection pager before the fixes](../local/examples-audit/before-fixes/collection-pagination/bg/)
 - [Collection pager after the fixes](../local/examples-audit/index-1280.html#collection-pagination-bg)
 - [Additional errors in Bulgarian](../local/examples-audit/index-1280.html#additional-errors-bg)
+- File control in [the desktop gallery](../local/examples-audit/index-1280.html#file-control-en) and [the phone gallery](../local/examples-audit/index-420.html#file-control-en).
+- Input adornments in [the desktop gallery with before-and-after links](../local/examples-audit/index-1280.html#input-adornments-en) and [the phone gallery](../local/examples-audit/index-420.html#input-adornments-en).
+- Job Application navigation in [the desktop gallery with archived screenshots](../local/examples-audit/index-1280.html#job-application-en) and [the phone gallery](../local/examples-audit/index-420.html#job-application-en).
+- Kitchen sink First name Clear in [the desktop gallery with the archived React shadcn screenshot](../local/examples-audit/index-1280.html#kitchen-sink-en) and [the phone gallery](../local/examples-audit/index-420.html#kitchen-sink-en).
+- Mixed control type labels in [the Bulgarian desktop gallery with before-and-after links](../local/examples-audit/index-1280.html#mixed-control-bg) and [the phone gallery](../local/examples-audit/index-420.html#mixed-control-bg).
+- Null control in [the desktop gallery with before-and-after links](../local/examples-audit/index-1280.html#null-control-en) and [the phone gallery](../local/examples-audit/index-420.html#null-control-en).
+- Password reveal placement in [the desktop gallery with the archived Vue shadcn screenshot](../local/examples-audit/index-1280.html#password-control-en) and [the phone gallery](../local/examples-audit/index-420.html#password-control-en).
+- Property pagination Clear placement in [the desktop gallery with the archived React shadcn screenshot](../local/examples-audit/index-1280.html#property-pagination-en) and [the phone gallery](../local/examples-audit/index-420.html#property-pagination-en).
+- Property pagination section headings in [the desktop gallery with the previous React Ant Design and Vue layouts](../local/examples-audit/index-1280.html#property-pagination-en) and [the phone gallery](../local/examples-audit/index-420.html#property-pagination-en). Chromium checks cover the default add row, an authored title, and a section-level rejection in English and Bulgarian.
 - Svelte shadcn input borders at the same viewport and state [before](../local/examples-audit/before-fixes/svelte-inputs/responsive-horizontal-layout/en/svelte-shadcn.png) and [after](../local/examples-audit/421/responsive-horizontal-layout/en/svelte-shadcn.png).
 
 The evidence check compared the authored responsive example at all three
@@ -27,10 +36,56 @@ the Bulgarian Contact section and both server-action labels, JSON inference
 after applying the README sample, and the computed standalone
 Flowbite and shadcn text input border.
 
+The File control recapture covers all nine renderer sets at 420 and 1280 px in
+English and Bulgarian. Vue Ant Design and Vue shadcn now show stored filenames
+as chips within the picker field, with separate remove and clear actions.
+The packaged checks cover chooser cancellation, append, remove, clear, a
+single-file field and desktop table cells.
+The broader Vue Ant Design file suite still reports that switching a table to
+read-only replaces session-only filenames with numbered attachment labels.
+The same check reproduces with the earlier file renderer and preserves the
+stored attachment data.
+
+Input adornments checks the packaged picker and reveal buttons against the
+field, prefix and value at both widths and in both locales. React shadcn uses
+leading temporal pickers, and the Color, Cron and Duration buttons sit inside
+the field. Svelte shadcn Sketch centers the reveal and picker buttons, and
+Skeleton separates its date pickers from the value. Vuetify preserves inline
+prefix and suffix text. Flowbite shows one select arrow alongside the suffix.
+
+The refreshed Sketch Job Application shows the complete first number and
+Personal Information label. The browser check verifies their bounds on entry
+and after navigating back. Ant Design Vue wraps long horizontal step labels
+and uses spaced, neutral Previous and Next buttons.
+
+The Kitchen sink check samples the First name Clear button from mount in
+React shadcn and both Svelte shadcn themes. It measures the button on hover
+and focus, checks that blur preserves the value, and explicitly clears the
+field while checking input focus. In the React shadcn test page, removing
+the shadow-root translation default reproduced the archived 16 px downward
+offset. The rebuilt package centers the button.
+
+Mixed control verifies localized selected types and options for scalar and
+structured values. It switches the mounted form between English and
+Bulgarian and compares the stored data before and after. The Vuetify
+structured check mounts the authored controls directly in the same form
+because the tab did not switch after the locale change in the audit host.
+
+Null control now shows Vue checkbox states without redundant visible captions.
+The state descriptions remain associated with the checkboxes. The same audit
+checks that absence is unchecked and an invalid import is indeterminate in
+Svelte. It verifies that mounting preserves the imported value, clearing
+restores absence, and checking writes explicit null.
+
 ## Fixed and verified
 
 | Finding | Fix and evidence |
 | --- | --- |
+| React Ant Design omitted the Draft-07 tree root’s name. Ant Design Vue, Vue shadcn, and Vuetify opened another type picker in the root detail. | Rendered the resolved tree node label in React Ant Design and kept the narrowed object schema at the Vue editing boundary. Chromium verified the localized root name and Title field across all nine renderer sets in both languages. The four affected bundles also persisted a Title edit through tree navigation. [Before](../local/examples-audit/draft07-before/1280/draft-07-metaschema/en/) · [Updated comparison](../local/examples-audit/index-1280.html#draft-07-metaschema-en) |
+| The Contact name Clear button appeared below the field in Svelte shadcn Sketch. In React shadcn it straddled the bottom border, as did the branch selector's Clear button. | Sketch outlines now use a positioning fallback that yields to the field's styles. React shadcn supplies the translation defaults inside its shadow root. Chromium checked positioning, focus, blur and clearing in Combinators and Categorization across both languages, at 420 and 1280 px, in Sketch, Svelte shadcn and React shadcn. [Sketch before](../local/examples-audit/clear-position-before/1280/combinators/en/svelte-shadcn-sketch-focused.png) · [Sketch after](../local/examples-audit/1280/combinators/en/svelte-shadcn-sketch-focused.png) · [React after](../local/examples-audit/1280/combinators/en/react-shadcn-focused.png) |
+| The older Sketch capture showed Clear below the populated `gate` field. The current outline fix kept it inside the field, but the shadcn button's opacity still flashed at startup in both Svelte themes. | Disabled the base button transition at rest and retained the reveal transition on hover and focus. The browser audit samples the initial frames before taking a screenshot, then checks hover, focus, blur and explicit clearing. [Idle Sketch](../local/examples-audit/1280/destructive-confirmation/en/svelte-shadcn-sketch.png) · [Focused Sketch](../local/examples-audit/1280/destructive-confirmation/en/svelte-shadcn-sketch-focused.png) |
+| The older React shadcn Cron screenshot showed each schedule picker icon along the bottom border. | The rebuilt bundle uses the same shadow-root translation defaults as the Clear buttons. The recapture measures all three Cron picker buttons across nine renderer sets at desktop and phone widths in both locales. [Before](../local/examples-audit/cron-picker-before/1280/cron-control/en/react-shadcn.png) · [Updated comparison](../local/examples-audit/index-1280.html#cron-control-en) |
+| Older Editor details screenshots showed the mixed type Clear button low in React shadcn and below the selector in Sketch. | The current shadow-root translation and Sketch outline fixes already center the button. Refreshed the gallery and checked that Clear stays inside the focused selector and has a separate hit area from the arrow in React shadcn, Svelte shadcn, and Sketch. [React shadcn before](../local/examples-audit/mixed-type-clear-before/1280/editor-details/en/react-shadcn.png) · [React shadcn focused](../local/examples-audit/1280/editor-details/en/react-shadcn-focused.png) |
 | Vue's standalone pagers stayed in English when the form switched to Bulgarian. The demo supplied a private fallback. | Moved the renderer strings into the shared translator at the matching locale. The mounted catalog regression failed on the original implementation and passed after the change. All three rebuilt Vue elements exposed localized paging and page-size controls. |
 | React Ant Design gave the actual pager buttons the accessible names `left` and `right`. Its size picker read `Page Size` while the surrounding pager was localized. | Routed the navigation and picker names through the active form translator while keeping the Ant Design pager. The mounted renderer regression failed before the change and passed afterward. The built element exposes the localized names on the controls themselves. |
 | The collection example supplied English and Bulgarian catalogs without assigning their prefixes to the collection and columns. | Added the schema prefixes and regenerated the browser module. The fixture regression failed before the change and passed afterward. The final capture verified all four authored labels across the nine sets. |
@@ -40,6 +95,7 @@ Flowbite and shadcn text input border.
 | Vue shadcn put the sales dashboard titles across the top border of the cards. | Moved the titles inside the card frames for headerless tables, preserving the accessible group names. [Before](../local/examples-audit/before-fixes/vue-shadcn-sales-dashboard/1280.png) · [Updated desktop gallery](../local/examples-audit/index-1280.html#table-layout-spans-en) · [Updated narrow gallery](../local/examples-audit/index-420.html#table-layout-spans-en) |
 | Svelte shadcn Sketch used straight row borders in the release-readiness table. | Drew hand-drawn dividers along the actual cell edges, including spans, and kept native table semantics. [Before](../local/examples-audit/before-fixes/svelte-sketch-release-readiness/en.png) · [Desktop gallery](../local/examples-audit/index-1280.html#table-layout-en) |
 | Vue shadcn's Rollout status Select had no dropdown indicator. | Added a chevron to the shared Reka UI trigger and checked keyboard selection and spacing next to Clear. [Before](../local/examples-audit/before-fixes/vue-shadcn-rollout-select/en.png) · [Desktop gallery](../local/examples-audit/index-1280.html#table-layout-en) |
+| Skeleton’s segmented radio group hid the selected Express label in Choice controls. The checked radio was present, but its text expected a background from a zero-size animated indicator. | Scoped the indicator lookup to the Web Component and added a selected-segment highlight when geometry is unavailable. Browser regressions cover horizontal and vertical display. [Before](../local/examples-audit/choice-radio-recapture/1280/choice-controls/en/svelte-skeleton.png) · [After](../local/examples-audit/1280/choice-controls/en/svelte-skeleton.png) |
 | The standalone Skeleton Rollout status and Deployment note fields collapsed to 18 px on a plain host page. Once the sizing tokens were restored, the trigger's original translate transform still shifted its chevron upward. | Applied Skeleton's root defaults inside the shadow host and reset the trigger transform. The browser audit checks the theme font, both field heights, and the chevron's position in English and Bulgarian. [Before](../local/examples-audit-before-second-review/1280/table-layout/en/svelte-skeleton.png) · [Updated screenshot](../local/examples-audit/1280/table-layout/en/svelte-skeleton.png) |
 | Ant Design Vue and Vue shadcn displayed color swatches beside the text border. React shadcn and Svelte Skeleton swatches crossed the bottom border. | Moved the Vue triggers inside the fields and corrected the vertical fit in React shadcn and Svelte Skeleton. The browser compares the four text-entry color formats across all nine renderer sets. [Before](../local/examples-audit/before-fixes/color-picker-frame/en/) · [Desktop gallery](../local/examples-audit/index-1280.html#color-control-en) · [Narrow gallery](../local/examples-audit/index-420.html#color-control-en) |
 | An earlier React shadcn capture showed both missing field borders and a low swatch. | The current standalone stylesheet supplies the shadow-root border default. A blank-host Chromium regression checks text, textarea, select, checkbox and color borders, plus swatch centering and text clearance. The test fails independently when the border default or swatch centering is removed from a temporary build. [Updated color comparison](../local/examples-audit/index-1280.html#color-control-en) |
@@ -53,11 +109,12 @@ Flowbite and shadcn text input border.
 | The React shadcn Button actions screenshot showed the language buttons and Reset as plain text. | The current standalone build includes the shadow-root border default. The audit now verifies visible outlines at rest for both language buttons, Reset, and Declares neither in React and Svelte shadcn in both locales. [Updated comparison](../local/examples-audit/index-1280.html#button-actions-en) |
 | The two standalone React renderers displayed the literal `{limit}` in the Categorization example. | The standalone and demo translators now share authored catalog interpolation. The standalone unit tests cover changed limits and unresolved tokens. The mounted example checks that Contact name shows the minimum length of 3 in both languages. [Before](../local/examples-audit/before-fixes/validation-parameters/en/) · [Updated comparison](../local/examples-audit/index-1280.html#categorization-en) |
 | All three Vue sets omitted data markers from populated category headers. | Vue shows the localized marker after the validation icon in tabs, steppers and accordions. The browser check covers both locales across all nine sets and exercises explicit opt-out and clearing a populated category in Vue. [Before](../local/examples-audit/before-fixes/category-data-indicators/en/) · [English comparison](../local/examples-audit/index-1280.html#categorization-en) · [Bulgarian comparison](../local/examples-audit/index-1280.html#categorization-bg) |
+| Emergency contact displayed its data-presence marker before validation in Ant Design Vue, Vue shadcn, and Vuetify. | Moved the data-presence marker after validation in the shared Vue Group header. The collapsed header check verifies visual and DOM order across all nine renderer sets in both languages. [Before](../local/examples-audit/group-indicators-before/1280/container-validation-indicator/en/) · [Updated comparison](../local/examples-audit/index-1280.html#container-validation-indicator-en) |
 | Vuetify put Add before Delete in the Sessions toolbar. | Moved Delete ahead of Add in the shared Vuetify table and AG Grid toolbar. The browser checked visual and keyboard order for the ordinary table across all nine sets in both locales. [Before](../local/examples-audit/before-fixes/vuetify-toolbar/en/vue-vuetify.png) · [Updated comparison](../local/examples-audit/index-1280.html#array-controls-en) |
 | React Ant Design and React shadcn put Collapse after the row actions. | Both now follow the Collapse, Delete, Add sequence in ordinary table and AG Grid toolbars. The Sessions example checks visual and tab order across all nine sets. [Before](../local/examples-audit/before-fixes/table-collapse/en/) · [Updated comparison](../local/examples-audit/index-1280.html#array-controls-en) |
 | Svelte shadcn lacked outer array frames, and Vue shadcn and Skeleton put the trailing item chevron before Delete. | Added themed outer borders to ordinary and expandable Svelte shadcn arrays. Moved the trailing item chevrons after Delete in Vue shadcn and Skeleton. [Before](../local/examples-audit/before-fixes/array-detail-frames/en/) · [Updated comparison](../local/examples-audit/index-1280.html#array-detail-modes-en) |
 | Vue shadcn and Ant Design Vue put the `sensor-x` error before its name and indented its value editor. Ant Design Vue also boxed Rename and Delete. | The error follows the name and the actions share the label row. The editor has the same width as the valid sensor row. Ant Design Vue uses compact text buttons. [Before](../local/examples-audit/before-fixes/property-name-layout/1280/en/) · [Updated gallery](../local/examples-audit/index-1280.html#additional-properties-en) · [Phone](../local/examples-audit/index-420.html#additional-properties-en) |
-| Skeleton's property and tuple item actions extended into the value field below the label. | Reserved the property action height in the label row and placed tuple Delete inside the positional heading. The rebuilt Skeleton Delete buttons both measure 28 px. Compared all four Svelte variants at desktop, tablet and phone widths in both locales. [Property comparison](../local/examples-audit/index-1280.html#additional-properties-en) · [Tuple item comparison](../local/examples-audit/index-1280.html#additional-items-pagination-en) |
+| Skeleton's property and tuple item actions extended into the value field below the label. The composed regions gallery still showed the earlier layout. | Reserved the property action height in the label row and placed tuple Delete inside the positional heading. Recaptured both tabs of Composed object and tuple regions with the rebuilt Skeleton bundle. The verifier checks label alignment and editor clearance in all four Svelte variants at desktop, tablet and phone widths in both locales. Skeleton's property and tuple Delete buttons both measure 28 px. [Older Skeleton capture](../local/examples-audit/composed-regions-before/1280/composed-regions/en/svelte-skeleton.png) · [Profile references](../local/examples-audit/1280/composed-regions/en/svelte-skeleton.png) · [Course lessons](../local/examples-audit/1280/composed-regions/en/svelte-skeleton-lessons.png) |
 | The locale comparison found English labels in Conditional fields and Conditional template slots across all nine sets. | Reused the existing catalog prefixes for both discriminator fields. The Bulgarian screenshot checks verify the translated field label. [Conditional fields](../local/examples-audit/index-1280.html#conditional-fields-bg) · [Conditional template slots](../local/examples-audit/index-1280.html#conditional-template-slots-bg) |
 
 A missing Svelte Flowbite preview appeared while the initial production rebuild
@@ -67,6 +124,7 @@ targets before mounting and to apply the JSON inference sample with the schema
 left absent.
 
 ## Remaining parity and release gates
+
 
 - **Vue JSX templates.** The first tab of the shared Template layout example
   presents `template.unsupportedLanguage` in Ant Design Vue, shadcn-vue and

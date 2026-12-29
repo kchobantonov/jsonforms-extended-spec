@@ -67,6 +67,11 @@ interpret, and **no error is reported for it**.
 boundary. Use the keyboard to open the picker from the swatch, then check that
 the stored text is unchanged on close. The picker-only example has no textbox.
 
+Apply a readonly rule on the layout enclosing Brand primary and enable
+`config.separateReadonlyFromDisabled`. The existing color remains
+available for inspection and typing or picker actions leave the value
+intact. Remove the rule and verify one edit to Brand primary.
+
 **Pick the same color in three fields and read the Data tab.** Brand primary,
 Accent and Chart series store three different strings for one color.
 `colorSaveFormat` decides serialization; it does not decide which control is
@@ -124,6 +129,10 @@ is, which is why it is not optional. As a proposed acceptance case, clear a
 populated picker while its panel remains open: the stored value and the panel's
 channel and alpha text should become empty. Switching HEX/RGB/HSB views should
 leave the value empty; selecting a new color should populate it again.
+
+**Close and reopen the picker.** Leave a partial channel edit in the picker,
+close it, and reopen it. The picker shows the last accepted color. A swatch or
+slider edit that was accepted before closing is already saved.
 
 **Change a channel, then select a color in the picker.** Any visible numeric
 fields and the swatch should reflect the selected color immediately. If a

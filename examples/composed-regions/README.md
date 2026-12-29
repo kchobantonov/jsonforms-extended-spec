@@ -11,8 +11,12 @@ fixed fields, with its pager placed separately.
   scoped action, rename a live entry and attempt a collision. Preserve its
   value, applicable schema constraints and literal key.
 - Course lessons have a fixed code at index zero and three trailing lessons.
-  Navigate to the next page, edit and reorder trailing lessons. Every edit
+  Navigate to the next page and edit trailing lessons. Every edit
   uses the absolute source index. Moves must stay outside the fixed prefix.
+
+Where the renderer uses a separate label row, check that Rename and Delete
+align with each reference name and sit entirely above the value editor.
+Repeat for Delete on each lesson row. Both editors keep their available width.
 
 Remove or duplicate a reserved section slot to exercise recovery to one
 standard section. Remove the separate pager slot to restore the section's
