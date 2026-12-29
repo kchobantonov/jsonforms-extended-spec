@@ -7431,6 +7431,300 @@
     }
   },
   {
+    "id": "dynamic-editor-scope-rebind",
+    "section": "11.7",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "first": {"type": "string"},
+          "second": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "elements": [
+          {
+            "type": "Control",
+            "scope": "#/properties/first",
+            "$dynamic": {"scope": {"bind": "external.scope"}}
+          },
+          {"type": "Control", "scope": "#/properties/note"}
+        ]
+      },
+      "data": {"first": "Ada", "second": "Mila", "note": "Untouched"},
+      "initialExternal": {"scope": "#/properties/first"},
+      "updatedExternal": {"scope": "#/properties/second"},
+      "unavailableExternal": {"scope": "#/properties/missing"},
+      "actions": [
+        "Focus First",
+        "Replace the host context with the Second binding",
+        "Type X without refocusing",
+        "Point the host context to the missing binding",
+        "Inspect the accessible fallback and attempt to type",
+        "Restore the Second binding and type without refocusing",
+        "Focus Note and restore the original host context"
+      ]
+    },
+    "expected": {
+      "writesBeforeTyping": 0,
+      "focusedAfterRebind": "Second",
+      "editedProperty": "second",
+      "writesAfterTyping": 1,
+      "unavailableMessage": "No applicable scope found.",
+      "writesWhileUnavailable": 0,
+      "focusedAfterRestore": "Note"
+    }
+  },
+  {
+    "id": "dynamic-inline-composite-cell-switch",
+    "section": "11.7 and 18.13",
+    "input": {
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "amount": {"type": "number"},
+            "mode": {"type": "string"}
+          }
+        }
+      },
+      "uischema": {
+        "type": "Control",
+        "scope": "#",
+        "options": {
+          "variant": "table",
+          "cells": {
+            "amount": {
+              "$dynamic": [
+                {
+                  "when": {"expression": "external.detail && item.mode == 'editable'"},
+                  "overlay": {
+                    "options": {
+                      "detail": {"literal": {"type": "Control", "scope": "#", "label": "Draft amount"}}
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "data": [{"amount": 25, "mode": "editable"}, {"amount": 75, "mode": "plain"}],
+      "inlineExternal": {"detail": false},
+      "dialogExternal": {"detail": true},
+      "actions": [
+        "Enable details while the first amount editor holds focus",
+        "Open Edit Amount and change the isolated draft",
+        "Disable details while the dialog editor holds focus",
+        "Enable details again and apply a new edit"
+      ]
+    },
+    "expected": {
+      "replacedPath": "/0/amount",
+      "editTrigger": "Edit Amount",
+      "writesBeforeApply": 0,
+      "writesAfterApply": 1,
+      "appliedValue": 22,
+      "neighborPath": "/1/amount",
+      "neighborValue": 75
+    }
+  },
+  {
+    "id": "dynamic-category-list-replacement",
+    "section": "8.6, 8.8 and 11.7",
+    "input": {
+      "categories": [
+        {"type": "Category", "name": "first", "label": "First", "elements": [
+          {"type": "Label", "text": "First panel"}
+        ]},
+        {"type": "Category", "label": "Details", "elements": [
+          {"type": "Label", "text": "Details panel"}
+        ]},
+        {"type": "Category", "name": "inserted", "label": "Inserted", "elements": [
+          {"type": "Label", "text": "Inserted panel"}
+        ]}
+      ],
+      "initialOrder": [0, 1],
+      "reordered": [1, 2, 0],
+      "afterRemoval": [2, 0],
+      "recovered": [0],
+      "actions": [
+        "Activate and focus Details",
+        "Insert and reorder categories through the host",
+        "Navigate Right and Left through the reordered headers",
+        "Remove Details while its header owns focus",
+        "Navigate Right from the fallback header",
+        "Empty the category list and then restore First"
+      ]
+    },
+    "expected": {
+      "selectedAfterReorder": "Details",
+      "selectedAfterReorderedRight": "Inserted",
+      "selectedAfterRight": "First",
+      "fallbackAfterRemoval": "Inserted",
+      "selectedAfterRecovery": "First",
+      "documentWrites": 0
+    }
+  },
+  {
+    "id": "dynamic-layout-type-switch",
+    "section": "11.7",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "outside": {"type": "string"},
+          "first": {"type": "string"},
+          "second": {"type": "string"}
+        }
+      },
+      "uischema": {
+        "type": "VerticalLayout",
+        "elements": [
+          {"type": "Control", "scope": "#/properties/outside"},
+          {
+            "type": "Group",
+            "name": "Details",
+            "label": "Structured details",
+            "options": {"collapsible": true},
+            "elements": [
+              {"type": "Control", "scope": "#/properties/first"},
+              {"type": "Control", "scope": "#/properties/second"}
+            ],
+            "$dynamic": {"type": {"bind": "external.layout"}}
+          }
+        ]
+      },
+      "data": {"outside": "Outside", "first": "Seven", "second": "Twelve"},
+      "initialExternal": {"layout": "Group"},
+      "updatedExternal": {"layout": "VerticalLayout"},
+      "actions": [
+        "Focus Second inside the Group",
+        "Switch the Group to a vertical layout and type without refocusing",
+        "Focus Outside and restore the Group"
+      ]
+    },
+    "expected": {
+      "groupHeading": "Structured details",
+      "focusedField": "Second",
+      "outsideField": "Outside",
+      "editedProperty": "second",
+      "writesFromPresentationChanges": 0,
+      "writesAfterTyping": 1
+    }
+  },
+  {
+    "id": "dynamic-structural-child-replacement",
+    "section": "11.7",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "amount": {"type": "string"},
+          "extra": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      },
+      "uischema": {
+        "type": "Group",
+        "label": "Fallback",
+        "options": {"collapsible": true},
+        "elements": [
+          {"type": "Label", "slot": "header", "text": "Original", "name": "heading"},
+          {"type": "Control", "scope": "#/properties/amount", "name": "amount"},
+          {"type": "Control", "scope": "#/properties/note", "name": "note"},
+          {"type": "Label", "slot": "footer", "text": "Footer", "name": "footer"}
+        ],
+        "$dynamic": {"elements": {"bind": "external.children"}}
+      },
+      "data": {"amount": "Seven", "extra": "Twelve", "note": "Untouched"},
+      "updatedExternal": {
+        "children": [
+          {"type": "Label", "slot": "header", "text": "Replacement", "name": "heading"},
+          {"type": "Control", "scope": "#/properties/note", "name": "note"},
+          {"type": "Control", "scope": "#/properties/extra", "name": "extra"},
+          {"type": "Label", "text": "Static", "name": "status", "$dynamic": {
+            "text": {"template": "{data.note} ready"}
+          }},
+          {"type": "Control", "scope": "#/properties/amount", "name": "amount"},
+          {"type": "Label", "slot": "footer", "text": "Footer", "name": "footer"}
+        ]
+      },
+      "actions": [
+        "Focus Amount",
+        "Replace the child array and type without refocusing",
+        "Restore the authored child array with the host"
+      ]
+    },
+    "expected": {
+      "heading": "Replacement",
+      "status": "Untouched ready",
+      "preservedFooter": "Footer",
+      "retainedEditor": "Amount",
+      "writesBeforeTyping": 0,
+      "writesAfterTyping": 1,
+      "editedProperty": "amount"
+    }
+  },
+  {
+    "id": "dynamic-bound-cell-editor-replacement",
+    "section": "11.7 and 11.10",
+    "input": {
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "value": {"type": "number", "minimum": 0, "maximum": 100, "default": 20},
+            "other": {"type": "number"}
+          }
+        }
+      },
+      "uischema": {
+        "type": "Control",
+        "scope": "#",
+        "options": {
+          "variant": "table",
+          "cells": {
+            "value": {
+              "$dynamic": [
+                {
+                  "when": {"expression": "external.slider && value < 50"},
+                  "overlay": {
+                    "scope": {"literal": "#/properties/other"},
+                    "options": {"slider": {"literal": true}}
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "data": [{"value": 25, "other": 4}, {"value": 75, "other": 8}],
+      "initialExternal": {"slider": false},
+      "updatedExternal": {"slider": true},
+      "actions": [
+        "Focus the first row's Value editor and enter an unfinished numeric draft",
+        "Apply the slider setting",
+        "Move the first row's slider to 30, or press Right once in the browser",
+        "Restore the initial slider setting"
+      ]
+    },
+    "expected": {
+      "sliderCount": 1,
+      "scopeOverrideRejected": true,
+      "writesBeforeSliderMove": 0,
+      "writesAfterSliderMove": 1,
+      "editedPath": "/0/value",
+      "editedValue": 30,
+      "keyboardEditedValue": 26,
+      "focusInsideCellAfterEditorChanges": true
+    }
+  },
+  {
     "id": "dynamic-expression-core-errors-and-fallback",
     "section": "11.2 and 11.3",
     "input": {

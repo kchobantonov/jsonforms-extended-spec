@@ -1268,6 +1268,28 @@ between occurrences for one source namespace version. A trusted function may rea
 every root. Keep the combined size limit and prevent one function from mutating
 a shared snapshot before another occurrence evaluates.
 
+Keep the authored occurrence mounted when a supported overlay changes the
+data path or editor. Give each binding its own draft and async work. A data
+path change may reuse the same renderer component while still requiring a
+new editing session. Check that a pending file read stops, a completion from
+the retired editor cannot write, and keyboard input immediately reaches the
+new binding if the old editor held focus.
+Exercise a resolved scope that points to a missing schema property. Keep an
+accessible, nonediting focus target at the occurrence while it shows the
+ordinary unavailable-control message. Restore a supported scope and verify
+keyboard input reaches it without another click. If another field was already
+focused, the unavailable control should leave that field's focus alone.
+When a compact cell swaps editors, use the row and column path supplied by
+the table. Exercise two rows with different current values and an overlay
+that attempts to change the scope as well as the editor. Verify the editor
+change is local to the matching cell and a subsequent edit writes to its
+original column.
+Resolve effective cell options before choosing between the inline editor
+and composite presentation. A detail dialog belongs to the bound cell
+and its effective detail target. If the target changes while the dialog
+is open, discard its isolated draft and return focus to the replacement
+presentation if the dialog held it. Check that neighboring rows keep their
+own presentation and data.
 
 ## Collection key snapshots must preserve literal keys
 
@@ -1435,6 +1457,26 @@ from effective presentation properties. In a typed Group, update the slot-owner
 references when projecting children so header and footer Labels stay in their
 authored regions. For a hiding rule or width overlay, verify the parent
 recalculates occupied space and the unaffected editor retains focus.
+
+When an overlay replaces a child array, let the parent consume the replacement
+before it assigns slots or dispatches children. Retain surviving editor
+occurrences when their positions change. Check a Group with a header and
+footer assigned in the child array. Replace the header, insert a
+child that has its own overlay, and move a focused editor past it. Clearing
+the overlay should restore the authored order and close removed editing
+sessions.
+
+When an overlay changes a supported layout type, keep the original occurrence
+as the owner of the focus handoff. Match the previously focused field by its
+bound path and authored identity inside the replacement. Test a focused field
+that comes after another editor and a Group disclosure so the first focusable
+node cannot accidentally satisfy the check.
+
+When a dynamic Categorization replaces its child list, track the selected
+panel and focused header independently of their index. Preserve a surviving
+unnamed category when its authored occurrence is unambiguous. Exercise
+insertion, removal and an empty list, including focus inside the removed
+panel. A user-closed accordion stays closed when the list returns.
 
 Proposed acceptance: move a child's scope from an absent conditional field to a
 present invalid field; the child must remain visible, its indicator must count the

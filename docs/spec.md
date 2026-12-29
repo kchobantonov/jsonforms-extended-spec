@@ -2553,6 +2553,10 @@ stable item identity through reordering and invalidate removed occurrences.
 | Parent-consumed label or sizing | Update parent presentation without treating the child as a new authored occurrence. |
 | Effective Control scope changes while the component stays the same | Begin a new editing session for the new data target; discard the old draft and cancel pending work without committing it to either target. |
 
+A bound table cell keeps the row and column path supplied by the table when
+its compact editor changes. Reject an overlay that attempts to retarget that
+cell and apply independent supported presentation changes from the same overlay.
+
 Preserve committed form data, unrelated renderer instances and external settings
 through all presentation changes. Do not key the whole form by the effective UI
 schema or serialize it as a remount key. Renderer changes do not convert data,
@@ -2747,6 +2751,8 @@ These are design acceptance cases, **not executed renderer tests**:
   from the child's occurrence, not the parent that introduced it.
 - Cell `value` reads the already-bound cell path, without appending its scope a
   second time; ordinary Control resolution combines the parent path and scope.
+- Replacing a compact editor keeps its table-owned binding and affects only
+  the matching row. Exercise an attempted scope override in the same overlay.
 - Disabled integration, malformed descriptors, prototype keys, unsafe URLs, evaluation
   limits and diagnostic deduplication without data disclosure.
 - Catalog text remains localized in English, Bulgarian and a host-provided locale.
