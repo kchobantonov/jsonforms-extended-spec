@@ -77,6 +77,9 @@ In **Structured document**, the draft stays visible, the stored object stays
 intact, and the parse error invalidates the form. Correcting the draft commits
 the object and retracts the parse error. In **JSON string**, the same edit
 stores the brace as a string and applies the outer schema's validation.
+In **Structured document**, also try `{"replicas":draft,"replicas":2}`.
+The later member must not hide the earlier syntax error. A literal newline
+inside a quoted string is invalid. Use `\n` in the source to store a newline.
 For a focused fallback check, set `format: "date"` on an explicitly selected
 code control's string schema. Enter two lines of source. They remain one
 string with its newline, and ordinary schema validation reports a date format

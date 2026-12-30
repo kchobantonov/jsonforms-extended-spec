@@ -197,3 +197,8 @@ In **Tree navigation**, rename an editable property with the keyboard.
 After confirming, the new row receives focus. Search for its new name and
 rename it again so it no longer matches the search. The search input
 receives focus, and the renamed property's editor stays open.
+
+With two editable object members in the tree, open Rename for the lower
+member and type a new name. Delete the earlier member without confirming
+Rename. The lower member moves up and keeps its draft. Confirm to rename
+only the surviving member.

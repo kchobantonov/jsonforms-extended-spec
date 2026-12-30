@@ -14,7 +14,8 @@ for each workstream.
    cell in Post-release review. In the Sketch skin, check that the dividers
    follow the row edges in both light and dark modes.
 4. In the UI Schema editor, remove the final empty entry from the Post-release
-   review row. Check the layout diagnostic and the vertical recovery sequence.
+   review row. Check that the layout diagnostic remains readable in both light
+   and dark themes, and verify the vertical recovery sequence.
    The caption appears first, followed by the column headers and the body
    elements in authored row order. Edit **Rollout status** and **Deployment note** and
    verify their original bindings and field validation. Restore the empty

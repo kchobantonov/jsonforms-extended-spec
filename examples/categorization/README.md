@@ -25,6 +25,11 @@ After switching languages on Contact, open its validation marker. Check
 that the summary uses the new language and shows the same minimum of 3.
 Close it and verify Contact stays selected.
 
+For a translation-only Category, omit `label` and keep its `i18n` prefix.
+Likewise, a nested Label can omit `text` and keep `i18n`. Check both strings
+after a locale change. If the current and configured fallback locale both lack
+the translation, the omitted strings render empty and the form data stays put.
+
 Contact and Planning show separate validation and data markers. Notes shows
 only the data marker. Clear Notes to see its marker disappear. Check the same
 markers in the tabs, stepper, and accordion.

@@ -5,7 +5,9 @@ Dynamic guest references paginate independently of the declared booking referenc
 The **References** object title introduces the property list. The add row
 shows **Property name** and Add. Try adding the existing name `guest-01`.
 The label should remain visible alongside the editable draft and the duplicate
-feedback. Correct the name to `guest-13` and use Add to create the property.
+feedback. Inspect the name input's accessible description for that feedback.
+Correct the name to `guest-13`, verify the feedback clears, and use Add to
+create the property.
 Set a title on `additionalProperties` to
 name that section explicitly. A schema rejection uses that title, or the
 localized **Additional properties** heading when no title is supplied.

@@ -52,10 +52,17 @@ a selected sponsor in List with detail. The outer panel and the chosen item
 keep independent state.
 
 Resize the Title column and check that Track, Minutes and Room retain their
-widths. Narrow the form so the table scrolls horizontally and the pager
-wraps inside its footer. If the toolbar needs a second line, keep the title
+widths. Repeat the same drag as several rapid movements within the column's
+limits and verify that it reaches the same width. Narrow the form so the
+table scrolls horizontally and the pager wraps inside its footer. Repeat
+with a longer translated page summary and check that Previous and Next
+remain reachable. If the toolbar needs a second line, keep the title
 legible and put Collapse, Delete and Add below it in the same order. The
 resize and layout changes preserve the session values and the current page.
+
+Set Minutes to 110 px using the column resize control. Check that `45` and
+`30` are readable both before and after focusing their cells. Where the
+renderer has step buttons and Clear, check those actions at the same width.
 
 `sessions` items contain a nested `room` object. Ordinary selection prefers the
 **expandable** presentation for that shape, so a table has to be asked for:

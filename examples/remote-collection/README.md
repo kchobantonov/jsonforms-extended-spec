@@ -16,6 +16,10 @@ powers Expandable, List with detail, Composed, and AG Grid.
    page is requested again while the last successful page stays visible.
 4. Close the collection during a pending request. Its result must be ignored.
 
+To check isolated registrations, keep Companies on its second page and revoke
+a second source while that source loads. Companies should stay on page two.
+The second view becomes unavailable, even if its obsolete result arrives later.
+
 ## Compare automatic presentation
 
 In the Schema tab, add an `offices` property of type array with string items

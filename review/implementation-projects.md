@@ -419,6 +419,22 @@ keeps the original value. The left tree now retains the rejected draft and
 shows the explanation under its name input.
 [Rejected Rename evidence](../../jsonforms-kotlin/docs/conformance/status.md#mixed-tree-name-validation)
 
+### Mixed-tree Rename after a sibling deletion
+
+The Kotlin Material and Cupertino comparison uses the Tree navigation layout
+with two object members. Deleting the earlier member used to close the later
+member's Rename editor. The retained row now keeps the typed name when it moves
+up, and confirming the rename preserves the already committed deletion.
+
+The nine web Structured values captures show the surrounding layout. They do
+not include sibling deletion during Rename. Source inspection shows React
+keeps Rename state at the tree level, Svelte tracks the target node and its
+schema owner, and Vue resolves pending edits before the sibling Delete.
+
+[Kotlin before-and-after captures](local/examples-audit/states/kotlin-mixed-rename-sibling/),
+[web Structured values captures](local/examples-audit/states/mixed-structured/1280/mixed-control/)
+and [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#mixed-tree-rename-after-sibling-deletion).
+
 ## Structured JSON source in Kotlin
 
 At 1280 pixels in English, the Structured document tab in the Code editor
@@ -447,6 +463,19 @@ both captures match the previous builds. The default web Code editor
 captures use valid data and cover the source editor layout.
 [Kotlin pre-touch captures](local/examples-audit/states/kotlin-structured-source-before-touch/) ·
 [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#structured-source-pre-touch-validation)
+
+### Complete JSON source validation in Kotlin
+
+The nine Structured document captures show a valid source value. React, Svelte
+and Vue use `JSON.parse` for conversion, which rejects malformed tokens even if
+a later member repeats the key. The mounted Kotlin probe enters the same
+invalid source in Material and Cupertino. Before the fix it committed the
+later value. The current editor retains the entire draft, shows its syntax
+error, and preserves the saved object until the source is corrected.
+
+[Matched Kotlin captures](local/examples-audit/states/kotlin-strict-source/),
+[Structured document references](local/examples-audit/states/code-structured/1280/code-editor/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#complete-structured-json-source-validation).
 
 ## Numeric step precision in Kotlin
 
@@ -913,3 +942,156 @@ captures do not exercise an explicit document replacement.
 [Web gallery references](local/examples-audit/420/password-control/en/),
 [Kotlin captures](local/examples-audit/states/kotlin-password-owner/),
 and [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#password-reveal-ownership).
+
+## Kotlin rapid table column resize
+
+In the JVM harness, the Material and Cupertino separators previously stopped
+at 175 px after a burst of pointer events that reached 262 px in one movement.
+Both paths now reach the same width and leave neighboring columns and form data
+unchanged. The Chromium replay reached roughly 310 px in both old and new builds
+for a title column starting at 200 px. The matched browser captures are identical.
+
+The nine web galleries show Sessions before a resize. The shared React,
+Svelte and Vue table handles calculate pointer displacement from the start of
+the drag. This audit inspected those handlers. It did not replay the drag in
+their mounted renderers.
+
+[Kotlin captures](local/examples-audit/states/kotlin-column-drag/),
+[nine web references](local/examples-audit/1280/array-controls/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#rapid-table-column-resize).
+
+## Kotlin narrow numeric table cells
+
+All nine web Sessions galleries render the idle Minutes values `45` and `30`
+legibly. Their widths reflect each renderer's default table layout. At a fixed
+110 px in Kotlin, the step buttons and space reserved for Clear previously
+clipped those digits. The compact Material and Cupertino cells use narrower
+action slots in the same row. The mounted JVM tests verify that the value fits
+before and after focus and that Increase, Decrease and Clear still work.
+The matched Chromium captures show both digits in each idle cell at the same
+width, with step controls alongside the value.
+
+[Kotlin before and after captures](local/examples-audit/states/kotlin-narrow-minutes/),
+[Web galleries](local/examples-audit/1280/array-controls/en/) and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#narrow-numeric-table-cells).
+
+## Kotlin translation-only Category and Label
+
+All nine Categorization gallery variants name Contact in English and
+Контакт in Bulgarian. Those snapshots exercise authored example translations.
+The React, Svelte and Vue catalog helpers accept a caller-supplied fallback
+locale. The archived captures do not exercise a custom fallback.
+
+The Kotlin comparison uses the portable Category and Label with no authored
+fallback strings. Previously both standalone variants rendered the English
+catalog entry when French was requested with French as the desired fallback.
+The mounted form now uses the configured French fallback, leaving both strings
+empty and retaining the category. The English and Bulgarian captures are
+byte-identical before and after the fix.
+
+[Kotlin captures](local/examples-audit/states/kotlin-localized-ui-import/),
+[English galleries](local/examples-audit/1280/categorization/en/),
+[Bulgarian galleries](local/examples-audit/1280/categorization/bg/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#translation-only-ui-import-and-host-fallback).
+
+## Independent remote providers in Kotlin
+
+The nine Companies gallery references show one provider. The matched Kotlin
+comparison adds a second source and revokes it while its first read is pending.
+Both old standalone builds restarted Companies at page one. With an unchanged
+Companies registration, the current builds keep its second page. The revoked
+request aborts, and its late result stays out of the renderer and the form data.
+
+The shared React, Svelte and Vue hosts resolve the active provider by source
+name. This audit inspected those bindings. The gallery captures do not exercise
+multi-source revocation on those hosts.
+
+[Kotlin captures](local/examples-audit/states/kotlin-remote-source-revocation/),
+[web Companies galleries](local/examples-audit/1280/remote-collection/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#independent-remote-registrations).
+
+## Kotlin authored table recovery and branch remount
+
+The nine web TableLayout galleries show the authored table with valid cells.
+The malformed-table comparison removes a cell and keeps the same recovered
+fields, invalid value, and theme in each Kotlin before-and-after capture.
+Both Kotlin variants previously drew the diagnostic in black. The diagnostic
+now uses the active renderer's normal text color in both themes.
+
+The React, Svelte, and Vue families each share a TableLayout recovery
+component. Its alert inherits text color from the form. The archived galleries
+show the valid table, leaving malformed-table contrast unmeasured on those
+families. The Kotlin Combinators capture shows the form after switching to
+post and mounting a new element with the value emitted on the switch.
+
+[Kotlin interaction captures](local/examples-audit/states/kotlin-current-vector-evidence/),
+[TableLayout galleries](local/examples-audit/1280/table-layout/en/),
+[TableLayout span galleries](local/examples-audit/1280/table-layout-spans/en/),
+[Combinators galleries](local/examples-audit/1280/combinators/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#current-portable-table-choice-and-directory-checks).
+
+## Kotlin directory append cancellation
+
+The nine Resource interactions gallery captures show the initial directory
+state. The React, Svelte, and Vue bindings use the TypeScript resource
+session, which recognizes browser transport cancellation. The gallery
+captures do not show a cancelled append.
+
+The matched Material captures show the same saved reviewer after a
+page-two cancellation. The previous build stays busy with Load more
+disabled. The current build restores the first page and re-enables Load
+more, as does Cupertino. The packaged Kotlin browser checks also exercise
+a failed append, Retry and a subsequent search.
+
+[Kotlin captures](local/examples-audit/states/kotlin-directory-append-cancellation/),
+[Resource interactions galleries](local/examples-audit/1280/resource-interactions/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#browser-directory-append-cancellation).
+
+## Kotlin file chooser launch failure
+
+The matched Material and Cupertino captures show a saved attachment after
+the browser host reports that the chooser failed to open. The previous
+picker stays pending. The updated picker shows local feedback, removes the
+pending Cancel action, and leaves Choose file available for a retry. The
+regression also delivers a late event from a failed read while a retry is
+active and verifies that only the retry commits.
+
+The nine File control galleries show the normal attachment presentation.
+React, Svelte, and Vue use native browser file inputs. The archived images
+do not exercise launch exceptions, so they supply presentation references
+for this comparison. The Kotlin checks inject the exception through a
+browser file input.
+
+[Kotlin before-and-after captures](local/examples-audit/states/kotlin-file-chooser-launch-failure/),
+[File control galleries](local/examples-audit/1280/file-control/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#browser-file-chooser-launch-failure).
+
+## Kotlin property-name error descriptions
+
+The Booking galleries for all nine web renderers show the Property name
+entry under References. They capture the normal form before a duplicate
+name is submitted. The matched Kotlin captures show the rejected
+`guest-01` draft at 420 px. The warning is visible beside the name in both
+builds. The updated browser accessibility tree also reports it on the
+name editor, then drops it when the user corrects the draft.
+
+[Kotlin duplicate-name captures](local/examples-audit/states/kotlin-property-name-feedback/),
+[Booking galleries](local/examples-audit/1280/property-pagination/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#property-name-draft-feedback).
+
+## Kotlin localized Sessions pager
+
+The nine Bulgarian Array controls galleries show the default page summary
+at desktop width. The Svelte pager frame can wrap individual controls,
+while some React and Vue variants use compact counts or library pagination.
+The galleries do not exercise a longer host translation at 200 px.
+
+The matched Kotlin captures use the same Bulgarian Sessions table, one
+session per page, and a longer translated summary. Before the fix, Next
+measured zero pixels in both Material and Cupertino at 200 px. The updated
+footer measures both buttons before fitting the summary and wraps the
+controls in their original order. The desktop pager still fits on one line.
+
+[Kotlin pager captures](local/examples-audit/states/kotlin-localized-sessions-pager/),
+[Bulgarian galleries](local/examples-audit/1280/array-controls/bg/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#localized-collection-pager-reflow).

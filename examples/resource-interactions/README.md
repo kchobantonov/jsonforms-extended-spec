@@ -21,6 +21,13 @@ Only the latest authorized query may publish. Repeated end-reached events
 must not append duplicate pages. The saved ID remains visible until the user
 explicitly changes it.
 
+With a delayed page-two response, activate **Load more** twice and verify one
+request while page one's choices remain usable. Have the provider cancel that
+read. **Load more** becomes available again and requests page two. Fail that
+request and use **Retry** to request page two once more. Return the full
+accumulated prefix and check that each choice appears once. A new search
+starts at page one. The saved reviewer stays unchanged throughout.
+
 ## Numbered directory pages
 
 Register `directory.pages` as an independent, page-replacement provider. The

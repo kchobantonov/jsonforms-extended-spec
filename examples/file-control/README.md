@@ -70,6 +70,10 @@ when you want to remove an attachment. If a file takes long enough to show
 progress, use Cancel there to stop the read and check that the previous
 attachment or list is still present.
 
+With an embedding that can simulate a chooser launch error, reject the
+attempt before any file is read. Check that the saved attachment remains,
+the control reports the failure, and a new chooser attempt works.
+
 While replacing an attached file, apply a readonly rule on the enclosing
 layout. The pending operation ends and the previous file remains attached
 even if the host later delivers a result. Remove the rule and verify that a

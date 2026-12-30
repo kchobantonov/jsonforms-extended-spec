@@ -87,6 +87,12 @@ feedback and disable Apply. Test Cancel and a valid rename with the original
 value intact. See `property-name-constraints-and-rename-draft` in the
 [behavior cases](../conformance/behavior.json).
 
+For an Add or Rename draft, a visible warning beside the name input does not
+guarantee that assistive technology reports it on that input. Associate the
+message and invalid state with the draft editor, and remove that association
+when the user corrects the name. Verify that the saved value editor keeps its
+own validation state.
+
 **Error ownership:** The empty JSON Pointer is the root; `/` is the property
 with the empty name. Preserve consecutive separators and escaped segments:
 `//a~1b~0c` identifies the `a/b~c` child of the empty-name property. Resolve
@@ -308,6 +314,11 @@ the demo so the demo's own catalog cannot mask a missing renderer fallback.
 Check localized section headings, generated position labels, and button names
 alongside authored field labels. An example catalog can translate every
 authored field while the renderer still uses English for these controls.
+
+Test translation-only Labels and Categories in the standalone host. Keep
+English entries in the catalog while selecting a missing language and setting
+that language as the host fallback. The omitted strings should render empty.
+Changing the fallback should update the same form without a data write.
 
 Use the renderer family's standard pagination components and page-size
 presentation. A library can name the size changer with text inside the
@@ -1034,6 +1045,11 @@ invalid drafts. Check quoted text, `null`, valid exponents and large integers
 for correct type and precision. Draft retention and privacy policy updates
 must never promote an invalid draft to stored data.
 
+Parsing into an object may discard earlier members with repeated names. Check
+`{"replicas":draft,"replicas":2}` as source so the later valid value cannot
+hide the malformed token. Check a literal newline inside a quoted value and
+the same text with `\n` as a JSON escape. Only the escaped form may commit.
+
 Code editors validate a section while local references still belong to the document schema. Assign each editor a unique model and schema registration; preserve registrations owned by other editors. Keep malformed text across blur and contribute an owner-scoped additional error instead of overwriting stored data. Gate Apply/submit on these errors so an older parsed value cannot silently replace the visible draft. Schema diagnostics should remain Monaco markers and ordinary AJV errors, not duplicate additional errors.
 
 For a structured source field, inspect the accessible editor through the
@@ -1479,6 +1495,11 @@ owned errors. Check the field and the form's error count while the chooser or
 replacement read is still active. A saved size error stays visible even when
 the form reports pending work. Unexpected platform abort follows the
 failed-read contract.
+A platform error can also occur before the chooser opens. Catch it at the
+adapter boundary, settle the pending request and keep the previous attachment
+and its validity. Check that the user can retry and that the error stays
+with the file control. See `file-chooser-launch-failure` in the
+[behavior vectors](../conformance/behavior.json).
 A batch with neither accepted files nor a rejection preserves any preceding
 operation feedback. An all-rejected batch can replace it with a new warning.
 While a read is pending, update an unrelated field through a host that retains
@@ -2923,6 +2944,12 @@ in each case. Exercise replacement, revocation and unmount separately. Late
 cancellation of a retired request cannot change the current owner's state.
 See `resource-active-cancellation` in the [behavior vectors](../conformance/behavior.json).
 
+At a browser host boundary, a provider can reject with a native
+`AbortError` that does not inherit the renderer's cancellation type.
+Translate that rejection to cancellation before handing it to the renderer.
+Exercise a real browser rejection and an ordinary failure, and verify that
+the latter exposes only sanitized feedback.
+
 An accumulator owns both the settled choices and their cursor. While requesting
 page two, keep page one's choices visible and prevent a duplicate append. A
 failed page-two request must retry page two. Cancelling it restores page one
@@ -3266,6 +3293,12 @@ draft and enable `restrict`. The draft closes without writing to the
 literal key or the `b` member inside `a`. Disabling `restrict` does not
 revive the old draft. Reopen Rename and confirm a new valid name once.
 
+Also open Rename for a member below another row, then remove the earlier
+member. A surviving row's position can change without changing its identity.
+The draft should stay on the same member and confirmation should preserve the
+sibling removal. Compare with an explicit document replacement, which retires
+the open draft.
+
 If a literal-key editor uses a nested form to address a value that ordinary
 paths cannot represent, flushing the inner editor must also make its committed
 value available to the collection owner before the command reads or replaces
@@ -3393,6 +3426,11 @@ the request, a retry and the new page. See the
 Cancel a page read from the provider while the view is still active. Check
 that Retry becomes available on first load and after a page is already
 visible. Retrying requests the cancelled page and leaves form data intact.
+
+Mount two independently registered sources. Put the first on page two and
+revoke the second while it loads. The first source should keep its page without
+reissuing its request. The revoked request must be aborted where possible, and
+a provider that still delivers its result must leave the revoked view unavailable.
 
 When adapting rows into an isolated local presentation, disable local
 pagination and keep the provider's pager in the presentation's normal
@@ -3571,9 +3609,20 @@ space so adding or clearing an error preserves the preview width.
 Equal automatic columns can leave freeform text clipped while compact editors
 have spare room. In the Array controls Sessions table, check that the titles
 and their clear controls fit at desktop width. Resize Title and compare the
-neighboring column widths. At a narrow form width keep the header and body
+neighboring column widths. Repeat an in-bounds drag as a single movement and
+as several rapid movements. Both must land at the same width without changing
+form data. Avoid adding each delta to a width captured during the last render.
+At a narrow form width keep the header and body
 on the same horizontal scroll and let the page-size picker wrap above the
-navigation controls in the footer.
+navigation controls in the footer. Wrapping the size picker alone can leave
+the next or previous button without usable space when the translated page
+summary is long. Check both button bounds and activate both directions with
+that translation at a narrow width.
+
+Check the text viewport inside compact numeric cells as well as the column's
+outer width. Action buttons and space reserved for Clear can consume the
+entire editor. In Sessions, set Minutes to 110 px and check that both digits
+fit before and after focus. Exercise the step and Clear actions when offered.
 
 In narrow collection headers, icons and localized action names can leave
 too little width for even one word of the title. Allow the actions to flow
@@ -3637,6 +3686,11 @@ dispatch each descriptor's child once without its span. Verify that the
 result has no table semantics, and that keyboard users can reach the
 recovered controls and correct invalid data. See
 [`table-layout-malformed-recovery`](../conformance/behavior.json).
+
+Check the visible recovery message against the form background in light and
+dark themes. Low-level text primitives can use a default foreground even when
+the enclosing form is themed. Use the active renderer's foreground or error
+color so the message remains readable.
 
 ## Responsive layout bounds and identity
 

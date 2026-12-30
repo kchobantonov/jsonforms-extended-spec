@@ -1980,6 +1980,11 @@ element directly and resolve its authored translation key when present. A
 missing translation uses the supplied string or empty text when that string
 was omitted. A supplied fallback must be a string.
 
+When a host sets a fallback locale, use that locale in lookup. The default
+fallback locale does not become an additional candidate. For example, with
+French as the configured fallback, a missing French Label translation uses
+its authored string or empty text even if the catalog has an English entry.
+
 Coordinate lookup in the locale-aware host integration. A renderer supplying
 a default to the JSON Forms translator uses the best available bundle
 message, then the documented default. The integration must preserve the
@@ -3122,8 +3127,9 @@ The authoring schema checks the structure. A malformed column, header, caption
 or row structure also invalidates the table at runtime. A row length that differs from the
 column count, overlapping or out-of-bounds spans, or an occupied covered
 position makes the table geometry invalid. Implementations MUST show an
-accessible, localized layout diagnostic and recover the valid children in a
-vertical sequence without table semantics. This recovery does not make the
+accessible, localized layout diagnostic that remains readable in each
+supported theme and recover the valid children in a vertical sequence without
+table semantics. This recovery does not make the
 authored table valid.
 
 Dispatch the independently valid caption first, followed by header elements
@@ -5507,7 +5513,9 @@ minimum width that prevents column resizing. Honor configured column minimum
 and maximum widths. Prefer truncating the summary within its column; allow
 horizontal table scrolling when the combined column widths exceed the available
 space. Resizing one column must not redistribute its width into unrelated
-columns. Label presentation does not change these rules.
+columns. A drag within the configured limits must preserve its full movement
+even if several input events arrive before the next render. Label presentation
+does not change these rules.
 
 For the Contact summary `Boston · 555-0100`, AG Grid's Contains text filter can
 match either `Boston` or `555-0100`. Ascending and descending sorts compare
@@ -6713,6 +6721,9 @@ a change to attachment errors or operation feedback, or a new file read.
 An empty result with no rejection settles as a dismissal. If the chooser
 reports a rejected file and no accepted files, show the rejection feedback
 and keep the committed attachments.
+If the platform reports that it could not open the chooser, settle pending
+work, retain the committed attachments and their errors, and show a local
+operation error. Keep the chooser available for retry when editing is allowed.
 This applies regardless of the clear, restriction and item-count settings.
 Use the explicit Clear, Clear all or per-file Remove action to remove committed
 attachments, subject to their existing policies.
@@ -7199,6 +7210,11 @@ input, optionally with increment/decrement actions, using the shared label,
 validation, focus, and clear-control contracts. Store numbers, not display text.
 These are existing JSON Forms control conventions; the behavior below defines
 this project's target numeric interaction contract.
+
+In a compact table editor, reserve space for the numeric value when Clear or
+step actions are present. Showing Clear on focus or hover must keep short values
+readable. Respect authored column bounds and keep longer values editable through
+the text field's normal scrolling behavior.
 
 | Input | Effect |
 | --- | --- |
@@ -8075,8 +8091,11 @@ header. Preserve the reading and keyboard order of the actions when they
 wrap. Use consistent end alignment and spacing within each renderer family.
 Keep the page-size picker and navigation controls
 on one line when they fit. At narrow widths allow the groups to wrap within
-the footer while keeping their keyboard order. For unusually tall scrolling collections, an optional
-second pager at the top MUST share the same page and page-size state as the footer.
+the footer while keeping their keyboard order. If a localized page summary
+and its navigation buttons cannot fit together, let them wrap within the
+footer while keeping both buttons usable. For unusually tall scrolling
+collections, an optional second pager at the top MUST share the same page
+and page-size state as the footer.
 
 AG Grid controls MUST support portable `options.pagination`, `options.columnDefs`
 and `options.rowDetail`; authors MUST NOT need `agGridOptions` to use these features.
@@ -9983,6 +10002,9 @@ must operate on the displayed page only.
 On deactivation or replacement abort obsolete reads and ignore their results,
 including when the provider cannot abort. On replacement, retire the previous
 source's rows and actions immediately, even while the new source loads.
+When a host changes registrations, apply that lifetime change only to the
+affected sources. A retained registration keeps its current page, pending
+read, and record inspection.
 Expose keyboard-accessible navigation inside the collection boundary. Keep
 selection and navigation independent of the parent document path. Tie an
 open detail or expanded row to the provider's record ID. When that record
@@ -10162,8 +10184,15 @@ length, pattern, enum, composition, and references supported by the validator.
 Checking only a pattern is insufficient. An unchanged existing invalid name
 must still display its validation error when the rename dialog opens. A proposed
 invalid name must show localized feedback beside the rename input and must not
-be silently accepted. The same requirements apply when Rename is inline in a
+be silently accepted. Associate visible Add and Rename draft feedback with
+the corresponding name input in the platform accessibility representation.
+Do not mark the saved property's value editor invalid for a rejected name.
+The same requirements apply when Rename is inline in a
 mixed-value tree. Keep the rejected draft available for correction.
+When a mixed-value tree allows sibling changes with an inline Rename still
+open, keep the draft with its retained object member across row position
+changes. Recheck the member and name against the current object on
+confirmation. Explicit document replacement still retires the draft.
 Duplicate-name checks must allow retaining the current
 name without bypassing its schema constraints. Preserve the original property
 and value until a valid rename is committed; cancellation must not mutate data.
@@ -10390,6 +10419,11 @@ value, and submission status.
 
 Validate the bound section in the document schema context, including local references. Invalid JSON text stays in the editor and contributes an owner-scoped additional error; it must not overwrite the last parsed value. Parsed values update normally and the form validator reports schema errors. Do not duplicate language-service schema diagnostics into additional errors. Hosts must gate submission on additional errors as well as schema errors, because an invalid draft is newer than the stored value. Multiple editor models must retain independent schema registrations and clean them up on unmount.
 
+
+Check JSON syntax across the complete source before converting a draft. A later
+object member with the same name cannot make an earlier malformed value valid.
+Unescaped characters U+0000 through U+001F in quoted keys or values are
+invalid. Their JSON escape sequences remain valid.
 
 ### Recursive node tree presentation
 

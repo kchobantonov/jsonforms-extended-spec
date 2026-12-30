@@ -371,6 +371,7 @@
     },
     "expected": {
       "localizedLayoutDiagnosticVisible": true,
+      "layoutDiagnosticReadableInSupportedThemes": true,
       "tableSemanticsPresent": false,
       "recoveredScopesInOrder": ["#/properties/title", "#/properties/status", "#/properties/note"],
       "initialFieldError": "/note",
@@ -456,6 +457,27 @@
       "visiblePageDuringSecondCancellation": 0,
       "requestPages": [0, 0, 1, 1],
       "documentWrites": 0
+    }
+  },
+  {
+    "id": "remote-collection-unrelated-source-revocation",
+    "section": "33.1",
+    "input": {
+      "example": "remote-collection",
+      "sources": ["companies", "suppliers"],
+      "data": {"note":"Parent data stays local"},
+      "actions": [
+        "Open Companies on its second page while the first Suppliers request is pending.",
+        "Remove only the Suppliers registration while retaining the same Companies provider.",
+        "Deliver the obsolete Suppliers result after cancellation."
+      ]
+    },
+    "expected": {
+      "companyRequests": [0, 1],
+      "suppliersAbortCount": 1,
+      "retainedCompany": "Birch Studio",
+      "obsoleteSupplierVisible": false,
+      "formWrites": 0
     }
   },
   {
@@ -5868,6 +5890,30 @@
     }
   },
   {
+    "id": "file-chooser-launch-failure",
+    "section": "18.18.4",
+    "input": {
+      "schema": { "type": "string", "contentEncoding": "base64" },
+      "initialData": "b2xk",
+      "replacementBytes": "new",
+      "actions": [
+        "With a committed attachment, make the platform report a failure starting the chooser.",
+        "Retry opening the chooser, then select and finish reading the replacement."
+      ]
+    },
+    "expected": {
+      "afterLaunchFailure": {
+        "data": "b2xk",
+        "pending": false,
+        "localOperationError": true,
+        "chooserCanRetry": true,
+        "reads": 0,
+        "writes": 0
+      },
+      "afterRetrySuccess": { "data": "bmV3", "pending": false, "writes": 1 }
+    }
+  },
+  {
     "id": "file-read-progress-settlement",
     "section": "File operation feedback and pending edits",
     "input": {
@@ -7112,6 +7158,7 @@
       "genericSectionHeadingVisible": false,
       "addAdjacentToInputDuringValidation": true,
       "duplicateNameFeedbackVisible": true,
+      "duplicateNameFeedbackAssociatedWithDraft": true,
       "duplicateNameCanBeAdded": false,
       "writesWhileTyping": 0,
       "explicitAddAddsOnlyGuest13": true
@@ -9125,6 +9172,29 @@
     }
   },
   {
+    "id": "mixed-tree-rename-survives-sibling-delete",
+    "section": "18.20 and Property-name validation and rename drafts",
+    "input": {
+      "example": "mixed-control",
+      "data": {"value":{"child":{"name":"Ada"},"other":{"name":"Bob"}}},
+      "renameMember": "other",
+      "draftName": "renamed",
+      "deleteMember": "child",
+      "actions": [
+        "Open inline Rename for other and enter renamed without confirming.",
+        "Delete child from the same tree without replacing the document.",
+        "Confirm the surviving draft."
+      ]
+    },
+    "expected": {
+      "visibleDraftAfterSiblingDelete": "renamed",
+      "writesAfterSiblingDelete": [{"value":{"other":{"name":"Bob"}}}],
+      "selectedPathAfterConfirm": "/value/renamed",
+      "finalData": {"value":{"renamed":{"name":"Bob"}}},
+      "rendererDataWrites": 2
+    }
+  },
+  {
     "id": "mixed-tree-splitter-reflow",
     "section": "7.3 and 18.20",
     "input": {
@@ -9427,12 +9497,41 @@
     }
   },
   {
+    "id": "array-table-narrow-numeric-cell-value",
+    "section": "18.21.1",
+    "input": {
+      "example": "array-controls",
+      "collection": "sessions",
+      "field": "minutes",
+      "columnWidth": 110,
+      "values": [45, 30],
+      "actions": [
+        "Inspect the values before focusing either cell.",
+        "Focus each cell and inspect the value while Clear is available.",
+        "If step actions are offered, increment and decrement the first value. If Clear is offered, clear the first value."
+      ]
+    },
+    "expected": {
+      "idleDigitsVisible": true,
+      "focusedDigitsVisible": true,
+      "columnWidthPreserved": true,
+      "actionsRemainOperableWhenOffered": true
+    }
+  },
+  {
     "id": "array-table-column-sizing-and-pager-reflow",
     "section": "18.21.1",
     "input": {
       "fixture": "array-controls",
       "presentation": "Table",
       "collection": "sessions",
+      "localizedPager": {
+        "locale": "bg",
+        "pageSize": 1,
+        "pageSizeOptions": [1, 2],
+        "narrowWidth": 200,
+        "summary": "Страница {current} от общо {pages} страници"
+      },
       "actions": [
         "Open the Sessions table at desktop width",
         "Resize the Title column and measure the neighboring columns",
@@ -9444,6 +9543,7 @@
       "columnResizePreservesNeighborWidths": true,
       "pageSizeAndNavigationShareALineWhenTheyFit": true,
       "narrowFooterKeepsAllPagerControlsReachable": true,
+      "localizedNavigationRetainsButtonWidth": true,
       "formWrites": 0
     }
   },
@@ -9745,6 +9845,28 @@
       "validSourceClearsEditorFeedback": true,
       "malformedDraftWrites": 0,
       "parsedEditsWriteOnceEach": true
+    }
+  },
+  {
+    "id": "structured-code-validates-complete-source",
+    "section": "18.26 and Authoring mixed values as JSON code",
+    "input": {
+      "example": "code-editor",
+      "data": {"settings":{"replicas":1}},
+      "drafts": [
+        "{\"replicas\":draft,\"replicas\":2}",
+        "{\"replicas\":01,\"replicas\":2}",
+        "{\"label\":\"line one\nline two\"}"
+      ],
+      "correctedSource": "{\"replicas\":2,\"label\":\"line one\\nline two\"}"
+    },
+    "expected": {
+      "invalidDraftsRemainVisible": true,
+      "additionalErrorsWhileInvalid": 1,
+      "writesBeforeCorrection": 0,
+      "additionalErrorsAfterCorrection": 0,
+      "writesAfterCorrection": 1,
+      "finalData": {"settings":{"replicas":2,"label":"line one\nline two"}}
     }
   },
   {
