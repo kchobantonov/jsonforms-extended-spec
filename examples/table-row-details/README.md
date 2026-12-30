@@ -89,6 +89,11 @@ its field label as its name, the message as its description, and an invalid
 state. Remove the host error while the dialog is open and check the same
 textbox again.
 
+While a row dialog is open, a detail Label can read an unrelated document field
+through `data` and a staged row field through `item`. Update the unrelated field
+without replacing the table and check that the Label uses the new value while
+the staged row stays private until Apply.
+
 ### Label summary editing
 
 All six table variants include a Full name virtual column. Its selectable Label

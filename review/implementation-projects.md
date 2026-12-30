@@ -818,3 +818,98 @@ the independent interpolation gate.
 [Kotlin captures](local/examples-audit/states/kotlin-dynamic-table-summary/),
 [nine web references](local/examples-audit/1280/table-row-details/en/), and
 [Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#dynamic-table-label-summary-interpolation).
+
+## Kotlin malformed dynamic Control scope
+
+The Dynamic playground captures show valid scope transitions. The malformed
+host value is covered by a separate mounted test in Kotlin's Material and
+Cupertino families on JVM and Chromium. It verifies that an earlier rule's
+binding survives, the independent readonly setting applies, and a later edit
+writes to the recovered scope.
+
+React, Svelte, and Vue share the TypeScript overlay resolver. Its tests confirm
+the same target-level fallback. This case has no mounted evidence from those
+web renderer families.
+
+[Dynamic playground references](local/examples-audit/1280/dynamic-playground/en/)
+and [Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#malformed-dynamic-control-scope).
+
+## Kotlin dialog expressions after unrelated document updates
+
+All nine English Table row details captures show the table before a dialog
+opens. The mounted Kotlin regressions stage a row edit and change an unrelated
+document field while retaining the table. Material and Cupertino show the new
+document value beside the private draft value. Cancel discards the edit, and
+Apply writes only the staged row while retaining the new sibling value.
+
+The shared React and Svelte dialog code and Vue's tuple-detail draft initialize
+their document from a copy. Mounted behavior for the live sibling update
+remains unverified in those renderers.
+
+[Table row details reference captures](local/examples-audit/1280/table-row-details/en/)
+and [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#live-document-context-in-detail-dialogs).
+
+## Kotlin file errors during replacement
+
+The nine English File control references show saved attachments while the
+chooser is closed. The mounted Kotlin cases hold the chooser or reader open
+after committing a size-invalid attachment. Material and Cupertino keep the
+saved file's validation error and still report pending work. Cancellation
+retains the saved attachment and error.
+
+The shared React and Vue implementations derive this error from the committed
+attachment while a candidate is pending. Svelte publishes the committed size
+result and pending flag through the same owner, with separate store
+notifications when starting a generation. No mounted conclusion about the
+transition is recorded for those web families.
+
+[File control references](local/examples-audit/1280/file-control/en/)
+and [Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#file-errors-during-a-pending-replacement).
+
+## Kotlin pending file reads during sibling updates
+
+The nine File control references show idle attachments. The mounted Kotlin
+cases keep a read pending across a sibling host update that retains the
+attachment array. The completed read appends once to the current document
+and preserves the revised sibling field.
+
+The React, Svelte, and Vue shared selection code checks the active field
+binding and data when a read completes. The sibling-update sequence remains
+unverified in their mounted renderers. Kotlin's Web Component treats an
+independent assignment of its complete data as document replacement. It
+tests that distinct path in Chromium with an equal encoded attachment.
+
+[File control references](local/examples-audit/1280/file-control/en/)
+and [Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#pending-file-reads-and-sibling-host-updates).
+
+## Kotlin narrow verification-code caret
+
+At a 132 px field width, the earlier Kotlin Material and Cupertino builds
+kept the first boxes on screen after the caret moved to the end. The new
+builds scroll to show the last digit and return to the first when the caret
+moves back. Reveal and Clear stay below the strip in the same positions.
+Chromium verified the visible bounds and zero form writes in both themes.
+
+All nine Password control galleries at 420 and 1280 px open on the ordinary
+Password tab. Their archived images do not show the scrolling verification
+code. The Kotlin before and after captures use the same six-character code,
+viewport, allocated field width, locale, and keyboard action.
+
+[Web gallery references](local/examples-audit/420/password-control/en/),
+[Kotlin before and after captures](local/examples-audit/states/kotlin-otp-caret/),
+and [Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#keyboard-scrolling-in-narrow-verification-codes).
+
+## Kotlin password masking after document replacement
+
+The nine Password control galleries show a masked field when it first opens.
+The matched Kotlin captures show the field after a host replaces an already
+revealed document with equal data. In the old Material and Cupertino builds
+the ordinary and segmented inputs stay revealed. The current builds restore
+masking and show the reveal action at the same field edge.
+
+The React, Svelte, and Vue source uses local reveal state. Their gallery
+captures do not exercise an explicit document replacement.
+
+[Web gallery references](local/examples-audit/420/password-control/en/),
+[Kotlin captures](local/examples-audit/states/kotlin-password-owner/),
+and [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#password-reveal-ownership).

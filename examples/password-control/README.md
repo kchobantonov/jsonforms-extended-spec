@@ -65,6 +65,10 @@ reveal adjacent to the boxes as Clear appears or disappears.
 is explicit that "password presentation itself imposes no complexity rules or
 additional content validation".
 
+Reveal a password or verification code and explicitly replace the document
+through the host. The replacement starts masked even if the saved value
+matches. Editing the same field while revealed keeps the visibility setting.
+
 **Enter the verification code.** `options.variant: "otp"` draws it one
 character per box — six of them, because the schema says `minLength: 6` and
 `maxLength: 6`. It is still the same password: masked by default — each box a real password
@@ -73,6 +77,11 @@ this is a `variant` and not a new `format`.
 
 **Type two digits and stop.** The partial code is stored and reported as too
 short. Each keystroke must update form data, including incomplete codes.
+
+In a narrow column that scrolls the verification-code boxes, move the caret
+from the first box to the last with the keyboard and back again. The active
+box comes into view in both directions, while Reveal and Clear remain
+available.
 
 **Backup code asks for the same variant and does not get it.** Its schema sets
 no `minLength`/`maxLength`, so there is no honest number of boxes to draw and it

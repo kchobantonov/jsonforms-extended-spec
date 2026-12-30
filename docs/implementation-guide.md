@@ -488,8 +488,9 @@ that no file is read or written and that attachment feedback and validity are
 preserved. Repeat with a previous read error visible and compare an empty
 selection with an all-rejected selection. Hold a replacement read open and
 cancel it through the progress UI.
-Check that the previous attachment and its errors are retained and that a late
-completion cannot publish data. Exercise explicit Clear separately. See [P20](implementation-pitfalls.md#p20--file-operation-feedback-follows-committed-data).
+Check that the saved attachment's error and the form's additional error
+count remain present while the replacement is pending and after Cancel.
+Verify that a late completion cannot publish data. Exercise explicit Clear separately. See [P20](implementation-pitfalls.md#p20--file-operation-feedback-follows-committed-data).
 
 Pass cancellation through to the file reader. For a native reader that can
 only check cancellation between chunks, hold one chunk open, cancel, and

@@ -99,3 +99,9 @@ parent. Register a parent renderer whose tester matches only when the child
 becomes HorizontalLayout. Switch the child type and check that the parent
 renderer changes. A draft inside the replaced subtree is discarded and focus
 returns to the corresponding field. Focus elsewhere stays in place.
+
+To check scope fallback, use an earlier rule to move a Control to another
+property and a later rule to read its scope and read-only setting from the host.
+Supply a number for the later scope and turn on read-only. The earlier
+property stays selected, the editor becomes read-only, and the adapter
+reports the invalid scope without writing form data.

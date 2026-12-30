@@ -166,3 +166,12 @@ Explore one feature at a time using the tabs: **Multiple files**, **Single-file 
 ### File-column search
 
 In AG Grid, filter File and Related files by the decoded stored filename only. Multiple-file cells match any of their filenames. File content, base64 payloads and MIME metadata must not contribute to default column or quick-filter search. Encodings without a stored filename contribute empty search text. Verify that `receipt.txt` matches its row while a substring found only in its encoded payload does not.
+
+With restriction off, attach an oversized file. While choosing or reading a
+replacement, the size error still describes the saved file. Cancel keeps that
+file and its error, and closes the pending operation.
+
+For hosts that preserve attachment ownership across partial updates, change a
+sibling field during a pending read. The read can still finish, and committing
+the file preserves the sibling change. A full document replacement closes the
+operation even if the attachment value is equal.

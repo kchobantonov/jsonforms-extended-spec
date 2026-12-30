@@ -2404,8 +2404,10 @@ Unknown static and dynamic extension fields survive resolution. No central
 allowlist or registration is required to forward an element key or option.
 Renderers remain responsible for interpreting and validating effective fields;
 generic resolution cannot certify that a custom value is semantically valid.
-Except for the pre-install target check in §32.3, a renderer's semantic rejection does not cause the resolver to restore a prior
-overlay or static value. The renderer follows its ordinary invalid-field behavior
+Except for the structural Control scope check in §11.7 and the pre-install
+target check in §32.3, a renderer's semantic rejection does not cause the
+resolver to restore a prior overlay or static value. The renderer follows its
+ordinary invalid-field behavior
 and reports a diagnostic where its contract requires one. Apply existing URL,
 markup, validation and permission policies after resolution as for static values.
 Failure diagnostics identify the element, rule
@@ -2573,6 +2575,13 @@ stable item identity through reordering and invalidate removed occurrences.
 A bound table cell keeps the row and column path supplied by the table when
 its compact editor changes. Reject an overlay that attempts to retarget that
 cell and apply independent supported presentation changes from the same overlay.
+
+For an ordinary Control that supports dynamic rebinding, reject a non-string
+scope before installing the effective element. Report the rule and the
+`scope` target. Keep the scope accumulated in the current evaluation and
+apply independent supported targets, including permission restrictions.
+A string scope whose schema target is unavailable follows the ordinary
+unavailable-control behavior.
 
 Preserve committed form data, unrelated renderer instances and external settings
 through all presentation changes. Do not key the whole form by the effective UI
@@ -5598,7 +5607,10 @@ Discard late updates and actions from a retired dialog, including after another
 dialog opens for the same position. Retire a draft when its target changes or
 the host identifies an explicit replacement, including an equal-content
 replacement. Preserve the draft during unrelated host updates that retain the
-target.
+target. Reads of the full document inside an open dialog see the current
+containing document with the dialog's draft substituted at its edited path.
+For a nested dialog, the containing document is its enclosing draft.
+Template parameters and dynamic expressions keep their existing access gates.
 Preserve validation feedback, enabled/readonly state, and focus restoration.
 Apply is not automatically gated on whole-form validity.
 
@@ -6674,11 +6686,16 @@ supplied. Equal encoded values can occupy different positions. Keep size
 evidence with the measured occurrence. If a change leaves that occurrence
 ambiguous, do not transfer its evidence to an equal attachment. An unrelated
 host update preserves size evidence and operation
-feedback for unchanged attachments. Explicit document replacement retires
-the previous document's locally learned size evidence and operation feedback,
-even when the new document contains an equal encoded attachment.
+feedback for unchanged attachments. It also preserves a pending read when
+the host establishes that the same attachment target still owns it. A changed
+target, an ambiguous indexed occurrence, or an explicit document replacement
+retires the read. Explicit document replacement also retires locally learned
+size evidence and operation feedback, including for equal encoded attachments.
+Opening the chooser or starting a read keeps the committed attachment's
+owned errors visible and included in validity until that attachment changes.
 Pending reads must participate in the same command-validity integration
-described for Monaco. Ordinary schema rules do not acquire this dependency
+described for Monaco. Report pending work independently of confirmed errors
+on the current value. Ordinary schema rules do not acquire this dependency
 automatically.
 This includes files rendered under generated property keys. Their pending
 state and owned size errors contribute to the containing form's validity,
@@ -7102,6 +7119,9 @@ with a localized accessible name, "Show password" or "Hide password", reflecting
 the action it will perform. Toggling changes presentation only: it must not write
 form data, trigger a value-change event, alter validation, or mark the value dirty.
 Reveal state is local runtime UI state, never serialized into data or UI schema.
+An explicitly replaced document starts masked, including when it has the
+same password or verification-code value. Edits and host updates that retain
+the current field owner preserve its reveal setting.
 Do not introduce another portable option solely to disable the reveal action.
 
 Place the reveal action inside the visible field boundary for a regular
@@ -8434,7 +8454,8 @@ that presentation. Keep masking, labels, readonly state and string validation.
 Size the boxes and their spacing to fit the field's allocated width whenever
 the characters are still legible and the controls remain usable. If the boxes
 need local horizontal scrolling at smaller widths or for longer codes, keep
-the active character reachable and any reveal and Clear actions visible.
+reveal and Clear visible. When keyboard navigation moves the active character
+outside the visible strip, scroll it into view while retaining editor focus.
 Commit partial codes as entered so ordinary `minLength` validation describes the
 current value. In table cells, retain ordinary password masking. Preserve all
 codes as strings, including leading zeros.

@@ -814,6 +814,14 @@ UI-library centering and transforms must be included in the measured position.
 
 Default grid search values for file cells are decoded filenames, including every filename in a multiple-file cell. Never use the raw data URL or base64 content as the search value. Nameless encodings contribute no filename text. Keep stored values unchanged and preserve explicit host grid overrides. Test both column filtering and quick filtering against filename-only and payload-only queries.
 
+## Dialog expressions read the current document around the draft
+
+Open a row detail with an interpolated Label that reads a field outside the
+table and a property of the draft row. Stage a change, update the unrelated
+field while retaining the row, and verify that the Label uses both the new
+host value and the staged row value. Keep focus on the draft field. Cancel
+discards the staged change, and Apply commits only the edited path.
+
 ## Dialog height includes its viewport offset
 
 A viewport-relative maximum height must also account for the dialog’s initial top offset and bottom margin. A dialog limited to viewport height minus 32px cannot start 100px down. Keep the header and footer outside the shrinking, scrolling body so users can reach actions without scrolling the modal overlay or page. Apply form-wide dialog defaults before per-dialog overrides, including explicit false.
@@ -1401,6 +1409,9 @@ accessible, nonediting focus target at the occurrence while it shows the
 ordinary unavailable-control message. Restore a supported scope and verify
 keyboard input reaches it without another click. If another field was already
 focused, the unavailable control should leave that field's focus alone.
+Also supply a non-string scope in a later rule after an earlier rule selected
+a valid binding. Verify the later scope produces a diagnostic, the earlier
+binding is still displayed and read-only changes take effect on that update.
 When a compact cell swaps editors, use the row and column path supplied by
 the table. Exercise two rows with different current values and an overlay
 that attempts to change the scope as well as the editor. Verify the editor
@@ -1464,9 +1475,18 @@ with the read that opened that dialog. A delayed close from a failed or
 replaced read must leave the next read pending. Native chooser dismissal and an empty chooser result preserve all committed
 attachments and feedback. Cancel in the progress UI stops the active read,
 settles pending validity and preserves the committed attachments and their
-owned errors. Unexpected platform abort follows the failed-read contract.
+owned errors. Check the field and the form's error count while the chooser or
+replacement read is still active. A saved size error stays visible even when
+the form reports pending work. Unexpected platform abort follows the
+failed-read contract.
 A batch with neither accepted files nor a rejection preserves any preceding
 operation feedback. An all-rejected batch can replace it with a new warning.
+While a read is pending, update an unrelated field through a host that retains
+the attachment target. Let the read finish and check that the replacement
+writes to the current document without reverting the unrelated update.
+Repeat with an explicitly replaced document, or with rows containing equal
+attachments that move across indices. The obsolete callback must not write
+to the newly bound field.
 
 With a schema media-type hint and an explicit empty `accept`, choose a file
 whose media type differs from the hint. A stored data URL or data URI uses
@@ -3332,6 +3352,15 @@ report the author diagnostic without promising that another category opened.
 See `categorization-initial-reference-diagnostics` in the
 [behavior suite](../conformance/behavior.json).
 
+## Password reveal follows the document owner
+
+A password field can stay mounted at the same path while the host explicitly
+replaces its document. Reset its reveal state as part of that ownership
+change, including for an equal replacement and a segmented code. Verify
+that an earlier reveal action cannot expose the replacement. A controlled
+edit echo and an unrelated update that retain the field owner preserve
+the current reveal state.
+
 ## OTP boxes describe the presentation
 
 Count the visible character positions when verifying a segmented OTP control.
@@ -3343,7 +3372,11 @@ with both reveal and Clear present. Allow the boxes and spacing to compress
 before introducing a scrollbar. Move the actions to a second row when
 their touch targets would otherwise push fitting boxes outside the viewport.
 Verify that focusing the field leaves every box visible when the code fits.
-See `otp-string-masking-and-validation` and `otp-compact-layout` in the
+When the strip must scroll, use the keyboard to move beyond the visible
+boxes and back. Check the visible geometry of the active box and the action
+buttons. An offscreen box may still be reported by the accessibility tree.
+See `otp-string-masking-and-validation`, `otp-compact-layout`, and
+`otp-scroll-follows-active-character` in the
 [behavior suite](../conformance/behavior.json).
 
 ## Remote pages are query results

@@ -1331,6 +1331,50 @@
     }
   },
   {
+    "id": "file-pending-read-survives-unrelated-host-update",
+    "section": "18.18.4",
+    "input": {
+      "example": "file-control",
+      "data": { "attachments": ["old"], "note": "before" },
+      "actions": [
+        "Begin reading another file for the attachment array.",
+        "Change the note to after, preserving the existing attachment occurrence.",
+        "Finish the read with new as the encoded attachment value.",
+        "Repeat with an explicit document replacement and deliver the old result."
+      ]
+    },
+    "expected": {
+      "pendingAfterSiblingUpdate": true,
+      "abortsAfterSiblingUpdate": 0,
+      "writesAfterSettledRead": 1,
+      "dataAfterSettledRead": { "attachments": ["old", "new"], "note": "after" },
+      "writesFromRetiredRead": 0
+    }
+  },
+  {
+    "id": "file-committed-errors-during-replacement",
+    "section": "15.5 and 18.18.4",
+    "input": {
+      "example": "file-control",
+      "presentations": ["scalar", "array"],
+      "options": { "formatMaximum": 1, "restrict": false, "propagateErrors": true },
+      "actions": [
+        "Commit a file that exceeds the configured byte limit.",
+        "Open the chooser again while keeping the committed attachment.",
+        "Inspect the field and form validity while a replacement read remains pending.",
+        "Cancel the read and deliver a late result from the cancelled operation."
+      ]
+    },
+    "expected": {
+      "additionalErrorCountWhilePending": 1,
+      "statusWhilePending": "invalid",
+      "pendingWhileReading": true,
+      "pendingAfterCancellation": false,
+      "additionalErrorCountAfterCancellation": 1,
+      "replacementWrites": 0
+    }
+  },
+  {
     "id": "file-size-error-survives-unrelated-host-update",
     "section": "15.5, 18.27 and P20",
     "input": {
@@ -2551,6 +2595,58 @@
       "committedValue": true,
       "validationMessageAfterEdit": false,
       "nullableValue": null
+    }
+  },
+  {
+    "id": "password-reveal-resets-on-document-replacement",
+    "section": "18.18 and 18.24",
+    "input": {
+      "example": "password-control",
+      "presentations": ["ordinary", "otp"],
+      "schema": {
+        "type": "object",
+        "properties": {"secret": {"type": "string", "format": "password", "minLength": 6, "maxLength": 6}}
+      },
+      "data": {"secret": "123456"},
+      "nextData": {"secret": "000007"},
+      "actions": [
+        "Reveal the field.",
+        "Replace the document explicitly with equal values.",
+        "Reveal the replacement field, then replace the document with a different value."
+      ]
+    },
+    "expected": {
+      "maskedAfterEqualReplacement": true,
+      "maskedAfterDifferentReplacement": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "otp-scroll-follows-active-character",
+    "section": "18.24",
+    "input": {
+      "example": "password-control",
+      "allocatedWidth": 132,
+      "schema": {
+        "type": "object",
+        "properties": {"code": {"type": "string", "format": "password", "minLength": 6, "maxLength": 6}}
+      },
+      "uischema": {
+        "type": "Control", "scope": "#/properties/code",
+        "label": "Verification code", "options": {"variant": "otp"}
+      },
+      "data": {"code": "012349"},
+      "actions": [
+        "Focus the first position in a field narrow enough to scroll.",
+        "Move the caret to the end with the keyboard.",
+        "Move it back to the first character."
+      ]
+    },
+    "expected": {
+      "lastCharacterVisibleAtEnd": true,
+      "firstCharacterVisibleOnReturn": true,
+      "actionsStayVisible": true,
+      "dataWrites": 0
     }
   },
   {
@@ -8468,6 +8564,56 @@
     }
   },
   {
+    "id": "dynamic-malformed-scope-keeps-permissions",
+    "section": "11.7",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": { "first": { "type": "string" }, "second": { "type": "string" } }
+      },
+      "data": { "first": "Original value", "second": "Other value" },
+      "uischema": {
+        "type": "Control",
+        "scope": "#/properties/first",
+        "$dynamic": [
+          { "overlay": { "scope": { "bind": "external.preferred" } } },
+          {
+            "overlay": {
+              "scope": { "bind": "external.scope" },
+              "label": { "bind": "external.caption" },
+              "options": { "readonly": { "bind": "external.lock" } }
+            }
+          }
+        ]
+      },
+      "initialExternal": {
+        "preferred": "#/properties/first",
+        "scope": "#/properties/first",
+        "caption": "Initial target",
+        "lock": false
+      },
+      "invalidExternal": {
+        "preferred": "#/properties/second",
+        "scope": 23,
+        "caption": "Locked target",
+        "lock": true
+      },
+      "recoveredExternal": {
+        "preferred": "#/properties/first",
+        "scope": "#/properties/second",
+        "caption": "Editable target",
+        "lock": false
+      }
+    },
+    "expected": {
+      "retainedScope": "#/properties/second",
+      "readonlyWhileMalformed": true,
+      "diagnostic": { "rule": 1, "target": "scope" },
+      "overlayWrites": 0,
+      "userEditWrites": 1
+    }
+  },
+  {
     "id": "dynamic-table-label-summary-interpolation",
     "section": "18.13",
     "input": {
@@ -9145,6 +9291,35 @@
     }
   },
   {
+    "id": "table-dialog-live-document-around-draft",
+    "section": "11.3 and 18.13",
+    "input": {
+      "example": "table-row-details",
+      "data": { "rows": [{ "name": "Ada", "note": "private" }], "sibling": "one" },
+      "detailLabel": {
+        "type": "Label",
+        "text": "Status {status} / Note {note}",
+        "options": {
+          "interpolate": true,
+          "textParams": { "status": "{data.sibling}", "note": "{item.note}" }
+        }
+      },
+      "actions": [
+        "Open the row dialog and edit the note to draft.",
+        "Change sibling to two through the host while keeping the table occurrence.",
+        "Cancel, reopen the dialog, and edit the note to saved.",
+        "Change sibling to three through the host while keeping the table occurrence and Apply."
+      ]
+    },
+    "expected": {
+      "labelAfterFirstUpdate": "Status two / Note draft",
+      "editorKeepsFocus": true,
+      "writesBeforeApply": 0,
+      "writesAfterApply": 1,
+      "committedData": { "rows": [{ "name": "Ada", "note": "saved" }], "sibling": "three" }
+    }
+  },
+  {
     "id": "table-dialog-explicit-document-replacement",
     "section": "18.21.1",
     "input": {
@@ -9223,6 +9398,31 @@
       "endWidth": 130,
       "homeWidth": 60,
       "neighborWidth": 220,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "array-table-column-resize-rapid-input",
+    "section": "18.21.1",
+    "input": {
+      "example": "array-controls",
+      "collection": "sessions",
+      "columns": [
+        {"field":"title","width":200,"minWidth":120,"maxWidth":350},
+        {"field":"track","width":140},
+        {"field":"minutes","width":110},
+        {"field":"room","width":180}
+      ],
+      "dragDistance": 110,
+      "actions": [
+        "Drag the Title separator once to widen the column.",
+        "Reset the width and repeat the same drag as a burst of short pointer movements.",
+        "Compare the resulting widths and the saved data."
+      ]
+    },
+    "expected": {
+      "rapidAndSingleMovementMatch": true,
+      "neighborWidthsUnchanged": true,
       "formWrites": 0
     }
   },
