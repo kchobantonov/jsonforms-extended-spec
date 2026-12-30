@@ -2535,7 +2535,9 @@ establish cross-adapter conformance.
 Use one pure resolution service shared by dispatchers and parent consumers.
 An aspect is a nonvisual adapter around that service, not a new visual Control.
 Resolve before testers inspect the effective element. Install equivalent coverage
-for renderer and cell registries. Parents that consume child labels, sizing or
+for renderer and cell registries. A parent tester that reads children receives
+their effective structure even when the parent has no overlay of its own.
+Parents that consume child labels, sizing or
 presentation metadata before child dispatch must read the same effective result.
 This includes a Group reading its header Label for the title and accessible
 name. Resolve that Label in the Group's current occurrence context before using
@@ -5408,6 +5410,9 @@ is dispatched through the renderer registry. `data` remains the whole form root;
 Label summaries omit object and array type icons even when the column or
 form enables type indicators. Existing localization, interpolation and escaping rules apply;
 for example, `{"type":"Label","text":"{city} · {phone}","options":{"interpolate":true,"textParams":{"city":"{item.contact.city}","phone":"{item.contact.phone}"}}}`.
+Resolve an enabled Label overlay in the current row before translating or
+interpolating the effective summary text. A plain Label fallback uses the
+same ordering and access gates.
 Label summary text remains selectable for copying; clicking the text does not
 open an editor. Show a separate edit icon button only when an explicit `detail`
 is configured, with a localized tooltip and accessible name. Without `detail`,
@@ -6511,8 +6516,12 @@ This describes local file attachment, not an implicit network upload.
 picker with bounded filename text and accessible select/replace/clear actions.
 Follow the same cell framing as other controls: omit repeated field labels
 and description paragraphs, retain validation feedback, and avoid large drop
-zones or image previews that increase row height. Descriptions in ordinary
-controls follow the shared focus and showUnfocusedDescription rules.
+zones or image previews that increase row height. Identify the picker action
+and its field in the accessible name, using the resolved column heading when
+the cell suppresses its label. Associate visible field errors separately with
+that picker. Include errors for individual attachments in a multiple-file
+cell, and remove the association when its feedback clears. Descriptions in
+ordinary controls follow the shared focus and showUnfocusedDescription rules.
 Ordinary and compact pickers inherit the effective permissions in §15.1.
 When an enclosing layout or collection makes the field readonly, preserve
 the attachment, block picker and removal actions, and retire any pending
@@ -6684,6 +6693,9 @@ committed value.** Handle Escape, the chooser's Cancel button and an empty
 native selection result the same way. For an array, preserve every attachment
 in order. Dismissal settles any pending chooser state without a form write,
 a change to attachment errors or operation feedback, or a new file read.
+An empty result with no rejection settles as a dismissal. If the chooser
+reports a rejected file and no accepted files, show the rejection feedback
+and keep the committed attachments.
 This applies regardless of the clear, restriction and item-count settings.
 Use the explicit Clear, Clear all or per-file Remove action to remove committed
 attachments, subject to their existing policies.
@@ -7277,6 +7289,11 @@ a string schema is not eligible merely because its data looks numeric.
 
 Render a labelled horizontal track with minimum/maximum labels and a current-
 value indication. Provide keyboard operation and accessible value information.
+Use the resolved field label as the accessible name of the focusable thumb.
+Use the resolved column heading for a compact table slider without a field
+label. Announce the current value or unset state independently of the thumb's
+internal position. Refresh the name and value information when the label,
+locale, or value changes.
 Shared descriptions, validation, readonly/disabled, and clear behavior apply.
 
 Use `schema.multipleOf` as the increment when present. Its multiples are

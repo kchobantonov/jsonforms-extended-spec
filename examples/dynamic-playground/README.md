@@ -93,3 +93,9 @@ Pass the host-owned object as the form's `external` prop (or web-component prope
 Set the config switch to `false` to see the authored fallback without changing data.
 `external` remains available as `context.external` in templates while disabled;
 `settings` is only this example's namespace. JSON examples never grant function trust.
+
+For a custom registry check, put a dynamically typed Group inside a static
+parent. Register a parent renderer whose tester matches only when the child
+becomes HorizontalLayout. Switch the child type and check that the parent
+renderer changes. A draft inside the replaced subtree is discarded and focus
+returns to the corresponding field. Focus elsewhere stays in place.

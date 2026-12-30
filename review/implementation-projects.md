@@ -737,3 +737,84 @@ the missing standalone web builds.
 [Kotlin before and after captures](local/examples-audit/states/kotlin-collection-header/),
 [nine desktop references](local/examples-audit/1280/array-controls/en/),
 and [Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#collection-header-reflow).
+
+## Kotlin slider thumb accessibility
+
+The Material and Cupertino captures use the same English Stock slider with
+stored value 4 at a 660 px viewport. Each family's before and after images
+are byte-identical. Chromium's accessible name changes from empty to Stock.
+A mounted test also verifies the unset state, the Bulgarian label and value
+text, and the column heading for a compact table slider. The nine archived
+web references open the Integers tab, so they provide no slider-specific
+visual or accessibility evidence.
+
+Source inspection found thumb name and value bindings in React shadcn,
+the Svelte adapters, and Vue's shared SliderField. React Ant Design sets
+value text through its handle API. Verify the accessible name on its
+mounted handle when a current standalone build is available.
+
+[Kotlin captures and accessibility snapshots](local/examples-audit/states/kotlin-slider-name/),
+[nine web references](local/examples-audit/1280/numeric-controls/en/),
+and [Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#slider-thumb-accessibility).
+
+## Kotlin empty file chooser results
+
+Both Kotlin families now treat an empty picker result without a rejection as
+dismissal even when a host returns an empty batch. The held attachment and
+previous read warning remain visible. An all-rejected batch shows the new
+size warning. The React, Svelte and Vue shared file handlers return on an
+empty native selection before updating selection feedback. That comparison
+is from source inspection. The existing gallery images show committed
+attachments in the idle state.
+
+[Nine web references](local/examples-audit/1280/file-control/en/) and
+[Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#empty-chooser-results).
+
+## Kotlin compact file picker accessibility
+
+The 760 px Material and Cupertino captures use two rows with matching stored
+attachments and host errors in the first row. Each family's before and after
+images are byte-identical. Chromium now reports the picker action with the
+column name and associates each error with its own button. Moving the errors
+to the other row changes only the validation description and invalid state.
+
+The nine archived web references use the ordinary Multiple files tab. Source
+inspection found accessible chooser labels in the Vue file controls and
+field-description bindings in Svelte. The React common array picker uses a
+generic chooser label. The mounted web table cells remain unverified.
+
+[Kotlin captures and accessibility snapshots](local/examples-audit/states/kotlin-file-cell-accessibility/),
+[nine web references](local/examples-audit/1280/file-control/en/),
+and [Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#compact-file-picker-accessibility).
+
+## Kotlin parent renderer selection from dynamic children
+
+The Dynamic playground references show the built-in layout transitions.
+The Kotlin regression registers a separate parent renderer whose tester
+matches only after an effective child changes type. It checks selection and
+the editor lifecycle independently from the layout shown in the gallery.
+
+Svelte's dispatch source resolves structural children before testing. Vue
+has a mounted test for parent selection and the scope of reusable details.
+The Kotlin browser test exercises the same selection rule through an app
+renderer registered at the Web Component boundary.
+
+At 704 px, the authored-state screenshots are byte-identical before and after
+for both Kotlin families. The replacement capture shows the custom renderer
+selected after the host changes the child to HorizontalLayout.
+
+[Kotlin captures](local/examples-audit/states/kotlin-dynamic-parent-ranking/),
+[nine web references](local/examples-audit/1280/dynamic-playground/en/), and
+[Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#parent-tester-selection).
+
+## Kotlin dynamic table Label summaries
+
+At 680 px, the plain Material and Cupertino Label summaries previously showed
+the interpolated template's placeholders after a host overlay. They now show
+each row's own name and city. The table framing and controls keep their
+positions. Chromium also exercised the extended Label renderer and verified
+the independent interpolation gate.
+
+[Kotlin captures](local/examples-audit/states/kotlin-dynamic-table-summary/),
+[nine web references](local/examples-audit/1280/table-row-details/en/), and
+[Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#dynamic-table-label-summary-interpolation).

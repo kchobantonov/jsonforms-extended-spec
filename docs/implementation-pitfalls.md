@@ -449,6 +449,11 @@ controls in separate dialogs framed and operable.
 
 **Behavior:** Label summaries resolve translations, permitted interpolation and markup to searchable plain text. Control summaries expose their bound displayed value. Keep row context distinct from form-root context and preserve access gates. Sorting/filtering must not mutate data.
 
+Apply a Label summary's overlay before reading its text and interpolation
+options. A fallback that interpolates the authored text first can have its
+finished result overwritten by an unresolved template during dispatch.
+Test two rows and update the template while the table is mounted.
+
 **Check:** A Contact summary displays Boston and matches a Boston filter. Formatting syntax does not pollute search. Repeat after row edits and locale changes. See [web notes](implementation-web-typescript.md).
 
 In a Label summary column, enable type indicators globally and at the
@@ -1460,6 +1465,8 @@ replaced read must leave the next read pending. Native chooser dismissal and an 
 attachments and feedback. Cancel in the progress UI stops the active read,
 settles pending validity and preserves the committed attachments and their
 owned errors. Unexpected platform abort follows the failed-read contract.
+A batch with neither accepted files nor a rejection preserves any preceding
+operation feedback. An all-rejected batch can replace it with a new warning.
 
 With a schema media-type hint and an explicit empty `accept`, choose a file
 whose media type differs from the hint. A stored data URL or data URI uses
@@ -1701,6 +1708,9 @@ structural view before ranking. A nonvisual aspect may need to recognize metadat
 on descendants even when the parent has none. Bypass its immediate redispatch
 without bypassing the children, including when activation is disabled and the
 children still carry authored metadata.
+When host registration crosses into a different runtime, preserve the resolved
+child tree in the tester's input. Check that the selected renderer sees the
+same effective children as the tester.
 
 Cache metadata-presence checks by immutable UI identity. An unchanged static tree
 must not repeatedly traverse descendants, snapshot environment roots, evaluate
@@ -2403,6 +2413,8 @@ forward accessibility properties from their root during updates and can
 overwrite a label set directly on the thumb. Test the rendered accessibility
 tree after mount and after updating the value or locale. An unset slider must
 announce that it is unset even when the thumb displays a provisional position.
+If the widget uses a position index for keyboard and accessibility actions,
+provide the actual field value separately as the accessible value text.
 
 ## Pending validity is observable without a data change
 
@@ -2805,6 +2817,10 @@ In a narrow table, test a picker failure in a column partly outside the
 viewport. The warning and adjacent Clear action should be reachable together.
 Scrolling only the cell's internal action row can still leave the warning
 clipped by the table's horizontal viewport.
+Keep the compact picker action and column name stable when a row gains or
+loses visible validation feedback. Check the focusable picker directly. A
+multiple-file cell can receive an error at one attachment's path, and that
+error belongs to its own row's picker description.
 
 **Check:** Test scalar and referenced-array URI uploads through each native
 registry and cell registry. Check multiple-selection mode, committed complete

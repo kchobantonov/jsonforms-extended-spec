@@ -85,6 +85,13 @@ entry must avoid committing non-finite numbers or silently losing precision.
 These checks require interaction with the selected renderer, beyond schema
 validation of the fixture.
 
+**Check the accessible slider thumb.** On the Slider tab, inspect the focusable
+Stock thumb in the accessibility tree. Clear Stock or open the example with it
+absent. The thumb should keep the field's name and report that the value is
+unset. Set a valid value and switch to Bulgarian. The name and value text should
+follow the locale. In a compact table cell without its own label, the thumb uses
+the column heading as its name.
+
 **Check step precision.** Start a Quantity at `6`. With `multipleOf: 3`,
 try the quoted step `"2"` and then the fractional step
 `1.00000000000000001` in the authored JSON. Both leave the stored value

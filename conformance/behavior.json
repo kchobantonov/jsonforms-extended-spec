@@ -8468,6 +8468,52 @@
     }
   },
   {
+    "id": "dynamic-table-label-summary-interpolation",
+    "section": "18.13",
+    "input": {
+      "example": "table-row-details",
+      "rows": [
+        { "firstName": "Ada", "contact": { "city": "Boston" } },
+        { "firstName": "Grace", "contact": { "city": "Arlington" } }
+      ],
+      "authoredText": "{name} (baseline)",
+      "projectedText": "{name} / {city}",
+      "textParams": { "name": "{item.firstName}", "city": "{item.contact.city}" },
+      "actions": [
+        "Show the authored text in the two Label summary cells with dynamic interpolation enabled.",
+        "Change the overlay text supplied by the host.",
+        "Disable overlays and inspect both summaries again."
+      ]
+    },
+    "expected": {
+      "authoredSummaries": ["Ada (baseline)", "Grace (baseline)"],
+      "projectedSummaries": ["Ada / Boston", "Grace / Arlington"],
+      "writes": 0
+    }
+  },
+  {
+    "id": "dynamic-parent-tester-uses-effective-child-type",
+    "section": "11.7",
+    "input": {
+      "example": "dynamic-playground",
+      "parentName": "switching-parent",
+      "authoredChildType": "Group",
+      "projectedChildType": "HorizontalLayout",
+      "actions": [
+        "Mount a parent with no own overlay and register a higher-ranked renderer that requires a HorizontalLayout child.",
+        "Leave an uncommitted numeric draft in the parent, then change the child's effective type from Group to HorizontalLayout.",
+        "Focus an outside field and restore the authored child type."
+      ]
+    },
+    "expected": {
+      "rankUsesEffectiveChildren": true,
+      "replacementDiscardsRetiredDraft": true,
+      "matchingFieldReceivesFocus": true,
+      "outsideFocusStays": true,
+      "writes": 0
+    }
+  },
+  {
     "id": "dynamic-structural-parent-presentation",
     "section": "8.1, 8.7 and 11.7",
     "input": {
@@ -9606,6 +9652,44 @@
       "compactThumbUsesColumnHeading": true,
       "provisionalThumbAnnouncesNotSet": true,
       "committedValueTextUsesStoredValueAndLocale": true,
+      "writes": 0
+    }
+  },
+  {
+    "id": "file-empty-selection-retains-operation-feedback",
+    "section": "18.18.4",
+    "input": {
+      "example": "file-control",
+      "presentations": ["scalar", "array"],
+      "actions": [
+        "With a committed attachment, report a read failure for its replacement.",
+        "Reopen the chooser and dismiss it. Repeat with an empty result without a rejection.",
+        "Reopen the chooser and report a size rejection with no accepted files."
+      ]
+    },
+    "expected": {
+      "attachmentsAndValidityStayUnchangedAfterSettlement": true,
+      "dismissalKeepsPreviousOperationFeedback": true,
+      "rejectionShowsNewOperationFeedback": true,
+      "writes": 0
+    }
+  },
+  {
+    "id": "compact-file-picker-error-accessibility",
+    "section": "18.18.4",
+    "input": {
+      "example": "file-control",
+      "columns": ["Signed contract", "Supporting documents"],
+      "actions": [
+        "Mount two rows with stored scalar and array attachments.",
+        "Set a host error on the scalar file and on the first array attachment in the first row.",
+        "Move both errors to the second row and then remove them."
+      ]
+    },
+    "expected": {
+      "pickerNamesIncludeActionAndColumn": true,
+      "visibleErrorsDescribeOnlyTheirOwnPicker": true,
+      "clearedErrorLeavesNoDescriptionOrInvalidState": true,
       "writes": 0
     }
   },

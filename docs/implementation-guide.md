@@ -287,6 +287,13 @@ and preserves the authored identities for subsequent template and category
 lookups. When a registered detail is reused, resolve it in its actual dispatch
 context. Verify real registry selection, bound cell values, focus handoff and
 draft cancellation through the supported hosts before counting overlay coverage.
+Verify custom parent testers as well as built-in renderers. Change a child's
+effective type while the parent has no overlay and check which renderer wins.
+If a host serializes tester input across a runtime boundary, inspect the
+effective children passed through that boundary.
+For table Label summaries, resolve the overlay in the current row before
+translation and interpolation. Check the authored fallback and the
+independent data interpolation gate.
 
 ## Choice-card branch details
 
@@ -470,11 +477,17 @@ executed renderer tests must be recorded separately.
 Verify explicit file selection through array mode, cell dispatch, adornment
 capability and grid filename filtering, not just scalar tester ranking. See the
 [adapter-boundary pitfall](implementation-pitfalls.md#file-presentation-options-must-reach-every-adapter-boundary).
+Inspect the focusable picker in two rows with the same column heading. Move
+a file error to the other row and verify that the accessible name stays the
+same while the error description moves. Include an error on one attachment
+inside a multiple-file cell.
 
 Test chooser dismissal with an existing scalar attachment and with a populated
 array. Exercise native cancellation and an empty selection result. Verify
 that no file is read or written and that attachment feedback and validity are
-preserved. Hold a replacement read open and cancel it through the progress UI.
+preserved. Repeat with a previous read error visible and compare an empty
+selection with an all-rejected selection. Hold a replacement read open and
+cancel it through the progress UI.
 Check that the previous attachment and its errors are retained and that a late
 completion cannot publish data. Exercise explicit Clear separately. See [P20](implementation-pitfalls.md#p20--file-operation-feedback-follows-committed-data).
 
@@ -529,6 +542,9 @@ Exercise native pointer and keyboard input for [slider controls](spec.md#slider-
 Use a fractional lower bound without `multipleOf`, a short open interval,
 a grid whose interior loses precision, and an unset or invalid value when only
 one position is available. Verify the precision diagnostic on a disabled slider.
+Inspect the focusable thumb in the accessibility tree. Verify the field label
+or compact cell's column heading, the unset state, and the actual numeric value
+after a host update and a locale switch.
 When an adapter uses the numeric editor, verify that it keeps the original
 field binding, schema validation, and readonly state.
 

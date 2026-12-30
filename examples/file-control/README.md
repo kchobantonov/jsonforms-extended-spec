@@ -81,7 +81,9 @@ the middle two satisfy both exclusive bounds. Main attachments accept exactly
 1048576 bytes and reject larger selections. A rejected replacement must leave
 the previous committed attachment and its validity intact while showing a local
 warning naming the refused file. A failed read likewise leaves the committed
-value intact and shows a local error. With `restrict: false`, an accepted file
+value intact and shows a local error. Reopen and dismiss the chooser while
+that error is visible. The previous error and attachment should both stay.
+With `restrict: false`, an accepted file
 outside a size bound is stored but contributes an owned size error to form
 validity. Try each case with an already valid attachment and check that local
 operation feedback does not become an additional error.
@@ -142,6 +144,11 @@ including a long filename to demonstrate truncation and its tooltip. Try replaci
 and clearing a file, then adding and removing rows. Clearing a required file
 should show validation feedback without a repeated field label or help paragraph
 inside the cell. The fixture starts valid.
+
+Inspect the picker buttons in the accessibility tree. They should identify
+the action and column. Add an error to one file in Related files and move the
+error to another row. The error description should follow the owning cell
+without changing the buttons' names.
 
 String-valued pickers select one file. Arrays whose homogeneous items are file
 strings use the same renderer with multiple selection. Supporting files appends

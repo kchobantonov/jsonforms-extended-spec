@@ -49,6 +49,10 @@ The Contact column uses a Label summary with `{city} · {phone}` through declare
 Applicant parameters use `item.name` and `item.email`; `data` still denotes the whole form.
 The dynamicValues gate must be enabled to access either namespace. Label summaries do not display object/array type icons.
 These examples require the existing Label interpolation renderer capability.
+For hosts using dynamic overlays, bind a Label summary's text to a host value
+and change the template while the table is open. Each row should interpolate
+the new template using its own values. Turning off overlays restores the
+authored template while the data interpolation gate still applies.
 
 Enable type indicators, then select and copy the Contact summary. Its text
 copies without the object badge and the detail stays closed. Open it with
