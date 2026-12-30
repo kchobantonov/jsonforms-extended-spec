@@ -91,6 +91,9 @@ and composite indicators stay on the same line as their editor or summary.
 
 The collapsed Emergency contact header shows both indicators. Read the
 validation indicator first and **Section contains data** second.
+Open the validation summary and close it. Focus returns to the error
+marker. Press Enter to reopen it, then dismiss with Escape. Emergency contact
+stays collapsed and no form data changes.
 
 With `config.jsonformsExtended.showValidationIndicator` set to `true`:
 

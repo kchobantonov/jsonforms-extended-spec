@@ -77,6 +77,9 @@ In **Structured document**, the draft stays visible, the stored object stays
 intact, and the parse error invalidates the form. Correcting the draft commits
 the object and retracts the parse error. In **JSON string**, the same edit
 stores the brace as a string and applies the outer schema's validation.
+While the **Structured document** draft contains only an opening brace, switch
+the form to read-only and back. The brace and parse error stay visible, the
+saved object stays intact, and attempted edits in read-only mode have no effect.
 In **Structured document**, also try `{"replicas":draft,"replicas":2}`.
 The later member must not hide the earlier syntax error. A literal newline
 inside a quoted string is invalid. Use `\n` in the source to store a newline.
@@ -103,6 +106,10 @@ filtered presentation, and blurring it reveals both errors. Switch to
 
 Without `autoGrow`, row sizing is fixed. Formatting actions, schema
 completions and Monaco sizing require host support.
+
+With the native fallback, toggle light and dark themes on **Script**. The
+engine-availability notice stays readable, and the stored script remains
+the same string.
 
 ## Conformance scope
 

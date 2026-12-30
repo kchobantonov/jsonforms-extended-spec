@@ -306,6 +306,10 @@ visible without depending on the font's symbol coverage.
 Switch the language while the form is mounted and reopen the same
 marker. Verify that the summary uses the new language and that opening
 and closing it preserves the active section and stored data.
+Close the Emergency contact summary, then press Enter from the returned
+focus to reopen it and dismiss it with Escape. In a canvas-backed form, a
+Compose focus request alone may leave browser focus outside the marker.
+Check the actual focused action as well as the reopened summary.
 
 Check the labels inside the mounted library widget as well. A paginator can
 display a localized tooltip while the accessibility tree still names its
@@ -1056,6 +1060,10 @@ For a structured source field, inspect the accessible editor through the
 transition from malformed source to parsed source that fails the form schema
 and then to valid data. Its name stays fixed. The visible error associated
 with it changes or clears with the current draft.
+Switch the same editor to read-only and back while it holds malformed source.
+Resetting the draft on that switch can clear the parse error and make the
+older committed object look valid for submission. Keep the draft and its
+error, and prevent edits while read-only.
 For pre-touch filtering, check the descendant schema and host errors
 together. A matching error stays hidden until the source field loses
 focus for the first time. A malformed draft still exposes its parse
@@ -1069,6 +1077,10 @@ string value, subject to the outer schema's validation.
 Use an explicitly selected code control for a string with schema `format: "date"`.
 The fallback must accept multiline source verbatim and still report the ordinary
 date format error. A date picker would prevent the source edit.
+Inspect the fallback notice in light and dark mode. A low-level text
+primitive can use black ink even when the editor itself has the correct
+dark theme. Use the active foreground and check the rendered contrast
+without changing the stored source.
 With `label: false`, inspect the code textbox in the accessibility tree.
 Switch locales and verify its translated default name changes without
 adding a visible label or writing data. Repeat for plain source and
@@ -1776,6 +1788,11 @@ below it. Localized state descriptions can supplement the accessible
 checkbox without adding a second visible label. Verify that opening the
 form preserves all three values and that activating the indeterminate box
 writes explicit null while clearing a checked box removes the property.
+Read the required and type messages from their own checkbox controls in the
+browser accessibility tree. A message drawn below a canvas checkbox may
+appear as separate text with no association to the input. Switch locales,
+repair both values, and clear the required declaration to verify that only
+its current message returns.
 
 ## P23 — Input adornments are content, not component props
 
@@ -2525,6 +2542,12 @@ that the new row is selected and focused. Repeat with a search that matches
 only the old name. Focus returns to the search input, the query stays intact,
 and the detail still shows the renamed node.
 
+A recursive-tree deletion can select the correct parent while losing keyboard
+focus after the confirmation closes. Activate Delete from the keyboard,
+cancel once and check focus on the original action. Confirm on the next
+attempt and check focus on the parent's sidebar control. Include a sibling
+that still exists at the old row index so selection cannot follow that index.
+
 A rejected inline Rename keeps its draft open and reports the name error
 beside the input. Check an already-invalid saved key, a sibling collision,
 an invalid proposed name, a locale switch and a subsequent valid rename.
@@ -2857,7 +2880,10 @@ committed attachments shown in the field.
 In a narrow table, test a picker failure in a column partly outside the
 viewport. The warning and adjacent Clear action should be reachable together.
 Scrolling only the cell's internal action row can still leave the warning
-clipped by the table's horizontal viewport.
+clipped by the table's horizontal viewport. Narrow the table while a read is
+pending, then report a failure. Request visibility from the placed feedback
+actions so both scroll regions use their current geometry. Check that the
+stored files and pending validity settle independently of the scroll.
 Keep the compact picker action and column name stable when a row gains or
 loses visible validation feedback. Check the focusable picker directly. A
 multiple-file cell can receive an error at one attachment's path, and that
@@ -3150,6 +3176,14 @@ default can offset Clear even after all transitions finish.
 Repeat the check for a generated property field such as `guest-01` in
 [Property pagination](../examples/property-pagination/README.md). Measure Clear
 against the value field's visible frame, which may wrap the native input.
+Repeat from the second property page. Clearing the first row on that page
+keeps its key with an empty value and keeps the page active. Type immediately
+after Clear to verify that focus returned to the same value editor.
+Mount the same form in a fixed-height viewport shorter than its content.
+A canvas can report the pager to assistive technology while leaving it
+outside the painted area. Scroll the form to bring Next page into view and
+operate it. Keep the bounded host height available to vertical splitters
+when the form's scroll container measures ordinary content at its full height.
 
 In the same example, **References** already identifies the object. The
 name-entry row needs the **Property name** label and its Add action. An
@@ -3601,6 +3635,16 @@ native or library styles on the positional label row.
 
 ## Authored table cell position
 
+Open row details from a page with several identical Edit details labels.
+Cancel a draft, then reopen and Apply an edit. Check that the original
+row's action has focus after each closure, including the browser's active
+accessibility control in a canvas host. A focus request owned by the dialog
+must expire on external document replacement.
+Repeat with the Contact cell's separate dialog. Focus returns to that cell's
+Edit Contact button, and Apply writes only the edited cell value. If applying a
+removal opens another confirmation, keep focus within the dialogs until the
+cell dialog closes.
+
 Check ordinary array-table column widths in a wide container. Expanding a fixed
 table to fill its wrapper can make the browser redistribute the extra width
 among authored columns. Verify the measured width against the resize handle's
@@ -3618,6 +3662,11 @@ navigation controls in the footer. Wrapping the size picker alone can leave
 the next or previous button without usable space when the translated page
 summary is long. Check both button bounds and activate both directions with
 that translation at a narrow width.
+
+At that width, use Tab and Shift+Tab to move between offscreen columns. A
+text editor can own focus while the entire cell remains clipped. Check the
+focused control and its heading inside the table viewport and confirm the
+outer form's horizontal scroll, page, and data stay the same.
 
 Check the text viewport inside compact numeric cells as well as the column's
 outer width. Action buttons and space reserved for Clear can consume the
@@ -3736,6 +3785,13 @@ through a declared text parameter or a dynamic overlay.
 If a browser image loader requires an absolute URI, resolve permitted relative
 destinations against the host document base after policy checks. Verify a
 successful asset request through the mounted renderer.
+
+Check multiline text independently of URL interpolation. In Label
+interpolation, place a customer name with a blank line and an entity-like
+spelling inside an authored heading and bold text. Inspect the complete
+heading name and emphasis range. The blank line remains part of the value,
+the entity-like spelling stays literal, and the following authored link
+retains its destination.
 
 An invalid JSON draft can block consumption while the stored JSON is valid.
 Treat that parse error as part of the editing contract. Optional language-service

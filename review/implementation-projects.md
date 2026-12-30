@@ -521,6 +521,25 @@ Kotlin Chromium case also verifies keyboard activation and the resulting
 document changes. See `null-checkbox-presentation` in the
 [behavior suite](../conformance/behavior.json).
 
+### Null checkbox validation associations
+
+The Kotlin captures compare the English Explicit null tab and record its
+Bulgarian and repaired states. The initial English screenshot in each family
+matches its baseline pixel for pixel. The change attaches the existing
+messages to the two affected checkboxes. Chromium also checks both compact
+Null cells, a locale switch without writes, and the required message
+returning when its checkbox is cleared.
+
+The nine web galleries provide the initial visual comparison. The React
+gallery snapshots show the messages beside the controls without an invalid
+state on either checkbox. Current React source renders those errors in
+the wrappers. Verify the message associations on rebuilt web bundles
+before drawing a cross-family conformance conclusion.
+
+[Kotlin captures](local/examples-audit/states/kotlin-null-checkbox-feedback/),
+[web references](local/examples-audit/1280/null-control/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#null-checkbox-validation-associations).
+
 ## Conditional template slots in Kotlin
 
 The nine web captures show Customer type followed by Notes in the English
@@ -1095,3 +1114,147 @@ controls in their original order. The desktop pager still fits on one line.
 [Kotlin pager captures](local/examples-audit/states/kotlin-localized-sessions-pager/),
 [Bulgarian galleries](local/examples-audit/1280/array-controls/bg/), and
 [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#localized-collection-pager-reflow).
+
+## Kotlin keyboard focus in wide array tables
+
+The nine desktop Array controls galleries show the starting layout. The
+Kotlin captures exercise a separate interaction at 260 px. Before the
+change, Tab could focus the Minutes editor while it was clipped beyond the
+table viewport. After the change, both Kotlin families reveal the editor and
+its heading together. Shift+Tab returns to Title without scrolling the
+surrounding page horizontally or changing the stored sessions.
+
+[Kotlin keyboard captures](local/examples-audit/states/kotlin-sessions-keyboard-column-reveal/),
+[Array controls galleries](local/examples-audit/1280/array-controls/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#keyboard-focus-in-wide-array-tables).
+
+## Kotlin multiline Markdown labels
+
+The nine Label interpolation galleries show the default Interpolation tab.
+The matched Kotlin captures exercise an extended-profile label with a blank
+line in the substituted account name. Before the change, the heading stopped
+at the first line and the visible bold delimiters surrounded separate text.
+Both updated renderers keep the full name in the heading and the full sentence
+in bold. The authored Help link remains visible. This interaction is outside
+the archived web gallery state.
+
+[Kotlin Markdown captures](local/examples-audit/states/kotlin-markdown-multiline-label/),
+[Label interpolation galleries](local/examples-audit/1280/label-interpolation/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#multiline-markdown-label-substitution).
+
+## Kotlin file feedback in a clipped table cell
+
+The nine File control galleries show the default Multiple files tab.
+The matched Kotlin captures use a populated file table cell narrowed to
+300 px during a pending read. Before the change, Material left the failure
+icon and Clear all outside the table viewport. Cupertino already revealed
+them in this case. Both families now bring the adjacent actions into view
+together and keep the previously saved attachment until explicit Clear all.
+The archived web images do not exercise a failed read in a table cell.
+
+[Kotlin compact file captures](local/examples-audit/states/kotlin-compact-file-feedback-reveal/),
+[File control galleries](local/examples-audit/1280/file-control/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#compact-file-feedback-in-a-clipped-table).
+
+## Kotlin recursive tree focus after deletion
+
+The nine Recursive tree gallery captures establish the example layout.
+The matched Kotlin captures use the Tree editor after removing
+`notes.txt` from Archive. Each family's before and after captures are
+pixel-identical. Desktop keyboard checks and the Chromium accessibility
+tree verify the behavioral change. Cancel returns focus to the same Delete
+action and keeps the file selected. Confirm selects Archive and focuses its
+sidebar button. The archived web gallery state does not exercise that focus
+transition.
+
+[Kotlin tree captures](local/examples-audit/states/kotlin-recursive-tree-delete-focus/),
+[Recursive tree galleries](local/examples-audit/1280/recursive-tree/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#recursive-tree-focus-after-delete).
+
+## Kotlin AG Grid fallback row-dialog focus
+
+The nine AG Grid gallery captures show the initial Normal table tab. The
+matched Kotlin captures use AG Grid's portable options through the native
+table on page two. With the second applicant open, Cancel discards the
+Notes draft and Apply publishes only the Notes edit. Both outcomes return
+focus to that applicant's Edit details button. The before and after Cancel
+captures match pixel for pixel. The Chromium accessibility tree verifies
+the focus change.
+
+[Kotlin row-dialog captures](local/examples-audit/states/kotlin-ag-grid-row-dialog-focus/),
+[AG Grid galleries](local/examples-audit/1280/ag-grid/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#ag-grid-fallback-row-dialog-focus).
+
+## Kotlin AG Grid fallback Contact dialog focus
+
+The matched Kotlin captures use Edit Contact on page two of the portable
+AG Grid example. Cancel keeps the saved city. Apply updates the city in the
+same cell. Both close paths return focus to that cell's Edit Contact button.
+The Chromium accessibility tree identifies the focused button among the
+other Edit Contact buttons. The nine desktop gallery captures show the
+initial Normal table tab.
+
+[Kotlin Contact dialog captures](local/examples-audit/states/kotlin-ag-grid-cell-dialog-focus/),
+[AG Grid galleries](local/examples-audit/1280/ag-grid/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#ag-grid-fallback-cell-dialog-focus).
+
+## Kotlin code fallback notice contrast
+
+The nine Code editor galleries show the initial Script tab. The matched
+Kotlin captures isolate that tab's Startup script field with the multiline
+fallback. Both dark themes previously painted the notice black. Material
+and Cupertino now use their theme foreground, and switching themes keeps
+the exact source without emitting a form write.
+
+[Kotlin notice captures](local/examples-audit/states/kotlin-code-fallback-notice/),
+[Code editor galleries](local/examples-audit/1280/code-editor/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#code-fallback-notice-contrast).
+
+## Kotlin structured source during read-only changes
+
+The nine web Structured document captures establish the valid editor layout.
+The 1280 px Kotlin captures use the same tab with a malformed draft and
+show the syntax error with the field editable and read-only. The mounted
+Chromium checks exercise both transitions and verify that the saved object
+and form writes stay unchanged while the source remains invalid.
+React, Svelte and Vue pass read-only changes as editor options in their
+Monaco integrations. The archived web galleries do not show this transition.
+
+[Kotlin read-only captures](local/examples-audit/states/kotlin-structured-source-readonly/),
+[Structured document references](local/examples-audit/states/code-structured/1280/code-editor/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#structured-source-draft-across-read-only-changes).
+
+## Kotlin Booking Clear on page two
+
+The nine desktop focused references show Clear inside the first property
+field. The Kotlin captures exercise the corresponding row on page two at
+1280 and 420 px. Material and Cupertino keep Clear centered inside the
+value field. It writes an empty string, keeps the property on the current
+page and returns focus to the same editor. Typing updates that row and
+preserves the other references.
+
+The original 970 px page-two checks fit all five rows and the pager. The
+follow-up exercises a 520 px canvas in both families. Wheel scrolling now
+brings the pager into view without scrolling the surrounding page. Next
+page works, and Clear still preserves the property and its focused editor
+after scrolling back.
+
+[Kotlin captures](local/examples-audit/states/kotlin-booking-clear/),
+[Short viewport captures](local/examples-audit/states/kotlin-booking-viewport/),
+[desktop web references](local/examples-audit/1280/property-pagination/en/),
+[narrow web references](local/examples-audit/420/property-pagination/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#booking-clear-on-page-two).
+
+## Kotlin validation summary keyboard focus
+
+The nine desktop Container validation indicator galleries show the collapsed
+Emergency contact header. The matched Kotlin captures keep the validation
+marker before the data marker and show the Phone number summary and the
+header after dismissal. Chromium verifies the actual focused action. Close
+returns focus to the error marker, Enter reopens the summary, and Escape
+dismisses it and returns focus again. The section remains collapsed and the
+document receives no writes.
+
+[Kotlin keyboard captures](local/examples-audit/states/kotlin-container-validation-focus/),
+[desktop web references](local/examples-audit/1280/container-validation-indicator/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#container-validation-summary-keyboard-focus).

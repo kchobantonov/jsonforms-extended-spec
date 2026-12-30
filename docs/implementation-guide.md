@@ -163,6 +163,11 @@ a confirmation open while the host supplies a new equal-valued document.
 The original confirmation must expire and a fresh request must target the
 new occurrence.
 
+Cancel a confirmation from the keyboard and check focus on the same Delete
+action. Confirm a fresh deletion and check that the surviving parent's
+sidebar control has focus and the detail pane shows that parent if the
+deleted node was selected.
+
 Open and close a nested folder in the tree, including from the keyboard.
 Check that its descendants enter and leave sidebar navigation while the detail
 pane keeps its current selection. Follow a child link from that folder's

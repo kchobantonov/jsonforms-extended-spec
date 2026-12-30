@@ -60,6 +60,11 @@ remain reachable. If the toolbar needs a second line, keep the title
 legible and put Collapse, Delete and Add below it in the same order. The
 resize and layout changes preserve the session values and the current page.
 
+At 260 px, set Title, Track, Minutes, and Room to 180, 120, 110, and 140 px.
+Focus the first Title field and tab to Minutes. The table scrolls to reveal
+the editor and its heading together. Use Shift+Tab to return to Title and
+check that the surrounding form, current page, and stored values stay put.
+
 Set Minutes to 110 px using the column resize control. Check that `45` and
 `30` are readable both before and after focusing their cells. Where the
 renderer has step buttons and Clear, check those actions at the same width.

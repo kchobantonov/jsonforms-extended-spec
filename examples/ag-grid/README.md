@@ -35,6 +35,13 @@ in the inline Name or dialog Notes leaves the stored data unchanged.
 Unlock the Control and verify editing Name writes only that field. Run
 the same check when the AG Grid request selects a native table fallback.
 
+On page two, open the second applicant's row details from Edit details.
+Edit Notes and cancel, then reopen the same row and apply an edit. After
+each close, focus returns to that applicant's Edit details action and the
+table stays on page two.
+Repeat with Edit Contact in the same row. Cancel discards the city draft,
+Apply writes the city in Contact, and focus returns to Edit Contact.
+
 ## Portable settings versus native overrides
 
 An AG Grid control accepts the portable settings directly:

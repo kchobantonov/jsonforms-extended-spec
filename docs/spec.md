@@ -810,6 +810,10 @@ ordinary sizing rules. See the
 
 ## 7. Wrap, defaults, splitter and Spacer
 
+When a form exceeds a fixed-height viewport, the host or renderer must
+provide a way to scroll to its interactive controls and collection actions.
+Scrolling the form alone does not change its data or current collection page.
+
 ### 7.1 Defaults and their resolution order
 
 - `gridColumns`: explicit → `jsonformsExtended.layoutDefaults.gridColumns` → **16**.
@@ -1152,6 +1156,11 @@ With details off, the notice can include the count when
 and inline feedback on individual fields. When the notice is the only feedback
 for an error without an available editor, use the detailed mode or provide
 another accessible explanation.
+
+When the validation marker opens a dialog, move keyboard focus into the
+dialog. Closing or dismissing it returns focus to that marker if it still
+exists. The marker remains operable from the keyboard. Opening or closing
+feedback does not select or expand the owning section or write form data.
 
 **Nested sections and implementation guidance (non-normative).** A parent
 includes eligible errors in its descendant sections even if a child's indicator
@@ -1739,6 +1748,9 @@ reference definition, autolink or code delimiter stays literal. Preserve
 authored formatting around substitutions in text, code and link labels,
 including punctuation and legitimate bidirectional text. Substitutions
 cannot supply markup structure, attribute names or reference identifiers.
+Line breaks inside a substituted value remain text within the authored
+heading, paragraph, or emphasis. They do not end that construct or start
+a new Markdown block.
 Within authored code spans and fences, substituted backticks and line
 breaks are code text. They cannot terminate the authored code construct.
 Diagnose unsupported positions and render safely as plain text.
@@ -6347,6 +6359,8 @@ The customNote row remains available for further editing. It disappears only
 when the explicit Delete action removes the key (or an explicit enclosing
 operation replaces/removes the containing data). Required/minLength and other
 schema errors may still be displayed; key preservation is not a validation bypass.
+Clearing a value keeps the active property page. When Clear is activated in
+an editable row, keep the value editor ready to receive the next input.
 Do not substitute a nonempty schema default for a string the user intentionally
 emptied. Do not assign undefined, since core update handling or JSON serialization
 can remove the property and its dynamic editor.
@@ -6586,6 +6600,9 @@ normal schema errors for stored values continue through the validation system.
 
 In table cells, show this feedback as a compact severity icon beside the clear
 action, with the message available on hover, keyboard focus, and activation.
+When a picker operation reports feedback in a clipped cell, bring the icon and
+any adjacent Clear action into the table's visible region together if they fit.
+Reveal them through the local scroll regions without changing keyboard focus.
 Do not place a feedback paragraph below the cell editor. Outside cells, themed
 feedback text below the control is appropriate. Localize the message and icon's
 accessible name. Clear stale feedback after a successful operation or external
@@ -6848,6 +6865,10 @@ unchecked, and a non-null imported value is indeterminate. Use the authored
 field label beside the checkbox. The checkbox state and validation message
 provide visible feedback. Use a single visible field label. Localized status
 text can be exposed as an accessible state description on the checkbox.
+Associate the current validation message with the checkbox itself, including
+in compact cells. Repairing the value clears the obsolete message. Clearing
+a required declaration makes its missing-property message available again
+under the normal validation display policy.
 
 A multi-typed schema that merely includes `null` selects the mixed-value
 control of §18.20, not this one.
@@ -8238,7 +8259,10 @@ Inline cells may coexist with either presentation.
 **Sizing.** Reuse shared layout sizing; do not add pagination-specific height
 fields. Pagination bounds item count, not pixel height. Resizable panes require a
 bounded containing layout for independent scrolling. Wide tables scroll horizontally
-inside their content region; toolbar actions remain reachable. Dialog bodies scroll
+inside their content region; toolbar actions remain reachable. When keyboard
+focus moves to an offscreen cell or table action, reveal the focused control
+inside that region and keep the header and body horizontally aligned. This
+must not require horizontal scrolling of the surrounding form. Dialog bodies scroll
 within the viewport while their title and actions remain reachable. Preserve focus
 indicators and validation access. Scrolling is independent of pagination.
 Virtualization is optional and must preserve identity, drafts and accessibility.
@@ -8304,6 +8328,8 @@ from AG Grid.
 - **Focus and input:** opening should not select an input's text automatically.
   Prefer initial focus on the dialog container or heading, retain keyboard
   focus within the modal, and return it to the invoking control on close.
+  Restore focus to the same row or cell action when it still exists.
+  A replacement row at the same index does not inherit this focus request.
   Preserve standard keyboard access to Close, Cancel, Apply, and
   maximize/restore. Pointer dragging must not be necessary to reach content.
 - **Embedded hosts:** React and web component hosts should present equivalent
@@ -8542,6 +8568,9 @@ Keep invalid JSON as an editable draft. Publish an owned parse error and
 block consumption of the form until the draft is corrected or discarded.
 Preserve the committed value independently of `propagateErrors`.
 Keep the original schema and data path for validation and updates.
+A read-only change on the same source editor blocks or permits subsequent
+edits. It preserves the visible draft, its parse error and the committed
+value without writing data.
 Associate visible parse or schema feedback with the source editor and
 keep its accessible name stable as the displayed error changes or clears.
 When one source editor represents a structured value, its schema feedback
@@ -8559,6 +8588,8 @@ has a format associated with another control. The format still applies during
 schema validation. Schema assistance, editor actions and sizing supported only
 by a named engine may be unavailable.
 Document those limits separately from source editing and parse-error ownership.
+When the renderer displays an engine-availability notice, keep it readable
+in every supported theme.
 
 #### JSON stored as a string
 
@@ -10457,6 +10488,12 @@ now occupies the same array index. When a reorder or removal moves a surviving
 selected node or expanded branch, keep its selection or disclosure with that
 occurrence if the renderer can establish its identity. Navigation remains
 available in read-only forms; mutations remain disabled.
+
+When a tree row's Delete action removes that row, return focus to its closest
+remaining parent in the sidebar. Cancel or dismiss a delete confirmation
+without changing selection, and return focus to the original Delete action
+when its row still exists. A host-initiated change must not pull focus from
+an unrelated editor.
 
 The recursive-tree example includes a Tree editor tab for comparison. See the
 [implementation guide](implementation-guide.md#recursive-node-tree-presentation)

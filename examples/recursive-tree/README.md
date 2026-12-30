@@ -80,3 +80,8 @@ available for inspection and its delete action must be unavailable. A
 replacement document with equal data closes any open delete confirmation.
 Open a fresh confirmation to delete an eligible child. Try an empty name
 in the rename dialog and check that it preserves the saved name.
+
+With the original example schema, select `notes.txt` under Archive and
+activate its Delete action from the keyboard. Cancel once to check focus on
+the same action. Confirm the next attempt to check that Archive has focus
+in the sidebar and its editor appears in the detail pane.

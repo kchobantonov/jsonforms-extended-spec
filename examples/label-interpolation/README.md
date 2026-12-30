@@ -24,6 +24,10 @@ Put a value containing backticks, backslashes and link-like text inside
 an authored code span or fence. The punctuation stays visible as code.
 A link authored after the code remains separate and interactive.
 
+In the extended Markdown profile, try a customer name with a blank line
+inside an authored heading and bold span. Both lines retain the authored
+formatting, including any literal entity spelling such as `&amp;`.
+
 ## Files
 
 | File | Role |

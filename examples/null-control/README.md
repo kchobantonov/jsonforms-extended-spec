@@ -58,6 +58,9 @@ The checkbox label identifies the declaration, and its mark shows whether the
 value is checked, unchecked, or indeterminate. Guidance and validation
 messages appear below the field. A renderer can also make the state available
 to assistive technology through the checkbox's accessible description.
+Read the required and type messages on their respective checkboxes. Tick
+both to clear the errors, then untick **No exceptions declared** to bring
+back its required message.
 
 **No surcharge applies is ticked, and the data holds `null`.** Untick it and the
 property becomes **absent** — not `false`, and not `""`. Tick it again and

@@ -669,6 +669,24 @@
     }
   },
   {
+    "id": "container-validation-summary-restores-marker-focus",
+    "section": "8.3",
+    "input": {
+      "example": "container-validation-indicator",
+      "container": "Emergency contact",
+      "marker": "Contains errors",
+      "dataIndicator": "Section contains data",
+      "summaryField": "Phone number",
+      "dismissals": ["Close", "Escape"]
+    },
+    "expected": {
+      "markerPrecedesDataPresence": true,
+      "focusReturnsToMarker": true,
+      "groupStaysCollapsed": true,
+      "formWrites": 0
+    }
+  },
+  {
     "id": "container-validation-details",
     "section": "8.3 and 15",
     "input": {
@@ -1673,6 +1691,24 @@
     "expected": {
       "inlineCode": "path\\log *bold* `tick` [read](/literal)",
       "fencedCode": "first line\n~~~\n[read](/literal) and `tick`",
+      "links": [{"label": "Help", "target": "/help"}],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "markdown-literal-multiline-substitution",
+    "section": "9.4",
+    "input": {
+      "fixture": "label-interpolation",
+      "text": "# Account: {name}\n\n**Name: {name}.** [Help](/help)",
+      "params": {
+        "name": "Northwind\n\nBooks &amp; Co"
+      },
+      "profile": "extended"
+    },
+    "expected": {
+      "heading": "Account: Northwind\n\nBooks &amp; Co",
+      "emphasis": "Name: Northwind\n\nBooks &amp; Co.",
       "links": [{"label": "Help", "target": "/help"}],
       "diagnostics": []
     }
@@ -2685,6 +2721,25 @@
       "allBoxesVisibleAtRest": true,
       "allBoxesVisibleWithClear": true,
       "horizontalScrollNeeded": false
+    }
+  },
+  {
+    "id": "password-clear-reachable-after-reveal",
+    "section": "18, Password control interaction",
+    "input": {
+      "example": "password-control",
+      "field": "password",
+      "replacement": "example passphrase"
+    },
+    "expected": {
+      "revealStaysInsideInput": true,
+      "clearHiddenBeforeFocus": true,
+      "accessibleValueMaskedBeforeReveal": true,
+      "keyboardRevealsPassword": true,
+      "clearRemainsReachableFromReveal": true,
+      "revealMovesNoData": true,
+      "clearRemovesStoredValue": true,
+      "typingAfterClearReachesInput": true
     }
   },
   {
@@ -6408,6 +6463,38 @@
     }
   },
   {
+    "id": "code-editor-readonly-retains-structured-draft",
+    "section": "18.26",
+    "input": {
+      "example": "code-editor",
+      "tab": "Structured document",
+      "draft": "{",
+      "readOnlyStates": [true, false]
+    },
+    "expected": {
+      "visibleDraft": "{",
+      "additionalErrorCount": 1,
+      "committedObjectPreserved": true,
+      "readOnlyBlocksEditing": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "code-editor-fallback-notice-contrast",
+    "section": "18.26",
+    "input": {
+      "fixture": "code-editor",
+      "tab": "Script",
+      "themes": ["light", "dark"],
+      "notice": "Monaco editor is unavailable on this host"
+    },
+    "expected": {
+      "fallbackNoticeReadable": true,
+      "sourcePreserved": true,
+      "formWrites": 0
+    }
+  },
+  {
     "id": "code-editor-multiline-fallback-with-schema-format",
     "section": "18.26",
     "input": {
@@ -6887,6 +6974,23 @@
     }
   },
   {
+    "id": "recursive-tree-focus-after-row-deletion",
+    "section": "Recursive node tree presentation",
+    "input": {
+      "fixture": "recursive-tree",
+      "selectedNode": "notes.txt",
+      "parent": "Archive"
+    },
+    "expected": {
+      "selectedNodeAfterCancelledDelete": "notes.txt",
+      "focusedActionAfterCancelledDelete": "Delete node",
+      "selectedNodeAfterConfirmedDelete": "Archive",
+      "focusedNodeAfterConfirmedDelete": "Archive",
+      "writesAfterCancel": 0,
+      "writesAfterConfirm": 1
+    }
+  },
+  {
     "id": "recursive-default-finite",
     "section": "Recursive editing and reference ownership",
     "input": {
@@ -7139,6 +7243,26 @@
       "delegatedEditorHasAccessibleName": true,
       "renamedValueEditorReceivesFocus": true,
       "editWritesOriginalLiteralKey": true
+    }
+  },
+  {
+    "id": "paginated-property-clear-keeps-row",
+    "section": "18.16 and 18.21.1",
+    "input": {
+      "example": "property-pagination",
+      "page": 2,
+      "constrainedViewportHeight": 520,
+      "property": "guest-06",
+      "sibling": "guest-07",
+      "replacement": "REF-205"
+    },
+    "expected": {
+      "clearInsideValueField": true,
+      "pagerReachableByScrolling": true,
+      "valueAfterClear": "",
+      "writesOnClear": 1,
+      "pageRetained": 2,
+      "sameValueFieldReceivesNextEdit": true
     }
   },
   {
@@ -9213,6 +9337,24 @@
     }
   },
   {
+    "id": "null-checkbox-accessible-validation-feedback",
+    "section": "18.18.7",
+    "input": {
+      "example": "null-control",
+      "locales": ["en", "bg"],
+      "requiredProperty": "exceptionsChecked",
+      "invalidProperty": "legacyApproval"
+    },
+    "expected": {
+      "messagesAssociatedWithCheckboxes": true,
+      "repairedCheckboxesClearFeedback": true,
+      "requiredMessageReturnsOnClear": true,
+      "localeChangeWrites": 0,
+      "repairValue": null,
+      "writesForBothRepairs": 2
+    }
+  },
+  {
     "id": "null-checkbox-presentation",
     "section": "18.18.7",
     "input": {
@@ -9545,6 +9687,70 @@
       "narrowFooterKeepsAllPagerControlsReachable": true,
       "localizedNavigationRetainsButtonWidth": true,
       "formWrites": 0
+    }
+  },
+  {
+    "id": "array-table-keyboard-focus-reveal",
+    "section": "18.21.1",
+    "input": {
+      "fixture": "array-controls",
+      "collection": "sessions",
+      "narrowWidth": 260,
+      "columns": [
+        {"field": "title", "width": 180},
+        {"field": "track", "width": 120},
+        {"field": "minutes", "width": 110},
+        {"field": "room", "width": 140}
+      ],
+      "actions": [
+        "Focus the first Title editor",
+        "Press Tab until the first Minutes editor has focus",
+        "Press Shift+Tab until the first Title editor has focus"
+      ]
+    },
+    "expected": {
+      "focusedCellAndHeadingVisibleTogether": true,
+      "headerAndBodyRemainAligned": true,
+      "outerHorizontalScrollUnchanged": true,
+      "currentPageUnchanged": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "native-table-fallback-row-dialog-focus",
+    "section": "18.21.1",
+    "input": {
+      "fixture": "ag-grid",
+      "tabs": ["Normal table", "AG Grid: portable"],
+      "page": 2,
+      "rowOnPage": 2,
+      "appendToNotes": "X"
+    },
+    "expected": {
+      "openerFocusedAfterCancel": true,
+      "openerFocusedAfterApply": true,
+      "pagePreserved": true,
+      "writesAfterCancel": 0,
+      "writesAfterApply": 1
+    }
+  },
+  {
+    "id": "native-table-fallback-cell-dialog-focus",
+    "section": "18.13 and 18.21.2",
+    "input": {
+      "fixture": "ag-grid",
+      "tabs": ["Normal table", "AG Grid: portable"],
+      "page": 2,
+      "rowOnPage": 2,
+      "editAction": "Edit Contact",
+      "appendToCity": "X"
+    },
+    "expected": {
+      "openerFocusedAfterCancel": true,
+      "openerFocusedAfterApply": true,
+      "pagePreserved": true,
+      "writesAfterCancel": 0,
+      "writesAfterApply": 1
     }
   },
   {
@@ -10013,6 +10219,30 @@
       "visibleErrorsDescribeOnlyTheirOwnPicker": true,
       "clearedErrorLeavesNoDescriptionOrInvalidState": true,
       "writes": 0
+    }
+  },
+  {
+    "id": "compact-file-picker-reveals-operation-feedback",
+    "section": "18.18.4",
+    "input": {
+      "fixture": "file-control",
+      "initialAttachments": ["data:text/plain;filename=notes.txt;base64,bm90ZXM="],
+      "replacementBytes": "replacement",
+      "narrowWidth": 300,
+      "columns": [
+        {"field": "ticket", "width": 185},
+        {"field": "supporting", "width": 164},
+        {"field": "notes", "width": 160}
+      ]
+    },
+    "expected": {
+      "warning": "The selected file could not be read",
+      "clearAction": "Clear all",
+      "warningAndClearVisibleTogether": true,
+      "attachmentPreserved": true,
+      "pending": false,
+      "formWrites": 0,
+      "explicitClearWrites": 1
     }
   },
   {

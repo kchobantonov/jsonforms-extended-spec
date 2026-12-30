@@ -20,5 +20,9 @@ on the renamed property.
 Focus or hover over the populated `guest-01` field. Clear should be centered
 inside the value field. Activating it keeps the property with an empty string.
 The separate Delete action removes the property.
+On page two, also clear `guest-06`. Page two stays active and typing immediately
+updates `guest-06`. The other references keep their values.
+Give the embedded form a 520 px viewport and scroll down to the pager.
+Activate Next page, then scroll back to `guest-06` and repeat the clear check.
 
 Target contract: renderer implementations may still have gaps. See docs/spec.md §18.21.1.

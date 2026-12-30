@@ -154,6 +154,11 @@ the action and column. Add an error to one file in Related files and move the
 error to another row. The error description should follow the owning cell
 without changing the buttons' names.
 
+With a read held open in Related files, narrow the table until the cell's
+actions are clipped and report a read failure. The warning and Clear all
+come into view together, and the saved files remain attached. Use Clear all
+to exercise explicit removal.
+
 String-valued pickers select one file. Arrays whose homogeneous items are file
 strings use the same renderer with multiple selection. Supporting files appends
 a batch to an array with minItems: 1, maxItems: 3 and uniqueItems: true.
