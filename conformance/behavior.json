@@ -1594,6 +1594,19 @@
     "expected": {"clearAvailableWhenFocused":[false,true,true],"writes":[0,0,0]}
   },
   {
+    "id": "composite-cell-clear-rejects-replaced-target",
+    "section": "18.28, Shared clear-control behavior",
+    "input": {
+      "schema": {"type":"array","items":{"type":"object","properties":{"contact":{"type":"object","properties":{"city":{"type":"string"}}}}}},
+      "uischema": {"type":"Control","scope":"#","options":{"variant":"table","columnDefs":[{"field":"contact","headerName":"Contact"}],"confirmation":{"delete":"never"}}},
+      "data": [{"contact":{"city":"Boston"}}],
+      "replacement": [{"contact":{"city":"Salem"}}],
+      "layouts": [{"width":360,"confirmation":"never"},{"width":124,"confirmation":"always"}],
+      "action": "Hold the direct Clear action, replace the document, then release over the replacement action. Repeat with equal-valued replacement data."
+    },
+    "expected": {"confirmationAfterRelease":false,"writesAfterRelease":0,"writesAfterFreshClear":1,"afterFreshClear":[{}]}
+  },
+  {
     "id": "spacer-parent-default",
     "section": "7.4",
     "input": {
@@ -7139,6 +7152,9 @@
       "shortNoticeOmitsFieldMessage": true,
       "localOverrideShowsFieldMessage": true,
       "feedbackPreservesParentSelection": true,
+      "accessibleCurrentNodeAfterFeedback": "Documents",
+      "accessibleCurrentNodeAfterSelection": "readme.txt",
+      "previousNodeStillCurrent": false,
       "selectedFileShowsInlineError": true,
       "formWrites": 0
     }
@@ -7322,6 +7338,78 @@
       "tupleClearStaged":true,
       "afterTupleApply":{"team.members":[{}],"team":{"members":[{"name":"Other"}]}},
       "tupleWrites":1
+    }
+  },
+  {
+    "id": "tuple-tail-add-initial-value",
+    "section": "18.7 and 18.11",
+    "input": {
+      "fixed": [{"type": ["integer"]}],
+      "data": [],
+      "tails": [true, {}, {"$ref": "#/definitions/open"}, {"type": ["integer", "null"]}, {"type": ["integer", "null"], "default": null}],
+      "definitions": {"open": {}}
+    },
+    "expected": {
+      "unconstrained": [0, ""],
+      "unconstrainedTypeSelectionAvailable": true,
+      "ambiguous": [],
+      "ambiguousWrites": 0,
+      "ambiguousFeedback": "The additional item needs an explicit default or type.",
+      "explicitNullDefault": [0, null]
+    }
+  },
+  {
+    "id": "tuple-tail-add-initializes-prefix",
+    "section": "18.7 and 18.11",
+    "input": {
+      "schema": {
+        "type": "array",
+        "items": [{"type": "string"}, {"type": "boolean", "default": false}, {"type": "object", "default": {"tags": []}}],
+        "additionalItems": {"type": "integer", "default": 3}
+      },
+      "data": ["retained"],
+      "action": "Add a trailing item",
+      "variants": ["Make the second position a date without a default", "Set maxItems to 3 with restrict enabled"]
+    },
+    "expected": {
+      "data": ["retained", false, {"tags": []}, 3],
+      "writes": 1,
+      "defaultContainersCopied": true,
+      "blockedVariantsWriteCount": 0,
+      "missingPositionMessage": "Enter Item 2 first."
+    }
+  },
+  {
+    "id": "tuple-tail-add-owns-occurrence",
+    "section": "18.11",
+    "input": {
+      "items": ["fixed", "saved"],
+      "tailType": "string",
+      "revocations": ["Replace the document while retaining the tuple", "Set the form readonly", "Start a pending edit"]
+    },
+    "expected": {
+      "writesFromRevokedActions": 0,
+      "pageChangedByRevokedActions": false,
+      "itemsAfterFreshAdd": ["fixed", "saved", ""],
+      "freshAddWrites": 1
+    }
+  },
+  {
+    "id": "tuple-tail-delete-confirmation-owns-occurrence",
+    "section": "14.3 and 18.11",
+    "input": {
+      "data": {"items": ["fixed", "saved"]},
+      "deletePosition": 1,
+      "confirmation": "always",
+      "updates": ["Update an unrelated field while retaining the tuple", "Explicitly replace the document while retaining the tuple", "Replace the tuple with an equal-valued array"]
+    },
+    "expected": {
+      "confirmationAfterRetainedUpdate": true,
+      "confirmationAfterDocumentReplacement": false,
+      "confirmationAfterTupleReplacement": false,
+      "writesBeforeFreshConfirmation": 0,
+      "itemsAfterFreshConfirmation": ["fixed"],
+      "freshConfirmationWrites": 1
     }
   },
   {
@@ -8284,6 +8372,27 @@
         "code": "01"
       },
       "writes": 0
+    }
+  },
+  {
+    "id": "tuple-referenced-forbidden-tail-error",
+    "section": "18.11",
+    "input": {
+      "dialects": ["draft-07 positional items with additionalItems", "draft 2020-12 prefixItems with items"],
+      "tupleKey": "0.rows/~",
+      "fixedSchema": {"type": "string", "minLength": 2},
+      "tailSchema": "A local reference chain ending in the boolean schema false",
+      "data": {"0.rows/~": ["x", 42]},
+      "action": "Delete Item 2"
+    },
+    "expected": {
+      "initialErrorTargets": ["/0.rows~1~0/0", "/0.rows~1~0/1"],
+      "tailDiagnosticVisibleAtTupleBoundary": true,
+      "addAvailable": false,
+      "mountWrites": 0,
+      "dataAfterDeletion": {"0.rows/~": ["x"]},
+      "errorTargetsAfterDeletion": ["/0.rows~1~0/0"],
+      "deletionWrites": 1
     }
   },
   {
@@ -9783,6 +9892,36 @@
     }
   },
   {
+    "id": "table-detail-opener-rejects-replaced-row",
+    "section": "18.21.1",
+    "input": {
+      "data": [{"name":"Ada","note":"Saved note","profile":{"title":"Saved title"}}],
+      "replacement": [{"name":"Bea","note":"Replacement note","profile":{"title":"Replacement title"}}],
+      "actions": [
+        {"label":"Edit details","field":"note"},
+        {"label":"Edit Profile","field":"profile.title"}
+      ],
+      "action": "Hold the editor opener, replace the document, then release over the replacement control. Repeat with equal-valued replacement data."
+    },
+    "expected": {"dialogAfterRelease":false,"writesAfterRelease":0,"dialogAfterFreshClick":true,"writesAfterCancel":0}
+  },
+  {
+    "id": "table-add-branch-rejects-replaced-document",
+    "section": "18.21.1",
+    "input": {
+      "initialRows": [{"mode":"plain","note":"Ada"}],
+      "branch": "Secret",
+      "newRow": {"mode":"secret","note":"Draft"},
+      "actions": [
+        "Open the branch chooser for Add",
+        "Replace the document while reusing its array instance",
+        "Deliver the previous branch selection",
+        "Open a fresh chooser and select the same branch"
+      ]
+    },
+    "expected": {"chooserAfterReplacement":false,"writesFromOldChoice":0,"writesFromFreshChoice":1}
+  },
+  {
     "id": "collection-invalid-value-stable-presentation",
     "section": "18.21.1 and 19",
     "input": {
@@ -10552,6 +10691,16 @@
       "focusAfterHide": ["Contact", "Contact", "external control"],
       "formWrites": 0
     }
+  },
+  {
+    "id": "file-actions-recheck-host-readonly",
+    "section": "18.18.4",
+    "input": {
+      "saved": "data:text/plain;filename=saved.txt;base64,YQ==",
+      "replacement": "data:text/plain;filename=new.txt;base64,Yg==",
+      "actions": ["Start a replacement read", "Make the form read-only", "Deliver the read result and previously captured Clear and Choose file actions before redraw"]
+    },
+    "expected": {"savedAttachment": "data:text/plain;filename=saved.txt;base64,YQ==", "writes": 0, "pending": false, "chooserStarts": 1}
   },
   {
     "id": "file-mutation-rejects-replaced-attachment",

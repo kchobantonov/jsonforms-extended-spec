@@ -1367,6 +1367,19 @@ adapters unverified.
 [Web file galleries](local/examples-audit/1280/file-control/en/) ·
 [Kotlin compact file gallery](local/examples-audit/states/kotlin-compact-file-feedback-reveal/)
 
+## Kotlin file actions during a read-only transition
+
+Material and Cupertino recheck the host permission before launching a
+queued picker or applying its result. A queued Clear also leaves the
+saved attachment intact. The mounted Kotlin tests deliver those actions
+before Compose redraws the field. The nine File control galleries show
+the editable initial state. Source inspection found permission checks
+on selection in the React, Svelte, and Vue implementations. The queued
+activation at the transition remains unverified in those ports.
+
+[File control galleries](local/examples-audit/1280/file-control/en/) ·
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#file-actions-during-a-read-only-transition)
+
 ## Kotlin recursive tree child removal
 
 The fixture adds a mandatory `contains` rule in the active folder branch.
@@ -1413,6 +1426,26 @@ transition.
 [Recursive tree galleries](local/examples-audit/1280/recursive-tree/en/), and
 [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#recursive-tree-focus-after-delete).
 
+## Kotlin recursive tree current node
+
+Material and Cupertino expose the node shown in the detail pane as selected
+on desktop and current on the existing browser button. Opening a row's
+validation notice retains the current node. Selecting the file transfers
+the state without a data write. The same Archive selection after deletion
+produced byte-identical captures before and after the change in each family.
+
+The nine archived Tree editor captures show Documents selected with the
+Folder minimum set to one. The archived accessibility output identifies
+Documents as selected in React Ant Design, Svelte Flowbite and Skeleton,
+and all three Vue variants. React shadcn marks its Documents button
+pressed. Svelte shadcn and Sketch highlight the row, and their archived
+button lacks a current or selected state. These captures establish
+the opening state for those web renderers.
+
+[Kotlin matched captures](local/examples-audit/states/kotlin-recursive-current/),
+[archived web Tree editor captures](local/examples-audit/states/recursive-policy/1280/recursive-tree/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#recursive-tree-current-node).
+
 ## Kotlin AG Grid fallback row-dialog focus
 
 The nine AG Grid gallery captures show the initial Normal table tab. The
@@ -1439,6 +1472,119 @@ initial Normal table tab.
 [Kotlin Contact dialog captures](local/examples-audit/states/kotlin-ag-grid-cell-dialog-focus/),
 [AG Grid galleries](local/examples-audit/1280/ag-grid/en/), and
 [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#ag-grid-fallback-cell-dialog-focus).
+
+## Kotlin composite cell Clear after replacement
+
+Both Kotlin families previously cleared the replacement Contact after a
+pointer press began on the original cell. A direct Clear now belongs to
+the table snapshot that supplied it. The same wide and narrow table states
+produced identical screenshots, and Chromium verified release, confirmation
+and a fresh clear in both families.
+
+The nine Table row details galleries show the resting table. The React,
+Svelte and Vue sources authorize composite removal when the click starts
+the removal request. Those sources and screenshots leave the held-pointer
+transition unverified in the web renderer sets.
+
+[Kotlin matched captures](local/examples-audit/states/kotlin-composite-clear-held/),
+[Table row details galleries](local/examples-audit/1280/table-row-details/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#composite-cell-clear-after-replacement).
+
+## Kotlin diagnostics for referenced forbidden tuple tails
+
+Kotlin Material and Cupertino display an imported trailing value and its
+validation issue when a local reference closes the tuple. The fixed item's
+issue remains visible after the trailing item is removed. The existing
+Additional Items pagination galleries show the layout with a populated,
+allowed tail.
+
+React, Svelte, and Vue source inspection found checks for a literal false
+tail or its keyword. The referenced error state still needs a mounted
+comparison in those renderer families.
+
+[Additional Items pagination galleries](local/examples-audit/1280/additional-items-pagination/en/) ·
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#diagnostics-for-referenced-forbidden-tuple-tails)
+
+## Kotlin initial values for new tuple-tail items
+
+Source inspection found that React, Svelte and Vue start unconstrained
+tail items as empty strings and report an ambiguous tail without a
+default beside Add. Kotlin Material and Cupertino follow those behaviors,
+including a mixed editor for an unconstrained reference. Kotlin retains
+explicit `null` defaults and the ordinary temporal Add initialization.
+React and Svelte source currently reuse a prefix helper for temporal Add.
+Interaction for that distinction remains unverified in those ports.
+
+The nine Additional Items pagination galleries supply the populated
+layout reference. The Kotlin regressions exercise Add on a typed union,
+an unconstrained reference and an explicit null default.
+
+[Additional Items pagination galleries](local/examples-audit/1280/additional-items-pagination/en/) ·
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#initial-values-for-new-tuple-tail-items)
+
+## Kotlin tuple-tail Add with missing positions
+
+The React, Svelte and Vue tuple renderers fill a missing fixed prefix when
+Add runs. Kotlin Material and Cupertino now follow that interaction in
+the Additional Items section. Both retain the saved prefix, copy authored
+defaults, and append a new trailing item in the same write. A missing date
+without a default is reported beside the operation. The final length is
+checked before any write when restriction is enabled.
+
+The nine Additional Items pagination galleries supply the layout reference
+for a populated tuple. The mounted Kotlin cases exercise a partial or
+absent tuple and the missing-date case.
+
+[Additional Items pagination galleries](local/examples-audit/1280/additional-items-pagination/en/) ·
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#tuple-tail-add-with-missing-positions)
+
+## Kotlin tuple-tail Add after replacement
+
+The Kotlin adapters deliver a queued Add after the host replaces the
+document while reusing the tuple. They also exercise a readonly change and
+a pending edit. An accepted Add reveals the new trailing item on its page.
+The Additional Items pagination galleries show Add beside the section
+heading. The Kotlin change preserves that placement. Source inspection
+found a host revision check in Svelte's shared action, a path and permission
+check after pending work in Vue, and a permission check in React. The
+queued activation after replacement remains unverified in those web ports.
+
+[Additional Items pagination galleries](local/examples-audit/1280/additional-items-pagination/en/) ·
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#tuple-tail-add-after-replacement)
+
+## Kotlin tuple-tail confirmation after replacement
+
+The mounted Material and Cupertino fixtures keep the Additional Items
+confirmation open when an unrelated field changes. Replacing the document
+or an equal-valued tuple retires the dialog. Only a fresh confirmation
+removes the trailing item. Fresh Kotlin captures and geometry checks at
+420 and 1280 px place Delete beside the row label and above the full-width
+editor. The nine archived Additional Items pagination galleries provide
+the web comparison. The Vuetify capture places Delete beside the editor.
+Source inspection found tuple-tail deletion delegated to collection
+confirmation in React and Svelte, and a path and
+array reference check in Vue. The mounted replacement case remains
+unverified in those ports.
+
+[Additional Items pagination galleries](local/examples-audit/1280/additional-items-pagination/en/) ·
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#tuple-tail-confirmation-after-replacement)
+
+## Kotlin table Add branch chooser after replacement
+
+Material and Cupertino now retire an open Add branch chooser when the host
+replaces its document, even when the document reuses the array. A fresh
+chooser adds the selected branch with its defaults. The matched captures
+keep the chooser and table in the same positions. The Material captures
+are byte-identical.
+
+The nine Array controls galleries show the resting collection layouts.
+The inspected React, Svelte and Vue table Add implementations initialize
+a default item directly. The Kotlin branch chooser was exercised using
+a discriminated object-array fixture.
+
+[Kotlin chooser captures](local/examples-audit/states/kotlin-table-add-branch/),
+[Array controls galleries](local/examples-audit/1280/array-controls/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#table-add-branch-chooser-after-replacement).
 
 ## Kotlin code fallback notice contrast
 

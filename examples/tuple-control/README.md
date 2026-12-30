@@ -74,6 +74,17 @@ in place. [Behavior cases](../../conformance/behavior.json)
 
 ## Expected behaviour
 
+With deletion confirmation set to `always`, open Delete for the trailing
+item in Inspection record. Change an unrelated field through the host while
+retaining the tuple, then check that confirmation is still available. If the
+host replaces the tuple or explicitly replaces the document, the old dialog
+closes and the trailing value stays. A fresh confirmation removes only that
+value.
+
+Queue Add for Inspection record, then replace the document while retaining
+the same tuple. Delivering the old action leaves the replacement and current
+page intact. A fresh Add appends one trailing value and reveals its page.
+
 **Order line is empty. Type a quantity without touching the product code.** The
 data becomes `["", 4]` in a single update — not `[undefined, 4]`, not a sparse
 array, and not two separate writes. This is the shared Array Add-item
@@ -109,9 +120,17 @@ Additional items section has them, and only past the prefix.
 `restrict` off in the Config tab to compare: adding is allowed and the
 validator reports the excess instead.
 
+Set Inspection record to `["Marta Oliveira"]` in the data pane. Add fills
+Approved with `false` and appends the empty Note in the same update. The
+portable `tuple-tail-add-initializes-prefix` case also verifies that Add
+asks for a missing date without a default and leaves the saved tuple intact.
+
 **Supplier reference has an open tail.** Its trailing values are edited through
 the mixed control, so a value's type can be changed from the editor — the data
-already holds a string and a number.
+already holds a string and a number. Add starts the new item as an empty
+string and leaves the mixed type selector available. The portable
+`tuple-tail-add-initial-value` case also covers a constrained type union,
+which needs an explicit default or a single supported type before Add can write.
 
 **Project contact opens dialogs.** The closed positions show summaries: the
 street for the address, the phone numbers for the list. Only the Edit icon
@@ -122,6 +141,9 @@ keeping both positions — it never produces a one-element array.
 **Imported assignment keeps its extra value.** The schema forbids a third
 position, and the value is preserved with a Delete beside it rather than
 truncated on load. Add stays disabled: the schema still permits no tail.
+If the tail schema is changed from `false` to a local reference to `false`,
+the same value stays visible with its validation feedback and corrective
+Delete action.
 
 **The last control reports instead of guessing.** It asks for
 `variant: "tuple"` on a uniform array with no equal bounds, which the renderer contract calls an

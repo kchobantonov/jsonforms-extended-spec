@@ -60,6 +60,13 @@ the separate Edit button. A Control summary can still show its type badge.
 
 ## Checks to try
 
+In a table with a composite cell, start pressing the cell's Clear action
+and replace the form data before releasing it. The replacement cell should
+remain intact. A fresh activation still follows the configured clear policy.
+Repeat with Edit details and a composite cell's Edit action. Release the held
+action to check that the editor stays closed, then click again to open the
+replacement's saved value.
+
 - In an AG Grid presentation, filter Contact with Contains `Boston`, then
   `555-0100`: both search the resolved summary text.
 - Sort Applicant summary or Contact in either direction. Editing still opens

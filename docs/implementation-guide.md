@@ -181,6 +181,9 @@ Check that its descendants enter and leave sidebar navigation while the detail
 pane keeps its current selection. Follow a child link from that folder's
 detail to reveal the child and select it. Repeat in a read-only form and
 verify that disclosure and navigation emit zero data changes.
+Inspect the sidebar's accessible selected or current state as selection moves
+from the root to the child. Opening validation feedback or hiding the selected
+child under a collapsed folder should leave the detail selection intact.
 
 Set `recursiveTree.detail` to `REGISTERED` and register a layout for a
 specific child path. Select that child and verify its layout. Switch to
@@ -225,6 +228,18 @@ with `DEFAULT` through the real registry. The
 [array-detail-modes example](../examples/array-detail-modes/README.md) provides
 matching, fallback and inline cases.
 
+Hold the pointer down on a composite table cell's direct Clear action,
+replace the document, and release over the replacement action. Verify zero
+writes and no confirmation. Repeat with equal-valued replacement data and
+check that a fresh activation still applies the configured clear policy.
+Repeat with the row and composite-cell Edit actions. The held release must
+leave the editor closed. A fresh click opens the replacement's saved value.
+
+If a table lets the user choose a branch when adding an item, open that chooser
+and replace the document while reusing the array. Deliver the old choice before
+the renderer redraws. Check that nothing is added and that a fresh chooser
+initializes the selected branch once.
+
 With Move actions enabled, retain a test reference to a row's Move down
 action, replace its collection through the host, then invoke the old action.
 Expect zero writes. Invoke the replacement row's current action and verify
@@ -240,6 +255,29 @@ and [editor-details example](../examples/editor-details/README.md). Check that
 registry-bypass intent survives fallback dispatch, inline scopes remain relative
 to the edited value, and mixed root-specific details do not leak to descendants.
 Keep tuple position layouts distinct from item editor layouts.
+For a pending tuple-tail deletion, check that unrelated data changes preserve
+the confirmation when the tuple remains in place. Replace the tuple with an
+equal-valued array or replace the document while retaining the original array.
+The previous dialog must close and only a fresh confirmation can delete the row.
+For tuple-tail Add, deliver a queued activation after document replacement
+with the same array. Also deliver it while editing permission is revoked or
+another local edit is pending. Verify zero data writes and no pagination
+change. A fresh activation appends once and reveals the new item.
+Try Add with part of the fixed prefix missing. Expect one dense update
+that preserves existing positions and includes the last item. Check the
+length after filling the prefix against `maxItems`. When a missing prefix
+position is a date without a default, expect a message naming that position
+and zero writes until the user supplies its value and clicks Add again.
+For the new trailing item, check an unconstrained reference, an ambiguous
+type array and the same type array with an explicit `null` default. Expect
+an empty string with a type selector, a localized refusal with zero writes,
+and a committed JSON null, respectively. Check that a new temporal tail
+receives its temporal initial value independently of the fixed-prefix rule.
+Replace a tuple's forbidden tail schema with a local reference to `false`.
+Import a bad prefix value and an extra item. Check that both diagnostics
+remain discoverable, Add stays unavailable, and removing the extra item
+clears only the tail error. Repeat with a literal property name containing
+punctuation to verify ownership of the tuple's envelope.
 
 ## Composed array visibility
 
@@ -527,6 +565,11 @@ cancel it through the progress UI.
 Check that the saved attachment's error and the form's additional error
 count remain present while the replacement is pending and after Cancel.
 Verify that a late completion cannot publish data. Exercise explicit Clear separately. See [P20](implementation-pitfalls.md#p20--file-operation-feedback-follows-committed-data).
+
+Switch the host form to read-only while a replacement read is pending.
+Deliver its result and previously captured Clear and Choose file actions
+before the control redraws. Check the saved attachment, zero writes, settled
+pending status and that the chooser stays closed.
 
 For Clear, Clear all and an attachment's Remove button, hold the pointer
 down while the host replaces the document. Release after the replacement

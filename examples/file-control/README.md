@@ -85,6 +85,10 @@ even if the host later delivers a result. Remove the rule and verify that a
 fresh replacement is accepted. Repeat in the compact File cell by applying
 the rule to the table.
 
+For a host that can queue picker actions, switch the entire form to read-only
+before a queued Choose file or Clear action runs. The chooser stays closed
+and the saved attachment stays in the field.
+
 For the bounded text attachment, try files of 0, 1, 1023 and 1024 bytes: only
 the middle two satisfy both exclusive bounds. Main attachments accept exactly
 1048576 bytes and reject larger selections. A rejected replacement must leave

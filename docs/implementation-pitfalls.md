@@ -542,6 +542,27 @@ that every renderer adapter has executed it.
 
 **Behavior:** Follow collection removal and tuple rules. Preserve meaningful positions and distinguish missing values from explicit null. Sorting/filtering should not change the underlying indices used by edit/delete actions.
 
+Bind a trailing-item confirmation to the tuple occurrence and its document.
+Replacing the array with equal values or explicitly replacing the document
+retires the old confirmation. Keep it available through an unrelated update
+that retains the same tuple, and recheck ownership when the action runs.
+Apply the same ownership check to a queued trailing-item Add action. Mark
+the appended item for reveal only after the append commits. A refused Add
+must leave the current page in place.
+An explicitly appended tail can initialize earlier fixed positions. Use
+the same prefix rules as a positional edit and apply the count limit to
+the final array. If a prefix position needs user input, explain which one
+and keep the partial result out of document data.
+An unconstrained tail and a constrained type union have different Add
+semantics. The first starts as an editable empty string. The second needs
+an explicit default or one supported type. A refused tail initialization
+must also discard any proposed prefix defaults.
+Use the resolved tail rule to route a forbidden-item error. Validators can
+report an evaluation path ending in `$ref` when the tail resolves to
+`false`. Attach that diagnostic to the tuple that owns the excess item and
+keep the original instance path for validation. Keep invalid fixed positions
+independently actionable.
+
 When a missing earlier position has no usable initial value, identify that
 position beside the later editor and keep its edit pending. Recheck the
 prefix when it changes. An explicit edit that fills the missing position can
@@ -1234,6 +1255,10 @@ verify that its selected descendant and disclosure follow the folder.
 Store branch disclosure separately from selected detail and form data.
 Collapsing a branch hides its descendants from sidebar navigation. A child
 link in the detail pane must still reveal its target by opening the ancestors.
+The highlighted row must expose its current or selected state to assistive
+technology. Keep that state attached to the node that supplies the detail
+even when another row has keyboard focus. A hidden selection must not
+announce a different visible node as selected.
 
 Open a file row's error indicator while the parent is selected. The parent
 detail stays open. With `showValidationDetails: false`, the indicator gives
@@ -1532,6 +1557,11 @@ writes to the current document without reverting the unrelated update.
 Repeat with an explicitly replaced document, or with rows containing equal
 attachments that move across indices. The obsolete callback must not write
 to the newly bound field.
+
+Switch the host form to read-only and deliver a previously queued picker or
+removal action before the field redraws. Read the current host permission at
+the action boundary. An open request settles without changing the saved
+attachment, and a queued activation leaves the chooser closed.
 
 With a schema media-type hint and an explicit empty `accept`, choose a file
 whose media type differs from the hint. A stored data URL or data URI uses
@@ -3360,6 +3390,18 @@ while the value edit is still queued. The dialog must open after the edit is
 flushed, and accepting it must preserve the edited value. Repeat with a
 separate equal-valued external replacement while the command is pending; the
 old command must not target the replacement. See `collection-draft-acknowledgement`.
+
+A direct composite-cell Clear gesture can outlive the table snapshot that
+supplied its button. If the renderer reuses the same hit target, the pointer
+release can invoke the replacement row's callback. Retire the gesture with
+its original target. Test both immediate Clear and Clear with confirmation
+while replacing the document between pointer-down and release.
+
+The same lifetime starts when an Add branch chooser opens. An unchanged array
+reference cannot keep that chooser alive across document replacement. Reopen
+the chooser after replacement and deliver a selection from the original chooser
+while the fresh one is open. The old selection must neither append a row nor
+dismiss the new chooser.
 
 Branch confirmation has the same ownership concern. Replacing a document
 can preserve the exact nested value at the branch scope. Bind the prompt to

@@ -74,6 +74,11 @@ Tree rows offer rename and delete actions. Rename changes the node's name; delet
 removes a child and its subtree after confirmation. The displayed root is not
 deletable. Read-only forms retain navigation but hide mutation actions.
 
+In the sidebar, check that assistive technology identifies Documents as the
+current node on entry. Select `readme.txt` and check that the current state
+moves to that node. Open validation feedback for another row and verify that
+the selected detail and sidebar state stay on `readme.txt`.
+
 Add `minItems: 1` to the Folder branch's `children` schema to test both
 delete entry points. In **Tree editor**, Archive's only child must stay
 available for inspection and its delete action must be unavailable. A

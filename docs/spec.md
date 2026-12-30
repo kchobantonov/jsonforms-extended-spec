@@ -3370,6 +3370,9 @@ items action. Confirming MUST recheck current permissions, bounds and the target
 replacing, reordering or rebinding the collection invalidates a pending delete.
 A renderer may conservatively invalidate the pending delete on any collection
 replacement. Use the renderer family's native dialog with translated delete text.
+An explicit document replacement invalidates a tuple's pending trailing-item
+delete even when the host reuses the same array. An update to an unrelated
+field may keep the dialog open when the tuple occurrence is retained.
 
 Cancellation leaves committed data, selection and expansion unchanged.
 Confirmation performs the operation **once**, after rechecking mutation guards
@@ -5255,7 +5258,24 @@ these recommendations do not prescribe a CSS framework or new UI-schema options.
 
 Tail Add/Delete actions obey readonly/disabled state, disableAdd/disableRemove,
 and minItems/maxItems prevention under restrict. They must not remove or reorder
-the fixed prefix. No reorder affordance is required by this contract. If the tail
+the fixed prefix. Initialize the new trailing item from an explicit default
+or a single declared type, resolving local references and treating a
+single-entry type array as one type. This includes the current value for
+an explicitly appended temporal item without a default. An unconstrained
+tail starts as an empty string with an editable mixed type selector. If a
+constrained tail has neither a default nor a single supported type, show
+local guidance and leave the tuple intact.
+Before appending, recheck the tuple occurrence, the document,
+and current permission. A queued Add action from before document replacement
+must leave the replacement untouched, even if the same tuple array is reused.
+Only a successful append should reveal the page containing the new item.
+When Add follows an incomplete fixed prefix, initialize missing positions
+using the tuple prefix rules below. Insert the initialized positions and the
+new trailing item in one update. Under `restrict`, apply `maxItems` to the
+resulting length, including the positions that Add initializes. If any
+missing position has no supported initial value, identify the first such
+position and leave the tuple and its validity intact.
+No reorder affordance is required by this contract. If the tail
 is forbidden or existing values exceed the permitted count, preserve those values
 and expose their errors and an explicit corrective removal action; never truncate
 on load. The same preservation applies to an overlong uniform fixed-length array.
@@ -5302,6 +5322,9 @@ Apply the shared validation and pending-edit contracts to tuple fields:
   identify the first forbidden position in the feedback when available. An
   invalid prefix and a forbidden tail remain independently visible, including
   when a parent object key is numeric or the tuple is itself an array item.
+  Apply the same placement when the trailing-item schema resolves to `false`
+  through a local reference. Preserve its original diagnostic and instance
+  path for validity and host callbacks.
 - Nested errors appear at the relevant fields inside a complex position's detail
   dialog. Keep an accessible error indicator beside the closed summary so errors
   remain discoverable without opening every dialog.
@@ -6789,6 +6812,11 @@ An unexpected platform abort follows the failed-read contract and reports local
 feedback. Adapters MUST discard late results from a cancelled chooser or read
 and document platforms that cannot report chooser dismissal or interrupt a read.
 All mutations remain subject to readonly/enabled state.
+If the host makes the form read-only during a read, settle its pending
+state and preserve the saved value and its validation. A completion or
+removal callback delivered before the control redraws must also observe
+the revoked permission. A queued picker activation must leave the chooser
+closed after the same permission change.
 
 Previously stored encoded values may lack file metadata. Do not advertise
 size validation for those values unless a validator/decoder actually provides
@@ -8152,6 +8180,10 @@ Keep Add in the collection header. When the title and actions cannot share
 a line at a readable width, let the actions wrap below the title within the
 header. Preserve the reading and keyboard order of the actions when they
 wrap. Use consistent end alignment and spacing within each renderer family.
+If Add opens a chooser for an item type or schema branch, retire that chooser
+when the host replaces the collection or document. A queued choice from the
+retired chooser must leave the replacement intact, even if it reuses the same
+array. A fresh Add may open a chooser for the replacement.
 Keep the page-size picker and navigation controls
 on one line when they fit. At narrow widths allow the groups to wrap within
 the footer while keeping their keyboard order. If a localized page summary
@@ -8243,6 +8275,8 @@ confirmation contracts. Recheck identity and mutation guards on Apply; stale
 external replacements must not be overwritten. An explicit document replacement
 retires open row and cell drafts even when the host reuses the same array.
 Callbacks from a retired dialog must leave a later opening and its draft intact.
+If an Edit action is held while its target row or cell is replaced, releasing
+that action must not open the replacement's editor.
 Read-only users may inspect details.
 Panel presentation shows a selectable table beside a persistent item editor;
 placement is right (default) or bottom, and resizable defaults true.
@@ -8983,8 +9017,11 @@ to the surviving editor or choice group. This also applies inside a shadow root.
 If clearing requires confirmation, recheck the current clearable and mutation
 policy when the user confirms. A pending confirmation cannot authorize a clear
 that has since become unavailable. A direct composite-cell clear follows the
-same rule. Applying edits from an open detail dialog uses the detail editor's
-own mutation policy.
+same rule. If the host replaces the target occurrence while a direct
+composite-cell Clear action is held, releasing it must neither open a
+confirmation nor clear the replacement. This includes replacement data with
+equal values. Applying edits from an open detail dialog uses the detail
+editor's own mutation policy.
 
 For a oneOf dropdown or branch-selection choice cards, clearing returns the
 selector to **no selection** and
@@ -10519,6 +10556,10 @@ The tree initially opens the root. Branch disclosure controls show or hide
 descendants without editing the document. They remain operable in read-only
 forms and have accessible names that identify the branch and the action.
 Following a child link reveals the selected node in the tree.
+Expose the node shown in the detail pane as selected or current in the
+sidebar's accessibility semantics. Update this state with detail selection,
+independently of keyboard focus and branch disclosure. If a collapsed branch
+hides the selected node, do not mark another visible node as selected.
 Tree rows also expose rename and delete actions. Rename edits the configured
 label property's value, not an object key, and validates the new value against
 its schema. Opening Rename focuses its name input. When a rename dialog closes
