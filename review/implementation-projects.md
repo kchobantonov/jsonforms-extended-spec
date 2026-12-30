@@ -188,6 +188,22 @@ array checkbox group and the name and checked state of each checkbox.
 [Web gallery captures](local/examples-audit/1280/choice-controls/en/)
 [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#choice-group-accessibility)
 
+## Kotlin compact choice activation
+
+The nine Array controls galleries show the Track choice in the Sessions table.
+The matching Kotlin captures show the same column, saved values and
+trailing picker indicators. The pointer regression uses an imported invalid
+value and two choices with the same display label.
+
+The Vue Ant Design, shadcn and Vuetify choice cells use a table column label
+in their accessible name. React shadcn's enum cell uses the data path. The
+Svelte choice cells delegate to their ordinary choice controls inside the
+cell frame. This source inspection and the resting captures leave first
+activation after pointer-down recomposition unverified in the web families.
+
+[Array controls web galleries](local/examples-audit/1280/array-controls/en/) ·
+[Kotlin Sessions captures](local/examples-audit/states/kotlin-table-sizing/)
+
 ## Choice-card branch details in Kotlin
 
 Material and Cupertino resolve an explicit card detail before the registry
@@ -680,6 +696,28 @@ activation each reorder once and retain every item on a fresh form.
 [Kotlin action captures](local/examples-audit/states/kotlin-composed-action-targets/) ·
 [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#composed-array-item-action-targets)
 
+## Kotlin Move actions after replacement
+
+The Sessions table gallery shows adjacent Move actions in the rightmost
+column. The archived Kotlin captures use the same arrangement. A queued
+action after host replacement is a separate interaction from the resting
+gallery state. The React Ant Design expandable and shadcn table paths and
+the Svelte extended grid pass row indices to their Move handlers. Vue's
+shared array item helper captures row identity on entry to the handler and
+locates that row again after settling pending work. Delivery of a callback
+retained before replacement remains unverified in those web paths.
+
+For a held pointer gesture, Kotlin reproduced a replacement-row move in
+ListWithDetail before its row identity fix. React Ant Design and Vue Ant
+Design and shadcn have position-keyed list rows. Svelte Flowbite uses the
+binding's row keys, and Skeleton and shadcn key rows by item value. Those
+source observations leave pointer release after replacement unverified in
+the web galleries. The local browser comparison could not load the nine
+web distribution entry points, which were absent from the sibling builds.
+
+[Array controls web galleries](local/examples-audit/1280/array-controls/en/) ·
+[Kotlin Sessions table captures](local/examples-audit/states/kotlin-table-sizing/)
+
 ## Expandable array pagination in Kotlin
 
 The Kotlin comparison uses the Expandable tab of the shipped Array controls
@@ -818,6 +856,96 @@ attachments in the idle state.
 [Nine web references](local/examples-audit/1280/file-control/en/) and
 [Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#empty-chooser-results).
 
+## Kotlin file URI encoding
+
+The mounted Chromium adapters use native File objects and FileReader to
+check the File control's URI encoding in Material and Cupertino. The
+checks cover the schema-derived chooser hint, an empty override, the
+selected media type, the fallback media type, and zero-byte files. The
+standalone Kotlin/JS and Kotlin/Wasm demos exercise Supplier logo on
+Single-file encodings and verify the committed data after selection and
+dismissal. The nine web gallery captures show the initial Multiple files
+tab.
+
+[File control galleries](local/examples-audit/1280/file-control/en/) and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#media-type-in-saved-data-uris).
+
+## Kotlin composed file-cell limits
+
+The mounted Material and Cupertino table adapters use a referenced URI
+item schema and a locally referenced attachment cap in an `allOf` branch.
+They keep the allowed files in chooser order, report the rejected file
+beside Clear, and name each removal action for its attachment. The
+restricted picker protects the attachment required by `contains`.
+Validation-only mode saves the excess file and reports a schema error.
+The Vue browser sources exercise the same composed count and removal
+interaction. The archived galleries show the initial File control tab.
+
+[File control galleries](local/examples-audit/1280/file-control/en/) and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#composed-file-cell-limits).
+
+## Kotlin accepted file-size errors
+
+Material and Cupertino publish accepted file-size errors in scalar fields,
+array fields and compact table cells. The mounted cases cover explicit
+`propagateErrors: false`, chooser dismissal, array attachment removal,
+and host errors that stay owned separately during table reordering.
+
+The React, Svelte and Vue shared file sources publish accepted size issues
+independently of that option. Lit's shared field displays a size message
+computed from the encoded value; the source audit found no corresponding
+publication to combined validity. These are source findings for the
+web renderer families.
+
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#accepted-file-size-errors).
+
+## Kotlin composed attachment uniqueness
+
+The mounted table cell fixture checks a locally referenced
+`uniqueItems: true` alongside a mandatory branch with `uniqueItems: false`.
+Material and Cupertino skip duplicate encoded values already attached or
+encountered in the same selection. Files with the same name and different
+encoded values are saved together. A duplicate-only selection leaves the
+saved data and schema validity intact.
+
+Vue derives uniqueness from mandatory schema fragments. The React and
+Svelte file array paths read uniqueness from the schema supplied to the
+control. Their mounted behavior for this reference fixture is unverified.
+
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#composed-attachment-uniqueness) ·
+[Vue constraints](../../jsonforms-vue-renderers/packages/jsonforms-vue-renderer-common/src/collections/arrayItemConstraints.ts) ·
+[React file array](../../jsonforms-react-renderers/packages/jsonforms-react-renderer-common/src/controls/FileArrayInput.tsx) ·
+[Svelte file control](../../jsonforms-svelte/packages/jsonforms-svelte-extended/src/lib/file/fileControl.svelte.ts).
+
+## Kotlin independent attachment matching constraints
+
+The File control and its native table cell exercise two mandatory
+`contains` clauses with only one satisfied. Material and Cupertino keep
+the required match and allow removal of an unrelated attachment. The
+existing missing-match error remains visible to the host. A companion
+case removes an attachment that matches only an `anyOf` alternative,
+preserves the mandatory match, and reports the new schema error.
+Vue's shared guard tests cover both conjunctions and alternatives. The
+archived File control screenshots show the authored initial fixture.
+
+[File control galleries](local/examples-audit/1280/file-control/en/) and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#independent-attachment-matching-constraints).
+
+## Kotlin attachment field overflow
+
+The archived File control galleries show one stored attachment per field.
+The Kotlin overflow fixture uses 20 named attachments in the same ordinary
+picker and checks the next field's position, both forms of cancellation,
+and removal at the bottom of the list. The resting layout still uses the
+existing framed picker and filename chips.
+
+The React, Svelte, Vue and Lit file source inspections found bounded
+attachment regions. The archived gallery states do not exercise overflow
+or show the in-progress Cancel action.
+
+[File control galleries](local/examples-audit/1280/file-control/en/) and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#ordinary-attachment-field-overflow).
+
 ## Kotlin compact file picker accessibility
 
 The 760 px Material and Cupertino captures use two rows with matching stored
@@ -947,6 +1075,19 @@ viewport, allocated field width, locale, and keyboard action.
 [Kotlin before and after captures](local/examples-audit/states/kotlin-otp-caret/),
 and [Kotlin verification](../../jsonforms-kotlin/docs/conformance/status.md#keyboard-scrolling-in-narrow-verification-codes).
 
+## Kotlin verification-code accessible value
+
+The matched 132 px Kotlin captures are byte-identical in the initial
+masked state and in the revealed state with the caret at the last digit.
+Chromium previously identified the editor as a list. The field now has
+its own textbox role and reports the entire revealed code, including the
+leading zero outside the scrolled strip. Hide masks the code again, and
+moving the caret or toggling visibility makes no form writes.
+
+[Matched Kotlin captures](local/examples-audit/states/kotlin-otp-accessible/),
+[Password control galleries](local/examples-audit/420/password-control/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#segmented-verification-code-accessibility).
+
 ## Kotlin password masking after document replacement
 
 The nine Password control galleries show a masked field when it first opens.
@@ -961,6 +1102,20 @@ captures do not exercise an explicit document replacement.
 [Web gallery references](local/examples-audit/420/password-control/en/),
 [Kotlin captures](local/examples-audit/states/kotlin-password-owner/),
 and [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#password-reveal-ownership).
+
+## Kotlin password keyboard actions and accessible value
+
+All nine narrow Password control galleries show the eye inside the field.
+The Kotlin captures use the same example at 420 px. The masked before and
+after captures match in both families. The revealed captures differ only
+in the eye button's animated focus highlight. Chromium verifies the change
+in the accessibility tree. Reveal exposes the value, Hide obscures it
+again, and neither action writes data. Clear remains the next keyboard
+action and returns focus to the same text editor.
+
+[Matched Kotlin captures](local/examples-audit/states/kotlin-password-keyboard/),
+[narrow web references](local/examples-audit/420/password-control/en/), and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#password-keyboard-actions-and-accessible-value).
 
 ## Kotlin rapid table column resize
 
@@ -1142,6 +1297,47 @@ the archived web gallery state.
 [Label interpolation galleries](local/examples-audit/1280/label-interpolation/en/), and
 [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#multiline-markdown-label-substitution).
 
+## Kotlin Markdown reference destinations
+
+The mounted Kotlin fixtures exercise direct URLs and embedded components in
+reference definitions whose destinations start on the next line. Both
+Material and Cupertino apply the host URL policy to the resolved destination.
+The archived Label interpolation images show the default tab.
+
+React, Vue and Lit consult parsed links when handling interpolated URL
+slots. Svelte's shared substitution code recognizes inline-link destinations
+and does not track reference definitions. The source audit and the
+archived images do not establish mounted results for those adapters.
+
+[Label interpolation galleries](local/examples-audit/1280/label-interpolation/en/) and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#markdown-reference-destinations).
+
+## Kotlin Markdown reference scope
+
+The Kotlin fixtures use a reference before its first definition, which
+appears inside a list or extended-profile quote. A duplicate at the root
+has a different destination. The tests check the selected destination and
+that a URL policy change leaves the visible label while refusing the link.
+
+A standalone probe of the installed React, Svelte, Vue and Lit Markdown
+parsers selected the first destination with static values. That probe
+does not exercise interpolation or the mounted web renderer adapters.
+
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#markdown-reference-document-scope).
+
+## Kotlin quoted Markdown reference destinations
+
+The extended-profile fixtures cover destinations on continuation lines in
+a plain quote, a nested quote and a quote inside a list. The Kotlin tests
+check the destination and URL policy while preserving ordinary prose and
+code. The installed React, Svelte and Vue parsers selected the expected
+destinations in a standalone probe with substituted values supplied
+directly. The probe did not mount those adapters. Lit uses basic Markdown
+without blockquotes.
+
+[Label interpolation galleries](local/examples-audit/1280/label-interpolation/en/) and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#quoted-markdown-reference-destinations).
+
 ## Kotlin file feedback in a clipped table cell
 
 The nine File control galleries show the default Multiple files tab.
@@ -1155,6 +1351,52 @@ The archived web images do not exercise a failed read in a table cell.
 [Kotlin compact file captures](local/examples-audit/states/kotlin-compact-file-feedback-reveal/),
 [File control galleries](local/examples-audit/1280/file-control/en/), and
 [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#compact-file-feedback-in-a-clipped-table).
+
+## Kotlin attachment removal after replacement
+
+The File control galleries show saved attachments and their ordinary
+controls. The Kotlin regression holds a removal button through host
+replacement, then releases it over the current button. The same action is
+exercised in the ordinary field and a table cell.
+
+The React file chooser controls expose explicit Clear handlers. The
+shared Svelte and Vue attachment lists key entries by index. Source
+inspection leaves the held-pointer replacement behavior in those web
+adapters unverified.
+
+[Web file galleries](local/examples-audit/1280/file-control/en/) ·
+[Kotlin compact file gallery](local/examples-audit/states/kotlin-compact-file-feedback-reveal/)
+
+## Kotlin recursive tree child removal
+
+The fixture adds a mandatory `contains` rule in the active folder branch.
+It compares deletion in the sidebar and in the selected folder's child
+editor, using the sole matching file and a removable sibling folder. The
+existing Tree editor galleries provide the initial layout reference.
+
+Vue's shared recursive tree applies its collection match guard in both
+places. The inspected React and Svelte sidebar code checks the child count
+and read-only state. This is a source comparison, with no new mounted
+evidence for those adapters.
+
+[Recursive tree galleries](local/examples-audit/states/recursive-policy/1280/recursive-tree/) and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#recursive-tree-required-child-matches).
+
+## Kotlin recursive tree Rename focus
+
+The Kotlin fixture opens Rename on `readme.txt` while Archive remains
+selected. The same dialog receives keyboard focus when it opens.
+Escape discards the draft, and Cancel or Apply returns focus to
+the originating Rename action. The existing Tree editor galleries
+provide the resting layout for comparison.
+
+Source inspection found autofocus on the React rename inputs and
+an explicit input selection step in Vue. The Svelte row handles Escape
+and Enter from its inline editor. Focus restoration for the same
+interaction remains unverified in those web adapters.
+
+[Recursive tree galleries](local/examples-audit/states/recursive-policy/1280/recursive-tree/) and
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#recursive-tree-rename-focus).
 
 ## Kotlin recursive tree focus after deletion
 

@@ -1439,6 +1439,25 @@
     }
   },
   {
+    "id": "file-accepted-size-error-with-propagation-disabled",
+    "section": "18.18.4 and P20",
+    "input": {
+      "presentations": ["scalar", "array", "array file cell"],
+      "options": {"formatMaximum": 1, "restrict": false, "propagateErrors": false},
+      "file": {"name": "large.txt", "mediaType": "text/plain", "base64": "QUJD"},
+      "actions": ["Attach the file", "Open and dismiss the chooser", "Explicitly remove the attachment"]
+    },
+    "expected": {
+      "selectionWrites": 1,
+      "ownedSizeErrorsAfterSelection": 1,
+      "validAfterSelection": false,
+      "cancellationWrites": 0,
+      "ownedSizeErrorsAfterCancellation": 1,
+      "ownedSizeErrorsAfterRemoval": 0,
+      "hostErrorsPreserved": true
+    }
+  },
+  {
     "id": "file-size-error-follows-current-position",
     "section": "15.5, 18.27 and P20",
     "input": {
@@ -1711,6 +1730,78 @@
       "emphasis": "Name: Northwind\n\nBooks &amp; Co.",
       "links": [{"label": "Help", "target": "/help"}],
       "diagnostics": []
+    }
+  },
+  {
+    "id": "markdown-reference-destination-next-line",
+    "section": "9.4 and 10",
+    "input": {
+      "markup": "markdown",
+      "label": "View report",
+      "templates": [
+        "[View report][report]\n\n[report]:\n  {url}",
+        "[View report][report]\n\n[report]:\n  <https://example.com/{id}/details>",
+        "[View report][report]\r\n\r\n[report]:\r\n  <{url}>"
+      ],
+      "params": {"url": "https://example.com/report?q=1", "id": "report?q=1"},
+      "blockedValue": "javascript:alert(1)"
+    },
+    "expected": {
+      "destinations": [
+        "https://example.com/report?q=1",
+        "https://example.com/report%3Fq%3D1/details",
+        "https://example.com/report?q=1"
+      ],
+      "blockedDestination": true,
+      "literalReferenceSuffixVisible": false,
+      "writes": 0
+    }
+  },
+  {
+    "id": "markdown-reference-quoted-continuation",
+    "section": "9.4 and 10",
+    "input": {
+      "label": "View guide",
+      "profile": "extended",
+      "templates": [
+        "[View guide][guide]\n\n> [guide]:\n>  <{url}>",
+        "[View guide][guide]\n\n> > [guide]:\n> >  <https://example.com/{id}/details>",
+        "[View guide][guide]\r\n\r\n- > [guide]:\r\n  >  {url}"
+      ],
+      "params": {"url": "https://example.com/guide?q=1", "id": "guide?q=1"},
+      "allowedSchemes": ["https"],
+      "changedAllowedSchemes": ["mailto"]
+    },
+    "expected": {
+      "destinations": [
+        "https://example.com/guide?q=1",
+        "https://example.com/guide%3Fq%3D1/details",
+        "https://example.com/guide?q=1"
+      ],
+      "referenceSyntaxVisible": false,
+      "policyDiagnostic": "markup.urlRefused",
+      "writes": 0
+    }
+  },
+  {
+    "id": "markdown-reference-document-scope",
+    "section": "9.4 and 10",
+    "input": {
+      "label": "View guide",
+      "templates": {
+        "basic": "[View guide][guide]\n\n- Resources\n\n  [GUIDE]: <{url}>\n\n[guide]: mailto:later@example.com",
+        "extended": "[View guide][guide]\n\n> Resources\n>\n> [GUIDE]: <{url}>\n\n[guide]: mailto:later@example.com"
+      },
+      "params": {"url": "https://example.com/guide"},
+      "allowedSchemes": ["https"],
+      "changedAllowedSchemes": ["mailto"]
+    },
+    "expected": {
+      "destination": "https://example.com/guide",
+      "referenceSyntaxVisible": false,
+      "policyDiagnostic": "markup.urlRefused",
+      "usesLaterDefinitionAfterRefusal": false,
+      "writes": 0
     }
   },
   {
@@ -2704,6 +2795,9 @@
       "lastCharacterVisibleAtEnd": true,
       "firstCharacterVisibleOnReturn": true,
       "actionsStayVisible": true,
+      "accessibleCodeMaskedInitially": true,
+      "accessibleCodeRevealedInOrder": true,
+      "accessibleCodeMaskedAfterHide": true,
       "dataWrites": 0
     }
   },
@@ -2736,6 +2830,8 @@
       "clearHiddenBeforeFocus": true,
       "accessibleValueMaskedBeforeReveal": true,
       "keyboardRevealsPassword": true,
+      "accessibleValueMatchesRevealedText": true,
+      "accessibleValueMaskedAfterHide": true,
       "clearRemainsReachableFromReveal": true,
       "revealMovesNoData": true,
       "clearRemovesStoredValue": true,
@@ -6554,6 +6650,100 @@
     }
   },
   {
+    "id": "file-picker-composed-cell-counts",
+    "section": "15.5 and 18.18.4",
+    "input": {
+      "initial": "data:image/png;base64,bG9nbw==",
+      "files": [{"name":"a.png","text":"a"},{"name":"b.png","text":"b"},{"name":"extra.png","text":"extra"}],
+      "minimum": 1,
+      "maximum": 3
+    },
+    "expected": {
+      "attachments": ["data:image/png;base64,bG9nbw==","data:image/png;base64,YQ==","data:image/png;base64,Yg=="],
+      "attachmentInContainsCannotBeRemoved": true,
+      "clearAllDisabled": true,
+      "localCountWarning": true,
+      "formWrites": 1,
+      "validationOnly": {
+        "appended": "data:image/png;base64,ZXh0cmE=",
+        "requiredAttachmentCanBeRemoved": true,
+        "schemaErrorCount": 1,
+        "formWrites": 2
+      }
+    }
+  },
+  {
+    "id": "file-picker-composed-uniqueness",
+    "section": "18.18.4",
+    "input": {
+      "initial": "data:image/png;base64,bG9nbw==",
+      "files": [
+        {"name":"renamed.png","text":"logo"},
+        {"name":"new.png","text":"a"},
+        {"name":"another-name.png","text":"a"},
+        {"name":"new.png","text":"b"}
+      ],
+      "restrict": false
+    },
+    "expected": {
+      "attachments": ["data:image/png;base64,bG9nbw==","data:image/png;base64,YQ==","data:image/png;base64,Yg=="],
+      "localDuplicateWarning": true,
+      "schemaErrorCount": 0,
+      "additionalErrorCount": 0,
+      "formWrites": 1,
+      "duplicateOnlyWrites": 0
+    }
+  },
+  {
+    "id": "contains-removal-preserves-other-minima",
+    "section": "18.10",
+    "input": {
+      "schema": {
+        "type": "array",
+        "items": {"type": "string", "format": "uri"},
+        "allOf": [
+          {"contains": {"const": "data:image/png;base64,YQ=="}},
+          {"contains": {"const": "data:image/png;base64,Yg=="}}
+        ]
+      },
+      "attachments": ["data:image/png;base64,YQ==", "data:image/png;base64,Yw=="]
+    },
+    "expected": {
+      "initiallyValid": false,
+      "removeFirstAllowed": false,
+      "removeSecondAllowed": true,
+      "clearAllAllowed": false,
+      "remaining": ["data:image/png;base64,YQ=="],
+      "schemaErrorCountUnchanged": true,
+      "formWrites": 1
+    }
+  },
+  {
+    "id": "contains-removal-leaves-alternative-validation",
+    "section": "18.10",
+    "input": {
+      "schema": {
+        "type": "array",
+        "items": {"type": "string", "format": "uri"},
+        "contains": {"const": "data:image/png;base64,YQ=="},
+        "anyOf": [
+          {"contains": {"const": "data:image/png;base64,Yg=="}},
+          {"minItems": 4}
+        ]
+      },
+      "attachments": ["data:image/png;base64,YQ==", "data:image/png;base64,Yg=="]
+    },
+    "expected": {
+      "initiallyValid": true,
+      "removeFirstAllowed": false,
+      "removeSecondAllowed": true,
+      "clearAllAllowed": false,
+      "remaining": ["data:image/png;base64,YQ=="],
+      "schemaErrorCountUnchanged": false,
+      "formWrites": 1
+    }
+  },
+  {
     "id": "web-component-font-import-order",
     "section": "Shadow DOM styles can hide font-loading failures",
     "input": {
@@ -6988,6 +7178,46 @@
       "focusedNodeAfterConfirmedDelete": "Archive",
       "writesAfterCancel": 0,
       "writesAfterConfirm": 1
+    }
+  },
+  {
+    "id": "recursive-tree-focus-after-rename",
+    "section": "Recursive node tree presentation",
+    "input": {
+      "fixture": "recursive-tree",
+      "selectedNode": "Archive",
+      "targetNode": "readme.txt",
+      "discardedName": "discarded.txt",
+      "appliedName": "updated.txt"
+    },
+    "expected": {
+      "dialogInputFocused": true,
+      "focusedActionAfterCancel": "Rename node",
+      "focusedActionAfterApply": "Rename node",
+      "selectedDetailAfterCancelAndApply": "Archive",
+      "writesAfterCancel": 0,
+      "writesAfterApply": 1
+    }
+  },
+  {
+    "id": "recursive-tree-preserves-required-child-match",
+    "section": "Recursive node tree presentation",
+    "input": {
+      "fixture": "recursive-tree",
+      "requiredChild": "readme.txt",
+      "otherChild": "Archive",
+      "collectionConstraint": {
+        "allOf": [{"contains": {"properties": {"kind": {"const": "file"}}, "required": ["kind"]}}]
+      }
+    },
+    "expected": {
+      "requiredSidebarDeleteAvailable": false,
+      "requiredDetailDeleteEnabled": false,
+      "otherDeleteAvailable": true,
+      "writesWhileRestricted": 0,
+      "remainingAfterUnrestrictedDelete": ["Archive"],
+      "collectionValidationError": true,
+      "unrestrictedDeleteWrites": 1
     }
   },
   {
@@ -10243,6 +10473,100 @@
       "pending": false,
       "formWrites": 0,
       "explicitClearWrites": 1
+    }
+  },
+  {
+    "id": "ordinary-file-picker-bounded-attachments",
+    "section": "18.18.4",
+    "input": {
+      "schema": {"type": "array", "items": {"type": "string", "format": "binary"}},
+      "attachmentCount": 20,
+      "filenamePattern": "attachment-{number}.txt",
+      "narrowWidth": 300,
+      "resizeDuringRead": {"attachmentCount": 8, "initialWidth": 850},
+      "actions": ["Open and dismiss the chooser", "Start a read and use the visible Cancel action", "Repeat with a list that first overflows after narrowing the field", "Reveal and remove the last attachment", "Reveal and activate Clear all"]
+    },
+    "expected": {
+      "frameHeightBounded": true,
+      "cancelVisibleDuringRead": true,
+      "cancelWrites": 0,
+      "remainingAfterRemove": 19,
+      "remainingAfterClear": 0,
+      "explicitWrites": 2
+    }
+  },
+  {
+    "id": "compact-choice-first-activation",
+    "section": "18.14",
+    "input": {
+      "columnHeading": "Delivery choice",
+      "choices": [1, "1"],
+      "storedValue": 42,
+      "selectedValue": "1",
+      "actions": [
+        "Read the unfocused choice editor and saved-value feedback",
+        "Press the trigger and allow a render before releasing it",
+        "Select the string option"
+      ]
+    },
+    "expected": {
+      "accessibleLabel": "Delivery choice",
+      "opensOnFirstActivation": true,
+      "writesOnOpen": 0,
+      "finalValue": "1",
+      "totalWrites": 1
+    }
+  },
+  {
+    "id": "array-move-rejects-obsolete-row-order",
+    "section": "18.21",
+    "input": {
+      "presentations": ["table", "expandable", "ListWithDetail"],
+      "showSortButtons": true,
+      "initialRows": ["Ada", "Jean", "Mai"],
+      "replacementRows": ["New", "Other", "End"],
+      "actions": [
+        "Retain the first row's Move down action",
+        "Replace the collection with the replacement rows",
+        "Invoke the retained action",
+        "Invoke the replacement first row's current Move down action twice before rendering"
+      ]
+    },
+    "expected": {
+      "rowsAfterObsoleteAction": ["New", "Other", "End"],
+      "writesAfterObsoleteAction": 0,
+      "finalRows": ["Other", "New", "End"],
+      "totalWrites": 1
+    }
+  },
+  {
+    "id": "category-tabs-recover-focus-after-panel-hide",
+    "section": "8.6",
+    "input": {
+      "conditionalTab": "Business",
+      "remainingTab": "Contact",
+      "focusBeforeHide": ["active panel", "control inside active panel", "external control"]
+    },
+    "expected": {
+      "selectedTab": "Contact",
+      "focusAfterHide": ["Contact", "Contact", "external control"],
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "file-mutation-rejects-replaced-attachment",
+    "section": "18.18.4",
+    "input": {
+      "initialFile": "data:text/plain;filename=old.txt;base64,YQ==",
+      "replacementFile": "data:text/plain;filename=new.txt;base64,Yg==",
+      "actions": ["Clear", "Remove", "Clear all"],
+      "replacementKinds": ["changed value", "equal value"],
+      "gesture": "Hold the pointer on the action, replace the host document, then release after it renders."
+    },
+    "expected": {
+      "replacementAttachmentsPreserved": true,
+      "writesOnRelease": 0,
+      "freshActionWrites": 1
     }
   },
   {

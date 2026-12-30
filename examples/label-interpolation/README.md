@@ -20,6 +20,18 @@ as literal text and reports an interpolation diagnostic. With
 `[{title}][fixed]`, the authored `fixed` identifier still creates a
 link with the substituted title.
 
+Move a reference definition's destination to the next line. A destination
+that consists of one URL parameter still uses the entire URL. An identifier
+embedded in an authored destination still uses component encoding. Repeat
+with CRLF line endings and with a URL rejected by the host policy.
+In the extended profile, repeat inside a blockquote with a quote marker on
+both lines.
+
+Place the first definition inside a list or an extended-profile quote and a
+second definition with the same identifier at the top level. A link above
+both resolves to the first definition. If policy refuses that destination,
+the link label stays visible.
+
 Put a value containing backticks, backslashes and link-like text inside
 an authored code span or fence. The punctuation stays visible as code.
 A link authored after the code remains separate and interactive.

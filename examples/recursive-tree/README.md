@@ -81,6 +81,17 @@ replacement document with equal data closes any open delete confirmation.
 Open a fresh confirmation to delete an eligible child. Try an empty name
 in the rename dialog and check that it preserves the saved name.
 
+Require the Folder's child collection to contain a file. In Documents,
+`readme.txt` is the only matching child. With restriction enabled,
+its Delete action is unavailable in both the sidebar and the child editor,
+while Archive can be removed. With restriction disabled, deleting the file
+leaves Archive and reports the collection validation error.
+
+Select Archive, then open Rename on the `readme.txt` row using the keyboard.
+The name field receives focus. Type a draft and press Escape, then reopen
+Rename and apply a new name. Both dismissals return focus to the Rename
+action, and Archive stays selected in the detail pane.
+
 With the original example schema, select `notes.txt` under Archive and
 activate its Delete action from the keyboard. Cancel once to check focus on
 the same action. Confirm the next attempt to check that Archive has focus

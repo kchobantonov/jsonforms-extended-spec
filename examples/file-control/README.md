@@ -70,6 +70,11 @@ when you want to remove an attachment. If a file takes long enough to show
 progress, use Cancel there to stop the read and check that the previous
 attachment or list is still present.
 
+Hold the pointer down on Clear, Clear all or Remove, and have the host
+replace the document before release. Check that the replacement attachment
+survives, even when the host republishes the same encoded value. A fresh
+click removes the attachment covered by the action.
+
 With an embedding that can simulate a chooser launch error, reject the
 attempt before any file is read. Check that the saved attachment remains,
 the control reports the failure, and a new chooser attempt works.
@@ -87,9 +92,14 @@ the previous committed attachment and its validity intact while showing a local
 warning naming the refused file. A failed read likewise leaves the committed
 value intact and shows a local error. Reopen and dismiss the chooser while
 that error is visible. The previous error and attachment should both stay.
+For a long attachment list, narrow the field and check that its height is
+bounded. Scroll to the last attachment and verify that its Remove action
+and Clear all are still reachable.
+
 With `restrict: false`, an accepted file
 outside a size bound is stored but contributes an owned size error to form
-validity. Try each case with an already valid attachment and check that local
+validity, including in table cells and with `propagateErrors: false`. Try each
+case with an already valid attachment and check that local
 operation feedback does not become an additional error.
 
 ## Fallback behavior
@@ -122,7 +132,22 @@ stays in place.
 On the Supplier logo control, set UI `accept` to `""` and select a PDF.
 If the platform can determine the selected file's media type, the saved
 data URI starts with `data:application/pdf`. An unknown file type falls back
-to `application/octet-stream`.
+to `application/octet-stream`. If the field permits a zero-byte file, the
+selection still stores a data URI with its media type and an empty base64
+payload. Dismissing the chooser keeps the previous value.
+
+In a restricted table cell, verify that attachment count limits in mandatory
+`allOf` branches apply to the whole batch. Check that the Remove action names
+its attachment and that an attachment required by a satisfied `contains`
+minimum stays in the list.
+
+With two required attachment matches declared in separate `allOf` branches,
+start with only one match present plus an unrelated attachment.
+Check that Remove and Clear all cannot drop the only required match.
+Removing the unrelated file keeps the existing missing-match validation.
+Try a mandatory match alongside an `anyOf` match and remove the file that
+only satisfies the alternative. The change can expose a schema error,
+while the mandatory match stays protected.
 
 Schema validation modes control schema-error presentation; they do not supply
 missing file validation or change the stored representation.
@@ -166,6 +191,11 @@ The restricted example prevents count violations; the validation-only example
 allows them and exposes normal schema errors. Related files also demonstrates
 an array-valued file cell in both table presentations. Remove files individually;
 the selected batch is appended in chooser order.
+
+For an array with `uniqueItems: true`, select a renamed copy of an
+attached URI file along with two new files that share a name but have
+different contents. The renamed copy has the same encoded value and is
+skipped. Both new files are appended.
 
 
 ## Feature navigation

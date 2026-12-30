@@ -1385,6 +1385,9 @@ panel a sequential focus stop when it has no focusable content or its first
 meaningful content cannot receive focus. If its first meaningful content is
 already focusable, Tab can go directly to that element. Users can continue
 through or past the panel without changing the selected category.
+If the active panel disappears while focus is on it or inside it, move focus
+to the newly selected visible tab. A visibility change must leave focus
+alone when the user is outside the categorization.
 
 | Option | Default and behaviour |
 | --- | --- |
@@ -1766,6 +1769,10 @@ for that check. Never let a closing parenthesis or quote escape the
 destination into surrounding syntax. Sanitization remains independently
 required (§10).
 
+A reference definition can place its destination on the next line, including
+inside a supported blockquote. Apply the same whole-URL and component
+handling there, including when the authored document uses CRLF line endings.
+
 ### 9.4a Styling named substitutions
 
 `options.textParamSpans` is an optional boolean on a Label. Resolve its effective
@@ -2082,8 +2089,12 @@ strikethrough, inline code, links, and ordered and unordered lists.
 Use [CommonMark 0.31.2](https://spec.commonmark.org/0.31.2/) conventions
 for the included constructs, plus [GFM](https://github.github.com/gfm/)
 strikethrough and, in extended mode, tables. Links include reference links
-and angle-bracket autolinks. Do not auto-link bare URLs or enable thematic
-breaks. Preserve hard breaks and treat a soft break as ordinary whitespace.
+and angle-bracket autolinks. A reference definition inside a supported list
+or blockquote applies to the whole Markdown document. The first matching
+authored definition determines the destination. Apply the URL policy to that
+destination without falling through to a later definition on refusal.
+Do not auto-link bare URLs or enable thematic breaks. Preserve hard breaks
+and treat a soft break as ordinary whitespace.
 Neither profile enables indented code blocks. These profiles
 select grammar features and do not require an entire parser implementation.
 
@@ -5004,10 +5015,16 @@ for an empty array — no item need exist for the error to be discoverable.
 
 Under `restrict`, a family SHOULD prevent a discrete deletion that would take
 a satisfied minimum below its required value, **where matching can be
-evaluated reliably**. Evaluate against current data and the validator's own
+evaluated reliably**. Evaluate each applicable minimum independently when
+the schema requires several matches through separate constraints.
+An existing violation of one minimum does not release protection for
+another satisfied minimum. Evaluate against current data and the validator's own
 dialect semantics **without mutating data** through default assignment or
 transforms. Where reliable evaluation is unavailable, retain validation
 feedback and document the limitation rather than guessing which entries match.
+Failures of `contains` inside `anyOf` or `oneOf` alternatives belong to
+normal validation. They do not establish independently required matches
+for deletion.
 
 This does not require blocking every intermediate edit: incomplete edits and
 transferring a status between entries may temporarily violate counts. **Never
@@ -5783,7 +5800,13 @@ a frame that only carries display mode compiles and renders while silently
 losing every cell's validation state.
 
 A hover-only tooltip is unreachable by a screen reader once the inline message
-is suppressed, so the message MUST also be on the accessible name.
+is suppressed. Expose the message with the editor's accessible name, such as
+through an associated description or a named validation indicator.
+
+A compact choice editor keeps its column heading as its accessible label.
+Expose its current or unsupported value and validation feedback alongside that
+label. An initial activation opens the choice menu even if the same
+interaction also focuses the field or reveals Clear.
 
 Cell display mode has no effect on a scalar cell, which draws no chrome for it
 to suppress. It matters for a **control** dispatched inside a cell, and for a
@@ -6577,12 +6600,18 @@ select this renderer.
 
 Array minItems and maxItems govern the total attachment count. With restrict
 enabled, reject an addition that exceeds maxItems and disable removal that
-would violate minItems. With restrict disabled, allow count violations and
-display the normal schema validation feedback. Do not use string minLength or
-maxLength as file-count limits. uniqueItems prevents appending duplicate encoded
-values; without it, duplicates remain separate entries and removal identifies
-one occurrence by position. Each file uses the item schema's encoding and
-file-size constraints; UI file-size options apply to each selected file.
+would violate minItems. Bounds in applicable references and mandatory allOf
+branches constrain the same attachment count. With restrict disabled, allow
+count violations and display the normal schema validation feedback. Do not
+use string minLength or maxLength as file-count limits.
+
+A mandatory uniqueItems constraint, including one in a reference or allOf
+branch, prevents appending duplicate encoded values in both restrict modes.
+Compare with stored attachments and earlier accepted files in the same batch.
+Without the constraint, duplicates remain separate entries and removal
+identifies one occurrence by position. Each file uses the item schema's
+encoding and file-size constraints. UI file-size options apply to each
+selected file.
 
 Commit an accepted batch once after reading it. A file rejected by the
 restricted size check is skipped before reading, and the remaining
@@ -6621,8 +6650,11 @@ avoid a large drop zone or preview gallery. Long filenames should ellipsize
 rather than widen the column, with the full name available on hover and
 keyboard focus. Allow wrapping only within a bounded area; use scrolling or
 an accessible overflow presentation when needed so adding attachments cannot
-grow the row indefinitely. Keep select, remove, and clear-all actions reachable
-when the column is narrow.
+grow the row indefinitely. This applies to ordinary fields as well as compact
+cells. Keep select, remove, and clear-all actions reachable when the field
+is narrow or its attachment list overflows. Keep the pending read's Cancel
+action visible when the picker starts a read, even if some filenames
+are outside the visible area.
 
 Clear-all writes an empty array and, when restrict is enabled, must be disabled
 if minItems is greater than zero. Readonly and clearable apply to both individual
@@ -6699,8 +6731,9 @@ file that is committed does contribute to validity.
 Publish size errors for accepted, size-invalid files through the combined
 additionalErrors integration, not solely local control display text. Own those
 errors per control instance, preserve host errors, and display one localized
-summary beneath an ordinary control or compact feedback in a cell. Include the
-original byte size and constraint/limit information in params as useful. A
+summary beneath an ordinary control or compact feedback in a cell. This
+publication is required even when `propagateErrors` is omitted or false.
+Include the original byte size and constraint/limit information in params as useful. A
 rejected selection and a read/conversion failure that preserves the previous
 value remain local operation feedback, not additionalErrors. Remove stale owned
 size errors when their attachment is replaced or removed. In a file
@@ -6744,6 +6777,9 @@ operation error. Keep the chooser available for retry when editing is allowed.
 This applies regardless of the clear, restriction and item-count settings.
 Use the explicit Clear, Clear all or per-file Remove action to remove committed
 attachments, subject to their existing policies.
+An action applies to the attachment or set of attachments it targeted.
+An explicit host replacement retires an in-progress removal activation,
+including when the replacement contains equal encoded values.
 
 While an asynchronous read is pending, provide an accessible Cancel action.
 Cancel aborts the operation, closes its progress UI, settles pending validity
@@ -7150,6 +7186,8 @@ Start with the value obscured. Provide a keyboard-operable reveal/hide action
 with a localized accessible name, "Show password" or "Hide password", reflecting
 the action it will perform. Toggling changes presentation only: it must not write
 form data, trigger a value-change event, alter validation, or mark the value dirty.
+For a regular password field, expose the value to assistive technology only
+while the user has it revealed. Hiding it obscures the accessible value again.
 Reveal state is local runtime UI state, never serialized into data or UI schema.
 An explicitly replaced document starts masked, including when it has the
 same password or verification-code value. Edits and host updates that retain
@@ -7905,6 +7943,10 @@ during unrelated updates that preserve its target. Retire it when the host repla
 the array without establishing continuity or explicitly replaces the document.
 Reordering changes stored
 array order, not merely visual sorting. Guard handlers as well as visible buttons.
+Apply Move only while its source row and adjacent destination still belong to
+the order that supplied the action. Ignore a delayed action when replacement
+or an earlier mutation has invalidated that order. Apply the same rule to
+Move actions in ordinary tables and ListWithDetail.
 
 Provide keyboard-operable disclosure and actions, localized names/tooltips, and
 expanded-state relationships. Index styling is optional; item identity and errors
@@ -8496,6 +8538,9 @@ a fixed-length code; lower `minLength` permits optional trailing boxes.
 Use separate visible character boxes with normal paste and keyboard navigation.
 The boxes may share one underlying accessible editor when the platform provides
 that presentation. Keep masking, labels, readonly state and string validation.
+Reveal and Hide also control the accessible characters. A shared editor
+exposes the complete revealed code in order, including characters outside
+the current scroll viewport. Hiding masks those characters again.
 Size the boxes and their spacing to fit the field's allocated width whenever
 the characters are still legible and the controls remain usable. If the boxes
 need local horizontal scrolling at smaller widths or for longer codes, keep
@@ -10476,8 +10521,14 @@ forms and have accessible names that identify the branch and the action.
 Following a child link reveals the selected node in the tree.
 Tree rows also expose rename and delete actions. Rename edits the configured
 label property's value, not an object key, and validates the new value against
-its schema. Delete removes the node from its parent's child array and respects
-minItems, read-only ancestors, and deletion confirmation (the mixed catalog).
+its schema. Opening Rename focuses its name input. When a rename dialog closes
+after Cancel or Apply, restore focus to its originating Rename action if the
+same row still exists. Keep the current detail selection. Delete removes the
+node from its parent's child array and respects read-only ancestors and
+deletion confirmation (the mixed catalog). Under `restrict: true`, both
+the sidebar and the selected-node child editor enforce the active collection's
+minimum count and preserve satisfied mandatory `contains` constraints.
+With restriction off, the usual collection validation reports violations.
 The displayed root cannot be deleted. Confirmation rechecks the current target
 and permissions to avoid deleting a replacement node at a reused array index.
 Editing a node preserves sibling data. Node error indicators include descendants

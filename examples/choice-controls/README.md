@@ -65,6 +65,12 @@ in its enum. No radio is selected, the value stays in the data, and validation
 reports it. A renderer must not select the nearest option or clear the field to
 make the widget look valid.
 
+Repeat with a choice in a table column. The column heading remains the
+editor's accessible label while the unsupported value and its feedback
+remain available. Click the unfocused editor once and confirm that opening
+the list leaves the data intact. Choose the intended typed value from two
+options with the same visible label and expect one write.
+
 ### Clear a radio choice
 
 **Processing speed** in Horizontal radio and **Billing department** in

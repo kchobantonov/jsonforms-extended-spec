@@ -157,9 +157,17 @@ root deletion prevention and parent selection after removal. Use the
 [recursive-tree example](../examples/recursive-tree/README.md); publish executed
 adapter results separately from the example's acceptance instructions.
 
+Open Rename from the keyboard on a row other than the selected row. Check
+focus on the name input, dismiss the draft with Escape and reopen it.
+Cancel and Apply should return focus to that row's Rename action without
+selecting the row or moving focus after an unrelated host replacement.
+
 Repeat the delete check at the parent array's minimum count. Verify the
-tree row and the selected-node collection under the same restriction. Keep
-a confirmation open while the host supplies a new equal-valued document.
+tree row and the selected-node collection under the same restriction. Put
+a mandatory `contains` constraint in the active folder branch, then check
+both removal actions for the sole matching child and for a different child.
+With restriction off, the matching child's removal produces a validation
+error. Keep a confirmation open while the host supplies a new equal-valued document.
 The original confirmation must expire and a fresh request must target the
 new occurrence.
 
@@ -216,6 +224,14 @@ Follow [§18.6](spec.md#186-shared-detail-ui-schema-selection) and the
 with `DEFAULT` through the real registry. The
 [array-detail-modes example](../examples/array-detail-modes/README.md) provides
 matching, fallback and inline cases.
+
+With Move actions enabled, retain a test reference to a row's Move down
+action, replace its collection through the host, then invoke the old action.
+Expect zero writes. Invoke the replacement row's current action and verify
+one adjacent swap. Repeat for the table, expandable layout and ListWithDetail.
+Also hold the pointer down on Move, replace the rows, and release after the
+replacement action is visible at the same coordinates. That release must
+leave the replacement rows in order. A fresh click should perform one swap.
 
 ## Editor detail modes and mixed type overrides
 
@@ -282,6 +298,11 @@ occurrence identity separate from filtered indices and data-binding scope. Cache
 immutable discovery and reuse unchanged projections without caching away current
 condition evaluation. See [editor continuity](implementation-pitfalls.md#conditional-filtering-must-preserve-retained-editing-sessions)
 and [bounded static work](implementation-pitfalls.md#conditional-presentation-needs-a-bounded-static-path).
+
+When an active category becomes hidden, detect focus on its header, on its
+panel, or inside the panel before those elements disappear. After the update,
+focus the selected fallback header if the removed category owned focus.
+Leave focus on an external control when it already owns focus.
 
 ## Dynamic presentation in dispatcher registries
 
@@ -362,6 +383,10 @@ cascade. Skip tracking and additional parsing when the effective value is false.
 and the acceptance cases in the [Label example](../examples/label-interpolation/README.md).
 Renderer support remains unverified until an adapter executes the cases.
 
+In extended Markdown, put a reference destination on a second quoted line
+and verify the resolved link and its policy response. Also test a definition
+inside a quote nested in a list. Keep quoted prose and fenced code literal
+where they are outside the reference definition.
 
 ### Conditional discovery and object eligibility
 
@@ -478,6 +503,10 @@ keep schema-driven storage independent of presentation. The file-control example
 uses this path for its logo. Behavior vectors describe proposed acceptance;
 executed renderer tests must be recorded separately.
 
+For browser ports, exercise the native file reader even when the test
+supplies the chooser result. Check the saved URI for known and unknown
+media types and for an allowed zero-byte file. An empty file has a
+selection and a media header. A dismissed chooser has no selection.
 
 Verify explicit file selection through array mode, cell dispatch, adornment
 capability and grid filename filtering, not just scalar tester ranking. See the
@@ -485,7 +514,9 @@ capability and grid filename filtering, not just scalar tester ranking. See the
 Inspect the focusable picker in two rows with the same column heading. Move
 a file error to the other row and verify that the accessible name stays the
 same while the error description moves. Include an error on one attachment
-inside a multiple-file cell.
+inside a multiple-file cell. With `restrict: false` and
+`propagateErrors: false`, commit an oversized file and verify that the
+combined validity includes its owned size error.
 
 Test chooser dismissal with an existing scalar attachment and with a populated
 array. Exercise native cancellation and an empty selection result. Verify
@@ -496,6 +527,12 @@ cancel it through the progress UI.
 Check that the saved attachment's error and the form's additional error
 count remain present while the replacement is pending and after Cancel.
 Verify that a late completion cannot publish data. Exercise explicit Clear separately. See [P20](implementation-pitfalls.md#p20--file-operation-feedback-follows-committed-data).
+
+For Clear, Clear all and an attachment's Remove button, hold the pointer
+down while the host replaces the document. Release after the replacement
+has rendered. Check that the replacement attachments survive and that a
+fresh click still works. Include an explicit replacement that supplies the
+same encoded attachments.
 
 Pass cancellation through to the file reader. For a native reader that can
 only check cancellation between chunks, hold one chunk open, cancel, and
@@ -541,6 +578,15 @@ widths and that the draft and accepted preview fit with the same proportions.
 Check that read-only shows only the preview
 and that an unsupported value gets readable feedback and stays available to
 repair.
+
+## Compact choice activation
+
+Mount a table choice with the current value outside the option set. Check
+that assistive technology can identify the column and read the current value
+and feedback. From an unfocused field, press and release the pointer with a
+render between them. The menu should open without writing data. Select one
+option with the same display label as a different typed value and check
+that exactly one write commits the selected type.
 
 ## Slider stepping and committing
 

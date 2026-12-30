@@ -416,6 +416,17 @@ committing. Cancelling preserves the selection and values. After accepting,
 check for a single write and that the detail pane still shows its selected row
 if that row survived.
 
+When mandatory branches have separate `contains` constraints, compare
+violations by their schema locations at the array's data path. One
+already-missing match can otherwise let a deletion remove a different
+required item. Check that deleting an unrelated item still works and
+leaves the existing validation error in place.
+
+Also test a mandatory minimum alongside `anyOf` or `oneOf`. Removing an
+item that matches only an alternative can leave the array invalid.
+Its alternative-branch errors should surface through validation while
+the mandatory minimum still protects its required item.
+
 Apply authored width limits to the column layout. An HTML table may allocate
 extra width to that column. Applying the limit again to the nested editor leaves
 a gap even when the editor uses `width: 100%`. Measure the visible field against
@@ -1493,7 +1504,8 @@ file with restriction disabled and show only transient local feedback.
 the committed value and its validity, and show a local warning. A read or
 conversion failure likewise preserves the committed value and shows a local
 error. An unrestricted file that is successfully stored with a known invalid
-original byte size contributes an owned size error. Pending reads participate
+original byte size contributes an owned size error in ordinary fields and
+compact table cells, including when `propagateErrors` is false. Pending reads participate
 in command validity; imported encoded values have no inferred byte-size result.
 If a native progress dialog sends delayed visibility notifications, keep the
 active file read authoritative. A platform read failure or quick success must
@@ -2548,6 +2560,17 @@ cancel once and check focus on the original action. Confirm on the next
 attempt and check focus on the parent's sidebar control. Include a sibling
 that still exists at the old row index so selection cannot follow that index.
 
+Apply the same required-match checks in the recursive sidebar and the
+selected-node child editor. Evaluate `contains` in the active collection
+schema. Diagnoses from an unrelated alternative of the parent `oneOf`
+do not describe the collection's removal policy.
+
+For a recursive-tree Rename dialog, focus the name field when it mounts
+and restore the invoking action once the dialog leaves the focus hierarchy.
+Cancel a draft on an unselected row, then repeat with Apply. The selected
+detail stays put. A host change that retires the target must also retire
+the focus request.
+
 A rejected inline Rename keeps its draft open and reports the name error
 beside the input. Check an already-invalid saved key, a sibling collision,
 an invalid proposed name, a locale switch and a subsequent valid rename.
@@ -2868,6 +2891,18 @@ adornments. Preserve schema-driven encoding and original form data. URI alone
 remains ordinary URI editing; options cannot turn non-string/tuple/boolean items
 into file arrays. Explicit presentation must outrank generic string editing.
 
+Check attachment count bounds inside mandatory allOf branches, including a
+referenced bound. The picker should accept the eligible files up to that
+limit and retain any attachment required by a satisfied contains minimum
+where the validator can evaluate it. Name each compact Remove action for
+its attachment so keyboard users can tell the actions apart.
+
+For a mandatory `uniqueItems` constraint, compare the encoded values
+in storage and within the new batch. A filename can change while the
+encoded value stays identical, and two files with the same name can have
+different encoded values. Check a referenced uniqueness constraint as
+well as one declared directly on the array.
+
 When a custom picker presents committed attachments, keep the picker, filename
 or filename chips, and available remove and clear actions together in the
 themed field. A native chooser may be hidden behind the picker button so its
@@ -2876,7 +2911,16 @@ attachments. Keep the picker and removal actions independently keyboard
 accessible. A restricted minimum can disable removal of the last required
 attachment. Keep the field frame around the attachment list and actions when
 they need another line. Cancelling the chooser or a pending read preserves the
-committed attachments shown in the field.
+committed attachments shown in the field. A reused Remove or Clear button
+can receive the release for an obsolete press. Retire the action on an
+explicit host replacement, including an equal-valued replacement.
+
+Exercise a populated picker with enough long filenames to exceed the visible
+area. Verify that the frame stops growing and that scrolling or keyboard
+navigation reaches the last attachment's Remove action and Clear all. Start a
+read and verify that Cancel is visible from the picker. Keep the stored
+attachments and their order through chooser dismissal and read cancellation.
+
 In a narrow table, test a picker failure in a column partly outside the
 viewport. The warning and adjacent Clear action should be reachable together.
 Scrolling only the cell's internal action row can still leave the warning
@@ -3148,6 +3192,11 @@ the user edits it.
 
 ## Clear actions and choices that disappear
 
+Revealing Clear or updating focus after pointer-down can re-render a choice
+before pointer-up. Keep the trigger's active gesture and callback stable
+through that render. A focus check or a synthetic semantic click alone can
+miss the cancelled first pointer activation.
+
 Use local `clearable`, then `config.clearable`, then the presentation default.
 An imported non-boolean setting falls through to the next source. In a
 composite cell, a local string `"true"` must leave an explicit form-wide
@@ -3246,6 +3295,19 @@ and an authored `array.itemActions` Slot. Verify the first enabled Move down
 with an actual pointer or touch event and with keyboard or accessibility
 activation on a fresh form. Each activation reorders once and retains every
 item. Semantic invocation alone cannot establish physical hit testing.
+
+## Move actions belong to a particular row order
+
+A queued Move may still hold an index when a later document supplies a
+different row at that index. Check the originating row order again at
+execution, before dispatching the move or adjusting local selection. An
+earlier accepted move can also invalidate the captured order before the
+renderer has published fresh actions.
+An index-keyed button can also keep an in-progress pointer gesture alive
+after replacement and call its new event handler on release. Keep action
+identity tied to the source row and the adjacent destination. Verify the
+press and release across a real mounted replacement with the new button in
+the same position.
 
 ## Composed item slots need a sequence-capable parent region
 
@@ -3420,6 +3482,15 @@ See `categorization-initial-reference-diagnostics` in the
 [behavior suite](../conformance/behavior.json).
 
 ## Password reveal follows the document owner
+
+Check the ordinary password editor's accessible value when toggling visibility.
+The eye icon and rendered text can update while an accessibility mirror still
+reports stale bullets or stale revealed text. Verify both directions without
+recreating the editor or losing keyboard access to Clear.
+For segmented verification codes, check the underlying editor as well as the
+visible boxes. Revealing the painted digits alone can leave the accessible
+editor masked. A shared editor needs the entire revealed value, even when
+some boxes are scrolled out of view.
 
 A password field can stay mounted at the same path while the host explicitly
 replaces its document. Reset its reveal state as part of that ownership
@@ -3782,6 +3853,16 @@ Keep a whole interpolated URL intact until policy evaluation. When the URL has
 authored surrounding text, encode interpolated values as components before
 applying policy. Exercise both destinations even when the interpolation comes
 through a declared text parameter or a dynamic overlay.
+Include a Markdown reference definition with its destination on a second
+line. Use the parser's destination boundaries, including an optional angle
+wrapper, to distinguish a whole URL from a substituted component.
+In the extended profile, repeat inside a quote with an explicit quote marker
+on each line. Check a neighboring prose paragraph and a fenced code example
+so the continuation handling leaves ordinary quoted text intact.
+Exercise a reference used before its definition, with the first definition
+inside a list or extended-profile quote and a duplicate at the top level.
+Change the URL policy to refuse the first destination while allowing the
+second. The link text remains visible and the second destination stays unused.
 If a browser image loader requires an absolute URI, resolve permitted relative
 destinations against the host document base after policy checks. Verify a
 successful asset request through the mounted renderer.
@@ -3811,3 +3892,6 @@ From the selected browser tab, tab into a panel that begins with a text
 label and continue to the next control after the form. Repeat with a panel
 whose first meaningful content is already focusable. The first panel needs
 its own focus stop. The second can send focus straight to its first control.
+Hide the selected category while the browser panel or one of its controls
+owns focus. Recover focus on the surviving selected tab. Repeat while an
+external host control is focused and confirm that focus stays there.

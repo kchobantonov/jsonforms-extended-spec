@@ -311,3 +311,16 @@ name. The invalid state and associated feedback follow the affected cells
 when the host moves the errors to the second row. Clear the host errors and
 verify that both rows keep their names and neither reports an error. These
 updates leave the form data intact.
+
+## Move after a host replacement
+
+Enable `showSortButtons` on an editable collection with three rows. Queue
+the first row's **Move down** action and replace all three rows through the
+host before delivering it. The old action leaves the replacement order
+intact. Activate the first replacement row's current button and verify a
+single adjacent swap. Run the same check with an expandable array and
+ListWithDetail.
+
+Repeat with the pointer held down on **Move down**. Release it once the
+replacement row appears in the same position. The release leaves the new
+rows untouched, and one fresh click moves the intended row.

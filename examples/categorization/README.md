@@ -43,6 +43,11 @@ to verify the rule only affects Contact. Then move the rule to the
 Categorization and check that both sections can be opened for inspection.
 Repeat with tabs, steps, and accordion disclosures.
 
+In the Tabs presentation, enable Business and focus its panel. Have the
+host hide Business while the panel still has focus. The remaining selected
+tab receives focus. Repeat with focus on a control outside the tabs and
+verify that it keeps focus.
+
 ## Files
 
 | File | Role |

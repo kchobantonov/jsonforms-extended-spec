@@ -52,6 +52,8 @@ value dirty, and the reveal state is never stored anywhere.
 **Tab to the toggle and press Enter.** It is a single focusable button.
 Its accessible name states the action it performs: “Show password”, becoming
 “Hide password” once revealed. The tooltip uses the same wording.
+The accessible text follows the same visibility setting as the displayed value.
+Press Enter again to hide it before revealing it and tabbing on to Clear.
 
 **Check the action placement.** A regular password field keeps the reveal
 button inside its border, including when a validation message is visible.
@@ -81,7 +83,9 @@ short. Each keystroke must update form data, including incomplete codes.
 In a narrow column that scrolls the verification-code boxes, move the caret
 from the first box to the last with the keyboard and back again. The active
 box comes into view in both directions, while Reveal and Clear remain
-available.
+available. If the boxes share one accessible editor, it reports the full
+code while revealed, including characters outside the visible strip.
+Hiding the code masks that value again.
 
 **Backup code asks for the same variant and does not get it.** Its schema sets
 no `minLength`/`maxLength`, so there is no honest number of boxes to draw and it
