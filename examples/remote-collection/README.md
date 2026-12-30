@@ -12,7 +12,8 @@ powers Expandable, List with detail, Composed, and AG Grid.
    with a size of two. The table shows the first two companies.
 2. Select Next. The provider receives a request for page 1. The Data tab
    still shows the same empty array.
-3. Fail a page request and retry it. The same page is requested again.
+3. Fail or cancel a page request from the provider and retry it. The same
+   page is requested again while the last successful page stays visible.
 4. Close the collection during a pending request. Its result must be ignored.
 
 ## Compare automatic presentation
@@ -35,6 +36,14 @@ total. Both directions should be unavailable in those respective states.
 
 A host can reproduce the sequence with static page documents or a test
 provider. The provider is registered by the application under `companies`.
+For a live page size change, navigate to page two and change
+`options.pagination.pageSize` through the host. The previous page stays
+visible while the provider loads page zero at the new size.
+
+If the host registers separate Add or Edit forms, exercise a provider
+failure and then close a fresh form without saving. The first operation
+shows a failure message, and both leave the current page visible. A
+successful save refreshes that page.
 
 ## Check renderer compatibility
 

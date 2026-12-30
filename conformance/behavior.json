@@ -147,6 +147,23 @@
     }
   },
   {
+    "id": "splitter-resize-from-clamped-position",
+    "section": "7.3 and 18.21.1",
+    "input": {
+      "actions": [
+        "Narrow the host so the displayed first pane is at its minimum and its saved proportion is lower",
+        "Drag the separator a short distance toward the larger first pane",
+        "If supported by the platform accessibility API, request a non-finite position and then resize to a valid position"
+      ]
+    },
+    "expected": {
+      "firstDragMovesDisplayedBoundary": true,
+      "nonFiniteRequestLeavesPositionUnchanged": true,
+      "validResizeStillWorks": true,
+      "formWrites": 0
+    }
+  },
+  {
     "id": "table-layout-spanning-cells",
     "section": "13.6",
     "input": {
@@ -421,6 +438,49 @@
     "expected": { "requestPages": [0, 1], "data": [], "validationWrites": 0 }
   },
   {
+    "id": "remote-collection-retry-provider-cancellation",
+    "section": "33.1",
+    "input": {
+      "source": "companies",
+      "data": [],
+      "actions": [
+        "Cancel the first request for page 0 at the provider while the view stays mounted",
+        "Retry and load page 0 with a next page",
+        "Request page 1 and cancel that request at the provider",
+        "Retry and load page 1"
+      ]
+    },
+    "expected": {
+      "retryAvailableAfterEachCancellation": true,
+      "loadingAfterCancellation": false,
+      "visiblePageDuringSecondCancellation": 0,
+      "requestPages": [0, 0, 1, 1],
+      "documentWrites": 0
+    }
+  },
+  {
+    "id": "remote-collection-live-page-size",
+    "section": "33.1",
+    "input": {
+      "source": "companies",
+      "total": 4,
+      "actions": [
+        "Load page 0 at size 1 and navigate to page 1",
+        "Inspect the record on page 1",
+        "Change the page size to 2 on the same source and fail that request",
+        "Retry and return the selected record at a different index"
+      ]
+    },
+    "expected": {
+      "pagerBeforeReplacement": {"page": 2, "pages": 4},
+      "pagerAfterReplacement": {"page": 1, "pages": 2},
+      "headerRemainsMounted": true,
+      "inspectionFollowsRecordId": true,
+      "requests": [{"page": 0, "size": 1}, {"page": 1, "size": 1}, {"page": 0, "size": 2}, {"page": 0, "size": 2}],
+      "documentWrites": 0
+    }
+  },
+  {
     "id": "remote-collection-preserves-array-presentation",
     "section": "33.1",
     "input": {
@@ -545,6 +605,28 @@
       "editCanShowReadOnlyId": true,
       "cancelDoesNotWrite": true,
       "saveTargetsOriginalIdAndRefreshesCollection": true
+    }
+  },
+  {
+    "id": "remote-collection-operation-failure",
+    "section": "33.1",
+    "input": {
+      "source": "companies",
+      "recordId": "provider-alder",
+      "actions": [
+        "Open Add and have the provider fail the operation",
+        "Reopen Add and close the form without saving",
+        "Open Edit for the supplied record ID and have the provider fail the operation",
+        "Reopen Edit for the same record and successfully save"
+      ]
+    },
+    "expected": {
+      "failureVisibleAfterProviderFailure": true,
+      "failureVisibleAfterClosingWithoutSaving": false,
+      "browseActionsAvailableAfterFailure": true,
+      "pageReads": [0, 0],
+      "editTargets": ["provider-alder", "provider-alder"],
+      "documentWrites": 0
     }
   },
   {
@@ -802,6 +884,30 @@
       "namedCheckboxGroup":true,
       "choiceOrder":["studio","garden"],
       "documentWritesPerCase":0
+    }
+  },
+  {
+    "id": "resource-scoped-search-command",
+    "section": "32.4",
+    "input": {
+      "mode": "accumulate",
+      "savedReviewer": "saved",
+      "approvedQueries": ["", "Ada", "Bea"],
+      "actions": [
+        "Find the search input by its accessible name",
+        "Invoke a scoped setParams Button with query Ada",
+        "Attempt a denied query and a non-string argument",
+        "Type Bea and allow it to settle",
+        "Type Ada again, clear the search before the debounce expires, and allow it to settle"
+      ]
+    },
+    "expected": {
+      "requestedQueries": ["", "Ada", "Bea", ""],
+      "requestedPages": [1, 1, 1, 1],
+      "deniedRequests": 0,
+      "hostActionCalls": 0,
+      "savedReviewer": "saved",
+      "documentWrites": 0
     }
   },
   {
@@ -1205,6 +1311,50 @@
     }
   },
   {
+    "id": "file-batch-size-rejection-and-read-failure",
+    "section": "18.18, 18.27 and P20",
+    "input": {
+      "options": {"formatMaximum": 1, "restrict": true},
+      "actions": [
+        "Select an oversized file followed by two eligible files",
+        "Start a new batch and interrupt the second file read after the first has finished"
+      ]
+    },
+    "expected": {
+      "rejectedFilesRead": 0,
+      "eligibleFilesAppendedInChooserOrder": true,
+      "writesForEligibleBatch": 1,
+      "writesForFailedBatch": 0,
+      "previousAttachmentsRetainedOnFailure": true,
+      "failureIsLocalFeedback": true,
+      "pendingAfterFailure": false
+    }
+  },
+  {
+    "id": "file-size-error-survives-unrelated-host-update",
+    "section": "15.5, 18.27 and P20",
+    "input": {
+      "forms": ["scalar", "array"],
+      "file": {"name": "note.txt", "base64": "QUJD", "mediaType": "text/plain"},
+      "options": {"formatMaximum": 1, "restrict": false, "propagateErrors": true},
+      "actions": [
+        "Store the size-invalid attachment",
+        "Fail a replacement read and update an unrelated field through the host",
+        "Dismiss a newly opened chooser",
+        "Explicitly replace the document with an equal encoded attachment"
+      ]
+    },
+    "expected": {
+      "ownedErrorPathsBeforeDocumentReplacement": {"scalar": "/attachment", "array": "/attachment/0"},
+      "validityLosesOwnedErrorDuringUnrelatedUpdate": false,
+      "localFailureSurvivesSiblingUpdateAndChooserDismissal": true,
+      "ownedErrorsAfterDocumentReplacement": [],
+      "localFailureAfterDocumentReplacement": false,
+      "attachmentRetained": true,
+      "attachmentWrites": 1
+    }
+  },
+  {
     "id": "file-size-error-follows-current-position",
     "section": "15.5, 18.27 and P20",
     "input": {
@@ -1440,6 +1590,39 @@
     "expected": {
       "text": "Hello **Jo**",
       "substitutionCreatesMarkup": false
+    }
+  },
+  {
+    "id": "markdown-literal-code-substitution",
+    "section": "9.4",
+    "input": {
+      "text": "Code: `{inline}`\n\n~~~text\n{block}\n~~~\n\n[Help](/help)",
+      "params": {
+        "inline": "path\\log *bold* `tick` [read](/literal)",
+        "block": "first line\n~~~\n[read](/literal) and `tick`"
+      },
+      "markup": "markdown",
+      "profile": "extended"
+    },
+    "expected": {
+      "inlineCode": "path\\log *bold* `tick` [read](/literal)",
+      "fencedCode": "first line\n~~~\n[read](/literal) and `tick`",
+      "links": [{"label": "Help", "target": "/help"}],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "markdown-literal-reference-identifiers",
+    "section": "9.4",
+    "input": {
+      "text": "[Open][{id}] and [{title}][ref].\n\n[Incident] is literal.\n\n[{definition}]: /unexpected\n[ref]: /approved",
+      "params": {"id": "ref", "title": "Selected report", "definition": "Incident"},
+      "markup": "markdown"
+    },
+    "expected": {
+      "literalFragments": ["[Open][ref]", "[Incident] is literal.", "[Incident]: /unexpected"],
+      "links": [{"label": "Selected report", "target": "/approved"}],
+      "diagnostic": "markup.interpolationFailed"
     }
   },
   {
@@ -1789,6 +1972,29 @@
     }
   },
   {
+    "id": "table-label-summary-copy",
+    "section": "18.13",
+    "input": {
+      "data": {"contact":{"city":"Boston"}},
+      "contactSummary": {"type":"Label","text":"**{city}**","options":{
+        "markup":"markdown","interpolate":true,"textParams":{"city":"{item.contact.city}"}
+      }},
+      "dynamicValuesEnabled": true,
+      "formShowTypeIndicator": true,
+      "columnShowTypeIndicator": true,
+      "detail": {"type":"Control","scope":"#/properties/city"},
+      "actions": ["Select and copy the Contact summary", "Open Edit Contact", "Cancel"]
+    },
+    "expected": {
+      "copiedText": "Boston",
+      "labelTypeIndicatorVisible": false,
+      "controlPreviewTypeIndicatorVisible": true,
+      "selectionOpensDetail": false,
+      "editActionOpensDetail": true,
+      "formWrites": 0
+    }
+  },
+  {
     "id": "port-summary-search",
     "section": "docs/implementation-pitfalls.md#p11--summaries-are-part-of-table-behavior",
     "input": {
@@ -2092,6 +2298,42 @@
       "nativeConventionPreserved": true,
       "clearOperable": true,
       "dropdownOperable": true
+    }
+  },
+  {
+    "id": "group-rendered-header-accessible-name",
+    "section": "8.1",
+    "input": {
+      "schema": {"type": "object", "properties": {"person": {"type": "string"}, "note": {"type": "string"}}},
+      "data": {"person": "Ana **Petrova**", "note": "Draft"},
+      "uischema": {
+        "type": "Group",
+        "label": "Contact details",
+        "options": {"collapsible": true},
+        "elements": [
+          {
+            "type": "Label", "slot": "header", "text": "**Contact** [{person}](https://example.com)",
+            "i18n": "contact.heading",
+            "options": {"markup": "markdown", "interpolate": true, "textParams": {"person": "{data.person}"}}
+          },
+          {"type": "Control", "scope": "#/properties/note"}
+        ]
+      },
+      "translations": {"bg": {"contact.heading.text": "**Контакт** [{person}](https://example.com)"}},
+      "emptyHeading": {"type": "Label", "slot": "header", "text": "{person}",
+        "options": {"interpolate": true, "textParams": {"person": "{data.missing}"}}},
+      "actions": [
+        "Inspect the disclosure name and focus the Note editor",
+        "Switch the locale from English to Bulgarian",
+        "Replace the header with the empty interpolated Label"
+      ]
+    },
+    "expected": {
+      "initialAccessibleName": "Contact Ana **Petrova**",
+      "translatedAccessibleName": "Контакт Ana **Petrova**",
+      "emptyHeadingFallback": "Contact details",
+      "editorRemainsFocused": true,
+      "documentWrites": 0
     }
   },
   {
@@ -5765,6 +6007,51 @@
     }
   },
   {
+    "id": "file-picker-accept-precedence",
+    "section": "18.18.4",
+    "input": {
+      "schemaMediaType": "text/plain; charset=utf-8",
+      "chooserOptions": [{}, {"accept": ".pdf"}, {"accept": ""}],
+      "action": "Inspect each chooser's filter and dismiss the chooser"
+    },
+    "expected": {
+      "fileChooserFilters": ["text/plain", ".pdf", ""],
+      "attachmentPreserved": true,
+      "documentWrites": 0
+    }
+  },
+  {
+    "id": "file-size-evidence-belongs-to-the-measured-occurrence",
+    "section": "18.18.4",
+    "input": {
+      "imported": ["bmV3", "b2s="],
+      "schema": {"type": "array", "items": {"type": "string", "contentEncoding": "base64"}},
+      "options": {"restrict": false, "propagateErrors": true, "formatMaximum": 2},
+      "selection": {"value": "bmV3", "originalBytes": 3},
+      "actions": ["Append the measured duplicate", "Move it to the first position", "Remove the measured entry"]
+    },
+    "expected": {
+      "ownedErrorPointers": [["/2"], ["/0"], []],
+      "afterRemoval": ["b2s=", "bmV3"],
+      "formWrites": 2
+    }
+  },
+  {
+    "id": "file-picker-media-type-from-selection",
+    "section": "18.18.4",
+    "input": {
+      "schema": {"type": "string", "format": "uri", "contentMediaType": "text/plain; charset=utf-8"},
+      "uischema": {"type": "Control", "scope": "#", "options": {"format": "file", "accept": ""}},
+      "selections": [
+        {"name": "document.PDF", "mediaType": "application/pdf", "originalBytes": 0},
+        {"name": "unknown.jsonforms-unregistered-test-extension", "mediaType": null, "originalBytes": 0}
+      ]
+    },
+    "expected": {
+      "storedValues": ["data:application/pdf;base64,", "data:application/octet-stream;base64,"]
+    }
+  },
+  {
     "id": "file-picker-uri-selection",
     "section": "18.18.4",
     "input": {
@@ -5955,6 +6242,52 @@
     }
   },
   {
+    "id": "code-editor-translated-accessible-name",
+    "section": "18.18.5 and 18.26",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": { "source": { "type": "string" }, "document": { "type": "object" } }
+      },
+      "data": { "source": "literal", "document": { "enabled": true } },
+      "controls": [
+        { "type": "Control", "scope": "#/properties/source", "label": false, "options": { "format": "code" } },
+        { "type": "Control", "scope": "#/properties/document", "label": false,
+          "options": { "format": "code", "language": "json", "convertJson": true } }
+      ],
+      "locales": ["en", "bg-BG"],
+      "explicitLabel": "Document source"
+    },
+    "expected": {
+      "defaultNames": { "en": "Code editor", "bg-BG": "Редактор на код" },
+      "explicitLabelIsAccessibleName": true,
+      "defaultNameAddsVisibleLabel": false,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "code-editor-multiline-fallback-with-schema-format",
+    "section": "18.26",
+    "input": {
+      "when": "the host uses a native multiline editor as its code fallback",
+      "schema": { "type": "string", "format": "date" },
+      "uischema": { "type": "Control", "scope": "#", "options": { "format": "code", "language": "plaintext" } },
+      "data": "2026-12-29",
+      "sourceEdits": ["first line\nsecond line", "2026-12-30"],
+      "localeAfterEdits": "bg",
+      "replacementData": "2027-01-01"
+    },
+    "expected": {
+      "editor": "multiline source field",
+      "committedValues": ["first line\nsecond line", "2026-12-30"],
+      "schemaErrorCounts": [1, 0],
+      "additionalErrorCounts": [0, 0],
+      "localeChangeKeepsLastSource": true,
+      "hostReplacementUpdatesSource": true,
+      "localeChangeAndHostReplacementWriteCount": 0
+    }
+  },
+  {
     "id": "file-picker-array-cell-options",
     "section": "18.18.4",
     "input": {
@@ -6005,6 +6338,62 @@
       "nestedFace": "registered with the original import conditions and a source URL relative to nested/faces.css",
       "concurrentImports": "both traversals complete and each stylesheet is fetched once per owning document during the run",
       "sourceOrder": "imported faces precede their own sheet's direct faces"
+    }
+  },
+  {
+    "id": "authored-bracket-and-keyword-property-paths",
+    "section": "18.16, 18.20 and P02",
+    "input": {
+      "data": {
+        "profile": { "[0]": "nested bracket" },
+        "profile[0]": "unrelated key",
+        "then": { "else": "keyword value" }
+      },
+      "edits": [
+        { "parentScope": "#/properties/profile", "scope": "#/properties/[0]", "value": "edited bracket" },
+        { "scope": "#/properties/then/properties/else", "value": "edited keyword" }
+      ]
+    },
+    "expected": {
+      "data": {
+        "profile": { "[0]": "edited bracket" },
+        "profile[0]": "unrelated key",
+        "then": { "else": "edited keyword" }
+      },
+      "instancePaths": ["/profile/[0]", "/then/else"],
+      "writes": 2
+    }
+  },
+  {
+    "id": "literal-property-consecutive-commits",
+    "section": "18 and Pending edits",
+    "input": {
+      "data": {
+        "labels": {
+          "legacy.key": { "code": "before code", "name": "before name" },
+          "sibling": { "code": "untouched" }
+        }
+      },
+      "editsBeforeParentRefresh": [
+        { "path": ["labels", "legacy.key", "code"], "value": "after code" },
+        { "path": ["labels", "legacy.key", "name"], "value": "after name" }
+      ],
+      "explicitReplacement": {
+        "labels": {
+          "legacy.key": { "code": "after code", "name": "after name" },
+          "sibling": { "code": "replacement" }
+        }
+      }
+    },
+    "expected": {
+      "writes": 2,
+      "data": {
+        "labels": {
+          "legacy.key": { "code": "after code", "name": "after name" },
+          "sibling": { "code": "untouched" }
+        }
+      },
+      "retiredCallbackWritesIntoReplacement": 0
     }
   },
   {
@@ -6277,6 +6666,85 @@
     "expected": {"initialValid":false,"initialPickerAcceptOperable":false,"afterReplacementValid":true,"afterReplacementPickerAcceptOperable":true,"cancelPreservesReplacement":true}
   },
   {
+    "id": "row-dialog-field-error-accessibility",
+    "section": "18.3",
+    "input": {
+      "presentation": "whole-row detail dialog",
+      "selectedRow": 2,
+      "fields": ["Name", "Notes"],
+      "additionalErrors": [{"instancePath":"/rows/1/name","keyword":"host","message":"Review the second name"}],
+      "actions": ["Open Edit details on row 2", "Replace the row 2 host message", "Move the host error to row 1"]
+    },
+    "expected": {
+      "fieldName": "Name",
+      "fieldDescriptionTracksVisibleError": true,
+      "invalidStateClearsWithError": true,
+      "siblingFieldUnchanged": true,
+      "selectedRowUnchanged": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "collection-item-validation-details",
+    "section": "docs/spec.md#83-the-container-validation-indicator",
+    "input": {
+      "presentations": ["expandable", "ListWithDetail", "table row dialog", "table row panel"],
+      "data": {"rows":[{"name":"First record"},{"name":"Second record"}]},
+      "additionalErrors": [{"instancePath":"/rows/1/name","keyword":"host","message":"Review the second name"}],
+      "globalShowValidationDetails": true,
+      "localShowValidationDetails": false,
+      "actions": ["Read row 2 feedback", "Open its editor", "Replace the host error with one at row 1"]
+    },
+    "expected": {
+      "rowDisclosureShowsShortNotice": true,
+      "feedbackPreservesSelectionAndExpansion": true,
+      "editorShowsItsOwnHostError": true,
+      "editedItemKeepsItsPathWhenHostErrorsChange": true,
+      "otherRowErrorAbsentFromEditor": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "recursive-tree-row-validation-details",
+    "section": "docs/spec.md#recursive-node-tree-presentation",
+    "input": {
+      "example": "recursive-tree",
+      "view": "Tree editor",
+      "additionalErrors": [{"instancePath":"/populated/children/0/content","keyword":"host","message":"Review the file content"}],
+      "selectedNode": "/populated",
+      "markedNode": "/populated/children/0",
+      "globalShowValidationDetails": false,
+      "actions": ["Open and close file row feedback", "Enable local details", "Open and close file row feedback", "Select the file"]
+    },
+    "expected": {
+      "shortNoticeOmitsFieldMessage": true,
+      "localOverrideShowsFieldMessage": true,
+      "feedbackPreservesParentSelection": true,
+      "selectedFileShowsInlineError": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "recursive-tree-selection-after-collection-change",
+    "section": "Recursive node tree presentation",
+    "input": {
+      "fixture": "recursive-tree",
+      "actions": [
+        "Open the Tree editor, expand Archive, and select notes.txt",
+        "Reverse the root children while preserving both occurrences",
+        "Remove Archive while another child occupies its index",
+        "Restore both children, select readme.txt, and remove it so Archive takes its index"
+      ]
+    },
+    "expected": {
+      "selectionAfterReorder": "notes.txt",
+      "expandedAfterReorder": "Archive",
+      "selectionAfterAncestorRemoval": "Documents",
+      "selectionAfterSelectedNodeRemoval": "Documents",
+      "rendererWrites": 0
+    }
+  },
+  {
     "id": "recursive-default-finite",
     "section": "Recursive editing and reference ownership",
     "input": {
@@ -6445,6 +6913,37 @@
       "summaryPaths": ["/a~1b~0c/0","/a~1b~0c/2"],
       "branchErrorPaths": ["/a~1b~0c/0/code","/a~1b~0c/0/count","/a~1b~0c/2/code","/a~1b~0c/2/count"],
       "summaryMessageWhenSchemaMessagesSupported": "Supply a code or at least two entries"
+    }
+  },
+  {
+    "id": "dynamic-file-literal-parent-validity",
+    "section": "15.5, 18.18.4 and P02",
+    "input": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "other": { "type": "string" },
+          "labels": {
+            "type": "object",
+            "additionalProperties": { "type": "string", "format": "binary", "default": "data:text/plain;filename=default.txt;base64,QQ==" }
+          }
+        }
+      },
+      "scope": "#/properties/labels",
+      "data": { "labels": { "legacy.key": "QQ==" }, "other": "Retained" },
+      "config": { "restrict": false, "formatMaximum": 1, "jsonformsExtended": { "propagateErrors": true } },
+      "hostError": { "instancePath": "/other", "message": "Host feedback" },
+      "selection": { "value": "bmV3", "originalBytes": 3 },
+      "actions": ["Start a read and cancel it", "Deliver a late result", "Start another read and accept the oversized file", "Clear the file"]
+    },
+    "expected": {
+      "parentPendingWhileReading": true,
+      "cancelPreservesDataAndHostErrors": true,
+      "cancelAndLateResultWrites": 0,
+      "sizeErrorInstancePath": "/labels/legacy.key",
+      "parentAdditionalErrorCounts": [1, 2, 1],
+      "clearKeepsDynamicKey": true,
+      "clearShowsNoAttachment": true
     }
   },
   {
@@ -8307,6 +8806,31 @@
     }
   },
   {
+    "id": "mixed-tree-selection-independent-of-visible-rows",
+    "section": "18.20",
+    "input": {
+      "data": {"value": {"child": {"name": "Ada"}}},
+      "rootLabel": "Payload",
+      "query": "unmatched",
+      "actions": [
+        "Select the primitive name and hide primitive rows",
+        "Remove name through the host, then reintroduce it",
+        "Select the root and collapse its disclosure",
+        "Enter the nonmatching search and use View on child",
+        "Clear the search"
+      ]
+    },
+    "expected": {
+      "hiddenPrimitiveStillEditable": true,
+      "selectionAfterHostRemovalAndReintroduction": "/value/child",
+      "searchAfterView": "unmatched",
+      "childVisibleWithSearch": false,
+      "childSelectedAfterClearingSearch": true,
+      "rootExpandedAfterClearingSearch": true,
+      "rendererDataWrites": 0
+    }
+  },
+  {
     "id": "mixed-tree-path-search",
     "section": "18, Mixed control object/array layout",
     "input": {
@@ -8389,6 +8913,26 @@
     }
   },
   {
+    "id": "mixed-tree-successful-rename-focus",
+    "section": "18.20",
+    "input": {
+      "example": "mixed-control",
+      "actions": [
+        "Use the keyboard to rename an editable object member to a valid unused name",
+        "Search for the new name, then rename the member to a name that does not match the query",
+        "Clear the search"
+      ]
+    },
+    "expected": {
+      "visibleRenamedRowSelectedAndFocused": true,
+      "searchInputFocusedWhenRenameHidesRow": true,
+      "queryPreservedOnRename": true,
+      "renamedMemberRemainsSelected": true,
+      "memberValuePreserved": true,
+      "rendererDataWrites": 2
+    }
+  },
+  {
     "id": "mixed-tree-splitter-reflow",
     "section": "7.3 and 18.20",
     "input": {
@@ -8446,6 +8990,197 @@
     }
   },
   {
+    "id": "expandable-array-expansion-follows-occurrence",
+    "section": "18.21",
+    "input": {
+      "data": [
+        {"name": "Ada", "note": "First note"},
+        {"name": "Bea", "note": "Second note"},
+        {"name": "Chen", "note": "Third note"}
+      ],
+      "actions": [
+        "Expand Bea and focus her note editor",
+        "Move the same row occurrence to the first position",
+        "Enable two rows per page and move Bea to the last position",
+        "Navigate to Bea and edit her note",
+        "Replace the row at that index"
+      ]
+    },
+    "expected": {
+      "editorRetainsFocusOnVisibleMove": true,
+      "expandedItemOnDestinationPage": "Bea",
+      "editedPath": "/2/note",
+      "replacementStartsClosed": true,
+      "editorWrites": 1
+    }
+  },
+  {
+    "id": "expandable-array-delete-ownership",
+    "section": "18.21",
+    "input": {
+      "data": {"note": "Old", "rows": ["Ada", "Bea"]},
+      "actions": [
+        "Open a delete confirmation for the first expandable item",
+        "Change note in the host while retaining the same array occurrence",
+        "Replace the array with a newly created equal array",
+        "Open Delete again and explicitly replace the document",
+        "Open and confirm a fresh deletion"
+      ]
+    },
+    "expected": {
+      "confirmationSurvivesUnrelatedUpdate": true,
+      "confirmationClosesAfterEqualArrayReplacement": true,
+      "confirmationClosesAfterDocumentReplacement": true,
+      "remainingRows": ["Bea"],
+      "writesBeforeFreshDeletion": 0,
+      "writesAfterFreshDeletion": 1
+    }
+  },
+  {
+    "id": "list-detail-document-replacement",
+    "section": "18.21",
+    "input": {
+      "data": [{"name": "Ada", "quantity": 12}, {"name": "Bob", "quantity": 34}],
+      "actions": [
+        "Select Ada and type an unfinished integer in the detail",
+        "Explicitly replace the document and preserve the array reference when possible",
+        "Select Ada again, open Delete, and explicitly replace the document",
+        "Open and confirm a fresh deletion of Ada"
+      ]
+    },
+    "expected": {
+      "selectionAfterReplacement": null,
+      "pendingAfterReplacement": false,
+      "oldConfirmationClosed": true,
+      "writesBeforeFreshDeletion": 0,
+      "remainingNames": ["Bob"],
+      "writesAfterFreshDeletion": 1
+    }
+  },
+  {
+    "id": "table-panel-selected-row-move",
+    "section": "18.21.1",
+    "input": {
+      "data": {"rows": [{"name": "Ada", "note": "first"}, {"name": "Jean", "note": "second"}]},
+      "pageSize": 1,
+      "actions": [
+        "Select Ada and focus Notes in the persistent detail panel",
+        "Swap the two row occurrences through the host without moving focus",
+        "Edit Ada's note in the same panel"
+      ]
+    },
+    "expected": {
+      "selectionIndex": 1,
+      "focusAfterMove": "Notes",
+      "rowsAfterEdit": [{"name": "Jean", "note": "second"}, {"name": "Ada", "note": "Updated"}]
+    }
+  },
+  {
+    "id": "table-panel-draft-ownership",
+    "section": "18.21.1",
+    "input": {
+      "data": {"status": "Initial", "rows": [{"name": "Original", "quantity": 12}, {"name": "Other", "quantity": 34}]},
+      "actions": [
+        "Select the first row and type an incomplete integer in the detail panel",
+        "Update status outside the selected row and retain the row occurrence",
+        "Replace the first row at its existing index with a new row that also stores 12",
+        "Type another incomplete integer and explicitly replace the document",
+        "Select a row again and edit its quantity"
+      ]
+    },
+    "expected": {
+      "draftSurvivesUnrelatedUpdate": true,
+      "savedQuantityAfterRowReplacement": 12,
+      "pendingAfterRowReplacement": false,
+      "selectionAfterDocumentReplacement": null,
+      "pendingAfterDocumentReplacement": false,
+      "writesBeforeFreshEdit": 0,
+      "writesAfterFreshEdit": 1
+    }
+  },
+  {
+    "id": "table-dialog-explicit-document-replacement",
+    "section": "18.21.1",
+    "input": {
+      "data": {"rows": [{"name": "Ada", "note": "Saved note", "profile": {"title": "Saved title"}}]},
+      "editors": ["whole-row dialog", "composite cell dialog"],
+      "actions": [
+        "Open each editor and type a staged change",
+        "Explicitly replace the document while preserving the table array reference when the host supports it",
+        "Reopen the editor and type a fresh change",
+        "Deliver the previous opening's Apply callback, then activate the current Apply"
+      ]
+    },
+    "expected": {
+      "dialogClosedAfterReplacement": true,
+      "retiredDraftCommitted": false,
+      "freshDraftSurvivesRetiredApply": true,
+      "writesBeforeFreshApply": 0,
+      "writesAfterFreshApply": 1
+    }
+  },
+  {
+    "id": "collection-invalid-value-stable-presentation",
+    "section": "18.21.1 and 19",
+    "input": {
+      "presentations": ["table", "expandable", "ListWithDetail"],
+      "schema": {"type": "object", "properties": {"rows": {"type": "array", "items": {"type": "object"}}}},
+      "data": {"rows": 7},
+      "actions": ["Change the locale", "Activate Add"]
+    },
+    "expected": {
+      "dataAfterLocaleChange": {"rows": 7},
+      "validityAfterLocaleChange": "invalid",
+      "pendingAfterLocaleChange": false,
+      "writesBeforeAdd": 0,
+      "dataAfterAdd": {"rows": [{}]},
+      "writesAfterAdd": 1
+    }
+  },
+  {
+    "id": "array-table-bulk-selection-host-updates",
+    "section": "18.21.1",
+    "input": {
+      "rows": ["Ada", "Jean", "Mai"],
+      "actions": [
+        "Check Ada, then change an unrelated field through the host",
+        "Open bulk Delete and reverse the array with the same row occurrences",
+        "Check Jean, then replace Ada at index 2 with a new row",
+        "Uncheck Jean",
+        "Check Mai, then explicitly replace the entire document with equal data",
+        "Check Mai again and confirm a fresh deletion"
+      ]
+    },
+    "expected": {
+      "checkedAfterUnrelatedUpdate": ["Ada"],
+      "checkedAfterReorder": ["Ada"],
+      "oldConfirmationClosed": true,
+      "checkedAfterSelectedRowReplacement": ["Jean"],
+      "checkedAfterDocumentReplacement": [],
+      "rowsAfterDeletion": ["Jean", "Replacement"],
+      "documentWrites": 1
+    }
+  },
+  {
+    "id": "array-table-column-resize-from-authored-width",
+    "section": "18.21.1",
+    "input": {
+      "columns": [{"field": "name", "width": 60, "maxWidth": 130}, {"field": "email", "width": 220}],
+      "directions": ["ltr", "rtl"],
+      "actions": ["Inspect the named handle and current width", "Use an orthogonal arrow", "Resize by keyboard", "Press End and Home"]
+    },
+    "expected": {
+      "initialReportedWidth": 60,
+      "initialRenderedWidth": 60,
+      "orthogonalArrowLeavesWidth": true,
+      "firstKeyboardStepStartsAtRenderedWidth": true,
+      "endWidth": 130,
+      "homeWidth": 60,
+      "neighborWidth": 220,
+      "formWrites": 0
+    }
+  },
+  {
     "id": "array-table-column-sizing-and-pager-reflow",
     "section": "18.21.1",
     "input": {
@@ -8485,6 +9220,43 @@
       "hiddenCategoryIsSkipped": true,
       "focusReachesFinalTab": true,
       "finalTabAndItsPanelAreExposedAsActive": true,
+      "formWrites": 0
+    }
+  },
+  {
+    "id": "choice-card-detail-registry-precedence",
+    "section": "docs/spec.md#choice-cards",
+    "input": {
+      "scope": "#/properties/contact",
+      "data": {"contact":{"kind":"email","address":"old@example.com"}},
+      "branchDetailModes": ["GENERATE", "inline", "REGISTERED"],
+      "controlDetailDuringRegisteredCase": "GENERATE",
+      "registryDescription": "Match only the resolved Email branch in the contact Control. The address schema references the document root.",
+      "actions": ["Inspect each detail mode", "Edit the registered Email address", "Switch to Postal mail and confirm"]
+    },
+    "expected": {
+      "emailRegistryLookupsForGenerate": 0,
+      "emailRegistryLookupsForInline": 0,
+      "registeredBranchScope": "#/properties/contact",
+      "registeredBranchPath": "contact",
+      "editedAddressPath": "/contact/address",
+      "postalWithoutRegistrationShowsGeneratedStreet": true,
+      "writesFromChangingDetailMode": 0
+    }
+  },
+  {
+    "id": "categorization-tab-panel-sequential-focus",
+    "section": "8.6",
+    "input": {
+      "layouts": ["horizontal LTR", "horizontal RTL", "vertical"],
+      "firstPanelContent": ["static text", "focusable control"],
+      "actions": ["Focus the selected tab", "Press Tab", "Continue to a following control"]
+    },
+    "expected": {
+      "textPanelIsSequentiallyFocusable": true,
+      "focusableFirstControlNeedsNoExtraPanelStop": true,
+      "canContinuePastThePanel": true,
+      "selectedCategoryUnchanged": true,
       "formWrites": 0
     }
   },

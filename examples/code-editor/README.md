@@ -77,6 +77,14 @@ In **Structured document**, the draft stays visible, the stored object stays
 intact, and the parse error invalidates the form. Correcting the draft commits
 the object and retracts the parse error. In **JSON string**, the same edit
 stores the brace as a string and applies the outer schema's validation.
+For a focused fallback check, set `format: "date"` on an explicitly selected
+code control's string schema. Enter two lines of source. They remain one
+string with its newline, and ordinary schema validation reports a date format
+error. Replacing the source with a valid date clears the error.
+Hide the field label on **Script** and **Structured document** to check the
+accessible name. The textbox is named “Code editor” in English and
+“Редактор на код” in Bulgarian. The name stays in the accessibility tree
+when the visual label is hidden.
 Without `autoGrow`, row sizing is fixed. Formatting actions, schema
 completions and Monaco sizing require host support.
 

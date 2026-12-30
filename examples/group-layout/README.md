@@ -126,6 +126,12 @@ buttons use ordinary action dispatch and enabled/read-only behavior. The two
 buttons select English or Bulgarian through the demo host's `setLocale` action.
 The card's width limit comes from its parent VerticalLayout item constraint.
 
+To check the Group's accessible name, use a Markdown header Label with a
+link caption and a translated parameter. Change locale while a body editor
+has focus, then make the header Label resolve to an empty string. The name
+follows the rendered text and falls back to the Group label when empty. The
+body editor retains focus.
+
 ### Repeated and unknown slot names
 
 Author one child per region, wrapping several items in a layout when needed.

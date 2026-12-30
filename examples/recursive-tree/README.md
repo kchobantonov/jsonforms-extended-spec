@@ -52,6 +52,18 @@ starts closed. Open Archive to see `notes.txt`. Close the branch while the
 file is selected, then open Archive's detail and follow its child link to
 reveal the file again. Disclosure and navigation preserve the document.
 
+Add a host error to the content of `readme.txt`. With Documents still
+selected, open the file row's error indicator. Set
+`config.jsonformsExtended.showValidationDetails` to `false` to check the short
+notice, then set `options.showValidationDetails` to `true` on the tree
+Control to restore the detailed summary. Selecting the file still shows
+the content error at its field.
+
+Select `readme.txt` and delete it from the tree. Archive moves into the first
+position, and the detail pane returns to Documents. To check reorder behavior,
+keep `notes.txt` selected while the host moves its Archive folder and preserves
+the folder occurrence. Archive stays open and the file stays selected.
+
 Set `recursiveTree.detail` to `REGISTERED` and register a detail for
 `populated.children.0`. Select `readme.txt` to see the registered layout, then
 switch to `GENERATE` to see the normal discriminator editor with generated

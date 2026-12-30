@@ -154,5 +154,10 @@ branch, so REGISTERED falls back to generation and both show Street and City.
 The existing Card branch forms tab retains its inline Email detail for comparison.
 The new tab and registered label have English and Bulgarian translations.
 
+In the generated presentation, a matching Email registration is never
+consulted for the Email branch. Setting the enclosing Control's detail to
+`"GENERATE"` leaves the explicit `"REGISTERED"` card using the registered
+Email editor.
+
 See the [implementation guide](../../docs/implementation-guide.md#choice-card-branch-details)
 for executed renderer coverage of this example.

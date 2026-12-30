@@ -869,6 +869,9 @@ position within its range. Orientation describes the boundary: a vertical
 separator moves left and right, and a horizontal separator moves up and
 down. Match the keyboard movement to that physical axis in either text
 direction. Home and End go to the minimum and maximum of the range.
+Apply keyboard steps and pointer deltas to the displayed pane position,
+including after a layout change clamps an earlier position. A resize action
+with a non-finite numeric target leaves the current position unchanged.
 
 ### 7.4 Spacer
 
@@ -966,7 +969,9 @@ children, the first visible Label in depth-first authored order supplies the
 resolved accessible name. Do not search Control details, registered Template
 expansions or other independent content contexts for a title; when no eligible
 Label exists, use the Group label as the accessible name. Resolve effective Label
-text and recompute after locale, dynamic-text or visibility changes. A header
+text and recompute after locale, dynamic-text or visibility changes. Use the
+rendered text of a Markdown Label, including link captions. An empty resolved
+heading falls back to the Group label. A header
 layout may contain a title Label followed by a supporting Label; renderers SHOULD
 give the supporting Label a smaller, muted treatment.
 
@@ -1366,7 +1371,11 @@ navigation, use Up and Down. Move among visible headers only and keep
 keyboard focus reachable when the header strip scrolls. Support either
 automatic panel activation or explicit activation from the focused tab.
 On web hosts, follow the [ARIA tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
-for the tab list, sequential focus and panel relationships.
+for the tab list, sequential focus and panel relationships. Make an active
+panel a sequential focus stop when it has no focusable content or its first
+meaningful content cannot receive focus. If its first meaningful content is
+already focusable, Tab can go directly to that element. Users can continue
+through or past the panel without changing the selected category.
 
 | Option | Default and behaviour |
 | --- | --- |
@@ -1730,7 +1739,13 @@ reference definition, autolink or code delimiter stays literal. Preserve
 authored formatting around substitutions in text, code and link labels,
 including punctuation and legitimate bidirectional text. Substitutions
 cannot supply markup structure, attribute names or reference identifiers.
+Within authored code spans and fences, substituted backticks and line
+breaks are code text. They cannot terminate the authored code construct.
 Diagnose unsupported positions and render safely as plain text.
+Keep reference identifiers literal in both definitions and links, including
+shortcut and collapsed references whose visible label also identifies the
+target. A full reference with an authored identifier may interpolate its
+visible label.
 
 In authored link and permitted image destinations, resolve only the URL
 value. Apply §12 component encoding where required, then check the complete
@@ -4255,11 +4270,12 @@ change validity or counts.
 
 The count inside an open summary follows this rule even when
 `showValidationIndicatorCount` is off. That option controls the compact marker
-and its short preview. Activating a marker in a tab, step, or accordion header
-opens the summary without selecting the tab or toggling the enclosing section.
-With `showValidationDetails: false`, skip building the descendant list and show
-the localized notice under §8.3. Direct array messages still use their normal
-translation pipeline.
+and its short preview. Activating a marker in a tab, step, accordion header,
+or collection item opens feedback without changing selection or disclosure.
+With `showValidationDetails: false`, show the localized notice under §8.3
+in the collection header and its aggregate item indicators. Field-level
+feedback and direct array messages continue to use their normal translation
+pipeline.
 
 Use the ordinary control `error.custom`, per-error translator, field keyword,
 global keyword, and schema `errorMessage` pipeline described above. Do not invent
@@ -4463,6 +4479,13 @@ whether a description is visible when the control is unfocused.
 required validation or accessible required-state information** — a renderer
 MUST NOT implement it by removing the accessible required state.
 
+**Validation feedback for ordinary text fields.** Expose the invalid state
+and associate the visible error message with the editable control for
+assistive technology. Keep the field's accessible name as its label. Refresh
+the error association when the message changes and remove it when the error
+clears or becomes hidden under the ordinary field feedback policy. Apply the
+same rules inside detail editors.
+
 **Clear affordance.** Where a control offers clearing, clearing writes the
 shared empty representation and is subject to read-only, enabled and
 `restrict`. Clearing is an ordinary edit and does not prompt the destructive
@@ -4582,6 +4605,8 @@ latest draft is valid.
   when the host acknowledges that exact update and the command still targets
   the same occurrence under the current permissions and constraints.
   Preserve the acknowledgement through renderer wrappers and host adapters.
+  Publishing or acknowledging a local edit MUST NOT restore an earlier
+  value or its validation after a later local edit has committed.
   A separate or ambiguous replacement invalidates a pending occurrence-bound
   command, even if its JSON is equal to the flushed data (see §31.1).
 - **Flushing does not** force incomplete drafts into the data model, bypass
@@ -5377,8 +5402,8 @@ is introduced. Both object and array cells retain independent detail configurati
 an existing Control preview descriptor or a Label UI-schema element. A Label
 is dispatched through the renderer registry. `data` remains the whole form root;
 `item` exposes the current row for both property-bound and row-bound columns.
-Label summaries omit object/array type icons. Existing localization, interpolation
-and escaping rules apply;
+Label summaries omit object and array type icons even when the column or
+form enables type indicators. Existing localization, interpolation and escaping rules apply;
 for example, `{"type":"Label","text":"{city} · {phone}","options":{"interpolate":true,"textParams":{"city":"{item.contact.city}","phone":"{item.contact.phone}"}}}`.
 Label summary text remains selectable for copying; clicking the text does not
 open an editor. Show a separate edit icon button only when an explicit `detail`
@@ -6012,6 +6037,10 @@ and each dynamic-property editor under §15.1. A readonly object in separate
 readonly mode keeps its values inspectable. Editors for literal property
 names follow the same permissions as other additional-property editors,
 including when they are dispatched through an isolated form.
+If an isolated editor commits successive edits before the outer form
+rerenders, each accepted update uses the preceding committed document.
+A callback from an explicitly replaced document must never write into the
+replacement, even when the literal key still exists.
 
 ##### Rename into a different value schema
 
@@ -6486,6 +6515,13 @@ When an enclosing layout or collection makes the field readonly, preserve
 the attachment, block picker and removal actions, and retire any pending
 read for that field. A late result MUST leave the committed value intact.
 
+Clear removes the attachment. For a generated dynamic property, it MUST keep
+the property key and show an empty picker without reapplying the schema
+default. Use an empty representation distinct from any supported attachment.
+An empty raw Base64 payload can represent a zero-byte file, so a renderer may
+use explicit null for the cleared value in that case. Ordinary schema
+validation still applies to the stored value.
+
 The file control also selects arrays with a homogeneous items schema resolving
 to a supported file string (including an item $ref), or homogeneous string
 items when the Control requests UI `options.format: "file"`. A string selects one file;
@@ -6502,9 +6538,12 @@ values; without it, duplicates remain separate entries and removal identifies
 one occurrence by position. Each file uses the item schema's encoding and
 file-size constraints; UI file-size options apply to each selected file.
 
-Commit an accepted batch once after reading it. A failed read must preserve
-previous attachments. Do not overwrite externally replaced data with a pending
-read.
+Commit an accepted batch once after reading it. A file rejected by the
+restricted size check is skipped before reading, and the remaining
+eligible files can still be appended in chooser order. If a read fails
+or the provider interrupts it unexpectedly, discard the pending batch
+and preserve the previous attachments. Do not overwrite externally
+replaced data with a pending read.
 
 **Local operation feedback versus validation.** A rejected selection that leaves
 stored data unchanged SHOULD produce a local warning in the theme's warning
@@ -6591,9 +6630,12 @@ UI schema:
 Resolve the picker filter as explicit UI accept first, then a filter derived
 from contentMediaType, otherwise no additional filter. An explicitly empty
 accept means no filter; do not treat it as absent and restore the schema
-fallback. These hints alter picker behavior without asserting that file
-contents have been validated. MIME metadata, file extensions, and chooser
-filters alone do not establish content conformance.
+fallback. Derive a bare media type from contentMediaType when the picker
+cannot accept MIME parameters. Use selected-file metadata for the media type
+in a stored data URL or data URI. Use `application/octet-stream` when the
+adapter cannot determine a media type. A chooser hint can differ from the
+selected file's type. MIME metadata, file extensions, and chooser filters
+alone do not establish content conformance.
 
 Use the selected file's byte-size metadata (File.size on web) before reading
 or encoding it. This measures original bytes, not the length of the base64 or
@@ -6616,9 +6658,19 @@ size errors when their attachment is replaced or removed. In a file
 array, each accepted size error identifies its file's current item path.
 Reconcile retained files when the host changes their order, drop size results
 for removed files, and preserve host-owned errors at the paths the host
-supplied. Pending reads must participate in the same command-validity integration
+supplied. Equal encoded values can occupy different positions. Keep size
+evidence with the measured occurrence. If a change leaves that occurrence
+ambiguous, do not transfer its evidence to an equal attachment. An unrelated
+host update preserves size evidence and operation
+feedback for unchanged attachments. Explicit document replacement retires
+the previous document's locally learned size evidence and operation feedback,
+even when the new document contains an equal encoded attachment.
+Pending reads must participate in the same command-validity integration
 described for Monaco. Ordinary schema rules do not acquire this dependency
 automatically.
+This includes files rendered under generated property keys. Their pending
+state and owned size errors contribute to the containing form's validity,
+with errors addressed to the exact property pointer.
 When a renderer exposes progress UI, its open state and feedback MUST belong
 to the current file read. Once that read settles, close its progress UI and
 settle pending validity. A delayed native dialog or overlay notification MUST
@@ -6657,7 +6709,10 @@ An embedded editor for string values, selected by a documented option.
   instance, unique per instance so it cannot collide with another's on the
   same path, cleared by its owner when the underlying problem clears.
 - The editor's accessible name falls back to a translated default where the
-  control has no label.
+  control has no label or associated heading. Use `editor.ariaLabel` with the
+  default “Code editor”. Apply the name to the editable field, including in a
+  multiline fallback. Hiding the visible label does not require a visible
+  replacement. Update the accessible name when the locale changes.
 - Loading the editor is asynchronous: **distinguish failure to load the editor
   from failure within it**, and report both accessibly.
 
@@ -7571,6 +7626,8 @@ panel or redirect selection to the root. Explicit View navigation may select a
 filtered-out node without changing the filters; open its ancestor chain for
 when it becomes visible. Reconcile selection to a surviving node only when the
 selected data path actually ceases to exist, not merely when its row is hidden.
+If the host removes that path, select the nearest surviving ancestor.
+Reintroducing the removed path does not reinstate the retired selection.
 
 Hovering or focusing a tree row exposes applicable delete and rename actions.
 Keep those actions visible while focus moves among the controls in that row.
@@ -7579,7 +7636,9 @@ keys, not array indices, and follows the additional-property contract: validate
 names, reject collisions, preserve values, and reassess the schema at the new
 path. Opening an inline Rename moves focus to the name input. Cancel or
 Escape discards the draft and returns focus to the row if it is still visible.
-Update tree selection after rename. Deletion updates the owning object or
+Select the renamed node after a successful rename and focus its row if visible.
+If the active search hides the row, preserve the search and focus its input
+while the renamed node remains selected. Deletion updates the owning object or
 array and reconciles selection to a surviving node. Apply the shared delete confirmation policy (fallback complex); cancel leaves
 data and selection unchanged.
 
@@ -7622,6 +7681,8 @@ paths use dots as separators and treat brackets literally: `test[0]` names a
 property, while `test.0` addresses an array element. Additional-property Add and
 Rename accept brackets (subject to schema name validation); edit, clear, rename,
 and delete must preserve literal keys, including under bracketed parent keys.
+This includes a property whose name starts with a bracket. Under `profile`,
+the property `[0]` is addressed separately from a top-level key `profile[0]`.
 Numeric object keys remain object keys.
 
 **Literal-key tree navigation and editing (extended contract).** Tree node
@@ -7743,16 +7804,20 @@ Default to at most one open item; opening another closes the previous item and
 all items may be closed. Categorization accordion also allows an explicit all-closed state. Multiple-open presentation is renderer-specific for now,
 not another portable option. Preserve expansion through ordinary rerenders;
 collapsing must not clear data or suppress validation. Track the logical item
-through renderer-owned reorder operations rather than transferring expansion to
-the item now at its old index. Reconcile deletion/external replacement without
-editing the wrong item; do not inject business-data IDs solely for UI state.
+through renderer-owned reorder operations and host reorders that preserve the
+item's identity. Keep the expanded item associated with its new position,
+including when it moves to another page. Retire expansion when a replacement
+makes item identity ambiguous. Do not inject business-data IDs solely for UI state.
 
 Add initializes an item using its schema/default-generation mechanism, dispatches
 the array change, and applies collapseNewItems after insertion. With restrict,
 maxItems disables/prevents Add and minItems disables/prevents Delete. Disabled or
 read-only state prevents all mutations. Delete follows the shared confirmation policy (fallback complex), using a
 localized dialog when required; cancel preserves data and expansion. Recheck guards on confirmation and
-ensure the operation still targets the intended item. Reordering changes stored
+ensure the operation still targets the intended item. Keep an open confirmation
+during unrelated updates that preserve its target. Retire it when the host replaces
+the array without establishing continuity or explicitly replaces the document.
+Reordering changes stored
 array order, not merely visual sorting. Guard handlers as well as visible buttons.
 
 Provide keyboard-operable disclosure and actions, localized names/tooltips, and
@@ -7840,6 +7905,8 @@ Deletion uses the same confirmation behavior as expandable array-item forms;
 cancellation preserves data and selection. Recheck the intended item and mutation
 guards when confirming, including after external data changes. Disabled/read-only
 state prevents mutations; navigation remains distinct from editing.
+An explicit host document replacement clears the local selection, unfinished
+editor input and open deletion confirmation, even if the host reuses the array.
 
 ``` json
 {
@@ -8002,7 +8069,9 @@ Authored width is the initial width, including when the viewport has extra room.
 User-resized widths persist through ordinary
 row edits and pagination for the mounted table. Selection and action columns do
 not need resize handles. Provide an accessible localized name and current/min/max
-values for each resize handle.
+values for each resize handle. The current value and the first resize step use
+the rendered width, including when a column starts narrower than the
+renderer’s usual minimum and the author specifies no `minWidth`.
 Omitting the option retains automatic columns. An empty list shows only table
 selection/actions. Columns with `scope: "#"` bind to the whole row as described
 in the cell-summary contract; their field is a stable presentation key. Other unknown fields are ignored; duplicate fields use the first entry.
@@ -8029,15 +8098,21 @@ It requires presentation `dialog` or `panel`. It is independent of
 `options.cells.<property>.detail`, which edits just one cell value.
 Resolve the row form from rowDetail.detail, then the existing registered item UI
 schema lookup, then generation. Explicit detail is a UI-schema element/layout.
-Scopes and rules are item-relative; preserve root-schema references, i18n,
+Scopes and rules are item-relative. Preserve root-schema references, i18n,
 enabled/read-only inheritance and the selected item's original data path.
+Additional errors supplied by the host remain visible at their scoped fields
+in either presentation, including an isolated dialog draft. Apply the same
+path ownership to cell detail editors.
 
 Dialog presentation adds a localized Edit details action to each row. Give an
 icon-only action a localized tooltip and accessible name. Do not make summary
 text itself the trigger. Edit a deep isolated draft of the whole item;
 Apply commits atomically, Cancel/close discards it under the existing draft and
 confirmation contracts. Recheck identity and mutation guards on Apply; stale
-external replacements must not be overwritten. Read-only users may inspect details.
+external replacements must not be overwritten. An explicit document replacement
+retires open row and cell drafts even when the host reuses the same array.
+Callbacks from a retired dialog must leave a later opening and its draft intact.
+Read-only users may inspect details.
 Panel presentation shows a selectable table beside a persistent item editor;
 placement is right (default) or bottom, and resizable defaults true.
 For panel presentation, use the renderer family's native splitter/resizable
@@ -8067,7 +8142,11 @@ names. In table and grid toolbars, place the collection's Collapse or Expand
 control before Delete and Add. Keep Delete before Add. Follow this sequence
 in visual reading order and keyboard tab order when the actions are present.
 Preserve checked rows across page changes and apply the same removal
-constraints and confirmation policy as for other array deletions.
+constraints and confirmation policy as for other array deletions. Retain
+checks through unrelated document updates and when a surviving row moves
+with established identity. Clear a check when the host replaces that row
+without establishing continuity, and clear all checks on explicit document
+replacement. Revalidate an open confirmation against its original targets.
 Clicking a row or its ordinary cells updates detail selection without revealing a
 hidden pane. The explicit row Edit details action selects that row and reveals the
 pane if hidden. Hiding details leaves the table visible and usable.
@@ -8078,6 +8157,14 @@ on dialog presentation.
 For example, `"rowDetail": { "presentation": "panel", "placement": "bottom", "collapsed": true }`
 starts with only the table visible. Panel edits follow ListWithDetail's
 immediate update contract; show its selection prompt when nothing is selected.
+When the selected row moves and its identity is established, keep the open
+editor bound to that row at its new index, including across table pages.
+Preserve focus within the visible editor when the move itself does not move
+focus.
+Preserve unfinished input during unrelated updates to the document. If the host
+replaces the selected row at the same position, initialize its editor with the
+replacement's saved value. An explicit document replacement clears the local
+selection and draft while retaining the pane's visibility and size.
 Inline cells may coexist with either presentation.
 
 **Sizing.** Reuse shared layout sizing; do not add pagination-specific height
@@ -8389,8 +8476,11 @@ Keep the original schema and data path for validation and updates.
 
 Hosts can use a native multiline source editor as a fallback when the named
 editor engine is unavailable. The fallback preserves the distinction between
-editing a string and parsing a structured value. Schema assistance, editor
-actions and sizing supported only by a named engine may be unavailable.
+editing a string and parsing a structured value. An explicitly selected code
+control with a string value remains a source editor even when the data schema
+has a format associated with another control. The format still applies during
+schema validation. Schema assistance, editor actions and sizing supported only
+by a named engine may be unavailable.
 Document those limits separately from source editing and parse-error ownership.
 
 #### JSON stored as a string
@@ -9821,6 +9911,13 @@ page through its pager. Display loading, empty and retryable failure states.
 After the first successful load, preserve the mounted header and navigation
 during page requests. Keep the last successful page visible until replacement
 rows arrive, and prevent overlapping navigation while the request is pending.
+When the requested page size changes on the same source, request its first
+page using the new size. Keep the previous page's rows, record IDs and pager
+summary together until the replacement arrives. Retry a failed replacement
+with the new page size.
+If a provider cancels the current request while its view is still active,
+settle the loading state and allow Retry for that page, retaining any
+last successful page.
 Publish the new page number, rows, and provider record IDs together. When
 the renderer adapts pages into a separate form state, retain the displayed
 page and its pending state until the new rows are available there. Actions
@@ -9843,9 +9940,13 @@ data. When persistence assigns the identifier, omit that field from the
 create form. Edit uses the registered edit form and loads the complete record
 using the stable provider ID. The edit form may display the ID as read-only.
 The host retains the original ID for the update and refreshes the collection
-after a successful save. Keep actions unavailable while the visible page is
-being replaced, when the host has not registered them, or when the collection
-is disabled. Authorization and form resolution are host responsibilities.
+after a successful save. A form closed without saving leaves the current
+page in place. If the operation fails, show a failure message, keep the
+current page, and let the user invoke the operation again when permitted.
+Keep actions unavailable while an operation is pending, while the visible
+page is being replaced, when the host has not registered them, or when
+the collection is disabled. Authorization and form resolution are host
+responsibilities.
 
 Transport, mutation protocols, parent bindings, coordinated saves, computed
 columns and server-side sorting and filtering require the corresponding
@@ -10083,11 +10184,14 @@ shows it. Hiding the circle MUST preserve radio semantics, keyboard interaction,
 and a visible focus outline on the whole card. `selectedContent` replaces content when selected; if only one is given,
 use it for both states. A disabled choice cannot be selected by interaction.
 
-For schema branches, `detail` accepts an inline UI schema or the string modes
-of §18.6. Inline scopes are relative to the controlled value. `GENERATE` bypasses
-the registry and generates from the resolved branch schema. `REGISTERED`,
+For schema branches, `choices[].detail` accepts an inline UI schema or the
+string modes of §18.6. Resolve an authored card detail in place of the
+control's detail option before looking up registrations. If the card omits
+detail, apply the control's normal branch-detail resolution. Inline scopes
+are relative to the controlled value. Inline layouts and `GENERATE` skip
+registry lookup. `GENERATE` uses the resolved branch schema. `REGISTERED`,
 `DEFAULT`, and other strings consult the registry before generating a fallback.
-If omitted, use normal generated/registered branch detail. Display it below the card group, outside the selectable region.
+Display the detail below the card group, outside the selectable region.
 Preserve the selected branch while its form is incomplete or invalid. Switching
 uses the existing oneOf branch-change defaults, enclosing-property preservation,
 and confirmation policy; clicking the current card does not discard data.
@@ -10254,8 +10358,12 @@ minItems, read-only ancestors, and deletion confirmation (the mixed catalog).
 The displayed root cannot be deleted. Confirmation rechecks the current target
 and permissions to avoid deleting a replacement node at a reused array index.
 Editing a node preserves sibling data. Node error indicators include descendants
-and follow the container-indicator and validation-visibility settings. After a
-selected node is removed, select its closest remaining parent. Navigation remains
+and follow the container-indicator and validation-visibility settings, including
+count and summary options in §8.3. Opening validation feedback preserves the
+selected node. After a selected node is removed, select its closest remaining parent even if a sibling
+now occupies the same array index. When a reorder or removal moves a surviving
+selected node or expanded branch, keep its selection or disclosure with that
+occurrence if the renderer can establish its identity. Navigation remains
 available in read-only forms; mutations remain disabled.
 
 The recursive-tree example includes a Tree editor tab for comparison. See the

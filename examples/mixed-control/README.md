@@ -130,6 +130,11 @@ element has.
 **Switch the demo to Bulgarian.** The selector's label and placeholder, the tree
 label, the rename/delete actions and the type error all translate.
 
+Select a primitive in the tree and hide primitive rows. Its detail remains
+open. If the host removes that property, the tree selects its nearest
+surviving parent. While searching, a View action can open a filtered-out
+node. Clear the search to see that node selected with its ancestors open.
+
 ## Fallback behaviour
 
 | Situation | Result |
@@ -187,3 +192,8 @@ switch to Bulgarian. The malformed draft stays visible, the error is
 translated, and the stored payload stays intact. Enter `null` to commit an
 explicit JSON null and clear the parse error. Apply the same code layout to
 **Anything** to check that the unconstrained schema accepts JSON source.
+
+In **Tree navigation**, rename an editable property with the keyboard.
+After confirming, the new row receives focus. Search for its new name and
+rename it again so it no longer matches the search. The search input
+receives focus, and the renamed property's editor stays open.

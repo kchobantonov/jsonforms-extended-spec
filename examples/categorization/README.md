@@ -81,6 +81,11 @@ exactly two errors — deliberately one in each of two different categories:
 
 ## Expected behaviour
 
+In a web host, select a tab whose panel starts with descriptive text. Press
+Tab to reach the panel and continue to the next focusable control. Repeat
+with a panel that starts with an interactive control and verify that focus
+can go straight to it without changing the selected category or form data.
+
 **Both section indicators appear on every presentation.** Contact and Planning
 carry an error marker, and every category holding data carries the dot. A
 Category has no data scope of its own, so both are aggregated from the Controls

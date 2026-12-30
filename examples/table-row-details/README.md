@@ -13,6 +13,25 @@ The Experience cell editor deliberately uses a plain `Control` at scope `#`, so 
 
 Dialog edits are staged until Apply; panels edit immediately. Row detail selection is separate from deletion checkboxes and follows the original data row when the grid is sorted or filtered.
 
+Check a row, then update an unrelated field through the host. The check stays
+with the row. Move the row with its identity preserved and verify that the
+check follows it to the new position. Replace the row at that position and
+verify that the replacement is unchecked.
+
+Stage a change in a row or cell dialog, then explicitly replace the document
+while reusing the table data. The dialog closes and the saved value stays
+intact. Reopen the editor and apply a fresh change.
+
+In a persistent detail panel, replace the selected row while an input is
+unfinished. The panel displays the replacement's saved value. An explicit
+document replacement returns the panel to its selection prompt.
+Move the selected applicant to another page while retaining the same row
+identity. The open panel continues editing that applicant at the new index.
+
+Repeat in a nested ListWithDetail with a deletion confirmation open.
+Explicitly replace the document, then verify the selection prompt and the
+unchanged list. Start a new deletion to remove the chosen item.
+
 All presentations share pagination defaults. Explicit `agGridOptions.columnDefs` or native pagination settings override their portable equivalents. Name requests 170px and Email demonstrates minimum and maximum widths.
 
 See docs/spec.md §18.21.1.
@@ -30,6 +49,10 @@ The Contact column uses a Label summary with `{city} · {phone}` through declare
 Applicant parameters use `item.name` and `item.email`; `data` still denotes the whole form.
 The dynamicValues gate must be enabled to access either namespace. Label summaries do not display object/array type icons.
 These examples require the existing Label interpolation renderer capability.
+
+Enable type indicators, then select and copy the Contact summary. Its text
+copies without the object badge and the detail stays closed. Open it with
+the separate Edit button. A Control summary can still show its type badge.
 
 ## Checks to try
 
@@ -52,6 +75,15 @@ the error count; “Go to first error” reveals the page and opens the row deta
 The row action area also shows its error count. Correct Notes and the indicators
 disappear. AG Grid keeps active filters; the detail editor can still open when
 the affected row is filtered out.
+
+With `showValidationDetails: false`, the row badge opens the short notice.
+Use Edit details to see the Notes error at its field. A host error on that
+field stays visible in the isolated dialog, and an error on a different
+row appears only at that row's own field.
+Use the browser accessibility tree to verify that the textbox still has
+its field label as its name, the message as its description, and an invalid
+state. Remove the host error while the dialog is open and check the same
+textbox again.
 
 ### Label summary editing
 

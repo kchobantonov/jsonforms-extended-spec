@@ -132,6 +132,36 @@ also select errors by detail path, with cell-level translation in their
 Label summary paths. Reproduce the portable case in these families to check
 whether their detail-specific field translation survives summary formatting.
 
+## Collection row validation notices in Kotlin
+
+Kotlin expandable items, ListWithDetail entries, and table rows with
+whole-row detail honor the collection's validation-details setting for
+their own badges. A short notice still leaves the field message available
+inside the row editor, including an isolated dialog.
+
+React's shared item indicator uses its resolved validation-details option.
+Svelte passes a notice policy to ListWithDetail, while its expandable item
+renderer passes the raw error list to the row badge. Vue ListWithDetail
+uses a passive badge and a separate detail summary. These web comparisons
+describe the current source paths.
+
+[Material row dialog with its host error](local/examples-audit/states/kotlin-collection-item-validation/material-row-dialog.png) ·
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#collection-item-validation-notices)
+
+## Browser field errors in Kotlin
+
+The 960 px Material and Cupertino row-dialog captures match before and
+after the accessibility change. Chromium now exposes the visible error
+as the textbox description, including when the host updates or removes it.
+The textbox retains its field label as its name.
+
+React Ant Design and shadcn, the shared Svelte text input, and Vue Ant
+Design and shadcn also use referenced feedback descriptions on their text
+inputs. This comparison is based on source inspection for those web ports.
+
+[Kotlin before-and-after captures](local/examples-audit/states/kotlin-row-dialog-accessibility/) ·
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#browser-text-field-validation-accessibility)
+
 ## Choice groups in Kotlin
 
 The initial English **Choice controls** capture shows Standard, Express and
@@ -144,6 +174,22 @@ displayed orientation and correct checked choice. It also exposes a named
 array checkbox group and the name and checked state of each checkbox.
 [Web gallery captures](local/examples-audit/1280/choice-controls/en/)
 [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#choice-group-accessibility)
+
+## Choice-card branch details in Kotlin
+
+Material and Cupertino resolve an explicit card detail before the registry
+can select the branch layout. The mounted Kotlin tests exercise generation,
+inline, registered and fallback details in the same nested Email and Postal
+mail example state. The registered editor resolves a schema reference from
+the document root and writes to the selected contact field.
+
+The nine Choice controls gallery images open on Horizontal radio. For the
+Card detail modes interaction, source inspection confirmed that React,
+Svelte and Vue also pass the authored card detail to their layout resolver
+before it consults the registry.
+
+[Web gallery references](local/examples-audit/1280/choice-controls/en/) ·
+[Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#choice-card-branch-details)
 
 ## Draft-07 metaschema tree in Kotlin
 
@@ -279,6 +325,24 @@ the editor below the tree so the actions and labels remain usable.
 The Vue Vuetify capture mounts Tree editor as its initial tab.
 [Kotlin disclosure captures](local/examples-audit/states/recursive-disclosure/)
 and [earlier Kotlin and web reference captures](local/examples-audit/states/recursive-policy/1280/recursive-tree/).
+
+## Recursive tree validation notices in Kotlin
+
+Material and Cupertino use an independent validation badge beside the
+node label. The tree Control and form-level settings determine whether
+it opens a short notice or the detailed errors. At 1280 px the matching
+before-and-after captures are byte-identical in both Kotlin families.
+Pointer activation opens feedback without selecting the file.
+
+React's recursive tree uses the shared validation-details setting for
+node badges. Vue renders a passive row badge and applies the setting to
+the selected-node summary. Svelte's shared recursive tree currently
+forwards the unfiltered error summary to its row badge. That finding
+comes from source inspection.
+
+[Kotlin before-and-after captures](local/examples-audit/states/kotlin-recursive-validation/) ·
+[Web gallery references](local/examples-audit/1280/recursive-tree/en/) ·
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#recursive-tree-validation-notices)
 
 ## Recursive tree detail modes in Kotlin
 
@@ -536,12 +600,30 @@ browser keyboard behavior.
 
 Entering the form from the host page still lands on the Compose canvas.
 A subsequent Tab and arrow key reach the visible category through Compose
-focus navigation. The browser accessibility tabs also support direct focus
-and arrow navigation. Sequential exit through the canvas remains open.
+focus navigation. Starting from the browser accessibility tab, Tab focuses
+a text-only panel and then the next host-page control. When a nested tab
+list leads the panel, focus moves directly to its active tab. These paths
+were exercised in Chromium for Material and Cupertino.
 
 [Kotlin screenshots and accessibility snapshots](local/examples-audit/states/kotlin-category-tabs/),
 [web gallery references](local/examples-audit/1280/array-controls/en/),
 and [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#category-tab-accessibility).
+
+## Kotlin table Label summaries
+
+The native Material and Cupertino tables use the ordinary table as the AG
+Grid example fallback. Label summaries omit composite type badges even when
+the form or column requests them. Users can select and copy the rendered text
+and open the detail with its separate Edit action.
+
+The nine English Table row details gallery captures show the default
+presentation. They do not exercise enabled type indicators. Source inspection
+found that React Ant Design and shadcn, the shared Svelte cell, and the shared
+Vue cell all render a requested type indicator before checking whether the
+summary is a Label. These web findings still need renderer execution.
+
+[Web gallery references](local/examples-audit/1280/table-row-details/en/) ·
+[Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#selectable-table-label-summaries)
 
 ## Kotlin Sessions table and pager
 

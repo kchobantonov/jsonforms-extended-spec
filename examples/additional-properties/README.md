@@ -201,6 +201,27 @@ only its original error from the host's list. The other two messages stay
 visible and preserve their original absolute paths.
 
 
+## Consecutive edits under a literal key
+
+Use an object-valued additional property named `legacy.key` with two
+editable fields. Deliver an edit to each field before the outer form
+renders again. The parent receives both changes at `legacy.key`, and
+sibling keys keep their data. Then replace the document and verify that a
+callback retained from the previous editor cannot change the replacement.
+
+For an authored scope, compare a nested `[0]` member under `profile` with
+a separate top-level member named `profile[0]`. Editing the nested member
+must preserve the top-level one. Similarly, `#/properties/then/properties/else`
+addresses the two literal members `then` and `else`.
+
+For a file-valued additional property under `legacy.key`, repeat the
+file chooser and read cancellation checks. Observe validity on the containing
+form. An accepted oversized file reports its error on the literal key.
+Clearing the file removes the owned error, leaves the property key in place,
+and shows an empty picker even when the schema defines a default file. With
+raw Base64 storage, also select a zero-byte file and check that the empty
+payload appears as an attachment until explicitly cleared.
+
 ## Proposed acceptance cases for clearing values
 
 In a host using the real renderer registry, load an object with an additional

@@ -81,6 +81,14 @@ example's first draft ended up displaying `{}`.
 
 ## Expandable: two controls, opposite options
 
+Expand a speaker, then move that speaker while retaining its identity.
+The same speaker remains expanded at the new position. If it moves onto
+another page, navigate there and edit its detail to verify the new binding.
+
+Open Delete for a speaker, then explicitly replace the document with a copy
+of the same data. Verify the prompt closes and every speaker remains. Open
+Delete again to confirm removal of the current item.
+
 The first `speakers` control takes the defaults. The second, `announcements`,
 inverts every one of them, so the options are visible side by side rather than
 only described:
@@ -108,6 +116,11 @@ Selected by `type: "ListWithDetail"`. Nothing about `sponsors`' schema asks for
 it, and no Control option can produce it — which is the point of including it
 beside the other four. Pick an item on the left; the form on the right edits
 that item's own data path.
+
+Add a host error to a field in one item and set `showValidationDetails`
+to `false`. Its row badge opens a short notice without selecting the item.
+Select the item to see the error beside its field. Repeat with an
+expandable item and check that the notice leaves it closed.
 
 ## AG Grid
 
@@ -227,6 +240,16 @@ that the local setting still permits clearing. Open the cell detail with
 direct Clear disabled and Apply an ordinary edit. The
 [portable vector](../../conformance/behavior.json) supplies exact fixtures and
 expected writes under `composite-cell-clear-revocation`.
+
+To check repair of imported data, mount a collection with a number at its
+array scope. Change the locale and check that validation still identifies the
+invalid collection, the view settles, and the stored number survives. Use Add
+to create the first row and verify that the form publishes one array update.
+
+In the regular table, give an editable column a width of 60 px and a maximum
+of 130 px. Leave its minimum unset. Check that the resize handle reports
+60 px before interaction and that the first keyboard step starts from that
+width. Check the neighboring column and the form data after resizing.
 
 The grid supplies explicit column widths, disables filtering on composite and
 boolean columns, and enables pagination. A page size of one makes the second

@@ -14,6 +14,16 @@
 text. `options.markup: "markdown"` parses the result. They are independent,
 and the interesting part is what happens when both are on.
 
+To check Markdown reference identifiers, try `[Open][{id}]` with `id`
+set to the name of an authored definition. The reference remains visible
+as literal text and reports an interpolation diagnostic. With
+`[{title}][fixed]`, the authored `fixed` identifier still creates a
+link with the substituted title.
+
+Put a value containing backticks, backslashes and link-like text inside
+an authored code span or fence. The punctuation stays visible as code.
+A link authored after the code remains separate and interactive.
+
 ## Files
 
 | File | Role |

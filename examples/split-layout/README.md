@@ -58,6 +58,10 @@ Drag a separator, then change something elsewhere in the form. The pane sizes
 stay where you put them, and the UI schema is unchanged — "dragged sizes are
 runtime state, not UI schema".
 
+Where narrowing the host clamps a pane at its minimum, drag the separator a
+short distance toward a larger size. The first drag starts from the visible
+boundary. Resize commands leave the form data unchanged.
+
 ### A vertical splitter needs a definite height
 
 The second splitter sets `height: "16rem"`. Without a definite height there is

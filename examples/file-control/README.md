@@ -93,6 +93,31 @@ type there is no schema-derived chooser filter. Filters are chooser hints,
 not verification of file contents. Without a file renderer, a string fallback
 cannot demonstrate selection-time size checks or file conversion.
 
+In a restricted multi-file selection, choose an oversized file followed by
+two eligible files. The picker skips the oversized file and appends the
+eligible files in order. If a file read fails after an earlier read has
+completed, the previous attachments stay in place.
+
+For a validation-only attachment with a known size error, update a sibling
+field through the host and dismiss a fresh chooser. The attachment and its
+feedback remain. Explicitly replace the document with the same encoded
+attachment to retire the locally observed size and operation error.
+
+In a validation-only array that permits duplicates, select an oversized
+file whose encoded value is already present in imported data. The new entry
+should have the size error. Remove it and verify that the imported copy
+remains attached and the size error clears.
+
+Open the Small text attachment chooser to check the `text/plain` hint.
+Set UI `accept` to `".pdf"` and repeat, then set it to `""` to clear the
+filter. Dismiss the chooser each time and check that the saved attachment
+stays in place.
+
+On the Supplier logo control, set UI `accept` to `""` and select a PDF.
+If the platform can determine the selected file's media type, the saved
+data URI starts with `data:application/pdf`. An unknown file type falls back
+to `application/octet-stream`.
+
 Schema validation modes control schema-error presentation; they do not supply
 missing file validation or change the stored representation.
 
