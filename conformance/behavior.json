@@ -9460,6 +9460,156 @@
     }
   },
   {
+    "id": "compact-cell-field-error-accessibility",
+    "section": "18.3",
+    "input": {
+      "columns": ["Customer name", "Shipping weight"],
+      "rows": [
+        { "name": "Ada", "weight": 12 },
+        { "name": "Grace", "weight": 24 }
+      ],
+      "actions": [
+        "Add host errors to name and weight in the first row.",
+        "Move both host errors to the second row.",
+        "Clear the host errors."
+      ]
+    },
+    "expected": {
+      "compactTextAndNumericEditorsUseColumnNames": true,
+      "invalidStateAndErrorDescriptionFollowAffectedCell": true,
+      "accessibleNamesStayTheSame": true,
+      "writes": 0
+    }
+  },
+  {
+    "id": "structured-code-validation-accessibility",
+    "section": "18.26",
+    "input": {
+      "example": "code-editor",
+      "actions": [
+        "Open Structured document and replace the source with a single opening brace.",
+        "Replace the draft with valid JSON whose replicas property is zero.",
+        "Set replicas to a value allowed by the schema."
+      ]
+    },
+    "expected": {
+      "labelRemainsAccessibleName": true,
+      "parseFeedbackAssociatedWithSourceEditor": true,
+      "schemaFeedbackReplacesParseFeedback": true,
+      "validSourceClearsEditorFeedback": true,
+      "malformedDraftWrites": 0,
+      "parsedEditsWriteOnceEach": true
+    }
+  },
+  {
+    "id": "structured-code-pre-touch-errors",
+    "section": "15.3, 15.7, 18.26",
+    "input": {
+      "example": "code-editor",
+      "field": "Structured document",
+      "filterErrorKeywordsBeforeTouch": ["minimum", "host"],
+      "actions": [
+        "Start with zero replicas, a host error against replicas, and an error with an unfiltered keyword against the document.",
+        "Focus the source editor. Enter a malformed draft and restore the original source without changing its value.",
+        "Blur the source editor and switch to ValidateAndHide."
+      ]
+    },
+    "expected": {
+      "onlyUnfilteredErrorsPresentedUntilBlur": true,
+      "parseFeedbackPresentedImmediately": true,
+      "scopedSchemaAndHostErrorsShownAfterBlur": true,
+      "onlyHostErrorsShownInValidateAndHide": true,
+      "underlyingErrorsRemainInValidity": true,
+      "writes": 0
+    }
+  },
+  {
+    "id": "numeric-step-authored-precision",
+    "section": "18.19",
+    "input": {
+      "initialValue": 6,
+      "multipleOf": 3,
+      "cases": [
+        { "type": "integer", "stepJsonSource": "1.00000000000000001" },
+        { "type": "number", "stepJsonSource": "0.10000000000000001" }
+      ],
+      "actions": [
+        "Mount each control from the original authored numeric JSON.",
+        "Type 9, replace the authored step with 3, and activate Increase."
+      ]
+    },
+    "expected": {
+      "inexactStepDiagnostic": true,
+      "stepActionsDisabledUntilRepair": true,
+      "writesBeforeTyping": 0,
+      "committedValues": [9, 12]
+    }
+  },
+  {
+    "id": "numeric-step-result-precision",
+    "section": "18.19",
+    "input": {
+      "cases": [
+        { "value": 1e-24, "step": 1e-24, "increase": true, "decrease": true, "action": "Increase value", "result": 2e-24 },
+        { "value": 1e20, "step": 1e20, "increase": true, "decrease": true, "action": "Increase value", "result": 2e20 },
+        { "value": 1e20, "step": 1, "increase": false, "decrease": false },
+        { "value": 1e308, "step": 1e308, "increase": false, "decrease": true, "action": "Decrease value", "result": 0 }
+      ]
+    },
+    "expected": {
+      "directionsCheckedIndependently": true,
+      "disabledActionWrites": 0,
+      "enabledActionWrites": 1
+    }
+  },
+  {
+    "id": "slider-authored-bound-precision",
+    "section": "18.19",
+    "input": {
+      "type": "integer",
+      "minimumJsonSource": "2.00000000000000001",
+      "maximum": 9,
+      "multipleOf": 2,
+      "initialValue": 2,
+      "repairedMinimum": 1,
+      "actions": [
+        "Mount the slider from the authored JSON and try its right edge.",
+        "Repair the minimum and select the right edge, Home, Right, Right, and End."
+      ]
+    },
+    "expected": {
+      "roundedGridUnavailable": true,
+      "diagnosticOrNumericFallback": true,
+      "writesBeforeRepair": 0,
+      "repairedGrid": [2, 4, 6, 8],
+      "pointerFinalValue": 8,
+      "keyboardCommittedValues": [2, 4, 6, 8]
+    }
+  },
+  {
+    "id": "slider-thumb-name-and-value",
+    "section": "18.19",
+    "input": {
+      "example": "numeric-controls",
+      "label": "Stock",
+      "columnHeading": "Warehouse stock",
+      "default": 2,
+      "storedValue": 4,
+      "actions": [
+        "Mount a stepped slider without a saved value and inspect its thumb.",
+        "Supply a stored value of 4 and change locale from English to Bulgarian.",
+        "Mount the stepped slider in a table under its authored column heading."
+      ]
+    },
+    "expected": {
+      "ordinaryThumbUsesFieldLabel": true,
+      "compactThumbUsesColumnHeading": true,
+      "provisionalThumbAnnouncesNotSet": true,
+      "committedValueTextUsesStoredValueAndLocale": true,
+      "writes": 0
+    }
+  },
+  {
     "id": "ordinary-file-picker-frame",
     "section": "18.18.4",
     "input": {

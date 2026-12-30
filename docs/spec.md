@@ -4484,7 +4484,10 @@ and associate the visible error message with the editable control for
 assistive technology. Keep the field's accessible name as its label. Refresh
 the error association when the message changes and remove it when the error
 clears or becomes hidden under the ordinary field feedback policy. Apply the
-same rules inside detail editors.
+same rules inside detail editors. When a compact table text or numeric
+editor has no field label, use the resolved column heading as its accessible
+name. Associate field-level feedback with that row's editor independently
+of its name, including when the feedback is shown in a tooltip.
 
 **Clear affordance.** Where a control offers clearing, clearing writes the
 shared empty representation and is subject to read-only, enabled and
@@ -7182,6 +7185,10 @@ must be a JSON number. A string such as `"2"`, a non-finite or non-positive
 value, or an incompatible fractional integer step must not enable increment or
 decrement actions or fall through to the schema-derived step. Keep the stored
 value and ordinary numeric editing available under the applicable permissions.
+If an authored step exceeds the renderer's decimal precision, report the
+configuration error and leave step actions unavailable. Check
+the original numeric text when available. A value such as
+`1.00000000000000001` is fractional even if a runtime converts it to `1`.
 When a fractional multipleOf
 cannot directly supply an integer increment, use the integer fallback while
 retaining the multipleOf validation constraint. Stepping is not a guarantee that
@@ -7211,7 +7218,9 @@ actions; native min/max attributes alone do not establish enforcement. Preserve
 out-of-range incoming data for correction and follow the common restrict repair
 policy. Do not round or clamp values merely to fit a bound or stepping increment.
 Handle decimal arithmetic without exposing binary floating-point artifacts as
-user edits. Clearing follows the shared empty-value contract, including dynamic-
+user edits. An increment or decrement that would produce a result outside
+the supported numeric range or precision is unavailable. Evaluate the two
+directions independently. Clearing follows the shared empty-value contract, including dynamic-
 property key preservation.
 
 Decimal precision is not a separate portable option here. Renderer-specific
@@ -7286,7 +7295,10 @@ widget's effective bounds or its position mapping so keyboard and pointer
 input commit selectable values. Verify that the full grid can be represented
 and committed, including its interior. If the widget or number representation
 cannot support the full grid, disable the slider and explain the precision limit,
-or offer the ordinary numeric editor under the same schema. If just one
+or offer the ordinary numeric editor under the same schema. Check authored
+bounds and increments before rounding them into positions when the original
+numeric text is available. An imported value that rounds to a grid position
+still needs explicit repair. If just one
 position is available, let an editable control commit that
 value explicitly, including when the field is unset or contains an invalid
 value. Let users also confirm a displayed default or nearest selectable
@@ -8473,6 +8485,14 @@ Keep invalid JSON as an editable draft. Publish an owned parse error and
 block consumption of the form until the draft is corrected or discarded.
 Preserve the committed value independently of `propagateErrors`.
 Keep the original schema and data path for validation and updates.
+Associate visible parse or schema feedback with the source editor and
+keep its accessible name stable as the displayed error changes or clears.
+When one source editor represents a structured value, its schema feedback
+includes errors at that value's descendant paths. Apply the same rules
+when using a multiline fallback.
+Use the validation mode and pre-touch policy for schema and host errors
+shown by the source field. Display the current draft's parse error
+immediately while the draft is malformed.
 
 Hosts can use a native multiline source editor as a fallback when the named
 editor engine is unavailable. The fallback preserves the distinction between

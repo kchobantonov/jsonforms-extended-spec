@@ -259,6 +259,12 @@ the editable node in the browser, including inside an isolated row dialog.
 Its accessible description should expose the current error while the
 label stays the accessible name. Verify that updating or removing a
 host error updates only that field, without a form write.
+In a compact table, check two rows in the same column. Each editor needs
+the resolved column name even when the cell suppresses its visible label.
+Moving a host error to another row should move only the invalid state and
+associated feedback. On native targets, inspect the editor's label and
+error semantics independently. A tooltip or a message appended to the
+editor's label cannot establish that association.
 
 Center Boolean widgets independently of local validation. A conditional icon in
 the same layout track as the widget can move only the invalid row's checkbox.
@@ -1016,6 +1022,15 @@ for correct type and precision. Draft retention and privacy policy updates
 must never promote an invalid draft to stored data.
 
 Code editors validate a section while local references still belong to the document schema. Assign each editor a unique model and schema registration; preserve registrations owned by other editors. Keep malformed text across blur and contribute an owner-scoped additional error instead of overwriting stored data. Gate Apply/submit on these errors so an older parsed value cannot silently replace the visible draft. Schema diagnostics should remain Monaco markers and ordinary AJV errors, not duplicate additional errors.
+
+For a structured source field, inspect the accessible editor through the
+transition from malformed source to parsed source that fails the form schema
+and then to valid data. Its name stays fixed. The visible error associated
+with it changes or clears with the current draft.
+For pre-touch filtering, check the descendant schema and host errors
+together. A matching error stays hidden until the source field loses
+focus for the first time. A malformed draft still exposes its parse
+feedback immediately and blocks form consumption.
 
 Repeat the same storage and validity checks with a native multiline fallback.
 The structured example still needs one source editor for the complete object.
@@ -2316,6 +2331,19 @@ and number `"0.5"` as the explicit step. Both actions stay unavailable and the
 stored value stays 6. See `numeric-step-invalid-type` in the
 [behavior vectors](../conformance/behavior.json).
 
+Also check the precision of the authored number before classifying an
+increment. Converting `1.00000000000000001` to a binary number can
+make a fractional integer step appear integral. When the adapter cannot
+preserve an explicit increment, use the invalid-step diagnostic and keep
+ordinary typing available. An unsuitable `multipleOf` uses the existing
+type default for stepping and retains its schema validation role.
+
+The arithmetic used to calculate a step may have narrower limits than
+the underlying number representation. Check equal increments at
+`1e-24` and `1e20`, and check that adding `1` at `1e20` does not
+write a rounded value. Near the upper limit, one direction can be
+unavailable while the other can still make an exact change.
+
 ### A slider's minimum can shift its step grid
 
 Passing schema bounds and `multipleOf` directly to a native slider can put its
@@ -2343,6 +2371,13 @@ still needs an explicit commit action. Many native widgets emit no change event
 when the thumb is already at that position. Verify pointer and keyboard
 activation through the native widget when it stays in place.
 Diagnose an empty grid when the authored constraints leave no selectable value.
+
+Check the original numeric tokens before calculating the grid. For example,
+rounding an authored minimum of `2.00000000000000001` to `2` can expose a
+position below the true minimum. A renderer that cannot preserve the grid
+needs the precision diagnostic or the ordinary numeric editor. A stored
+value with the same rounding issue is a provisional preview, even if its
+rounded number coincides with a selectable position.
 
 Exercise the widget's pointer and keyboard paths separately. A widget may round
 pointer input while emitting a raw floating-point sum for keyboard input, or use

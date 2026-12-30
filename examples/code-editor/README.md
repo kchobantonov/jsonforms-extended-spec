@@ -85,6 +85,19 @@ Hide the field label on **Script** and **Structured document** to check the
 accessible name. The textbox is named “Code editor” in English and
 “Редактор на код” in Bulgarian. The name stays in the accessibility tree
 when the visual label is hidden.
+
+In **Structured document**, inspect the source editor with malformed JSON,
+then with valid JSON whose `replicas` is zero. The associated error changes
+from invalid JSON to the schema error. Set `replicas` to a valid value and
+check that the association clears. The editor's accessible name stays the
+same throughout.
+
+Enable pre-touch filtering for `minimum` and a host error keyword.
+Start with zero replicas and a host error against that property.
+Both errors stay in form validity. Focusing the editor preserves the
+filtered presentation, and blurring it reveals both errors. Switch to
+`ValidateAndHide` to check that the host error remains visible.
+
 Without `autoGrow`, row sizing is fixed. Formatting actions, schema
 completions and Monaco sizing require host support.
 

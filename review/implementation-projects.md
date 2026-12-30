@@ -162,6 +162,19 @@ inputs. This comparison is based on source inspection for those web ports.
 [Kotlin before-and-after captures](local/examples-audit/states/kotlin-row-dialog-accessibility/) ·
 [Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#browser-text-field-validation-accessibility)
 
+In compact Kotlin table cells, Chromium also verifies that text and numeric
+editors use their resolved column name and expose the error for their own
+row. The matching captures are byte-identical in both Kotlin families.
+Mounted Compose JVM tests verify the separate name and error semantics
+with the standard cell registry and with ordinary renderer fallback.
+The nine Array controls gallery captures show the default table state.
+React shadcn's compact text and numeric inputs currently use a data path as
+their accessible name and set invalid state. This comparison is based on
+source inspection and the gallery does not exercise live errors.
+[Kotlin before-and-after captures](local/examples-audit/states/kotlin-compact-cell-a11y/) ·
+[Web gallery references](local/examples-audit/1280/array-controls/en/) ·
+[Kotlin evidence](../../jsonforms-kotlin/docs/conformance/status.md#compact-table-field-validation-accessibility)
+
 ## Choice groups in Kotlin
 
 The initial English **Choice controls** capture shows Standard, Express and
@@ -418,6 +431,56 @@ actual example in both Kotlin families and distinguished parse errors, schema
 errors, and malformed source stored as a string.
 [Kotlin and web captures](local/examples-audit/states/code-structured/1280/code-editor/en/)
 
+In the same English gallery at 1280 px, both Kotlin families now show the
+schema error beneath the source when Replicas is zero. Chromium verifies
+that the error replaces the parse feedback on the textbox. The accessible
+name stays Deployment settings. The valid and malformed-source captures
+match their earlier renders. The web reference captures show the initial
+valid document.
+[Kotlin validation captures](local/examples-audit/states/kotlin-structured-source-accessibility/) ·
+[Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#structured-source-validation-feedback)
+
+The Kotlin pre-touch probe uses a 620 px source field with nested schema
+and host errors. Before blur, the fixed Material and Cupertino captures
+show only the error whose keyword is outside the filter. After blur,
+both captures match the previous builds. The default web Code editor
+captures use valid data and cover the source editor layout.
+[Kotlin pre-touch captures](local/examples-audit/states/kotlin-structured-source-before-touch/) ·
+[Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#structured-source-pre-touch-validation)
+
+## Numeric step precision in Kotlin
+
+The nine standard Numeric controls gallery captures exercise authored
+integer, number, and slider controls. They use ordinary numeric steps.
+The paired Kotlin captures use the same field, input value and viewport
+before and after the precision fix. Exact-step captures match in both
+families. An inexact authored step now shows the localized configuration
+error and disables both step actions.
+
+Source inspection found that the React, Vue and Svelte numeric adapters
+read the step from parsed UI schema objects. Ordinary JavaScript JSON
+parsing loses the original text for the two precision cases. Those
+gallery captures provide layout evidence for ordinary steps.
+[Nine web gallery references](local/examples-audit/1280/numeric-controls/en/) ·
+[Kotlin precision captures](local/examples-audit/states/kotlin-numeric-step-precision/) ·
+[Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#numeric-step-precision)
+
+The Kotlin result-boundary probe also checks each direction independently.
+An exact result such as `1e-24` plus `1e-24` is now available in both
+families. A result lost to rounding or overflow leaves the respective
+action disabled. The standard web gallery uses ordinary stock quantities.
+[Kotlin result-boundary captures](local/examples-audit/states/kotlin-numeric-step-results/) ·
+[Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#numeric-step-result-boundaries)
+
+The Kotlin slider probe uses an authored minimum just above 2. Both fixed
+families disable the track and show the precision diagnostic. With the
+minimum restored to 1, both captures match the previous builds. Chromium
+verified the right edge at 8 with a maximum of 9, and then the keyboard
+sequence 2, 4, 6 and 8. The web gallery records the default tab rather
+than this altered schema.
+[Kotlin slider captures](local/examples-audit/states/kotlin-slider-source-precision/) ·
+[Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#slider-authored-precision-and-grid)
+
 ## Null control in Kotlin
 
 The 420 px and 1280 px English captures were compared with all nine web
@@ -554,6 +617,20 @@ selector, and authored Next action.
 [Nine default web references](local/examples-audit/1280/composed-array/en/),
 [Kotlin screenshots and accessibility snapshots](local/examples-audit/states/kotlin-composed-paging/),
 and [Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#composed-pager-page-size-and-drafts).
+
+## Composed array item actions in Kotlin
+
+The nine default Composed array captures show an authored Remove customer
+button for each editable item. The default example has no sort buttons.
+The separate Kotlin fixture enables sorting and exercises both generated
+actions and an authored item-actions Slot. At 320 px and 840 px, Material
+and Cupertino give Move up, Move down, Delete item and the editor separate
+bounds. Chromium verifies that pointer, keyboard and accessibility
+activation each reorder once and retain every item on a fresh form.
+
+[Nine web gallery references](local/examples-audit/1280/composed-array/en/) ·
+[Kotlin action captures](local/examples-audit/states/kotlin-composed-action-targets/) ·
+[Kotlin test evidence](../../jsonforms-kotlin/docs/conformance/status.md#composed-array-item-action-targets)
 
 ## Expandable array pagination in Kotlin
 

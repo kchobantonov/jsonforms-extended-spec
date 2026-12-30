@@ -289,3 +289,13 @@ Staff cells include an alpha color and a composite address with a nested horizon
 The **Row and cell dialogs**, **Side panel**, and **Bottom panel** tabs edit the same Sessions data. Row details include Title, Track, Minutes and Room; the Room cell has an independent detail editor. Both dialog types explicitly enable `draggable`, `resizable` and `maximizable`. Drag the header, use the resize corner, and maximize/restore from the header. Dialog changes are drafts until Apply; Cancel discards them. Panel edits apply immediately. The bottom panel starts collapsed.
 
 Acceptance: edit a Room in its cell dialog, cancel, then apply; repeat through the row dialog. Exercise geometry controls on both dialogs. Compare immediate edits in the side and bottom panels and verify sibling rows stay unchanged.
+
+## Compact cell validation
+
+In an editable table with two rows, apply a host error to a text cell and a
+numeric cell in the first row. Inspect both rows in the browser accessibility
+tree or the native semantics tree. Each editor uses its column heading as its
+name. The invalid state and associated feedback follow the affected cells
+when the host moves the errors to the second row. Clear the host errors and
+verify that both rows keep their names and neither reports an error. These
+updates leave the form data intact.

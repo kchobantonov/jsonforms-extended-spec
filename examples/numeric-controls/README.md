@@ -64,6 +64,13 @@ data, then press Home, ArrowRight twice, and End. The thumb should show
 well as the thumb position. With `maximum: 9`, End and the right edge of the
 track should select `8`. See the [native slider adapter pitfall](../../docs/implementation-pitfalls.md#a-sliders-minimum-can-shift-its-step-grid).
 
+**Check a bound that rounds to a step.** Edit the authored JSON to give the
+integer Batches slider a minimum of `2.00000000000000001`, a maximum of `9`,
+and `multipleOf: 2`. If the renderer cannot preserve that precision, the
+slider needs a diagnostic or a numeric fallback. Restore the minimum to `1`.
+The right edge should select `8`, and Home followed by two Right arrows
+should select `2`, `4`, and `6`.
+
 **Switch the demo to Bulgarian.** The error messages carry `{limit}` and
 `{multipleOf}` placeholders filled from `error.params`. Core does no
 interpolation of its own - the spec puts that on the translator - so a catalog
@@ -78,11 +85,22 @@ entry must avoid committing non-finite numbers or silently losing precision.
 These checks require interaction with the selected renderer, beyond schema
 validation of the fixture.
 
+**Check step precision.** Start a Quantity at `6`. With `multipleOf: 3`,
+try the quoted step `"2"` and then the fractional step
+`1.00000000000000001` in the authored JSON. Both leave the stored value
+at `6` and report invalid configuration. Type `9`, then change the step
+to the exact number `3` and press Increase to reach `12`.
+
+**Check the result of a step.** On a number field without bounds, start
+at `1e20` with a step of `1e20`. If both values are in the renderer's
+supported range, Increase can reach `2e20`. With a step of `1`, the
+same action stays unavailable when the result cannot be stored exactly.
+
 ## Fallback behaviour
 
 | Situation | Result |
 | --- | --- |
-| No `options.step` | Falls back to the renderer default, not to the schema's `multipleOf` (a known gap). |
+| No `options.step` | Uses a suitable schema `multipleOf`, or the default for the numeric type when no suitable multiple is available. |
 | `slider: true` on a property without `minimum`/`maximum`/`default` | The range tester rejects it and ordinary numeric entry is used. |
 | Unparseable entry | Nothing is committed; the previous value stands. `NaN` and `±Infinity` are never written to form data. |
 
